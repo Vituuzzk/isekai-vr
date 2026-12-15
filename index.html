@@ -442,6 +442,57 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);
   background:#0a0820;border:3px solid var(--gold2);color:var(--parch);padding:10px 22px;font-size:23px;z-index:120;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ============ ARENA ONLINE (PeerJS / WebRTC P2P, codigo de sala) ============ */
+#onlineBtn{font-family:"Press Start 2P",monospace;font-size:clamp(13px,2.6vw,17px);padding:16px 26px;
+  background:linear-gradient(180deg,#2a7ab5,#144a72);color:#fff;border:3px solid #0a0508;
+  box-shadow:inset 0 0 0 2px #9fd8ff,0 6px 0 #08283e}
+#onlineBtn:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px #9fd8ff,0 2px 0 #08283e}
+#onlineModal{z-index:103}
+#onlineModal .box{max-width:820px;max-height:90vh;overflow-y:auto;text-align:center;
+  background:linear-gradient(180deg,#1c1026,#0d0616);border-color:#5db9f5}
+#onlineModal h3{font-size:clamp(15px,3.4vw,22px);color:#9fd8ff;line-height:1.7;margin:0 0 10px;
+  text-shadow:3px 3px 0 #000}
+#onlineModal .onSub{color:#cbb8c8;margin:0 auto 18px;max-width:620px;font-size:22px}
+#onlineModal .onSub b{color:#ffd970}
+.onCode{font-family:"Press Start 2P",monospace;font-size:clamp(26px,7vw,44px);color:#ffd970;
+  letter-spacing:3px;background:#0a0508;border:3px dashed #5db9f5;padding:18px 10px;margin:14px auto;
+  max-width:460px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.onStatus{color:#9fd8ff;font-size:23px;min-height:34px;margin:12px 0}
+.onStatus.err{color:#ff8a7a}
+.onRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.onJoinRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:520px}
+.onJoinRow input{flex:1 1 220px;text-transform:uppercase;text-align:center;letter-spacing:3px;
+  font-family:"Press Start 2P",monospace;font-size:20px}
+.onVs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0}
+.onCard{background:#16060d;border:3px solid #4a2432;padding:12px 8px 10px;min-width:0}
+.onCard.me{border-color:#ffd970}
+.onCard.ready{box-shadow:0 0 0 2px #2a7a3a,0 0 22px rgba(95,206,122,.35)}
+.onCard .onWho{font-family:"Press Start 2P",monospace;font-size:10px;color:#a99ac0;line-height:1.8}
+.onCard.me .onWho{color:#ffd970}
+.onCard .onImgBox{height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.onCard img{max-height:100%;max-width:94%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.7))}
+.onCard .onName{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:#f4ecd8;overflow-wrap:anywhere}
+.onCard .onReady{font-size:20px;color:#a99ac0}
+.onCard.ready .onReady{color:#5fce7a}
+.onVsMid{align-self:center;font-family:"Press Start 2P",monospace;font-size:clamp(20px,5vw,34px);
+  color:#ffdf6b;text-shadow:3px 3px 0 #8a1420,6px 6px 0 #000;transform:rotate(-4deg)}
+.onRoster{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 4px}
+@media(max-width:760px){.onRoster{grid-template-columns:repeat(3,1fr)}
+  .onCard .onImgBox{height:104px}}
+.onPing{color:#a99ac0;font-size:20px}
+.onPing b{color:#5fce7a}
+.onSpin{display:inline-block;width:16px;height:16px;border:3px solid #4a2432;border-top-color:#5db9f5;
+  border-radius:50%;vertical-align:-3px;margin-right:8px;animation:onSpin .8s linear infinite}
+@keyframes onSpin{to{transform:rotate(360deg)}}
+#onlineBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  background:rgba(10,5,8,.92);border:3px solid #2a5a7a;padding:8px 14px;margin-bottom:12px;font-size:21px}
+#onlineBar .onDot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#5fce7a;
+  margin-right:8px;box-shadow:0 0 10px rgba(95,206,122,.8)}
+#onlineBar .onDot.warn{background:#f2c14e;box-shadow:0 0 10px rgba(242,193,78,.8)}
+#onlineBar .onDot.bad{background:#ff5c5c;box-shadow:0 0 10px rgba(255,92,92,.8)}
+#onlineBar b{color:#9fd8ff}
+#onlineBar .onPingVal{color:#5fce7a}
+@media(prefers-reduced-motion:reduce){.onSpin{animation:none}}
 @media(prefers-reduced-motion:reduce){.rig-idle,.rig-breathe,.hot,.cutActor .rig,.cutWheel svg,#cutStage.shake{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -687,22 +738,23 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 
     <div class="arenaActions">
       <button id="fightStartBtn">⚔ LUTAR</button>
+      <button id="onlineBtn">🌐 ONLINE</button>
       <button class="btn" id="randomEnemyBtn">Oponente aleatório</button>
       <button class="btn" id="arenaBackBtn">Voltar ao início</button>
     </div>
     <p style="color:#a99ac0;text-align:center;margin:8px 0 0">Espelho vale: dá pra lutar contra você mesmo.
-      O Mahoraga continua se adaptando a golpe repetido — e a forma inicial desperta aos 50% de vida.</p>
+      O Mahoraga continua se adaptando a golpe repetido — e a forma inicial desperta aos 50% de vida.<br>
+      <b style="color:#9fd8ff">Online:</b> crie uma sala, mande o código pra um amigo e lutem um contra o outro,
+      cada um no seu aparelho, melhor de 3.</p>
   </div></section>
 </main>
 
 <!-- ============ BATALHA ============ -->
 <main class="screen" id="scr-batalha">
   <section style="padding-top:26px"><div class="wrap">
-    <div id="amaCut" role="dialog" aria-label="Cutscene: Amaterasu se transforma no Demônio das Sombras">
-      <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline></video>
-      <div class="amaCutShade"></div>
-      <div class="amaCutTitle"><b>MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span>“Agora... eu sou o demônio.”</span></div>
-      <button id="amaCutSkip" type="button">PULAR ▸▸</button>
+    <div id="onlineBar" hidden>
+      <span><span class="onDot" id="onlineDot"></span><span id="onlineBarText">Online</span></span>
+      <span>Ping <b class="onPingVal" id="onlinePing">—</b></span>
     </div>
     <div id="arenaWrap"><canvas id="arena" width="1280" height="720" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas></div>
     <div class="fightBtns" aria-label="Controles da luta">
@@ -898,6 +950,17 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   </div>
 </div>
 
+<div id="amaCut" role="dialog" aria-label="Cutscene: Amaterasu se transforma no Demônio das Sombras">
+  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline></video>
+  <div class="amaCutShade"></div>
+  <div class="amaCutTitle"><b>MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span>“Agora... eu sou o demônio.”</span></div>
+  <button id="amaCutSkip" type="button">PULAR ▸▸</button>
+</div>
+<!-- arena online: sala P2P com codigo -->
+<div class="modal" id="onlineModal" role="dialog" aria-modal="true" aria-label="Arena online">
+  <div class="box" id="onlineBox"></div>
+</div>
+
 <!-- ficha do lutador (?) -->
 <div class="modal" id="fichaModal" role="dialog" aria-modal="true" aria-label="Ficha do lutador">
   <div class="box" id="fichaBox"></div>
@@ -920,11 +983,18 @@ var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})} 
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* estado da Arena Online (PeerJS/WebRTC P2P); o modulo online fica no fim do script */
+var NET={state:"idle",role:null,peer:null,conn:null,code:null,myCard:null,peerCard:null,
+  myReady:false,peerReady:false,remoteInput:null,remoteBuf:null,ping:null,lastMsgAt:0,
+  lastSnapAt:0,lastInputAt:0,soundCues:[],cutPeerReady:false,cutActive:false,
+  rematchMe:false,rematchPeer:false,watchdog:null,pingTimer:null,leaving:false,started:false,
+  latchedInput:{}};
+function isHumanFighter(f){return f===F.player||!!(F&&F.online&&NET.role==="host"&&f===F.enemy)}
 /* sem selecao/copia acidental jogando no celular (campo de texto continua editavel) */
 ["selectstart","contextmenu","dragstart","copy"].forEach(function(ev){
   document.addEventListener(ev,function(e){
     var t=e.target;
-    if(t&&t.closest&&t.closest("input,textarea,[contenteditable='true']"))return;
+    if(t&&t.closest&&t.closest("input,textarea,[contenteditable='true'],.onCode"))return;
     e.preventDefault();
   });
 });
@@ -1297,6 +1367,8 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");
 
 /* ================= navegacao ================= */
 function go(name){
+  if(NET.state!=="idle"&&!NET.leaving&&name!=="batalha"&&name!=="luta")
+    leaveOnline("Você saiu da sala online.");
   if((name==="mundo"||name==="status")&&!G.created){toast("Primeiro reencarne: monte seu herói e gire a habilidade.");name="criar"}
   $$(".screen").forEach(function(s){s.classList.remove("on")});
   var scr=$("#scr-"+name);if(scr)scr.classList.add("on");
@@ -1749,7 +1821,7 @@ $("#mapGrid").addEventListener("click",function(e){
 
 /* ================= ARENA: selecao, ficha (?) e tela VS ================= */
 var arenaPick={player:"rei",enemy:"mahoraga",side:"player"};
-var vsTimer=null,fichaReturnFocus=null;
+var vsTimer=null,fichaReturnFocus=null,fichaContext="arena";
 function statBarsHtml(d){
   var labels=["Poder","Veloc.","Vida"];
   var html=d.stats.map(function(v,i){
@@ -1767,6 +1839,7 @@ function movesHtml(d){
 }
 function renderArenaSelect(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
+  if(arenaPick.player==="amaterasu"||arenaPick.enemy==="amaterasu")preloadAmaCut();
   var mirror=arenaPick.player===arenaPick.enemy;
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
@@ -1808,7 +1881,7 @@ $("#tabPlayer").addEventListener("click",function(){arenaPick.side="player";rend
 $("#tabEnemy").addEventListener("click",function(){arenaPick.side="enemy";renderArenaSelect();blip(700,.05)});
 $("#rosterGrid").addEventListener("click",function(ev){
   var fb=ev.target.closest("[data-ficha]");
-  if(fb){openFicha(fb.dataset.ficha,fb);return}
+  if(fb){fichaContext="arena";openFicha(fb.dataset.ficha,fb);return}
   var b=ev.target.closest("[data-pick]");if(!b)return;
   audio();
   arenaPick[arenaPick.side]=b.dataset.pick;
@@ -1886,6 +1959,7 @@ function openFicha(id,btn){
   requestAnimationFrame(function(){$("#fichaBox").scrollTop=0});
   $("#fichaCloseBtn").addEventListener("click",closeFicha);
   $("#fichaPickBtn").addEventListener("click",function(){
+    if(fichaContext==="online"){closeFicha();onlinePick(id);return}
     arenaPick[arenaPick.side]=id;
     if(arenaPick.side==="player")arenaPick.side="enemy";
     closeFicha();renderArenaSelect();
@@ -1932,10 +2006,12 @@ document.addEventListener("keydown",function(ev){
     return;
   }
   if($("#vsOverlay").classList.contains("on")){
+    if(NET.state==="vs")return; /* VS online comeca sozinho pros dois */
     if(ev.key==="Escape"){hideVs();go("luta")}
     else if(ev.key==="Enter")startArenaFromVs();
     return;
   }
+  if($("#onlineModal").classList.contains("on"))return;
   if(!$("#scr-luta").classList.contains("on"))return;
   if(ev.key==="Enter"){audio();showVs()}
   else if(ev.key==="Tab"){ev.preventDefault();
@@ -1995,16 +2071,16 @@ function noiseHit(freq,dur,vol,type){
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+dur);
   src.connect(f);f.connect(g);g.connect(ac.destination);src.start();src.stop(ac.currentTime+dur);
 }
-function sImpact(heavy){noiseHit(heavy?380:880,heavy?.3:.15,heavy?.55:.32);
+function sImpact(heavy){cueSound(heavy?"impactHeavy":"impact");noiseHit(heavy?380:880,heavy?.3:.15,heavy?.55:.32);
   blip(heavy?58:108,heavy?.32:.16,"triangle",heavy?.24:.14)}
-function sWhoosh(heavy){noiseHit(heavy?1500:2400,heavy?.22:.15,heavy?.16:.11,"bandpass")}
-function sBlock(){blip(1560,.09,"square",.07);blip(2340,.07,"square",.045);
+function sWhoosh(heavy){cueSound(heavy?"whooshHeavy":"whoosh");noiseHit(heavy?1500:2400,heavy?.22:.15,heavy?.16:.11,"bandpass")}
+function sBlock(){cueSound("block");blip(1560,.09,"square",.07);blip(2340,.07,"square",.045);
   noiseHit(4200,.07,.1,"highpass")}
-function sDash(){noiseHit(1100,.18,.13,"bandpass")}
-function sAdapt(){[392,523,659].forEach(function(f,i){
+function sDash(){cueSound("dash");noiseHit(1100,.18,.13,"bandpass")}
+function sAdapt(){cueSound("adapt");[392,523,659].forEach(function(f,i){
   setTimeout(function(){blip(f,.22,"triangle",.09)},i*85)});
   noiseHit(2600,.3,.06,"highpass")}
-function sCharge(){if(!soundOn)return;var ac=audio();if(!ac)return;
+function sCharge(){cueSound("charge");if(!soundOn)return;var ac=audio();if(!ac)return;
   var o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";
   o.frequency.setValueAtTime(90,ac.currentTime);
   o.frequency.exponentialRampToValueAtTime(880,ac.currentTime+.72);
@@ -2012,7 +2088,7 @@ function sCharge(){if(!soundOn)return;var ac=audio();if(!ac)return;
   g.gain.exponentialRampToValueAtTime(.07,ac.currentTime+.6);
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.78);
   o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.8)}
-function sBoom(){noiseHit(260,.65,.65);blip(44,.75,"triangle",.32)}
+function sBoom(){cueSound("boom");noiseHit(260,.65,.65);blip(44,.75,"triangle",.32)}
 /* trilha da luta: baixo em la menor; na forma desperta acelera e ganha bateria+arpejo */
 var musicStep=0,musicNext=0;
 function musicTick(){
@@ -2035,7 +2111,7 @@ function musicTick(){
   }
   if(F.phase==="transform"&&i%2===0)noiseHit(900+musicStep*30,.12,.1,"bandpass");
 }
-function sBeam(){noiseHit(700,.55,.4,"bandpass");blip(66,.55,"sawtooth",.16)}
+function sBeam(){cueSound("beam");noiseHit(700,.55,.4,"bandpass");blip(66,.55,"sawtooth",.16)}
 
 /* ---------- frame data (60fps) ---------- */
 var MOVES={
@@ -2092,6 +2168,7 @@ function mkFighter(o){
     awakened:!!o.startAwakened,startAwakened:!!o.startAwakened,
     baseH:o.h,baseDmg0:o.baseDmg||10,speed0:o.speed||4.2,
     atkSpeed:o.atkSpeed||1,atkSpeed0:o.atkSpeed||1,weight0:o.weight||1,aura0:o.aura||null,waveCd:0,
+    heroAbility:o.heroAbility||null,heroSor:o.heroSor!=null?o.heroSor:1,phoenixUsed:false,
     ai:{t:40,queue:[],blockT:0,moveDir:0,seenAtk:0,reactCd:0,memory:{},blockMem:0}};
 }
 function fighterImgPlayer(){return G.forma==="espada"?"assets/img-11-c79d7680718f.webp":FORMAS[G.forma].img}
@@ -2104,7 +2181,8 @@ function startFight(o){
   var player=mkFighter({img:fighterImgPlayer(),x:590,face:1,native:1,h:392,hp:G.hp,
     name:G.name.toUpperCase(),isPlayer:true,aura:G.aura,
     manaMax:90+G.attrs.mag*10,manaRegen:4.6+G.attrs.mag*.2,
-    baseDmg:5+G.attrs.for*1.6+G.prof.espada*.45,speed:3.9+G.attrs.agi*.22});
+    baseDmg:5+G.attrs.for*1.6+G.prof.espada*.45,speed:3.9+G.attrs.agi*.22,
+    heroAbility:G.ability?{n:G.ability.n,fx:G.ability.fx}:null,heroSor:G.attrs.sor});
   player.max=maxHp();player.ghostHp=player.hp;player.spawnX=300;
   var enemy=mkFighter({img:m.battleImg||m.img,x:1090,face:-1,native:m.native||1,
     h:Math.round(m.h*1.16),hp:Math.round(m.hp*scale),name:(o.boss?"GUARDIÃO DO PICO":o.kind.toUpperCase()),
@@ -2125,6 +2203,8 @@ function arenaFighter(id,isPlayer,mirror){
     aura:d.aura,baseDmg:d.dmg,speed:d.speed,reach:d.reach,weight:d.weight,
     manaMax:d.manaMax,manaRegen:d.manaRegen,berserk:d.berserk,
     atkSpeed:d.atkSpeed,startAwakened:d.startAwakened,moves:d.moves,
+    heroAbility:(id==="heroi"&&isPlayer&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
+    heroSor:G.attrs.sor,
     tint:mirror&&!isPlayer?"#ff5c5c":null,isPlayer:isPlayer});
   f.spawnX=isPlayer?290:1390;
   if(d.kind==="mahoraga"&&!isPlayer&&!d.startAwakened)f.spawnX=f.homeX; /* sobe da sombra */
@@ -2141,6 +2221,7 @@ function newFight(player,enemy,opts){
   if(amaCutState.active)endAmaCutscene(true);
   var arenaMode=opts.mode==="arena"||opts.mode==="rei";
   F={player:player,enemy:enemy,opts:opts,mode:arenaMode?"arena":"hero",
+     online:!!opts.online,onlineRole:opts.onlineRole||null,
      timer:99*60,phase:"intro",phaseT:0,round:1,wins:[0,0],roundsToWin:arenaMode?2:1,
      parts:[],floaters:[],entities:[],sparks:[],rings:[],dusts:[],decals:[],events:[],
      shake:0,shakeX:1,hitstop:0,slowmo:0,flash:0,letterbox:1,zoom:.9,camX:WORLD_W/2,camY:0,
@@ -2151,8 +2232,13 @@ function newFight(player,enemy,opts){
   player.mana=arenaMode?40:45; /* comeca podendo soltar o especial */
   enemy.mana=arenaMode?20:15;
   $("#potionBtn").hidden=arenaMode;
-  $("#changeFightersBtn").hidden=!arenaMode;
-  $("#fleeBtn").textContent=arenaMode?"Sair da luta":"Fugir da luta";
+  $("#changeFightersBtn").hidden=!arenaMode||!!opts.online;
+  $("#pauseBtn").hidden=!!opts.online;
+  $("#restartBtn").hidden=!!opts.online;
+  $("#onlineBar").hidden=!opts.online;
+  if(opts.online)updateOnlineBar();
+  if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
+  $("#fleeBtn").textContent=opts.online?"Sair da luta online":(arenaMode?"Sair da luta":"Fugir da luta");
   $("#pauseBtn").textContent="Pausar";
   /* botoes com os golpes do lutador escolhido */
   var mv=player.moves||{light:"CORTE",heavy:"LANÇAR",special:"ÚNICA"};
@@ -2246,7 +2332,7 @@ function newFight(player,enemy,opts){
     " Defender segura quase tudo, mas empurra pra trás — no canto, não tem pra onde fugir."+helpExtra;
   var fd=document.querySelector("details.frameData");
   if(fd)fd.hidden=arenaMode&&player.charId!=="rei";
-  inputBuffer=[];prevPress={};
+  inputBuffer=[];prevPress={};NET.latchedInput={};
   announce("ROUND 1","#ffd970",58,80);
   go("batalha");
   if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
@@ -2255,38 +2341,67 @@ function newFight(player,enemy,opts){
    O video toma a tela e a luta congela; ao terminar ou pular, volta ja
    transformado. Se o video nao carregar/tocar, cai pra sequencia de
    sprites da folha 3 sem travar a luta. */
-var amaCutState={active:false,fighter:null,timer:null,cap:null};
+var amaCutState={active:false,fighter:null,timer:null,cap:null,watch:null,
+  startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,waitingPeer:false};
+function preloadAmaCut(){
+  var vid=$("#amaCutVideo");if(!vid||amaCutState.preloaded)return;
+  amaCutState.preloaded=true;
+  try{vid.preload="auto";vid.load()}catch(err){}
+}
 function playAmaCutscene(f){
   var box=$("#amaCut"),vid=$("#amaCutVideo");
   if(!box||!vid||amaCutState.active)return;
+  preloadAmaCut();
+  /* sem dados suficientes, nao congela a luta esperando buffer:
+     a sequencia de sprites da folha 3 assume na hora */
+  if(vid.readyState<2){amaCutState.preloaded=false;preloadAmaCut();return}
   amaCutState.active=true;amaCutState.fighter=f;
-  if(F)F.cutscene=true;
+  amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;
+  amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
+  if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
   box.classList.add("on");
-  try{vid.currentTime=0}catch(err){}
-  vid.muted=false;
   var fail=function(){endAmaCutscene(false)};
   vid.onerror=fail;
   vid.onended=function(){endAmaCutscene(true)};
+  vid.onstalled=fail;
+  try{vid.currentTime=0}catch(err){}
+  vid.muted=false;
   var p=vid.play();
   if(p&&p.catch)p.catch(function(){
+    if(!amaCutState.active)return;
     vid.muted=true;
     var p2=vid.play();
     if(p2&&p2.catch)p2.catch(fail);
   });
-  /* se em 2,5s o video nao estiver tocando, sprites assumem */
-  amaCutState.timer=setTimeout(function(){
-    if(amaCutState.active&&(vid.paused||vid.readyState<2))endAmaCutscene(false);
-  },2500);
-  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},11500);
+  /* watchdog: se o video nao comecar ou travar no meio (buffer/rede),
+     encerra e volta pra luta — nunca deixa o mundo congelado */
+  amaCutState.watch=setInterval(function(){
+    if(!amaCutState.active)return;
+    var now=Date.now();
+    if(!vid.paused&&vid.currentTime>amaCutState.lastTime+.05){
+      amaCutState.lastTime=vid.currentTime;amaCutState.lastAdvanceAt=now;
+    }
+    if(now-amaCutState.lastAdvanceAt>2200)endAmaCutscene(false);
+  },400);
+  var dur=(vid.duration&&isFinite(vid.duration))?vid.duration*1000:10000;
+  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},
+    Math.min(11500,dur+1800));
 }
 function endAmaCutscene(success){
   if(!amaCutState.active)return;
   var f=amaCutState.fighter,box=$("#amaCut"),vid=$("#amaCutVideo");
-  amaCutState.active=false;amaCutState.fighter=null;
+  amaCutState.active=false;amaCutState.fighter=null;amaCutState.waitingPeer=false;
   clearTimeout(amaCutState.timer);clearTimeout(amaCutState.cap);
+  clearInterval(amaCutState.watch);amaCutState.watch=null;
   if(box)box.classList.remove("on");
-  if(vid){try{vid.pause()}catch(err){}}
-  if(F)F.cutscene=false;
+  if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;
+    try{vid.pause()}catch(err){}}
+  if(F){
+    F.cutscene=false;F.acc=0;F.lastTs=0; /* retoma limpa: sem salto de tempo */
+    inputBuffer=[];prevPress={};NET.latchedInput={};
+    if(NET.remoteBuf)NET.remoteBuf.buffer=[];
+    if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
+  }
   if(success&&f&&F&&(f===F.player||f===F.enemy)&&f.berserkT>0&&!f.dead){
     f.transformT=0; /* ja volta transformado */
     floater(f.x,f.y-f.h-40,"“Agora... eu sou o demônio.”","#ff8a7a",true);
@@ -2294,6 +2409,7 @@ function endAmaCutscene(success){
     F.shake=Math.max(F.shake,10);F.flash=reduced?.2:.45;sBoom();
   }
   /* sem sucesso: transformT continua e a sequencia de sprites toca */
+  if(F&&F.online)netCutEnded(success);
 }
 (function(){
   var skip=document.getElementById("amaCutSkip"),box=document.getElementById("amaCut");
@@ -2321,6 +2437,8 @@ function resetRound(){
   p.face=1;e.face=-1;
   F.entities=[];F.events=[];F.floaters=[];F.sparks=[];F.rings=[];
   F.timer=99*60;F.phase="intro";F.phaseT=0;F.roundWinner=null;F.slowmo=0;F.hitstop=0;
+  inputBuffer=[];prevPress={};NET.latchedInput={};
+  if(NET.remoteBuf)NET.remoteBuf.buffer=[];
   var last=F.wins[0]===F.roundsToWin-1&&F.wins[1]===F.roundsToWin-1;
   announce(last?"ROUND FINAL":"ROUND "+F.round,"#ffd970",58,80);
 }
@@ -2340,6 +2458,8 @@ document.addEventListener("keydown",function(e){
   if(k==="escape"&&amaCutState.active)endAmaCutscene(true);
   else if(k==="escape"&&F)togglePause();
   keys[k]=true;
+  if(!e.repeat)latchAction({j:"light",k:"heavy",l:"special",w:"jump",
+    arrowup:"jump",shift:"dash",u:"berserk"}[k]);
   if(k==="p")usePotion();
 });
 document.addEventListener("keyup",function(e){
@@ -2351,7 +2471,7 @@ var specialBtnEl=document.querySelector('.fightBtns button[data-k="special"]');
 $$(".fightBtns button").forEach(function(b){
   var k=b.dataset.k;
   function on(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(err){}
-    keys[k]=true;b.classList.add("pressed");audio();
+    keys[k]=true;latchAction(k);b.classList.add("pressed");audio();
     try{if(navigator.vibrate)navigator.vibrate(8)}catch(err){}}
   function off(e){if(e)e.preventDefault();keys[k]=false;b.classList.remove("pressed")}
   b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);
@@ -2370,13 +2490,23 @@ function pressed(){
     berserk:!!(keys["u"]||keys["berserk"])};
 }
 function justPressed(name,now){var v=now&&!prevPress[name];prevPress[name]=now;return v}
+function latchAction(action){
+  if(["light","heavy","special","jump","dash","berserk"].indexOf(action)<0)return;
+  if(!F||F.over||F.paused||F.cutscene)return;
+  if(F.phase!=="fight"&&F.phase!=="super")return;
+  inputBuffer.push({action:action,t:9});
+  prevPress[action]=true; /* playerControl nao duplica o mesmo toque */
+  NET.latchedInput[action]=true; /* convidado: nao some entre amostras de input */
+}
 function togglePause(){
-  if(!F||F.over)return;F.paused=!F.paused;
+  if(!F||F.over)return;
+  if(F.online){toast("Online não pausa: o oponente continua lutando!");return}
+  F.paused=!F.paused;
   $("#pauseBtn").textContent=F.paused?"Continuar":"Pausar";
 }
 $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
 $("#restartBtn").addEventListener("click",function(){
-  if(!F)return;audio();
+  if(!F||F.online)return;audio();
   if(F.mode==="arena")startArenaFight(F.opts.playerId,F.opts.enemyId);else startFight(F.opts);
 });
 
@@ -2424,14 +2554,14 @@ function berserkReady(f){
 function startBerserk(f,foe){
   if(f.dead||F.phase!=="fight"||F.over)return false;
   if(f.berserkT>0||f.berserkUsed){
-    if(f===F.player)floater(f.x,f.y-f.h-24,f.berserkT>0?"MODO JÁ ATIVO!":"MODO JÁ USADO NESTE ROUND","#b9aede");
+    if(isHumanFighter(f))floater(f.x,f.y-f.h-24,f.berserkT>0?"MODO JÁ ATIVO!":"MODO JÁ USADO NESTE ROUND","#b9aede");
     return false;
   }
   if(f.chargeT>0||f.superRecT>0)return false;
   /* pode ativar apanhando: e o burst de quem esta caindo, empurra o oponente */
   var full=f.mana>=f.manaMax-.01,low=f.hp<=f.max*.3;
   if(!full&&!low){
-    if(f===F.player)floater(f.x,f.y-f.h-24,"MODO: MANA CHEIA OU VIDA ≤30%","#b9aede");
+    if(isHumanFighter(f))floater(f.x,f.y-f.h-24,"MODO: MANA CHEIA OU VIDA ≤30%","#b9aede");
     return false;
   }
   f.berserkUsed=true;
@@ -2457,7 +2587,9 @@ function startBerserk(f,foe){
       t:0,life:80,scale:1.15,berserk:true});
     F.entities.push({type:"amafx",frame:10,x:f.x,y:f.y-f.h*.42,vx:0,vy:0,dir:f.face,
       t:0,life:80,scale:.85,berserk:true});
+    if(F.online&&NET.role==="host")netCutStarted(f); /* pausa autoritativa pros dois */
     playAmaCutscene(f);
+    if(F.online&&NET.role==="host"&&!amaCutState.active)netCutEnded(false);
   }
   return true;
 }
@@ -2484,14 +2616,14 @@ function startAttack(att,kind){
 }
 function startDash(f,dir){
   if(f.dashCd>0&&!f.atk){
-    if(f.kind==="amaterasu"&&f.isPlayer&&F.frame-(f._tpMsgT||-99)>70){
+    if(f.kind==="amaterasu"&&isHumanFighter(f)&&F.frame-(f._tpMsgT||-99)>70){
       f._tpMsgT=F.frame;
       floater(f.x,f.y-f.h-24,"TELEPORTE: "+Math.ceil(f.dashCd/60)+"s","#ff8a7a");
     }
     return false;
   }
   if(f.kind==="amaterasu"&&f.mana<TELEPORT_COST){
-    if(f.isPlayer&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+    if(isHumanFighter(f)&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
       floater(f.x,f.y-f.h-24,"TELEPORTE: SEM MANA ("+TELEPORT_COST+")","#5db9f5")}
     return false;
   }
@@ -2539,7 +2671,7 @@ function tryAction(f,foe,action,dir){
   if(action==="light"||action==="heavy"){
     if(action==="heavy"){ /* habilidade consome mana */
       if(f.mana<HEAVY_COST){
-        if(f===F.player&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+        if(isHumanFighter(f)&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
           floater(f.x,f.y-f.h-24,"SEM MANA ("+HEAVY_COST+")","#5db9f5")}
         return false;
       }
@@ -2558,19 +2690,19 @@ function tryAction(f,foe,action,dir){
   return false;
 }
 /* a habilidade unica do heroi personalizado vale na aventura e na arena */
-function heroFxActive(f){return f.isPlayer&&(F.mode==="hero"||(F.mode==="arena"&&f.charId==="heroi"))}
+function heroFxActive(f){return !!f.heroAbility&&(F.mode==="hero"||(F.mode==="arena"&&f.charId==="heroi"))}
 function specialName(att){
   if(att.kind==="rei")return "CORTE DIVINO";
   if(att.kind==="mahoraga")return att.awakened?"EXPANSÃO DESPERTA":"EXPANSÃO DE DOMÍNIO";
   if(att.kind==="amaterasu")return att.berserkT>0?"DOMÍNIO SUPREMO":"PRISÃO DAS SOMBRAS";
   if(att.moves&&att.moves.special)return att.moves.special;
   if(att.kind==="golem")return "CORAÇÃO DE MAGMA";
-  if(att.isPlayer&&G.ability)return G.ability.n.toUpperCase();
+  if(att.heroAbility)return att.heroAbility.n.toUpperCase();
   return "HABILIDADE ÚNICA";
 }
 function startSpecial(att,def){
   if(meterOf(att)<SUPER_COST){
-    if(att===F.player)floater(att.x,att.y-att.h-24,"ESPECIAL: "+Math.floor(att.mana)+"/"+SUPER_COST+" DE MANA","#5db9f5");
+    if(isHumanFighter(att))floater(att.x,att.y-att.h-24,"ESPECIAL: "+Math.floor(att.mana)+"/"+SUPER_COST+" DE MANA","#5db9f5");
     return false;
   }
   addMeter(att,-SUPER_COST);
@@ -2601,7 +2733,7 @@ function startSpecial(att,def){
 }
 function releaseSpecial(att,def){
   var color=att.aura||"#ffd970";
-  var fx=(heroFxActive(att)&&G.ability)?G.ability.fx:null;
+  var fx=heroFxActive(att)?att.heroAbility.fx:null;
   if(att.kind==="rei"){
     /* feixe de luz gigante: pule por cima ou defenda */
     F.entities.push({type:"beam",from:att,x:att.x+att.face*70,dir:att.face,
@@ -2751,7 +2883,7 @@ function hurt(att,def,move,opts){
   if(att.enraged)raw*=1.12;
   if(att.berserkT>0)raw*=(att.berserk.dmg||1.3);
   if(def.berserkT>0)raw*=(def.berserk.def||.9);
-  if(heroFxActive(def)&&G.ability&&G.ability.fx==="tank")raw*=.72;
+  if(heroFxActive(def)&&def.heroAbility.fx==="tank")raw*=.72;
   if(blocked){
     var chip=Math.max(1,Math.round(raw*.1));
     def.hp-=chip;def.blockStunT=move.blockstun;def.blockPose=move.blockstun;
@@ -2784,8 +2916,8 @@ function hurt(att,def,move,opts){
   if(att.comboT<=0){att.combo=0;att.comboDmg=0}
   var scaling=Math.max(.35,1-att.combo*.09);
   var crit=false;
-  if(heroFxActive(att)&&Math.random()<.04+G.attrs.sor*.012+
-     (G.ability&&G.ability.fx==="crit"?.14:0)){raw*=1.8;crit=true}
+  if(heroFxActive(att)&&Math.random()<.04+(att.heroSor||1)*.012+
+     (att.heroAbility.fx==="crit"?.14:0)){raw*=1.8;crit=true}
   var dmg=Math.max(1,Math.round(raw*scaling*(counter?1.3:1)*(0.92+Math.random()*.16)));
   def.hp-=dmg;
   var heavy=move.hitstop>=7;
@@ -2834,7 +2966,7 @@ function hurt(att,def,move,opts){
   addMeter(att,heavy?9:6);addMeter(def,5);
   if(att.isPlayer&&F.mode==="hero")G.prof.espada=Math.min(10,G.prof.espada+.012);
   if(heroFxActive(att)){
-    var fx=G.ability?G.ability.fx:null;
+    var fx=att.heroAbility?att.heroAbility.fx:null;
     if(fx==="lifesteal"&&!def.dead)att.hp=Math.min(att.max,att.hp+2);
     if(fx==="echo"&&!def.dead){var myF=F,echoDmg=Math.round(dmg*.5);
       schedule(14,function(){if(F===myF&&!def.dead)
@@ -2880,13 +3012,13 @@ function finishTransform(f){
   f.baseDmg=f.baseDmg0*1.28;     /* mais forte */
   applyBerserkStats(f);          /* mais rapido, ataques mais rapidos (e o modo supremo soma) */
   f.weight=1.25;f.aura="#c460ff";f.invulnT=0;f.adaptFlash=70;f.wheelSpeed=.7;
-  if(f===F.enemy){f.ai.t=14;f.ai.queue=[{a:"dash",dir:f.face},{a:"light"},{a:"light"},{a:"heavy"}]}
+  if(f===F.enemy&&!F.online){f.ai.t=14;f.ai.queue=[{a:"dash",dir:f.face},{a:"light"},{a:"light"},{a:"heavy"}]}
   F.phase="fight";F.phaseT=0;F.transformBy=null;
   floater(f.x,f.y-f.h-30,"MAIS RÁPIDO. MAIS FORTE.","#e08ae0",true);
 }
 function killFighter(att,def){
-  if(heroFxActive(def)&&G.ability&&G.ability.fx==="phoenix"&&!G.phoenixUsed){
-    G.phoenixUsed=true;def.hp=Math.round(def.max*.5);def.hurtT=0;def.launched=false;
+  if(heroFxActive(def)&&def.heroAbility.fx==="phoenix"&&!def.phoenixUsed){
+    def.phoenixUsed=true;G.phoenixUsed=true;def.hp=Math.round(def.max*.5);def.hurtT=0;def.launched=false;
     def.vy=-9;def.invulnT=70;
     burst(def.x,def.y-160,"#ff9a3c",48,7);ring(def.x,def.y-150,"#ff9a3c",true);
     floater(def.x,def.y-def.h-34,"CORAÇÃO DE FÊNIX!","#ff9a3c",true);
@@ -2929,8 +3061,13 @@ function resolveHit(att,def){
 }
 
 /* ---------- controle do jogador ---------- */
-function playerControl(p,e){
-  var k=pressed();
+function playerControl(p,e,k,buf){
+  k=k||pressed();
+  buf=buf||null;
+  var buffer=buf?buf.buffer:inputBuffer;
+  var prev=buf?buf.prev:prevPress;
+  var tap=buf?buf.lastTap:lastTap;
+  function jp(name,now){var v=now&&!prev[name];prev[name]=now;return v}
   if(F.phase==="super"){ /* da pra segurar defesa durante o cut-in */
     p.blockHeld=!!k.block;return;
   }
@@ -2938,19 +3075,20 @@ function playerControl(p,e){
   var dir=(k.right?1:0)-(k.left?1:0);
   /* buffer de entrada: apertou um pouco antes, o golpe sai na janela */
   ["light","heavy","special","jump","dash","berserk"].forEach(function(a){
-    if(justPressed(a,k[a]))inputBuffer.push({action:a,t:9});
+    if(jp(a,k[a]))buffer.push({action:a,t:9});
   });
   /* toque duplo na direcao = dash */
-  if(justPressed("left",k.left)||justPressed("right",k.right)){
+  if(jp("left",k.left)||jp("right",k.right)){
     var d=k.left?-1:1;
-    if(lastTap.dir===d&&F.frame-lastTap.t<=16)inputBuffer.push({action:"dash",dir:d,t:9});
-    lastTap={dir:d,t:F.frame};
+    if(tap.dir===d&&F.frame-tap.t<=16)buffer.push({action:"dash",dir:d,t:9});
+    tap.dir=d;tap.t=F.frame;
   }
-  inputBuffer=inputBuffer.filter(function(b){b.t--;return b.t>0});
-  for(var i=0;i<inputBuffer.length;i++){
-    var b=inputBuffer[i];
+  buffer=buffer.filter(function(b){b.t--;return b.t>0});
+  if(buf)buf.buffer=buffer;else inputBuffer=buffer;
+  for(var i=0;i<buffer.length;i++){
+    var b=buffer[i];
     var dashDir=b.dir||(dir!==0?dir:p.face);
-    if(tryAction(p,e,b.action,dashDir)){inputBuffer.splice(i,1);break}
+    if(tryAction(p,e,b.action,dashDir)){buffer.splice(i,1);break}
   }
   /* defesa: segurar DEF ou segurar pra tras com golpe vindo */
   var away=dir!==0&&dir===(e.x>p.x?-1:1);
@@ -2998,7 +3136,7 @@ function aiControl(me,foe){
   me.moveDir=0;
   if(me.dead||F.phase!=="fight"){me.blockHeld=false;return}
   var dx=foe.x-me.x,adx=Math.abs(dx),dirTo=dx>0?1:-1;
-  var slow=(heroFxActive(foe)&&G.ability&&G.ability.fx==="slow")?1.7:1;
+  var slow=(heroFxActive(foe)&&foe.heroAbility.fx==="slow")?1.7:1;
   var phaseBoost=me.enraged?1.55:(me.awakened?1.38:(me.hp<me.max*.55?1.18:1));
   me.blockHeld=ai.blockT>0;
   if(ai.blockT>0)ai.blockT--;
@@ -3403,6 +3541,8 @@ function stepFight(){
     F.superT++;
     var att=F.superBy,def=att===p?e:p;
     playerControl(p,e); /* segurar defesa durante o cut-in */
+    if(F.online&&NET.role==="host"&&NET.remoteInput)
+      playerControl(e,p,NET.remoteInput,NET.remoteBuf);
     if(F.superT===46){
       releaseSpecial(att,def);
       att.superRecT=MOVES.special.recovery;
@@ -3419,7 +3559,11 @@ function stepFight(){
       (w===p?e:p).dead=true;(w===p?e:p).deadT=0;
       endRound(w);
     }else{
-      playerControl(p,e);aiControl(e,p);
+      playerControl(p,e);
+      if(F.online&&NET.role==="host"){
+        if(NET.remoteInput)playerControl(e,p,NET.remoteInput,NET.remoteBuf);
+        else{e.moveDir=0;e.blockHeld=false}
+      }else aiControl(e,p);
       applyMovement(p,e);applyMovement(e,p);
       updateFighter(p,e);updateFighter(e,p);
       /* combo zera quando o defensor se recupera de verdade */
@@ -3484,10 +3628,13 @@ function usePotion(){
 }
 $("#potionBtn").addEventListener("click",usePotion);
 $("#changeFightersBtn").addEventListener("click",function(){
+  if(F&&F.online)return;
   if(F)F.over=true;go("luta");
 });
 $("#fleeBtn").addEventListener("click",function(){
-  if(!F||F.over)return;
+  if(!F)return;
+  if(F.online){onlineForfeit();return}
+  if(F.over)return;
   if(F.mode==="arena"){F.over=true;go("luta");return}
   if(F.opts.summoned){toast("Do Mahoraga não se foge. Ele já se adaptou à sua covardia.");return}
   F.over=true;G.hp=Math.max(1,Math.ceil(F.player.hp));syncWorld();
@@ -3497,6 +3644,7 @@ $("#fleeBtn").addEventListener("click",function(){
 
 function resolveFight(winner){
   var o=F.opts;
+  if(F.online){onlineResolve(winner);return}
   if(F.mode==="arena"){
     var won=winner===F.player;
     var pDef=fighterDef(o.playerId),eDef=fighterDef(o.enemyId);
@@ -4756,7 +4904,16 @@ function fightLoop(ts){
   if(!F||!$("#scr-batalha").classList.contains("on")){if(F)F.lastTs=0;return}
   if(!F.lastTs)F.lastTs=ts;
   var dt=Math.min(120,ts-F.lastTs);F.lastTs=ts;
-  if(!F.paused&&!F.cutscene){
+  /* garantia anti-congelamento da cutscene: estado inconsistente ou
+     video preso alem do teto encerram e a luta volta, sempre */
+  if(F.cutscene&&!amaCutState.active&&!(F.online&&NET.cutActive))F.cutscene=false;
+  if(amaCutState.active&&Date.now()-amaCutState.startedAt>13000)
+    endAmaCutscene(true);
+  if(F.online&&NET.role==="guest"){
+    /* convidado nao simula: manda inputs, interpola o estado do anfitriao */
+    try{guestTick(dt)}catch(err){if(!F._errLogged){F._errLogged=true;
+      if(window.console)console.error("guestTick",err)}}
+  }else if(!F.paused&&!F.cutscene){
     F.acc+=dt;
     var step=1000/60,guard=0;
     while(F.acc>=step&&guard<4){
@@ -4766,9 +4923,795 @@ function fightLoop(ts){
     }
     if(guard===4)F.acc=0;
   }
+  if(F.online&&NET.role==="host")netSendSnapshot(false);
   try{render()}catch(err){if(!F._errLogged){F._errLogged=true;
     if(window.console)console.error("render",err)}}
 }
+
+
+/* ================= ARENA ONLINE (PeerJS / WebRTC P2P) =================
+   Sem backend proprio: o broker publico gratuito do PeerJS so apresenta
+   os dois aparelhos; a luta vai direto de um pro outro (WebRTC).
+   Anfitriao autoritativo: simula a luta no motor existente, recebe os
+   inputs do convidado e envia snapshots (posicoes, vida, mana, rounds,
+   animacoes/efeitos essenciais) ~30x por segundo. Convidado nao simula:
+   manda inputs, interpola snapshots e desenha. Melhor de 3, igual offline. */
+var PEERJS_URL="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js";
+var peerJsState="idle",peerJsWaiters=[];
+function ensurePeerJs(cb){
+  if(window.Peer){cb(null);return}
+  peerJsWaiters.push(cb);
+  if(peerJsState==="loading")return;
+  peerJsState="loading";
+  var done=false;
+  var finish=function(err){
+    if(done)return;done=true;
+    peerJsState=err?"error":"ready";
+    var w=peerJsWaiters;peerJsWaiters=[];
+    w.forEach(function(fn){fn(err)});
+  };
+  var sc=document.createElement("script");
+  sc.src=PEERJS_URL;sc.async=true;
+  sc.onload=function(){finish(window.Peer?null:new Error("sem Peer"))};
+  sc.onerror=function(){finish(new Error("load"))};
+  document.head.appendChild(sc);
+  setTimeout(function(){finish(window.Peer?null:new Error("timeout"))},9000);
+}
+function cueSound(name){
+  if(F&&F.online&&NET.role==="host"&&NET.soundCues.length<14)
+    NET.soundCues.push(name);
+}
+function playCue(name){
+  if(name==="impact")sImpact(false);
+  else if(name==="impactHeavy")sImpact(true);
+  else if(name==="whoosh")sWhoosh(false);
+  else if(name==="whooshHeavy")sWhoosh(true);
+  else if(name==="block")sBlock();
+  else if(name==="dash")sDash();
+  else if(name==="adapt")sAdapt();
+  else if(name==="charge")sCharge();
+  else if(name==="boom")sBoom();
+  else if(name==="beam")sBeam();
+}
+function onlineCard(id){
+  var d=fighterDef(id);
+  return {id:id,name:d.name,title:d.title,img:d.img,battleImg:d.battleImg||d.img,
+    aura:d.aura,moves:{light:d.moves.light,heavy:d.moves.heavy,special:d.moves.special},
+    hp:d.hp,dmg:d.dmg,speed:d.speed,manaMax:d.manaMax,manaRegen:d.manaRegen,
+    heroAbility:(id==="heroi"&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
+    heroSor:G.attrs.sor};
+}
+function sanitizeCard(c){
+  if(!c||typeof c!=="object")return null;
+  var d=null,i;
+  for(i=0;i<ROSTER.length;i++)if(ROSTER[i].id===c.id)d=ROSTER[i];
+  if(!d)return null;
+  var base=onlineCard(c.id);
+  var str=function(v,max,fb){return typeof v==="string"&&v.trim()?v.trim().slice(0,max):fb};
+  var num=function(v,min,max,fb){v=+v;return isFinite(v)?Math.max(min,Math.min(max,v)):fb};
+  var imgs={};
+  ROSTER.forEach(function(r){imgs[r.img]=1;if(r.battleImg)imgs[r.battleImg]=1;
+    if(r.fichaImg)imgs[r.fichaImg]=1});
+  Object.keys(FORMAS).forEach(function(k){imgs[FORMAS[k].img]=1});
+  imgs["assets/img-11-c79d7680718f.webp"]=1;
+  base.name=str(c.name,24,base.name);
+  base.title=str(c.title,48,base.title);
+  if(imgs[c.img])base.img=c.img;
+  if(imgs[c.battleImg])base.battleImg=c.battleImg;
+  if(/^#[0-9a-fA-F]{6}$/.test(c.aura||""))base.aura=c.aura;
+  if(c.moves){
+    base.moves.light=str(c.moves.light,24,base.moves.light);
+    base.moves.heavy=str(c.moves.heavy,24,base.moves.heavy);
+    base.moves.special=str(c.moves.special,28,base.moves.special);
+  }
+  base.hp=num(c.hp,300,1200,base.hp);
+  base.dmg=num(c.dmg,10,60,base.dmg);
+  base.speed=num(c.speed,2,7,base.speed);
+  base.manaMax=num(c.manaMax,50,400,base.manaMax);
+  base.manaRegen=num(c.manaRegen,2,10,base.manaRegen);
+  base.heroSor=num(c.heroSor,1,20,1);
+  base.heroAbility=null;
+  if(c.id==="heroi"&&c.heroAbility){
+    var fxs=["crit","tank","dash","echo","fire","lifesteal","slow","twin","phoenix","devour","summon"];
+    if(fxs.indexOf(c.heroAbility.fx)>=0)
+      base.heroAbility={n:str(c.heroAbility.n,32,"Habilidade Única"),fx:c.heroAbility.fx};
+  }
+  return base;
+}
+function netSend(obj){
+  if(NET.conn&&NET.conn.open){try{NET.conn.send(obj);return true}catch(err){}}
+  return false;
+}
+function openOnline(){
+  audio();
+  if(NET.state==="idle"){
+    NET.state="menu";
+    NET.myCard=onlineCard(arenaPick.player);
+    NET.myReady=false;NET.peerCard=null;NET.peerReady=false;
+  }
+  $("#onlineModal").classList.add("on");
+  renderOnline();
+  ensurePeerJs(function(err){
+    if(NET.state==="menu")renderOnline(err?
+      "Não consegui carregar a conexão online (PeerJS). Confira sua internet — o modo offline continua funcionando normalmente.":null);
+  });
+}
+function closeOnlineModal(){$("#onlineModal").classList.remove("on")}
+function onlineStatusHtml(msg,err){
+  return msg?'<div class="onStatus'+(err?" err":"")+'">'+esc(msg)+"</div>":"";
+}
+function renderOnline(msg,err){
+  var box=$("#onlineBox"),st=NET.state,html="";
+  if(st==="menu"||st==="idle"){
+    html="<h3>🌐 ARENA ONLINE</h3>"+
+      '<p class="onSub">Lute contra um amigo, cada um no seu aparelho. '+
+      "Crie uma sala e mande o <b>código</b> pra ele, ou entre com o código que ele te mandou. "+
+      "Melhor de 3, todos os personagens, ficha no <b>?</b>.</p>"+
+      onlineStatusHtml(msg,err)+
+      '<div class="onRow"><button class="btn gold" data-on="create">Criar sala</button></div>'+
+      '<div class="onJoinRow"><input type="text" id="onlineCodeInput" maxlength="7" '+
+      'placeholder="VR-XXXX" autocomplete="off" autocapitalize="characters" aria-label="Código da sala">'+
+      '<button class="btn red" data-on="join">Entrar</button></div>'+
+      '<div class="onRow"><button class="btn" data-on="close">Voltar à Arena</button></div>';
+  }else if(st==="creating"||st==="joining"||st==="connecting"){
+    html="<h3>🌐 ARENA ONLINE</h3>"+
+      '<div class="onStatus"><span class="onSpin"></span>'+
+      esc(msg||(st==="creating"?"Criando sua sala…":
+        st==="joining"?"Procurando a sala "+(NET.code||"")+"…":"Conectando com o oponente…"))+"</div>"+
+      onlineStatusHtml(err?msg:null,true)+
+      '<div class="onRow"><button class="btn" data-on="leave">Cancelar</button></div>';
+  }else if(st==="waiting"){
+    html="<h3>SALA CRIADA!</h3>"+
+      '<p class="onSub">Mande este código pro seu oponente. Ele abre a Arena, '+
+      "toca em <b>Online</b> e entra com o código.</p>"+
+      '<div class="onCode" id="onlineCodeText">VR-'+esc(NET.code||"")+"</div>"+
+      '<div class="onRow"><button class="btn gold" data-on="copy">Copiar código</button></div>'+
+      '<div class="onStatus"><span class="onSpin"></span>Aguardando o oponente entrar…</div>'+
+      '<div class="onRow"><button class="btn" data-on="leave">Cancelar sala</button></div>';
+  }else if(st==="lobby"){
+    var me=NET.myCard,peer=NET.peerCard;
+    var cardHtml=function(c,who,ready,isMe){
+      if(!c)return '<div class="onCard"><div class="onWho">'+who+'</div>'+
+        '<div class="onImgBox"></div><div class="onName">AGUARDANDO…</div>'+
+        '<div class="onReady">conectando</div></div>';
+      return '<div class="onCard'+(isMe?" me":"")+(ready?" ready":"")+'">'+
+        '<div class="onWho">'+who+'</div>'+
+        '<div class="onImgBox"><img src="'+esc(c.img)+'" alt="'+esc(c.name)+'"></div>'+
+        '<div class="onName">'+esc(c.name)+'</div>'+
+        '<div class="onReady">'+(ready?"✓ PRONTO":"escolhendo…")+"</div></div>";
+    };
+    html="<h3>SALA VR-"+esc(NET.code||"")+"</h3>"+
+      '<p class="onSub">Escolha seu lutador, toque no <b>?</b> pra ver a ficha dele e aperte <b>PRONTO</b>. '+
+      "Quando os dois estiverem prontos, a luta começa.</p>"+
+      '<div class="onVs">'+cardHtml(me,"VOCÊ"+(NET.role==="host"?" · ANFITRIÃO":""),NET.myReady,true)+
+      '<div class="onVsMid">VS</div>'+
+      cardHtml(peer,"OPONENTE"+(NET.role==="guest"?" · ANFITRIÃO":""),NET.peerReady,false)+"</div>"+
+      onlineStatusHtml(msg,err)+
+      '<div class="onPing">Conexão direta (P2P) · ping <b id="onlineLobbyPing">'+
+      (NET.ping==null?"—":NET.ping+" ms")+"</b></div>"+
+      '<div class="onRoster">'+ROSTER.map(function(r){
+        var d=fighterDef(r.id);
+        return '<div class="rosterCard'+(me&&me.id===r.id?" selP":"")+'">'+
+          '<span class="selTag">VOCÊ</span>'+
+          '<button class="fichaBtn" data-on-ficha="'+r.id+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
+          '<button class="pickMain" data-on-pick="'+r.id+'" aria-label="Escolher '+esc(d.name)+'">'+
+          '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"></span>'+
+          '<span class="rName">'+esc(d.name)+'</span>'+
+          '<span class="rTitle">'+esc(d.title)+"</span></button></div>";
+      }).join("")+"</div>"+
+      '<div class="onRow"><button class="btn '+(NET.myReady?"":"gold")+'" data-on="ready">'+
+      (NET.myReady?"Cancelar pronto":"✓ ESTOU PRONTO")+"</button>"+
+      '<button class="btn" data-on="leave">Sair da sala</button></div>';
+  }else if(st==="error"){
+    html="<h3>🌐 ARENA ONLINE</h3>"+
+      onlineStatusHtml(msg||"Algo deu errado na conexão.",true)+
+      '<p class="onSub">O modo offline continua funcionando normalmente.</p>'+
+      '<div class="onRow"><button class="btn gold" data-on="retry">Tentar de novo</button>'+
+      '<button class="btn" data-on="close">Voltar à Arena</button></div>';
+  }
+  box.innerHTML=html;
+  var inp=$("#onlineCodeInput");
+  if(inp)inp.addEventListener("keydown",function(e){
+    if(e.key==="Enter")joinRoom(inp.value)});
+}
+function onlineError(msg){
+  stopNetTimers();
+  if(NET.conn){try{NET.conn.close()}catch(err){}NET.conn=null}
+  if(NET.peer){try{NET.peer.destroy()}catch(err){}NET.peer=null}
+  NET.state="error";NET.role=null;NET.peerCard=null;NET.peerReady=false;
+  $("#onlineModal").classList.add("on");
+  renderOnline(msg,true);
+}
+function genRoomCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
+  for(var i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function peerIdFor(code){return "isekai-vr-arena-"+code.toLowerCase()}
+function createRoom(tries){
+  tries=tries||0;
+  NET.state="creating";NET.role="host";renderOnline();
+  ensurePeerJs(function(err){
+    if(NET.state!=="creating")return;
+    if(err){onlineError("Não consegui carregar a conexão online (PeerJS). Confira sua internet e tente de novo.");return}
+    NET.code=genRoomCode();
+    var peer;
+    try{peer=new window.Peer(peerIdFor(NET.code),{debug:0})}
+    catch(e){onlineError("Este aparelho/navegador não conseguiu abrir a conexão online.");return}
+    NET.peer=peer;
+    peer.on("open",function(){
+      if(NET.peer!==peer)return;
+      NET.state="waiting";renderOnline();sCoin();
+    });
+    peer.on("connection",function(conn){
+      if(NET.conn&&NET.conn.open){
+        conn.on("open",function(){
+          try{conn.send({t:"full"});setTimeout(function(){conn.close()},300)}catch(e){}
+        });
+        return;
+      }
+      setupConn(conn,true);
+    });
+    peer.on("error",function(e){
+      if(NET.peer!==peer)return;
+      if(e&&e.type==="unavailable-id"&&tries<5){
+        try{peer.destroy()}catch(err){}
+        NET.peer=null;createRoom(tries+1);return;
+      }
+      if(NET.state==="creating"||NET.state==="waiting")
+        onlineError("Não consegui criar a sala agora (serviço de conexão indisponível). Tente de novo em instantes.");
+    });
+    peer.on("disconnected",function(){
+      if(NET.peer===peer&&NET.state==="waiting"){
+        try{peer.reconnect()}catch(e){}
+      }
+    });
+  });
+}
+function joinRoom(raw){
+  var code=String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.indexOf("VR")===0)code=code.slice(2);
+  if(code.length!==4){
+    renderOnline("Código inválido: são 4 letras/números, tipo VR-AB12.",true);
+    return;
+  }
+  NET.state="joining";NET.role="guest";NET.code=code;renderOnline();
+  var joinStarted=Date.now();
+  ensurePeerJs(function(err){
+    if(NET.state!=="joining")return;
+    if(err){onlineError("Não consegui carregar a conexão online (PeerJS). Confira sua internet e tente de novo.");return}
+    var peer;
+    try{peer=new window.Peer({debug:0})}
+    catch(e){onlineError("Este aparelho/navegador não conseguiu abrir a conexão online.");return}
+    NET.peer=peer;
+    peer.on("open",function(){
+      if(NET.peer!==peer||NET.state!=="joining")return;
+      NET.state="connecting";renderOnline();
+      var conn=peer.connect(peerIdFor(code),{reliable:true});
+      setupConn(conn,false);
+      setTimeout(function(){
+        if(NET.peer===peer&&(NET.state==="connecting"||NET.state==="joining"))
+          onlineError("Não achei a sala VR-"+code+". Confira o código e se o anfitrião ainda está com a sala aberta.");
+      },16000);
+    });
+    peer.on("error",function(e){
+      if(NET.peer!==peer)return;
+      if(e&&e.type==="peer-unavailable"&&NET.state!=="lobby"&&NET.state!=="fight")
+        onlineError("Não achei a sala VR-"+code+". Confira o código e se o anfitrião ainda está com a sala aberta.");
+      else if(NET.state==="joining"||NET.state==="connecting")
+        onlineError("Não consegui conectar agora (serviço de conexão indisponível). Tente de novo em instantes.");
+    });
+  });
+}
+function setupConn(conn,isHost){
+  NET.conn=conn;NET.lastMsgAt=Date.now();
+  conn.on("open",function(){
+    if(NET.conn!==conn)return;
+    NET.lastMsgAt=Date.now();
+    startNetTimers();
+    if(isHost){
+      NET.state="lobby";NET.peerCard=null;NET.peerReady=false;
+      $("#onlineModal").classList.add("on");renderOnline("Oponente entrou na sala!");
+      sCoin();
+    }else{
+      NET.state="lobby";
+      netSend({t:"hello",card:NET.myCard,ready:NET.myReady});
+      $("#onlineModal").classList.add("on");renderOnline("Conectado! Escolha seu lutador.");
+      sCoin();
+    }
+    if(conn.peerConnection&&conn.peerConnection.addEventListener){
+      conn.peerConnection.addEventListener("iceconnectionstatechange",function(){
+        if(NET.conn!==conn)return;
+        var st=conn.peerConnection.iceConnectionState;
+        if(st==="failed")peerGone("A conexão direta com o oponente caiu.");
+      });
+    }
+  });
+  conn.on("data",function(m){
+    if(NET.conn!==conn)return;
+    NET.lastMsgAt=Date.now();
+    onNetMessage(m);
+  });
+  conn.on("close",function(){
+    if(NET.conn!==conn||NET.leaving)return;
+    if(isHost&&NET.state==="waiting")return;
+    if(NET.state==="lobby"||NET.state==="vs"||NET.state==="fight"||NET.state==="over")
+      peerGone("O oponente desconectou.");
+  });
+  conn.on("error",function(){
+    if(NET.conn!==conn||NET.leaving)return;
+    if(NET.state==="connecting"||NET.state==="joining")
+      onlineError("Não consegui conectar com a sala. Confira o código e tente de novo.");
+  });
+}
+function startNetTimers(){
+  stopNetTimers();
+  NET.pingTimer=setInterval(function(){
+    if(NET.conn&&NET.conn.open)netSend({t:"ping",ts:Date.now()});
+  },2000);
+  NET.watchdog=setInterval(function(){
+    if(!NET.conn||!NET.conn.open)return;
+    updateOnlineBar();
+    if((NET.state==="lobby"||NET.state==="vs"||NET.state==="fight"||NET.state==="over")&&
+       Date.now()-NET.lastMsgAt>9000)
+      peerGone("A conexão com o oponente caiu (sem resposta).");
+  },1000);
+  netSend({t:"ping",ts:Date.now()});
+}
+function stopNetTimers(){
+  clearInterval(NET.pingTimer);clearInterval(NET.watchdog);
+  NET.pingTimer=null;NET.watchdog=null;
+}
+function updateOnlineBar(){
+  var bar=$("#onlineBar");if(!bar||bar.hidden)return;
+  var txt=$("#onlineBarText"),ping=$("#onlinePing"),dot=$("#onlineDot");
+  if(txt)txt.textContent="Online · sala VR-"+(NET.code||"")+" · "+
+    (NET.role==="host"?"você é o anfitrião":"você é o convidado")+
+    (NET.peerCard?" · vs "+NET.peerCard.name:"");
+  if(ping)ping.textContent=NET.ping==null?"—":NET.ping+" ms";
+  if(dot){
+    var stale=Date.now()-NET.lastMsgAt>4500;
+    dot.className="onDot"+(stale?" bad":(NET.ping!=null&&NET.ping>220?" warn":""));
+  }
+  var lp=$("#onlineLobbyPing");
+  if(lp)lp.textContent=NET.ping==null?"—":NET.ping+" ms";
+}
+function onlinePick(id){
+  if(NET.state!=="lobby")return;
+  NET.myCard=onlineCard(id);NET.myReady=false;
+  arenaPick.player=id;
+  if(id==="amaterasu")preloadAmaCut();
+  blip(880,.07,"square",.06);
+  netSend({t:"pick",card:NET.myCard,ready:false});
+  renderOnline();
+}
+function onlineToggleReady(){
+  if(NET.state!=="lobby")return;
+  NET.myReady=!NET.myReady;
+  audio();blip(NET.myReady?1046:660,.08,"square",.06);
+  netSend({t:"pick",card:NET.myCard,ready:NET.myReady});
+  renderOnline(NET.myReady&&!NET.peerReady?"Pronto! Aguardando o oponente ficar pronto…":null);
+  maybeStartOnline();
+}
+function maybeStartOnline(){
+  if(NET.role!=="host"||NET.state!=="lobby"||NET.started)return;
+  if(!NET.myCard||!NET.peerCard||!NET.myReady||!NET.peerReady)return;
+  NET.started=true;
+  netSend({t:"start",hostCard:NET.myCard,guestCard:NET.peerCard});
+  beginOnlineVs(NET.myCard,NET.peerCard);
+}
+function beginOnlineVs(hostCard,guestCard){
+  NET.state="vs";NET.started=true;
+  NET.hostCard=hostCard;NET.guestCard=guestCard;
+  if(hostCard.id==="amaterasu"||guestCard.id==="amaterasu")preloadAmaCut();
+  closeOnlineModal();
+  $("#modal").classList.remove("on");
+  go("luta");
+  $("#vsPlayerImg").src=hostCard.img;$("#vsPlayerImg").alt=hostCard.name;
+  $("#vsEnemyImg").src=guestCard.img;$("#vsEnemyImg").alt=guestCard.name;
+  $("#vsEnemyImg").classList.toggle("mirrorTint",hostCard.id===guestCard.id);
+  $("#vsPlayerName").textContent=hostCard.name;
+  $("#vsEnemyName").textContent=guestCard.name;
+  $("#vsPlayerTitle").textContent=hostCard.title+(NET.role==="host"?" · VOCÊ":" · ANFITRIÃO");
+  $("#vsEnemyTitle").textContent=guestCard.title+(NET.role==="guest"?" · VOCÊ":" · CONVIDADO");
+  var stage=$("#vsBar .stageName");
+  if(stage)stage.textContent="ARENA ONLINE · SALA VR-"+(NET.code||"")+" · MELHOR DE 3 · PREPARANDO…";
+  var row=$("#vsBar .row");if(row)row.style.display="none";
+  var ov=$("#vsOverlay");
+  ov.classList.remove("on");void ov.offsetWidth;ov.classList.add("on");
+  sBoom();
+  clearTimeout(vsTimer);
+  vsTimer=setTimeout(function(){
+    hideVs();
+    if(row)row.style.display="";
+    if(stage)stage.textContent="ARENA DA SOMBRA · MELHOR DE 3 · VENÇA 2 ROUNDS";
+    if(NET.state==="vs")startOnlineFight();
+  },reduced?1300:2600);
+}
+function makeOnlineFighter(card,left,isLocal,mirror){
+  var f=arenaFighter(card.id,left,false);
+  f.x=left?590:1090;f.homeX=f.x;f.prevX=f.x;
+  f.spawnX=left?290:1390;
+  if(card.id==="mahoraga"&&!left)f.spawnX=f.homeX;
+  f.face=left?1:-1;f.isPlayer=!!isLocal;
+  f.name=card.name;f.img=loadImg(card.battleImg);f.aura=card.aura;f.aura0=card.aura;
+  f.moves=card.moves;
+  f.max=card.hp;f.hp=card.hp;f.ghostHp=card.hp;
+  f.baseDmg=card.dmg;f.baseDmg0=card.dmg;
+  f.speed=card.speed;f.speed0=card.speed;
+  f.manaMax=card.manaMax;f.manaRegen=card.manaRegen;
+  f.heroAbility=card.heroAbility;f.heroSor=card.heroSor;
+  f.tint=mirror&&!left?"#ff5c5c":null;
+  return f;
+}
+function startOnlineFight(){
+  var hostCard=NET.hostCard,guestCard=NET.guestCard;
+  if(!hostCard||!guestCard)return;
+  var mirror=hostCard.id===guestCard.id;
+  var player,enemy,localCard,remoteCard;
+  if(NET.role==="host"){
+    player=makeOnlineFighter(hostCard,true,true,mirror);
+    enemy=makeOnlineFighter(guestCard,false,false,mirror);
+    localCard=hostCard;remoteCard=guestCard;
+  }else{
+    player=makeOnlineFighter(guestCard,false,true,mirror);
+    enemy=makeOnlineFighter(hostCard,true,false,mirror);
+    localCard=guestCard;remoteCard=hostCard;
+  }
+  NET.state="fight";NET.rematchMe=false;NET.rematchPeer=false;
+  NET.remoteInput=null;NET.latchedInput={};
+  NET.remoteBuf={buffer:[],prev:{},lastTap:{dir:0,t:-99}};
+  NET.snapTargets=null;NET.cutActive=false;NET.cutPeerReady=false;NET.cutMeReady=false;
+  clearTimeout(NET.cutCap);
+  newFight(player,enemy,{mode:"arena",online:true,onlineRole:NET.role,
+    place:"Arena Online",playerId:localCard.id,enemyId:remoteCard.id});
+  F.player.mana=NET.role==="host"?40:20;
+  F.enemy.mana=NET.role==="host"?20:40;
+  $("#fightMatchInfo").innerHTML=
+    "<b style='color:#9fd8ff'>🌐 ONLINE</b> · sala <b>VR-"+esc(NET.code||"")+"</b> · "+
+    (NET.role==="host"?"você é o <b>anfitrião</b> (esquerda)":"você é o <b>convidado</b> (direita)")+
+    " · melhor de 3.<br>"+$("#fightMatchInfo").innerHTML;
+  updateOnlineBar();
+  if(NET.role==="host")netSendSnapshot(true);
+  else netSend({t:"input",k:pressed()});
+}
+function onNetMessage(m){
+  if(!m||typeof m!=="object"||typeof m.t!=="string")return;
+  if(m.t==="ping"){netSend({t:"pong",ts:m.ts});return}
+  if(m.t==="pong"){
+    if(typeof m.ts==="number"){NET.ping=Math.max(0,Math.round(Date.now()-m.ts));updateOnlineBar()}
+    return;
+  }
+  if(m.t==="full"){onlineError("Essa sala já tem dois lutadores.");return}
+  if(m.t==="hello"&&NET.role==="host"){
+    NET.peerCard=sanitizeCard(m.card);NET.peerReady=!!m.ready;
+    netSend({t:"welcome",card:NET.myCard,ready:NET.myReady,code:NET.code});
+    if(NET.state==="lobby")renderOnline("Oponente entrou: "+(NET.peerCard?NET.peerCard.name:"lutador")+"!");
+    maybeStartOnline();return;
+  }
+  if(m.t==="welcome"&&NET.role==="guest"){
+    NET.peerCard=sanitizeCard(m.card);NET.peerReady=!!m.ready;
+    if(NET.state==="lobby")renderOnline("Conectado com o anfitrião!");
+    return;
+  }
+  if(m.t==="pick"){
+    NET.peerCard=sanitizeCard(m.card);NET.peerReady=!!m.ready;
+    if(NET.state==="lobby"){
+      renderOnline(NET.peerReady&&!NET.myReady?"O oponente está pronto! Escolha e aperte PRONTO.":null);
+      maybeStartOnline();
+    }
+    return;
+  }
+  if(m.t==="start"&&NET.role==="guest"){
+    var hc=sanitizeCard(m.hostCard),gc=sanitizeCard(m.guestCard);
+    if(hc&&gc){NET.peerCard=hc;NET.myCard=gc;beginOnlineVs(hc,gc)}
+    return;
+  }
+  if(m.t==="input"&&NET.role==="host"&&m.k&&typeof m.k==="object"){
+    var k={},names=["left","right","jump","block","dash","light","heavy","special","berserk"];
+    names.forEach(function(n){k[n]=!!m.k[n]});
+    NET.remoteInput=k;return;
+  }
+  if(m.t==="snap"&&NET.role==="guest"){applySnapshot(m.s);return}
+  if(m.t==="cutReady"&&NET.role==="host"){
+    NET.cutPeerReady=true;
+    if(NET.cutActive&&NET.cutMeReady)hostCutResume();
+    return;
+  }
+  if(m.t==="rematch"){
+    NET.rematchPeer=true;
+    if(NET.role==="host")maybeRematch();
+    else toast("O oponente quer revanche!");
+    return;
+  }
+  if(m.t==="lobby"){onlineToLobby(false);return}
+  if(m.t==="forfeit"||m.t==="bye"){
+    if(NET.state==="fight"||NET.state==="vs")
+      onlineDisconnect("O oponente saiu da luta. Você vence por W.O.! 🏆");
+    else peerGone("O oponente saiu da sala.");
+    return;
+  }
+}
+/* ---------- snapshot autoritativo (anfitriao -> convidado) ---------- */
+function r2(v){return Math.round(v*100)/100}
+function snapFighter(f){
+  return {x:r2(f.x),y:r2(f.y),vx:r2(f.vx),vy:r2(f.vy),face:f.face,h:f.h,
+    hp:r2(f.hp),max:f.max,ghostHp:r2(f.ghostHp),mana:r2(f.mana),manaMax:f.manaMax,
+    atkKind:f.atk?f.atk.kind:null,atkFrame:f.atk?r2(f.atk.frame):0,
+    hurtT:f.hurtT,hurtMax:f.hurtMax,blockStunT:f.blockStunT,blockHeld:!!f.blockHeld,
+    blockPose:f.blockPose,flashT:f.flashT,dashT:f.dashT,dashDir:f.dashDir,dashCd:f.dashCd,
+    invulnT:f.invulnT,jumpStartT:f.jumpStartT,landT:f.landT,chargeT:f.chargeT,
+    superRecT:f.superRecT,combo:f.combo,comboT:f.comboT,comboDmg:r2(f.comboDmg),
+    comboPopT:f.comboPopT,dead:!!f.dead,deadT:f.deadT,deadGroundT:f.deadGroundT,
+    launched:!!f.launched,tumble:r2(f.tumble),poisonT:f.poisonT,poisonDmg:f.poisonDmg,
+    poisonFlash:f.poisonFlash,transformT:f.transformT,rootT:f.rootT,
+    berserkT:f.berserkT,berserkUsed:!!f.berserkUsed,awakened:!!f.awakened,
+    regenT:f.regenT,enraged:!!f.enraged,adapt:f.adapt,adaptFlash:f.adaptFlash,
+    wheelAngle:r2(f.wheelAngle),wheelSpeed:r2(f.wheelSpeed),rise:r2(f.rise),
+    moveAmt:r2(f.moveAmt),walkPhase:r2(f.walkPhase),squash:r2(f.squash),
+    aura:f.aura,baseDmg:r2(f.baseDmg),speed:r2(f.speed),weight:f.weight,
+    ghosts:f.ghosts.map(function(g){return{x:r2(g.x),y:r2(g.y),face:g.face,life:g.life,color:g.color}})};
+}
+function snapEntity(en){
+  return {type:en.type,x:r2(en.x),y:r2(en.y||0),vx:r2(en.vx||0),vy:r2(en.vy||0),
+    t:en.t,life:en.life||0,dir:en.dir||1,frame:en.frame||0,scale:en.scale||1,
+    ground:!!en.ground,berserk:!!en.berserk,ama:!!en.ama,crystal:!!en.crystal,
+    awakened:!!en.awakened,state:en.state||null,color:en.color||null,r:en.r||0,
+    supreme:!!en.supreme,off:en.off||0,dur:en.dur||0,
+    fromIdx:en.from===F.player?0:1};
+}
+function netSendSnapshot(force){
+  if(!F||!F.online||NET.role!=="host"||!NET.conn||!NET.conn.open)return;
+  var now=Date.now();
+  if(!force&&now-NET.lastSnapAt<33)return;
+  NET.lastSnapAt=now;
+  var snap={phase:F.phase,phaseT:F.phaseT,timer:F.timer,round:F.round,wins:F.wins,
+    clock:F.clock,frame:F.frame,hitstop:F.hitstop,slowmo:F.slowmo,
+    shake:r2(F.shake),shakeX:F.shakeX,flash:r2(F.flash),
+    announce:F.announce?{text:F.announce.text,color:F.announce.color,
+      size:F.announce.size,t:F.announce.t,dur:F.announce.dur}:null,
+    superIdx:F.superBy?(F.superBy===F.player?0:1):-1,superT:F.superT,
+    transformIdx:F.transformBy?(F.transformBy===F.player?0:1):-1,
+    over:!!F.over,maxCombo:F.maxCombo,summonIntro:!!F.summonIntro,
+    cut:!!NET.cutActive,cutSide:NET.cutSide||0,
+    fighters:[snapFighter(F.player),snapFighter(F.enemy)],
+    entities:F.entities.map(snapEntity),
+    floaters:F.floaters.map(function(fl){return{x:r2(fl.x),y:r2(fl.y),text:fl.text,
+      color:fl.color,life:fl.life,big:!!fl.big,t:fl.t}}),
+    sparks:F.sparks.map(function(sp){return{x:r2(sp.x),y:r2(sp.y),color:sp.color,
+      t:sp.t,big:!!sp.big,rot:r2(sp.rot)}}),
+    rings:F.rings.map(function(rg){return{x:r2(rg.x),y:r2(rg.y),color:rg.color,
+      t:rg.t,big:!!rg.big}}),
+    parts:F.parts.slice(-90).map(function(pt){return{x:r2(pt.x),y:r2(pt.y),
+      vx:r2(pt.vx),vy:r2(pt.vy),life:pt.life,color:pt.color,r:pt.r}}),
+    dusts:F.dusts.slice(-40).map(function(d){return{x:r2(d.x),y:r2(d.y),vx:r2(d.vx),
+      vy:r2(d.vy),r:r2(d.r),life:d.life,max:d.max}}),
+    decals:F.decals,
+    cues:NET.soundCues.splice(0,NET.soundCues.length)};
+  netSend({t:"snap",s:snap});
+}
+function applySnapFighter(f,s){
+  if(!s)return;
+  var fields=["vx","vy","face","h","hp","max","ghostHp","mana","manaMax","hurtT",
+    "hurtMax","blockStunT","blockHeld","blockPose","flashT","dashT","dashDir","dashCd",
+    "invulnT","jumpStartT","landT","chargeT","superRecT","combo","comboT","comboDmg",
+    "comboPopT","dead","deadT","deadGroundT","launched","tumble","poisonT","poisonDmg",
+    "poisonFlash","transformT","rootT","berserkT","berserkUsed","awakened","regenT",
+    "enraged","adaptFlash","wheelAngle","wheelSpeed","rise","moveAmt","walkPhase",
+    "squash","aura","baseDmg","speed","weight"];
+  fields.forEach(function(k){if(s[k]!=null)f[k]=s[k]});
+  if(s.adapt)f.adapt=s.adapt;
+  f.atk=s.atkKind?{kind:s.atkKind,frame:s.atkFrame,connected:true,hitDone:true,id:1}:null;
+  f.ghosts=s.ghosts||[];
+  f._snapX=s.x;f._snapY=s.y;
+  if(Math.abs(f.x-s.x)>230||Math.abs(f.y-s.y)>230){f.x=s.x;f.y=s.y;f.prevX=s.x}
+}
+function applySnapshot(snap){
+  if(!snap||!F||!F.online||NET.role!=="guest")return;
+  if(NET.state!=="fight"&&NET.state!=="over")return;
+  F.phase=snap.phase;F.phaseT=snap.phaseT;F.timer=snap.timer;
+  F.round=snap.round;F.wins=snap.wins;F.frame=snap.frame;
+  if(Math.abs(snap.clock-F.clock)>90)F.clock=snap.clock;
+  else F.clock=Math.max(F.clock,snap.clock);
+  F.hitstop=snap.hitstop;F.slowmo=snap.slowmo;F.shake=snap.shake;
+  F.shakeX=snap.shakeX;F.flash=snap.flash;F.announce=snap.announce;
+  F.superBy=snap.superIdx===0?F.enemy:(snap.superIdx===1?F.player:null);
+  F.superT=snap.superT;
+  F.transformBy=snap.transformIdx===0?F.enemy:(snap.transformIdx===1?F.player:null);
+  F.maxCombo=snap.maxCombo;F.summonIntro=snap.summonIntro;
+  /* anfitriao e o lutador 0 (esquerda = F.enemy aqui); convidado e o 1 (F.player) */
+  applySnapFighter(F.enemy,snap.fighters[0]);
+  applySnapFighter(F.player,snap.fighters[1]);
+  F.entities=(snap.entities||[]).map(function(en){
+    en.from=en.fromIdx===0?F.enemy:F.player;return en});
+  F.floaters=snap.floaters||[];F.sparks=snap.sparks||[];F.rings=snap.rings||[];
+  F.parts=snap.parts||[];F.dusts=snap.dusts||[];F.decals=snap.decals||[];
+  (snap.cues||[]).forEach(playCue);
+  /* cutscene de transformacao sincronizada */
+  if(snap.cut&&!NET.cutActive){
+    NET.cutActive=true;
+    var cf=snap.cutSide===0?F.enemy:F.player;
+    playAmaCutscene(cf);
+    if(!amaCutState.active)netSend({t:"cutReady"});
+  }else if(!snap.cut&&NET.cutActive){
+    NET.cutActive=false;
+    if(amaCutState.active)endAmaCutscene(true);
+  }
+  if(snap.over&&NET.state==="fight"){
+    F.over=true;NET.state="over";
+    onlineShowResult(F.wins[1]>F.wins[0]);
+  }else if(snap.over)F.over=true;
+}
+function guestTick(dt){
+  F.clock+=dt/16.7;
+  var now=Date.now();
+  if(now-NET.lastInputAt>=33){
+    NET.lastInputAt=now;
+    var k=pressed();
+    Object.keys(NET.latchedInput).forEach(function(a){k[a]=true});
+    NET.latchedInput={};
+    netSend({t:"input",k:k});
+  }
+  [F.player,F.enemy].forEach(function(f){
+    if(f._snapX==null)return;
+    f.x+=(f._snapX-f.x)*.5;
+    f.y+=(f._snapY-f.y)*.5;
+    f.prevX=f.x;
+  });
+  updateCamera();
+  musicTick();
+}
+/* ---------- cutscene online: os dois assistem, luta volta pros dois juntos ---------- */
+function netCutStarted(f){
+  NET.cutActive=true;NET.cutMeReady=false;NET.cutPeerReady=false;
+  NET.cutSide=f===F.player?0:1;
+  if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
+  clearTimeout(NET.cutCap);
+  NET.cutCap=setTimeout(hostCutResume,11500);
+  netSendSnapshot(true);
+}
+function netCutEnded(success){
+  if(NET.role==="guest"){netSend({t:"cutReady"});return}
+  if(NET.role!=="host"||!NET.cutActive)return;
+  NET.cutMeReady=true;
+  if(NET.cutPeerReady)hostCutResume();
+  else{
+    if(F)F.cutscene=true; /* espera o oponente pular/terminar o video */
+    toast("Transformação pronta — aguardando o oponente pular a cutscene…");
+    netSendSnapshot(true);
+  }
+}
+function hostCutResume(){
+  if(!NET.cutActive)return;
+  NET.cutActive=false;clearTimeout(NET.cutCap);
+  if(F){F.cutscene=false;F.acc=0;F.lastTs=0}
+  inputBuffer=[];prevPress={};
+  if(NET.remoteBuf)NET.remoteBuf.buffer=[];
+  netSendSnapshot(true);
+}
+/* ---------- fim de luta, revanche, lobby, saida ---------- */
+function onlineResolve(winner){
+  NET.state="over";
+  netSendSnapshot(true);
+  onlineShowResult(winner===F.player);
+}
+function onlineShowResult(won){
+  var localCard=NET.role==="host"?NET.hostCard:NET.guestCard;
+  var remoteCard=NET.role==="host"?NET.guestCard:NET.hostCard;
+  var score=NET.role==="host"?F.wins[0]+" × "+F.wins[1]:F.wins[1]+" × "+F.wins[0];
+  showModal({img:won?localCard.img:remoteCard.img,
+    title:won?"🏆 VOCÊ VENCEU!":remoteCard.name+" VENCE",
+    body:"Placar final online: "+score+" na sala VR-"+(NET.code||"")+"."+
+      (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+
+      (won?" O jornal do reino já está imprimindo seu nome.":" Revanche? Ele não vai recusar."),
+    buttons:[
+      {label:"Revanche",cls:"gold",keep:true,fn:function(){onlineRematch()}},
+      {label:"Trocar lutadores",cls:"red",fn:function(){
+        netSend({t:"lobby"});onlineToLobby(true)}},
+      {label:"Sair da sala",fn:function(){
+        netSend({t:"bye"});leaveOnline("Você saiu da sala online.")}}]});
+}
+function onlineRematch(){
+  if(NET.state!=="over")return;
+  NET.rematchMe=true;
+  netSend({t:"rematch"});
+  toast(NET.rematchPeer?"Revanche aceita! Preparando…":
+    "Revanche pedida — aguardando o oponente aceitar…");
+  if(NET.role==="host")maybeRematch();
+}
+function maybeRematch(){
+  if(NET.role!=="host"||NET.state!=="over")return;
+  if(!NET.rematchMe||!NET.rematchPeer)return;
+  $("#modal").classList.remove("on");
+  NET.started=true;
+  netSend({t:"start",hostCard:NET.hostCard,guestCard:NET.guestCard});
+  beginOnlineVs(NET.hostCard,NET.guestCard);
+}
+function onlineToLobby(mine){
+  $("#modal").classList.remove("on");
+  if(F)F.over=true;
+  NET.state="lobby";NET.started=false;
+  NET.myReady=false;NET.peerReady=false;
+  NET.rematchMe=false;NET.rematchPeer=false;NET.cutActive=false;
+  $("#onlineBar").hidden=true;
+  go("luta");
+  $("#onlineModal").classList.add("on");
+  renderOnline(mine?"Escolha de novo — os dois precisam ficar prontos.":
+    "O oponente quer trocar de lutador. Escolha o seu!");
+}
+function onlineForfeit(){
+  netSend({t:"forfeit"});
+  leaveOnline("Você saiu da luta online.");
+}
+function leaveOnline(msg){
+  if(NET.state==="idle")return;
+  NET.leaving=true;
+  stopNetTimers();clearTimeout(NET.cutCap);
+  if(amaCutState.active)endAmaCutscene(true);
+  hideVs();
+  var row=$("#vsBar .row");if(row)row.style.display="";
+  if(NET.conn){try{NET.conn.close()}catch(err){}}
+  if(NET.peer){try{NET.peer.destroy()}catch(err){}}
+  NET.state="idle";NET.role=null;NET.peer=null;NET.conn=null;NET.code=null;
+  NET.myCard=null;NET.peerCard=null;NET.hostCard=null;NET.guestCard=null;
+  NET.myReady=false;NET.peerReady=false;NET.ping=null;NET.started=false;
+  NET.cutActive=false;NET.remoteInput=null;NET.leaving=false;
+  $("#onlineBar").hidden=true;
+  closeOnlineModal();
+  $("#modal").classList.remove("on");
+  if(F&&F.online)F.over=true;
+  if($("#scr-batalha").classList.contains("on"))go("luta");
+  if(msg)toast(msg);
+}
+function peerGone(msg){
+  if(NET.role==="host"&&NET.state==="lobby"){
+    stopNetTimers();
+    if(NET.conn){try{NET.conn.close()}catch(err){}NET.conn=null}
+    NET.peerCard=null;NET.peerReady=false;NET.myReady=false;NET.ping=null;
+    NET.state="waiting";
+    $("#onlineModal").classList.add("on");
+    renderOnline();
+    toast(msg+" A sala continua aberta com o mesmo código.");
+    return;
+  }
+  onlineDisconnect(msg);
+}
+function onlineDisconnect(msg){
+  if(NET.state==="idle")return;
+  leaveOnline(null);
+  go("luta");
+  showModal({title:"🌐 CONEXÃO ONLINE",body:msg,
+    buttons:[{label:"Voltar à Arena",cls:"gold",fn:function(){go("luta")}},
+             {label:"Início",fn:function(){go("home")}}]});
+}
+$("#onlineBtn").addEventListener("click",openOnline);
+$("#onlineBox").addEventListener("click",function(ev){
+  var fb=ev.target.closest("[data-on-ficha]");
+  if(fb){fichaContext="online";openFicha(fb.dataset.onFicha,fb);return}
+  var pb=ev.target.closest("[data-on-pick]");
+  if(pb){onlinePick(pb.dataset.onPick);return}
+  var b=ev.target.closest("[data-on]");if(!b)return;
+  var act=b.dataset.on;audio();
+  if(act==="create")createRoom(0);
+  else if(act==="join"){var inp=$("#onlineCodeInput");joinRoom(inp?inp.value:"")}
+  else if(act==="copy"){
+    var code="VR-"+(NET.code||"");
+    var done=function(){toast("Código copiado: "+code)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(code).then(done,function(){toast("Código da sala: "+code)});
+    else toast("Código da sala: "+code);
+  }
+  else if(act==="ready")onlineToggleReady();
+  else if(act==="leave")leaveOnline("Você saiu da sala online.");
+  else if(act==="close"){NET.state="idle";closeOnlineModal()}
+  else if(act==="retry"){NET.state="menu";NET.myCard=onlineCard(arenaPick.player);renderOnline()}
+});
+$("#onlineModal").addEventListener("click",function(ev){
+  if(ev.target===this&&(NET.state==="menu"||NET.state==="error")){
+    NET.state="idle";closeOnlineModal();
+  }
+});
+
 
 syncSprites();renderNews();renderBook();renderHall();renderStatus();
 </script>
