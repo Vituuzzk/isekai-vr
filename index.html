@@ -15,20 +15,25 @@
   --green:#5fce7a;--blue:#5db9f5;--parch:#f0dfb2;--parch-ink:#3a2a14;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* jogo, nao documento: nada de selecionar/copiar texto sem querer no celular */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"VT323",monospace;font-size:21px;line-height:1.35;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-img{image-rendering:auto;user-select:none;-webkit-user-drag:none}
+img{image-rendering:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 h1,h2,h3,.px{font-family:"Press Start 2P",monospace;font-weight:400}
 button{font-family:"VT323",monospace;cursor:pointer;min-height:44px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---------- botoes pixel ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--panel2);color:var(--ink);
-  border:3px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #0a0820;padding:10px 18px;font-size:22px;
-  text-decoration:none;transition:transform .06s,filter .15s}
+  border:3px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line),0 5px 0 #0a0820;padding:13px 20px;font-size:23px;
+  min-height:56px;text-decoration:none;transition:transform .06s,filter .15s}
 .btn:hover{filter:brightness(1.18)}
-.btn:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--line),0 1px 0 #0a0820}
+.btn:active{transform:translateY(4px);filter:brightness(1.35);box-shadow:inset 0 0 0 2px var(--gold),0 1px 0 #0a0820}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.gold{background:linear-gradient(180deg,#ffd970,#e0a52e);color:#3a2405;box-shadow:inset 0 0 0 2px #fff2c4,0 4px 0 #7a5205}
 .btn.red{background:linear-gradient(180deg,#e0556a,#a92a3c);color:#fff;box-shadow:inset 0 0 0 2px #ffb3bd,0 4px 0 #5e1220}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -143,25 +148,66 @@ input[type=text]:focus{outline:2px solid var(--gold)}
 #dialogue .next{position:absolute;right:14px;bottom:8px;color:var(--gold);animation:hotBob 1s infinite}
 .pad{display:flex;gap:10px;justify-content:space-between;margin-top:12px}
 .pad .grp{display:flex;gap:10px}
-.pad button{width:72px;height:64px;font-size:28px;background:var(--panel2);color:var(--ink);border:3px solid #0a0820;
-  box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #0a0820;touch-action:none}
-.pad button:active{transform:translateY(3px)}
+.pad button{width:80px;height:72px;font-size:30px;background:var(--panel2);color:var(--ink);border:3px solid #0a0820;
+  box-shadow:inset 0 0 0 2px var(--line),0 5px 0 #0a0820;touch-action:none}
+.pad button:active,.pad button.pressed{transform:translateY(4px);filter:brightness(1.35);
+  box-shadow:inset 0 0 0 2px var(--gold),0 1px 0 #0a0820}
 /* batalha */
 #arenaWrap{position:relative;border:4px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line);background:#191233}
-#arena{display:block;width:100%;height:auto}
-.fightBtns{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}
+#arena{display:block;width:100%;height:auto;touch-action:none}
+.fightBtns{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:12px}
 details.frameData{margin-top:14px;background:#0a0820;border:2px solid var(--line);padding:10px 16px;color:var(--muted)}
 details.frameData summary{cursor:pointer;color:var(--gold);font-size:21px;min-height:36px}
 details.frameData table{width:100%;border-collapse:collapse;font-size:20px;margin:8px 0}
 details.frameData th,details.frameData td{text-align:left;padding:3px 8px;border-bottom:1px dotted var(--line)}
 details.frameData th{color:var(--ink)}
-@media(max-width:820px){.fightBtns{grid-template-columns:repeat(4,1fr)}details.frameData table{font-size:17px}
+@media(max-width:900px){.fightBtns{grid-template-columns:repeat(5,1fr)}}@media(max-width:820px){details.frameData table{font-size:17px}
   details.frameData th,details.frameData td{padding:3px 4px}}
-.fightBtns button{height:66px;font-size:23px;line-height:1.08;overflow:hidden;background:var(--panel2);color:var(--ink);border:3px solid #0a0820;
-  box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #0a0820;touch-action:none}
-.fightBtns button:active{transform:translateY(3px)}
-.fightBtns button small{display:block;font-size:16px;color:var(--muted)}
-@media(max-width:640px){.fightBtns{grid-template-columns:repeat(4,1fr);gap:7px}.fightBtns button{font-size:19px;height:60px}#scr-batalha .wrap{padding:0 6px}}
+/* botoes da luta: grandes, cor por funcao, resposta clara ao toque */
+.fightBtns button{height:82px;min-height:82px;font-size:25px;line-height:1.05;overflow:hidden;padding:6px 2px;
+  background:linear-gradient(180deg,#32256b,var(--panel2));color:var(--ink);border:3px solid #0a0820;
+  box-shadow:inset 0 0 0 2px var(--line),inset 0 -8px 0 rgba(0,0,0,.28),0 6px 0 #0a0820;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fightBtns button small{display:block;font-size:17px;color:var(--muted);margin-top:3px}
+.fightBtns button[data-k="left"],.fightBtns button[data-k="right"],
+.fightBtns button[data-k="jump"],.fightBtns button[data-k="block"]{
+  background:linear-gradient(180deg,#24406e,#16294d);box-shadow:inset 0 0 0 2px #4a7ab5,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820}
+.fightBtns button[data-k="block"]{color:#bfe0ff}
+.fightBtns button[data-k="dash"]{background:linear-gradient(180deg,#4a2a72,#2c1749);color:#e3c8ff;
+  box-shadow:inset 0 0 0 2px #8a5ac9,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820}
+.fightBtns button[data-k="light"]{background:linear-gradient(180deg,#7a3a1e,#4d2210);color:#ffd9b8;
+  box-shadow:inset 0 0 0 2px #e08a4a,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820}
+.fightBtns button[data-k="heavy"]{background:linear-gradient(180deg,#8a1e2e,#52101c);color:#ffc4c4;
+  box-shadow:inset 0 0 0 2px #e0556a,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820}
+.fightBtns button[data-k="special"]{background:linear-gradient(180deg,#5e4a14,#3a2c08);color:#cbb26a;
+  box-shadow:inset 0 0 0 2px #8a6d1f,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820;opacity:.82}
+.fightBtns button[data-k="special"] small{color:#a98f4e}
+.fightBtns button[data-k="special"].ready{opacity:1;color:#3a2405;
+  background:linear-gradient(180deg,#ffe27a,#e0a52e);
+  box-shadow:inset 0 0 0 2px #fff2c4,inset 0 -8px 0 rgba(122,82,5,.35),0 6px 0 #7a5205,0 0 22px rgba(242,193,78,.55);
+  animation:specialReady .7s ease-in-out infinite alternate}
+.fightBtns button[data-k="special"].ready small{color:#6a4405}
+@keyframes specialReady{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+.fightBtns button:active,.fightBtns button.pressed{transform:translateY(5px);filter:brightness(1.45);
+  box-shadow:inset 0 0 0 3px #fff,inset 0 -3px 0 rgba(0,0,0,.3),0 1px 0 #0a0820}
+.fightBtns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.fightBtns{grid-template-columns:repeat(3,1fr);gap:8px}
+  .fightBtns button{font-size:21px;height:74px;min-height:74px;padding:4px 1px}
+  .fightBtns button small{font-size:16px}
+  #scr-batalha .wrap{padding:0 6px}}
+.fightBtns button[data-k="berserk"]{background:linear-gradient(180deg,#3a0d2e,#1c0616);color:#c98ab8;
+  box-shadow:inset 0 0 0 2px #6a2a5a,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #0a0820;opacity:.85}
+.fightBtns button[data-k="berserk"] small{color:#a97a9c}
+.fightBtns button[data-k="berserk"].ready{opacity:1;color:#fff;
+  background:linear-gradient(180deg,#e0556a,#6a0d2e);
+  box-shadow:inset 0 0 0 2px #ffb3bd,inset 0 -8px 0 rgba(0,0,0,.3),0 6px 0 #3a0810,0 0 24px rgba(224,85,106,.65);
+  animation:specialReady .55s ease-in-out infinite alternate}
+.fightBtns button[data-k="berserk"].ready small{color:#ffd9e2}
+.fightBtns button[data-k="berserk"].active{opacity:1;color:#3a2405;
+  background:linear-gradient(180deg,#ffe27a,#e0a52e);
+  box-shadow:inset 0 0 0 2px #fff2c4,inset 0 -8px 0 rgba(122,82,5,.35),0 6px 0 #7a5205,0 0 26px rgba(242,193,78,.7)}
+.fightBtns button[data-k="berserk"].active small{color:#6a4405}
+@media(prefers-reduced-motion:reduce){.fightBtns button[data-k="special"].ready,.fightBtns button[data-k="berserk"].ready{animation:none}}
 /* ============ ARENA DE LUTA (selecao estilo Mortal Kombat) ============ */
 #scr-luta{background:radial-gradient(ellipse at 50% -10%,#3a0d18 0%,#16060d 46%,#07030a 100%)}
 #scr-luta section{padding-top:30px}
@@ -593,7 +639,9 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   <section><div class="wrap">
     <h2 class="arenaTitle">ESCOLHA SEU LUTADOR</h2>
     <p class="arenaSub">A tela de luta do Isekai VR: escolha <b>quem você é</b>, escolha <b>quem você enfrenta</b>
-      e vença <b>2 rounds</b>. Toque no <b>?</b> de cada lutador pra abrir a ficha dele.</p>
+      e vença <b>2 rounds</b>. Toque no <b>?</b> de cada lutador pra abrir a ficha dele.
+      Todo mundo tem <b>mana</b> e um <b>modo supremo</b> próprio — Berserk, Bankai ou Expansão de Domínio.
+      O Rei Victor e o Mahoraga têm <b>muita</b> mana. Os outros, nem tanto.</p>
 
     <div class="vsStage" aria-live="polite">
       <div class="vsSide left">
@@ -639,21 +687,22 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 <main class="screen" id="scr-batalha">
   <section style="padding-top:26px"><div class="wrap">
     <div id="arenaWrap"><canvas id="arena" width="1280" height="720" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas></div>
-    <div class="fightBtns">
-      <button data-k="left">◀<small>andar</small></button>
-      <button data-k="right">▶<small>andar</small></button>
-      <button data-k="jump">▲<small>pular</small></button>
-      <button data-k="block">DEF<small>segurar</small></button>
-      <button data-k="dash">DASH<small>esquiva</small></button>
+    <div class="fightBtns" aria-label="Controles da luta">
+      <button data-k="left" aria-label="Andar para a esquerda">◀<small>andar</small></button>
+      <button data-k="right" aria-label="Andar para a direita">▶<small>andar</small></button>
+      <button data-k="jump" aria-label="Pular">▲<small>pular</small></button>
+      <button data-k="block" aria-label="Defender, segurar">DEFESA<small>segurar</small></button>
+      <button data-k="dash"><span id="btnDashLabel">DASH</span><small id="btnDashHint">esquiva</small></button>
       <button data-k="light"><span id="btnLightLabel">CORTE</span><small>3x combo</small></button>
-      <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small>pro alto</small></button>
-      <button data-k="special" style="color:var(--gold)"><span id="btnSpecialLabel">ÚNICA</span><small>40% da barra</small></button>
+      <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pro alto</small></button>
+      <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">40 de mana</small></button>
+      <button data-k="berserk" aria-label="Ativar o modo supremo"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
     </div>
     <p id="fightMatchInfo" style="color:#e8b8b8;margin:14px 0 0"></p>
     <p id="fightHelp" style="color:var(--muted);margin:8px 0 0">Teclado: <b style="color:var(--ink)">A/D</b> andar (segurar pra trás defende) ·
       <b style="color:var(--ink)">W</b> pular · <b style="color:var(--ink)">S</b> defender ·
       <b style="color:var(--ink)">Shift</b> ou toque duplo dash · <b style="color:var(--ink)">J</b> corte ·
-      <b style="color:var(--ink)">K</b> lançar · <b style="color:var(--ink)">L</b> Corte Divino (40%) ·
+      <b style="color:var(--ink)">K</b> lançar · <b style="color:var(--ink)">L</b> Corte Divino (40 de mana) · <b style="color:var(--ink)">U</b> modo supremo (mana cheia ou vida ≤30%) ·
       <b style="color:var(--ink)">P</b> poção · <b style="color:var(--ink)">Esc</b> pausa<br>
       <b style="color:var(--gold)">Combo de verdade:</b> CORTE, CORTE, CORTE encadeia no cancel — aperte o próximo durante o golpe.
       CORTE, CORTE, <b style="color:var(--gold)">LANÇAR</b> joga o Mahoraga pro alto: pule atrás e continue batendo no ar (juggle);
@@ -853,6 +902,14 @@ var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})} 
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* sem selecao/copia acidental jogando no celular (campo de texto continua editavel) */
+["selectstart","contextmenu","dragstart","copy"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+    var t=e.target;
+    if(t&&t.closest&&t.closest("input,textarea,[contenteditable='true']"))return;
+    e.preventDefault();
+  });
+});
 /* ===== sprite sheet oficial do Rei Victor (recortada frame a frame) =====
    Cada frame: [x,y,largura,altura,ancoraX] no atlas assets/rei-sheet.webp.
    Ancoras no centro do corpo; base do frame = linha do chao da folha. */
@@ -987,10 +1044,10 @@ var ABILITIES=[
  {n:"Devorar",r:"unica",d:"Você come e toma a força do que derrota. Só existe uma pessoa com isso no mundo inteiro.",fx:"devour"},
  {n:"Invocador da Sombra",r:"unica",d:"Você pode chamar o Mahoraga. Controlar ele é outra história.",fx:"summon"}];
 var MONSTERS={
- goblin:{img:"assets/img-07-dd12cb9b5620.webp",h:292,hp:36,dmg:4,spd:2.4,xp:22,gold:14,desc:"Pequeno, barulhento e covarde — até estar em bando."},
- lobo:{img:"assets/img-08-45548528159b.webp",h:272,hp:55,dmg:6,spd:3.6,xp:30,gold:10,desc:"Olhos âmbar na escuridão. Ele caça quem foge."},
- golem:{img:"assets/img-09-f7ad3b15ad0f.webp",battleImg:"assets/img-10-5395251ecc34.webp",native:-1,h:418,hp:130,dmg:11,spd:1.6,xp:70,gold:55,desc:"Pedra viva com um coração de magma. A masmorra anda com ele."},
- mahoraga:{img:"assets/img-17-1862e78afc1b.webp",native:1,h:431,hp:260,dmg:14,spd:2.9,xp:220,gold:0,desc:"Sem olhos, só o sorriso. Roda sobre a cabeça, calça larga preta e pés descalços. A sombra que se adapta a tudo — e aos 50% de vida desperta em chamas roxas, maior e mais forte. Quem invoca, não controla."}};
+ goblin:{img:"assets/img-07-dd12cb9b5620.webp",h:292,hp:36,dmg:4,spd:2.4,xp:22,gold:14,mana:85,desc:"Pequeno, barulhento e covarde — até estar em bando."},
+ lobo:{img:"assets/img-08-45548528159b.webp",h:272,hp:55,dmg:6,spd:3.6,xp:30,gold:10,mana:95,desc:"Olhos âmbar na escuridão. Ele caça quem foge."},
+ golem:{img:"assets/img-09-f7ad3b15ad0f.webp",battleImg:"assets/img-10-5395251ecc34.webp",native:-1,h:418,hp:130,dmg:11,spd:1.6,xp:70,gold:55,mana:120,desc:"Pedra viva com um coração de magma. A masmorra anda com ele."},
+ mahoraga:{img:"assets/img-17-1862e78afc1b.webp",native:1,h:431,hp:260,dmg:14,spd:2.9,xp:220,gold:0,mana:300,desc:"Sem olhos, só o sorriso. Roda sobre a cabeça, calça larga preta e pés descalços. A sombra que se adapta a tudo — e aos 50% de vida desperta em chamas roxas, maior e mais forte. Quem invoca, não controla."}};
 var G={created:false,name:"Reencarnado",forma:"espada",reino:"Reino de Victor",aura:"#f2c14e",
   ability:null,level:1,xp:0,points:0,gold:0,potions:1,horse:false,hp:30,
   attrs:{for:1,def:1,vit:1,agi:1,mag:1,sor:1},
@@ -1021,6 +1078,7 @@ var ROSTER=[
  {id:"rei",name:"REI VICTOR",title:"O Escudo do Mundo",img:"assets/img-14-3322e3a1f54d.webp",
   kind:"rei",h:444,hp:640,dmg:34,speed:4.7,reach:42,weight:1,atkSpeed:1,aura:"#f2c14e",
   stats:[9,7,8],moves:{light:"CORTE REAL",heavy:"LANÇAR",special:"CORTE DIVINO"},
+  manaMax:300,manaRegen:6,berserk:{type:"Expansão de Domínio",name:"REINO QUE NÃO CAI",color:"#ffd970",dmg:1.35,spd:1.18,atk:1.12,def:.78,desc:"O domínio do Rei: o chão vira o reino dele e ele tanka o que vier — muito mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar."},
   quote:"“Um homem só não tanka um mundo inteiro pra sempre. Mas hoje, ele tenta.”",
   lore:"Quando as masmorras surgiram, os reinos entraram em pânico. Cidades caíam, exércitos inteiros voltavam em silêncio. Só um homem ficou de pé entre o mundo e o fim: Victor, rei de um país pequeno que ninguém levava a sério — até ele fechar, sozinho, a primeira masmorra.",
   history:"Num mundo medieval onde os humanos não têm mana — logo, não têm habilidades —, Victor é a exceção que ninguém explica: quanto mais impossível a batalha, mais forte ele fica. Todas as bênçãos, todos os status no 99. Foi ele quem fez alguma coisa lá e conseguiu invocar outros humanos, os reencarnados, pra dividir o peso. E o detalhe que o povo sussurra nas tavernas: de vez em quando, o rei tira a coroa, veste roupa de aventureiro comum e sai pelo mundo como qualquer herói — sem ninguém saber que é ele.",
@@ -1035,6 +1093,7 @@ var ROSTER=[
  {id:"mahoraga",name:"MAHORAGA",title:"A Sombra que se Adapta",img:"assets/img-17-1862e78afc1b.webp",
   kind:"mahoraga",h:500,hp:800,dmg:30,speed:4.05,reach:52,weight:1.12,atkSpeed:1,aura:"#a04ad0",
   stats:[8,6,10],moves:{light:"LÂMINA",heavy:"LANÇAR",special:"EXPANSÃO DE DOMÍNIO"},
+  manaMax:300,manaRegen:6,berserk:{type:"Outro modo",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem outro modo — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
   quote:"“Sem olhos. Só o sorriso. E a roda girando.”",
   lore:"Ele também veio de outro mundo. Quando chegou, o Rei ainda era fraco — e quase não sobreviveu. Hoje o Mahoraga não anda pelo mapa: ele é uma sombra, esperando alguém com a habilidade certa para invocá-lo. Mas quem invoca, não controla.",
   history:"O Mahoraga se adapta a tudo: apanhou do mesmo golpe duas vezes, na terceira ele nem sente — a roda negra sobre a cabeça gira e aquele golpe passa a causar só 35%. Ele ataca todo mundo, inclusive quem o chamou. E quando a vida dele chega na metade, a batalha para: a roda gira rápido, chamas roxas engolem o corpo e ele volta na forma desperta.",
@@ -1049,6 +1108,7 @@ var ROSTER=[
  {id:"mahoraga2",name:"MAHORAGA DESPERTO",title:"A Forma Desperta · chamas roxas",img:"assets/img-18-11854a7bbb8f.webp",
   kind:"mahoraga",startAwakened:true,h:562,hp:760,dmg:38,speed:4.86,reach:52,weight:1.25,atkSpeed:1.22,aura:"#c460ff",
   stats:[10,8,10],moves:{light:"LÂMINA DESPERTA",heavy:"LANÇAR",special:"EXPANSÃO DESPERTA"},
+  manaMax:340,manaRegen:7,berserk:{type:"Outro modo",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem outro modo — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
   quote:"“A roda já girou. Agora é tarde pra rezar.”",
   lore:"A segunda forma do Mahoraga: maior, mais musculoso, chifres longos e chamas roxas envolvendo o corpo. É o que acontece quando a vida dele chega na metade e a batalha para por um instante — aqui, ele já entra assim, desde o primeiro round.",
   history:"Na forma desperta os movimentos deixam de ser contidos: ataques mais rápidos e fortes, ondas de energia roxa soltadas dos golpes pesados e padrões de combate novos. A música aperta, a roda gira sem parar e ele volta atacando antes de você entender o que aconteceu. Chefe de verdade tem fase dois — esta é a fase dois.",
@@ -1064,10 +1124,12 @@ var ROSTER=[
   fichaImg:"assets/img-20-7c3174e2af64.webp",
   kind:"amaterasu",h:430,hp:580,dmg:29,speed:5.1,reach:38,weight:.92,atkSpeed:1.14,aura:"#ff2a3c",
   stats:[8,10,6],moves:{light:"KATANA NEGRA",heavy:"CHAMA NEGRA",special:"CHAMA NEGRA TOTAL"},
+  manaMax:140,manaRegen:5.5,berserk:{type:"Modo Berserk",name:"CHAMA NEGRA TOTAL",provisional:true,color:"#ff2a3c",dmg:1.3,spd:1.22,atk:1.18,def:.9,desc:"Por enquanto, o modo supremo dele é a Chama Negra Total: o corpo inteiro engolido pela chama, mais dano e velocidade, e o Veneno Sombrio queimando mais forte e por mais tempo. A forma final dele ainda vai ser revelada."},
   quote:"“A chama negra não ilumina. Ela apaga.”",
   lore:"O Amaterasu é de outro mundo — um mundo corrompido. Um ninja envolto em chama negra, a chama que queima, explode e controla as sombras. Máscara no rosto, katana nas costas e olhos que brilham no escuro. Onde ele pisa, a sombra obedece. E detalhe: ele não conhece o Rei Victor.",
   history:"No mundo corrompido de onde ele veio, o Amaterasu já atuava com suas habilidades, como anti-herói: não luta por glória, nem por rei nenhum. Lá é apocalíptico — ele luta contra anjos e demônios para sobreviver e salvar a humanidade. Ele não foi chamado por ninguém: foi invocado por acaso, pela própria habilidade dele, ao se chocar com um monstro poderoso do mundo dele. Acordou aqui, sem conhecer o herói deste mundo, com a chama negra junto. Se anjos e demônios também atravessarem, é bom ter o Amaterasu do seu lado — mesmo que ele nunca prometa ficar.",
-  abilities:["<b>Chama Negra</b> — manipula uma chama negra capaz de queimar, explodir e controlar sombras. Na arena, o golpe pesado solta uma onda de chama negra que atravessa o palco.",
+  abilities:["<b>Passiva — Veneno Sombrio</b> — quando uma habilidade de chama dele acerta (Chama Negra ou Chama Negra Total), o oponente fica envenenado: a chama sombria continua queimando por <b>4 segundos</b>, tirando vida aos poucos. Não acumula — acertar de novo só renova o tempo. Defender a habilidade evita o veneno, e o Mahoraga adaptado ao golpe encurta a duração.",
+    "<b>Chama Negra</b> — manipula uma chama negra capaz de queimar, explodir e controlar sombras. Na arena, o golpe pesado solta uma onda de chama negra que atravessa o palco.",
     "<b>Teleporte de Sombra</b> (dash) — se teleporta através das sombras, aparecendo em qualquer lugar num instante. Recarga de <b>1 minuto</b> — na arena, a recarga é curta pra luta fluir, mas continua sendo o dash mais forte do elenco: some daqui, aparece lá, invencível no caminho.",
     "<b>Katana Negra</b> — a sequência rápida de cortes da folha, terminando no arco de chama vermelha.",
     "<b>Chama Negra Total</b> (especial, habilidade suprema) — o corpo inteiro é engolido pela chama negra e o chão da arena explode em erupções de fogo ao redor do oponente."],
@@ -1077,6 +1139,7 @@ var ROSTER=[
  {id:"heroi",name:"SEU HERÓI",title:"O Reencarnado",img:"assets/img-04-a607b6348d52.webp",
   kind:"heroi",h:420,hp:600,dmg:30,speed:4.5,reach:30,weight:1,atkSpeed:1,aura:"#f2c14e",
   stats:[7,7,7],moves:{light:"CORTE",heavy:"LANÇAR",special:"HABILIDADE ÚNICA"},
+  manaMax:110,manaRegen:5,berserk:{type:"Bankai",name:"DESPERTAR DO REENCARNADO",color:"#f2c14e",dmg:1.3,spd:1.2,atk:1.15,def:.88,desc:"A habilidade única acorda de verdade: aura estourando, golpes mais fortes e rápidos enquanto a mana durar. Quem chegou com tudo no 1 aprende a virar o jogo."},
   quote:"“Status tudo no 1. E mesmo assim, de pé.”",
   lore:"Você acordou num mundo novo com tudo no 1 — igual a qualquer humano normal. Nem segurar a espada direito você sabia. A habilidade única foi o único presente. O resto é suor.",
   history:"Num mundo medieval onde os humanos não têm mana nem habilidades, o Rei Victor conseguiu invocar outros humanos — e os reencarnados começaram a acordar nas vilas, cada um com uma habilidade única. O Rei pede paciência com eles. Na arena, o seu herói luta do jeito que você montou: forma, nome, aura e habilidade valem aqui também.",
@@ -1087,6 +1150,7 @@ var ROSTER=[
  {id:"cacadora",name:"A CAÇADORA",title:"O olho que não erra a presa",img:"assets/img-05-4c1a5e3b1b91.webp",
   kind:"cacadora",h:430,hp:560,dmg:28,speed:4.9,reach:66,weight:.95,atkSpeed:1.08,aura:"#5fce7a",
   stats:[7,8,6],moves:{light:"ARCO",heavy:"TIRO LANÇANTE",special:"FLECHA DO DESTINO"},
+  manaMax:115,manaRegen:5.2,berserk:{type:"Bankai",name:"OLHO DA PRESA FINAL",color:"#5fce7a",dmg:1.32,spd:1.15,atk:1.2,def:.92,desc:"Ela enxerga o ponto exato onde a presa cai: ritmo de tiro absurdo e cada flecha pesando o dobro, enquanto a mana durar."},
   quote:"“Corre. Eu gosto quando corre.”",
   lore:"Manto verde, arco nas costas e cabelo vermelho como brasa. Uma das formas que um reencarnado pode tomar neste mundo — feita pra quem prefere resolver a luta antes do inimigo chegar perto.",
   history:"Na arena ela luta de perto com o arco e de longe com a flecha: o alcance dos golpes dela é o maior do elenco, e o especial dispara três flechas de uma vez, em leque. Quem fica parado na frente dela vira alvo de treino.",
@@ -1097,6 +1161,7 @@ var ROSTER=[
  {id:"sombra",name:"A SOMBRA",title:"Um passado que ninguém conhece",img:"assets/img-06-d7e10d652a12.webp",
   kind:"sombra",h:425,hp:545,dmg:27,speed:5.35,reach:34,weight:.9,atkSpeed:1.16,aura:"#8a6aff",
   stats:[6,10,6],moves:{light:"ADAGAS",heavy:"LANÇAR",special:"DANÇA DAS ADAGAS"},
+  manaMax:125,manaRegen:5.5,berserk:{type:"Expansão de Domínio",name:"DOMÍNIO SEM LUZ",color:"#8a6aff",dmg:1.28,spd:1.28,atk:1.22,def:.92,desc:"A arena apaga e só as adagas brilham: a Sombra fica rápida demais pra acompanhar, enquanto a mana durar."},
   quote:"“Você já perdeu. Só não percebeu ainda.”",
   lore:"Capuz roxo, duas adagas e um passado que ninguém conhece. Uma das formas que um reencarnado pode tomar neste mundo — a mais rápida do elenco, feita pra quem gosta de estar em dois lugares ao mesmo tempo.",
   history:"Na arena, a Sombra é velocidade pura: anda mais rápido, bate mais rápido e o dash dela atravessa golpe como se não fosse nada. O preço é a vida curta — dois erros e ela cai. Quem joga com ela não defende: some.",
@@ -1107,6 +1172,7 @@ var ROSTER=[
  {id:"goblin",name:"GOBLIN",title:"Pequeno, barulhento e covarde",img:"assets/img-07-dd12cb9b5620.webp",
   kind:"goblin",h:330,hp:490,dmg:24,speed:5.0,reach:10,weight:.8,atkSpeed:1.18,aura:"#7ac74f",
   stats:[5,9,5],moves:{light:"CLAVA",heavy:"CLAVADA",special:"BOMBA DE COVARDIA"},
+  manaMax:85,manaRegen:4.6,berserk:{type:"Modo Berserk",name:"FÚRIA DO BANDO",color:"#7ac74f",dmg:1.3,spd:1.3,atk:1.25,def:.95,desc:"Sozinho ele treme. No modo Berserk ele luta como se o bando inteiro estivesse atrás dele: clava sem parar, enquanto a mana durar."},
   quote:"“Eu não sou covarde! Eu sou estratégico!”",
   lore:"Pequeno, barulhento e covarde — até estar em bando. O primeiro monstro que todo reencarnado encontra, e o que mais subestima. Sozinho ele treme; com uma clava na mão e uma bomba no bolso, ele vira problema.",
   history:"Na arena o Goblin é o menor e um dos mais rápidos: bate depressa, apanha pouco por vez e joga bomba em arco quando o oponente acha que está seguro longe. A vida dele é curta — mas quem demora pra acertar um goblin acaba apanhando de clava na canela.",
@@ -1119,6 +1185,7 @@ var ROSTER=[
  {id:"lobo",name:"LOBO",title:"Ele caça quem foge",img:"assets/img-08-45548528159b.webp",
   kind:"lobo",h:340,hp:550,dmg:27,speed:5.5,reach:26,weight:.95,atkSpeed:1.1,aura:"#f2c14e",
   stats:[7,10,6],moves:{light:"MORDIDA",heavy:"INVESTIDA",special:"UIVO DA FENDA"},
+  manaMax:95,manaRegen:5,berserk:{type:"Modo Berserk",name:"FOME DA FENDA",color:"#ffb03c",dmg:1.34,spd:1.3,atk:1.18,def:.9,desc:"O lobo para de caçar e começa a devorar: investidas mais rápidas e mordidas que arrancam pedaço, enquanto a mana durar."},
   quote:"“Olhos âmbar na escuridão. Tarde demais pra correr.”",
   lore:"Olhos âmbar na escuridão. Ele caça quem foge. O lobo da Masmorra da Fenda não espera o aventureiro se preparar: ele fareja o medo e ataca no instante em que a presa vira as costas.",
   history:"Na arena ele é o mais rápido no chão: fecha distância num piscar, morde em sequência e a investida joga o oponente pro alto. O uivo dele vira uma onda que atravessa o palco — fugir só faz ele chegar mais rápido.",
@@ -1130,6 +1197,7 @@ var ROSTER=[
  {id:"golem",name:"GOLEM",title:"O Guardião de Magma",img:"assets/img-10-5395251ecc34.webp",
   kind:"golem",native:-1,h:500,hp:860,dmg:36,speed:3.2,reach:26,weight:1.35,atkSpeed:.82,aura:"#ff7a2a",
   stats:[10,3,10],moves:{light:"PUNHO DE PEDRA",heavy:"PUNHO SÍSMICO",special:"CORAÇÃO DE MAGMA"},
+  manaMax:120,manaRegen:4.4,berserk:{type:"Expansão de Domínio",name:"MASMORRA VIVA",color:"#ff7a2a",dmg:1.38,spd:1.12,atk:1.1,def:.7,desc:"A masmorra inteira acorda com ele: pedra e magma, dano brutal e um corpo que quase não sente golpe, enquanto a mana durar."},
   quote:"“A masmorra anda com ele.”",
   lore:"Pedra viva com um coração de magma. A masmorra anda com ele. O Guardião de Magma guarda o fundo da Masmorra da Fenda há cem anos — e em cem anos, ninguém passou sem pagar o preço.",
   history:"Na arena ele é a montanha: a maior vida do elenco, o soco mais pesado e armadura no golpe pesado — apanha de golpe leve sem interromper o que estava fazendo. O preço é a lentidão: quem tem paciência e dash, dança em volta dele. Quem não tem, vira estatística no jornal.",
@@ -1156,6 +1224,8 @@ function fighterDef(id){
   c.aura=G.aura;
   c.moves={light:d.moves.light,heavy:d.moves.heavy,
     special:G.ability?G.ability.n.toUpperCase():"HABILIDADE ÚNICA"};
+  c.manaMax=90+G.attrs.mag*10;            /* mana do heroi vem do atributo Magia */
+  c.manaRegen=4.6+G.attrs.mag*.2;
   if(G.created){
     c.hp=560+G.attrs.vit*22;              /* arena equilibrada, mas teus pontos contam */
     c.dmg=26+G.attrs.for*1.8;
@@ -1558,8 +1628,8 @@ function worldLoop(now){
 requestAnimationFrame(worldLoop);
 function holdBtn(id,dir){
   var el=$(id);
-  var on=function(e){e.preventDefault();walkDir=dir;audio()};
-  var off=function(){if(walkDir===dir)walkDir=0};
+  var on=function(e){e.preventDefault();walkDir=dir;el.classList.add("pressed");audio()};
+  var off=function(){if(walkDir===dir)walkDir=0;el.classList.remove("pressed")};
   el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);
   el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off);
 }
@@ -1658,13 +1728,18 @@ var arenaPick={player:"rei",enemy:"mahoraga",side:"player"};
 var vsTimer=null,fichaReturnFocus=null;
 function statBarsHtml(d){
   var labels=["Poder","Veloc.","Vida"];
-  return d.stats.map(function(v,i){
+  var html=d.stats.map(function(v,i){
     return '<div class="sb"><span>'+labels[i]+'</span><div class="track">'+
       '<div class="fill" style="width:'+(v*10)+'%"></div></div></div>'}).join("");
+  html+='<div class="sb"><span>Mana '+d.manaMax+'</span><div class="track">'+
+    '<div class="fill" style="width:'+Math.min(100,d.manaMax/3.4)+
+    '%;background:linear-gradient(90deg,#1e6fd9,#5db9f5)"></div></div></div>';
+  return html;
 }
 function movesHtml(d){
   return "<b>"+esc(d.moves.light)+"</b> · <b>"+esc(d.moves.heavy)+"</b><br>Especial: <b>"+
-    esc(d.moves.special)+"</b>";
+    esc(d.moves.special)+"</b> (40 de mana)<br>Mana: <b>"+d.manaMax+"</b> · "+
+    esc(d.berserk.type)+": <b>"+esc(d.berserk.name)+"</b>";
 }
 function renderArenaSelect(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
@@ -1759,6 +1834,19 @@ function fichaHtml(id){
     bookHtml+
     '<div class="fichaSec"><h4>HABILIDADES</h4><ul>'+
       abilities.map(function(a){return "<li>"+a+"</li>"}).join("")+"</ul></div>"+
+    '<div class="fichaSec"><h4>MANA E MODO SUPREMO</h4>'+
+      "<p>Mana: <b>"+d.manaMax+"</b>"+
+      (d.manaMax>=300?" — <b>muita</b> mana, bem acima do resto do elenco.":" — balanceada com o resto do elenco.")+
+      " Regenera com o tempo ("+String(d.manaRegen).replace(".",",")+"/s) e ao acertar golpes."+
+      " O especial custa <b>40 de mana</b>, o golpe pesado <b>10</b>"+
+      (id==="amaterasu"?", o Teleporte de Sombra <b>12</b>":"")+".</p>"+
+      "<p><b>"+esc(d.berserk.type)+" — "+esc(d.berserk.name)+"</b>: "+esc(d.berserk.desc)+"</p>"+
+      "<p>Ativa com a <b>mana cheia</b> ou com a <b>vida em 30% ou menos</b> (botão do modo supremo ou tecla <b>U</b>), "+
+      "uma vez por round. Enquanto dura, a mana drena — pool maior, modo mais longo — e dá pra soltar especial no meio, "+
+      "encurtando o modo.</p>"+
+      (d.berserk.reserved?"<p><b>Espaço reservado:</b> o nome e a forma final desse modo ainda não foram revelados.</p>":"")+
+      (d.berserk.provisional?"<p><b>Provisório:</b> a forma final do modo supremo dele ainda vai ser revelada.</p>":"")+
+      "</div>"+
     '<div class="fichaSec"><h4>FEITOS</h4><ul>'+
       feats.map(function(f){return "<li>"+f+"</li>"}).join("")+"</ul></div>"+
     '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">'+
@@ -1905,7 +1993,8 @@ var musicStep=0,musicNext=0;
 function musicTick(){
   if(!soundOn||!F||F.over||F.paused)return;
   if(F.phase!=="fight"&&F.phase!=="super"&&F.phase!=="transform"&&F.phase!=="intro")return;
-  var intense=(F.enemy.kind==="mahoraga"&&F.enemy.awakened)||(F.player.kind==="mahoraga"&&F.player.awakened);
+  var intense=(F.enemy.kind==="mahoraga"&&F.enemy.awakened)||(F.player.kind==="mahoraga"&&F.player.awakened)||
+    F.enemy.berserkT>0||F.player.berserkT>0;
   var interval=F.phase==="transform"?6:(intense?11:15);
   if(F.clock<musicNext)return;
   musicNext=F.clock+interval;
@@ -1949,7 +2038,15 @@ var MOVES={
 };
 Object.keys(MOVES).forEach(function(k){var m=MOVES[k];m.total=m.startup+m.active+m.recovery});
 var ADAPT_CATS=[["corte","CORTE"],["forte","LANÇAR"],["aereo","AÉREO"],["especial","ESPECIAL"]];
-var SUPER_COST=40;
+var SUPER_COST=40;      /* especial: 40 de mana pra todo mundo — quem tem pool maior, solta mais */
+var HEAVY_COST=10;      /* golpe pesado (habilidade): 10 de mana */
+var TELEPORT_COST=12;   /* Teleporte de Sombra do Amaterasu: 12 de mana */
+function berserkFor(kind,charId){
+  var i;
+  if(charId)for(i=0;i<ROSTER.length;i++)if(ROSTER[i].id===charId)return ROSTER[i].berserk;
+  if(kind)for(i=0;i<ROSTER.length;i++)if(ROSTER[i].kind===kind)return ROSTER[i].berserk;
+  return rosterById("heroi").berserk;
+}
 
 var F=null,atkSeq=0;
 function mkFighter(o){
@@ -1963,6 +2060,9 @@ function mkFighter(o){
     dead:false,deadT:0,deadDust:false,deadGroundT:0,hurtMax:1,squash:0,squashV:0,walkPhase:Math.random()*6,prevX:o.x,moveAmt:0,
     homeX:o.x,spawnX:o.x,phase:Math.random()*6.28,stepIdx:0,rise:1,ghostHp:o.hp,
     ghosts:[],adapt:{corte:0,forte:0,aereo:0,especial:0},adaptDecay:{},adaptFlash:0,
+    poisonT:0,poisonTickT:0,poisonDmg:0,poisonBy:null,poisonFlash:0,
+    manaMax:o.manaMax||100,mana:0,manaRegen:o.manaRegen||5,
+    berserk:o.berserk||berserkFor(o.kind,o.charId),berserkT:0,berserkUsed:false,
     wheelAngle:0,wheelSpeed:0,regenT:0,regenUsed:false,enraged:false,armorFlash:0,
     awakened:!!o.startAwakened,startAwakened:!!o.startAwakened,
     baseH:o.h,baseDmg0:o.baseDmg||10,speed0:o.speed||4.2,
@@ -1978,11 +2078,13 @@ function startFight(o){
   var scale=o.boss?1.7:(o.training?.55:1+G.dungeonTier*.12);
   var player=mkFighter({img:fighterImgPlayer(),x:590,face:1,native:1,h:392,hp:G.hp,
     name:G.name.toUpperCase(),isPlayer:true,aura:G.aura,
+    manaMax:90+G.attrs.mag*10,manaRegen:4.6+G.attrs.mag*.2,
     baseDmg:5+G.attrs.for*1.6+G.prof.espada*.45,speed:3.9+G.attrs.agi*.22});
   player.max=maxHp();player.ghostHp=player.hp;player.spawnX=300;
   var enemy=mkFighter({img:m.battleImg||m.img,x:1090,face:-1,native:m.native||1,
     h:Math.round(m.h*1.16),hp:Math.round(m.hp*scale),name:(o.boss?"GUARDIÃO DO PICO":o.kind.toUpperCase()),
     kind:o.kind,aura:o.kind==="mahoraga"?"#a04ad0":(o.kind==="golem"?"#ff7a2a":null),
+    manaMax:m.mana||100,manaRegen:o.kind==="mahoraga"?6:5,
     baseDmg:m.dmg*(o.boss?1.35:1),speed:m.spd*1.35,reach:o.kind==="mahoraga"?46:(o.kind==="golem"?26:0),
     weight:o.kind==="golem"?1.35:(o.kind==="mahoraga"?1.12:1)});
   enemy.spawnX=o.kind==="mahoraga"?enemy.homeX:1380;
@@ -1996,6 +2098,7 @@ function arenaFighter(id,isPlayer,mirror){
   var f=mkFighter({img:d.battleImg||d.img,x:isPlayer?590:1090,face:isPlayer?1:-1,
     native:d.native||1,h:d.h,hp:d.hp,name:d.name,kind:d.kind,charId:id,
     aura:d.aura,baseDmg:d.dmg,speed:d.speed,reach:d.reach,weight:d.weight,
+    manaMax:d.manaMax,manaRegen:d.manaRegen,berserk:d.berserk,
     atkSpeed:d.atkSpeed,startAwakened:d.startAwakened,moves:d.moves,
     tint:mirror&&!isPlayer?"#ff5c5c":null,isPlayer:isPlayer});
   f.spawnX=isPlayer?290:1390;
@@ -2015,10 +2118,12 @@ function newFight(player,enemy,opts){
      timer:99*60,phase:"intro",phaseT:0,round:1,wins:[0,0],roundsToWin:arenaMode?2:1,
      parts:[],floaters:[],entities:[],sparks:[],rings:[],dusts:[],decals:[],events:[],
      shake:0,shakeX:1,hitstop:0,slowmo:0,flash:0,letterbox:1,zoom:.9,camX:WORLD_W/2,camY:0,
-     meter:arenaMode?40:45,eMeter:arenaMode?20:15,over:false,paused:false,
+     over:false,paused:false,
      superBy:null,superT:0,announce:null,maxCombo:0,frame:0,clock:0,
      summonIntro:enemy.kind==="mahoraga"&&!enemy.startAwakened,
      loopOn:F?F.loopOn:false,acc:0,lastTs:0,roundWinner:null};
+  player.mana=arenaMode?40:45; /* comeca podendo soltar o especial */
+  enemy.mana=arenaMode?20:15;
   $("#potionBtn").hidden=arenaMode;
   $("#changeFightersBtn").hidden=!arenaMode;
   $("#fleeBtn").textContent=arenaMode?"Sair da luta":"Fugir da luta";
@@ -2028,22 +2133,53 @@ function newFight(player,enemy,opts){
   $("#btnLightLabel").textContent=mv.light;
   $("#btnHeavyLabel").textContent=mv.heavy;
   $("#btnSpecialLabel").textContent=mv.special.length>14?"ESPECIAL":mv.special;
-  $("#btnLightLabel").parentElement.style.fontSize=mv.light.length>10?"17px":"";
-  $("#btnHeavyLabel").parentElement.style.fontSize=mv.heavy.length>10?"17px":"";
+  var btnFont=function(label){var w=0;label.split(" ").forEach(function(s){w=Math.max(w,s.length)});
+    return w>8?"15px":(w>7?"16px":"")};
+  $("#btnLightLabel").parentElement.style.fontSize=btnFont(mv.light);
+  $("#btnHeavyLabel").parentElement.style.fontSize=btnFont(mv.heavy);
+  $("#btnSpecialLabel").parentElement.style.fontSize=btnFont($("#btnSpecialLabel").textContent);
+  $("#btnDashLabel").textContent=player.charId==="amaterasu"?"TELEPORTE":"DASH";
+  $("#btnDashLabel").parentElement.style.fontSize=player.charId==="amaterasu"?"14px":"";
+  $("#btnDashHint").textContent=player.charId==="amaterasu"?"sombra":"esquiva";
+  var bType=player.berserk.type;
+  $("#btnBerserkLabel").textContent=bType==="Expansão de Domínio"?"DOMÍNIO":
+    bType==="Bankai"?"BANKAI":bType==="Outro modo"?"???":"BERSERK";
+  $("#btnBerserkLabel").parentElement.style.fontSize=
+    $("#btnBerserkLabel").textContent.length>7?"15px":"";
+  $("#btnBerserkHint").textContent="mana cheia";
+  var bb=document.querySelector('.fightBtns button[data-k="berserk"]');
+  if(bb){bb.classList.remove("ready","active");bb.dataset.state=""}
+  $("#btnHeavyHint").textContent=player.charId==="amaterasu"?"envenena":"pro alto";
   $("#fightMatchInfo").innerHTML=arenaMode?
     "<b style='color:var(--gold)'>"+esc(player.name)+"</b> × <b style='color:#ff8a7a'>"+esc(enemy.name)+
     "</b> · Arena da Sombra · melhor de 3 — vença 2 rounds."+
     (player.charId==="amaterasu"?" Seu dash é o <b>Teleporte de Sombra</b>: some e aparece do outro lado."+
-      " O especial é a <b>Chama Negra Total</b>.":"")+
+      " O especial é a <b>Chama Negra Total</b>. Passiva <b style='color:#ff7a9a'>Veneno Sombrio</b>: "+
+      "acertar habilidade de chama envenena o oponente por 4s, com dano contínuo.":"")+
     (enemy.kind==="mahoraga"||player.kind==="mahoraga"?
-      " A roda negra se adapta a golpe repetido — varie os tipos.":""):"";
+      " A roda negra se adapta a golpe repetido — varie os tipos.":"")+
+    "<br><b style='color:#5db9f5'>Mana:</b> você tem <b>"+player.manaMax+"</b>, ele tem <b>"+enemy.manaMax+
+    "</b>. Especial custa 40, pesado 10. Seu modo supremo: <b>"+esc(player.berserk.type)+" — "+
+    esc(player.berserk.name)+"</b> (mana cheia ou vida ≤30%, tecla U).":"";
   var helpLight=mv.light,helpHeavy=mv.heavy,helpSpecial=mv.special;
-  var helpExtra="";
+  var helpExtra="<br><b style='color:#5db9f5'>Mana:</b> a barra azul embaixo. Regenera com o tempo e ao acertar golpes. "+
+    "Especial custa <b style='color:var(--ink)'>40</b>, golpe pesado <b style='color:var(--ink)'>10</b>"+
+    (player.charId==="amaterasu"?" e o Teleporte de Sombra <b style='color:var(--ink)'>12</b>":"")+
+    ". Você tem <b style='color:var(--ink)'>"+player.manaMax+" de mana</b> e o oponente <b style='color:var(--ink)'>"+
+    enemy.manaMax+"</b> — o Rei Victor e o Mahoraga têm muita, o resto é balanceado."+
+    "<br><b style='color:#ff8a7a'>Modo supremo:</b> todo mundo tem o seu — Berserk, Bankai ou Expansão de Domínio. "+
+    "Ativa com a <b style='color:var(--ink)'>mana cheia</b> ou com a <b style='color:var(--ink)'>vida em 30% ou menos</b> "+
+    "(botão ou tecla <b style='color:var(--ink)'>U</b>), uma vez por round: aura própria, mais dano e velocidade "+
+    "enquanto a mana drenar. Soltar especial no meio encurta o modo.";
   if(player.charId==="amaterasu")
     helpExtra+="<br><b style='color:#ff8a7a'>Teleporte de Sombra:</b> seu dash some e aparece do outro lado, "+
       "invencível no caminho — mas tem recarga longa (na lore, 1 minuto). "+
       "<b style='color:#ff8a7a'>"+esc(helpHeavy)+"</b> solta uma onda de chama negra; o especial é a "+
-      "<b style='color:#ff8a7a'>Chama Negra Total</b>.";
+      "<b style='color:#ff8a7a'>Chama Negra Total</b>."+
+      "<br><b style='color:#ff7a9a'>Passiva — Veneno Sombrio:</b> acertar a habilidade de chama "+
+      "(pesado ou especial) envenena o oponente por <b style='color:var(--ink)'>4 segundos</b>, "+
+      "tirando vida aos poucos — a parte roxa na barra dele é o dano que ainda vem. "+
+      "Não acumula: acertar de novo só renova o tempo. Se ele defender, não envenena.";
   if(enemy.kind==="mahoraga"||player.kind==="mahoraga")
     helpExtra+="<br><b style='color:#e08ae0'>A roda negra:</b> o Mahoraga se adapta por tipo de golpe. "+
       "Acertou o mesmo tipo 2 vezes, a roda gira e aquele golpe passa a causar só 35% — e ele aprende a defender. "+
@@ -2057,14 +2193,17 @@ function newFight(player,enemy,opts){
       "ondas de energia roxa nos golpes pesados e regeneração perto dos 30% de vida.";
   if(enemy.charId==="amaterasu")
     helpExtra+="<br><b style='color:#ff8a7a'>Cuidado:</b> o Amaterasu teleporta através das sombras — "+
-      "quando ele sumir, ele já está do seu lado.";
+      "quando ele sumir, ele já está do seu lado. E a passiva dele, <b style='color:#ff7a9a'>Veneno Sombrio</b>: "+
+      "se a habilidade de chama acertar, você queima por 4 segundos com dano contínuo. "+
+      "Defenda a habilidade pra não envenenar.";
   $("#fightHelp").innerHTML=
     "Teclado: <b style='color:var(--ink)'>A/D</b> andar (segurar pra trás defende) · "+
     "<b style='color:var(--ink)'>W</b> pular · <b style='color:var(--ink)'>S</b> defender · "+
     "<b style='color:var(--ink)'>Shift</b> ou toque duplo "+(player.charId==="amaterasu"?"teleporte":"dash")+" · "+
     "<b style='color:var(--ink)'>J</b> "+esc(helpLight.toLowerCase())+" · "+
     "<b style='color:var(--ink)'>K</b> "+esc(helpHeavy.toLowerCase())+" · "+
-    "<b style='color:var(--ink)'>L</b> "+esc(helpSpecial)+" (40% da barra)"+
+    "<b style='color:var(--ink)'>L</b> "+esc(helpSpecial)+" (40 de mana) · "+
+    "<b style='color:var(--ink)'>U</b> "+esc(player.berserk.type.toLowerCase())+" — "+esc(player.berserk.name)+
     (arenaMode?"":" · <b style='color:var(--ink)'>P</b> poção")+
     " · <b style='color:var(--ink)'>Esc</b> pausa<br>"+
     "<b style='color:var(--gold)'>Combo de verdade:</b> "+esc(helpLight)+", "+esc(helpLight)+", "+esc(helpLight)+
@@ -2092,15 +2231,17 @@ function resetRound(){
     f.dashT=0;f.invulnT=0;f.chargeT=0;f.superRecT=0;f.combo=0;f.comboT=0;f.comboDmg=0;
     f.dead=false;f.deadT=0;f.deadDust=false;f.deadGroundT=0;f.launched=false;f.tumble=0;f.juggle=0;
     f.adapt={corte:0,forte:0,aereo:0,especial:0};f.adaptDecay={};f.adaptFlash=0;
+    f.poisonT=0;f.poisonTickT=0;f.poisonDmg=0;f.poisonBy=null;f.poisonFlash=0;
     f.regenT=0;f.regenUsed=false;f.enraged=false;f.ghosts=[];f.ai.queue=[];f.ai.t=50;
+    f.berserkT=0;f.berserkUsed=false;f.mana=Math.min(f.manaMax,f.mana+20);
     f.awakened=!!f.startAwakened;f.h=f.baseH;f.baseDmg=f.baseDmg0;f.speed=f.speed0;
     f.atkSpeed=f.atkSpeed0;f.waveCd=0;f.dashCd=0;f.aura=f.aura0;f.weight=f.weight0;
     f.x=f.homeX;f.prevX=f.x;f.rise=1;
+    applyBerserkStats(f);
   });
   p.face=1;e.face=-1;
   F.entities=[];F.events=[];F.floaters=[];F.sparks=[];F.rings=[];
   F.timer=99*60;F.phase="intro";F.phaseT=0;F.roundWinner=null;F.slowmo=0;F.hitstop=0;
-  F.meter=Math.min(100,F.meter+20);F.eMeter=Math.min(100,F.eMeter+20);
   var last=F.wins[0]===F.roundsToWin-1&&F.wins[1]===F.roundsToWin-1;
   announce(last?"ROUND FINAL":"ROUND "+F.round,"#ffd970",58,80);
 }
@@ -2126,13 +2267,16 @@ document.addEventListener("keyup",function(e){
   if((e.key==="ArrowLeft"||k==="a")&&walkDir===-1)walkDir=0;
   if((e.key==="ArrowRight"||k==="d")&&walkDir===1)walkDir=0;
 });
+var specialBtnEl=document.querySelector('.fightBtns button[data-k="special"]');
 $$(".fightBtns button").forEach(function(b){
   var k=b.dataset.k;
   function on(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(err){}
-    keys[k]=true;audio()}
-  function off(e){e.preventDefault();keys[k]=false}
+    keys[k]=true;b.classList.add("pressed");audio();
+    try{if(navigator.vibrate)navigator.vibrate(8)}catch(err){}}
+  function off(e){if(e)e.preventDefault();keys[k]=false;b.classList.remove("pressed")}
   b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);
   b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);
+  b.addEventListener("lostpointercapture",function(){off(null)});
   b.addEventListener("contextmenu",function(e){e.preventDefault()});
 });
 function pressed(){
@@ -2142,7 +2286,8 @@ function pressed(){
     block:!!(keys["s"]||keys["arrowdown"]||keys["block"]),
     dash:!!(keys["shift"]||keys["dash"]),
     light:!!(keys["j"]||keys["light"]),heavy:!!(keys["k"]||keys["heavy"]),
-    special:!!(keys["l"]||keys["special"])};
+    special:!!(keys["l"]||keys["special"]),
+    berserk:!!(keys["u"]||keys["berserk"])};
 }
 function justPressed(name,now){var v=now&&!prevPress[name];prevPress[name]=now;return v}
 function togglePause(){
@@ -2178,10 +2323,53 @@ function schedule(delay,fn){F.events.push({t:delay,fn:fn})}
 
 /* ---------- nucleo do combate ---------- */
 function grounded(f){return f.y>=GROUND-2}
-function meterOf(f){return f===F.player?F.meter:F.eMeter}
-function addMeter(f,amt){
-  if(f===F.player)F.meter=Math.max(0,Math.min(100,F.meter+amt));
-  else F.eMeter=Math.max(0,Math.min(100,F.eMeter+amt));
+function meterOf(f){return f.mana}
+function addMeter(f,amt){ /* ganho de mana ao acertar/defender */
+  f.mana=Math.max(0,Math.min(f.manaMax,f.mana+amt));
+}
+/* ---------- MODO SUPREMO: Berserk / Bankai / Expansao de Dominio ----------
+   Todo mundo tem o seu. Ativa com mana cheia ou vida em 30% ou menos,
+   uma vez por round; enquanto dura, a mana drena (pool maior, modo
+   mais longo). Mais dano, mais velocidade, aura propria. */
+function applyBerserkStats(f){
+  var b=f.berserk||{},on=f.berserkT>0;
+  var aw=f.kind==="mahoraga"&&f.awakened;
+  f.speed=f.speed0*(aw?1.2:1)*(on?(b.spd||1.2):1);
+  f.atkSpeed=(aw?1.22:f.atkSpeed0)*(on?(b.atk||1.15):1);
+}
+function berserkReady(f){
+  return !f.berserkUsed&&f.berserkT<=0&&!f.dead&&
+    (f.mana>=f.manaMax-.01||f.hp<=f.max*.3);
+}
+function startBerserk(f,foe){
+  if(f.dead||F.phase!=="fight"||F.over)return false;
+  if(f.berserkT>0||f.berserkUsed){
+    if(f===F.player)floater(f.x,f.y-f.h-24,f.berserkT>0?"MODO JÁ ATIVO!":"MODO JÁ USADO NESTE ROUND","#b9aede");
+    return false;
+  }
+  if(f.chargeT>0||f.superRecT>0)return false;
+  /* pode ativar apanhando: e o burst de quem esta caindo, empurra o oponente */
+  var full=f.mana>=f.manaMax-.01,low=f.hp<=f.max*.3;
+  if(!full&&!low){
+    if(f===F.player)floater(f.x,f.y-f.h-24,"MODO: MANA CHEIA OU VIDA ≤30%","#b9aede");
+    return false;
+  }
+  f.berserkUsed=true;
+  if(low&&f.mana<f.manaMax*.45)f.mana=f.manaMax*.45; /* furia de quem esta caindo */
+  f.berserkT=1;f.atk=null;f.dashT=0;f.hurtT=0;f.blockStunT=0;f.launched=false;
+  f.invulnT=Math.max(f.invulnT,18);
+  applyBerserkStats(f);
+  var col=(f.berserk&&f.berserk.color)||f.aura||"#ffd970";
+  announce(f.berserk.name,col,f.berserk.name.length>20?36:46,84);
+  floater(f.x,f.y-f.h-34,f.berserk.type.toUpperCase()+"!",col,true);
+  burst(f.x,f.y-f.h*.55,col,44,7.5);
+  ring(f.x,f.y-f.h*.55,col,true);ring(f.x,GROUND-40,col,true);
+  dustCloud(f.x,GROUND+6,16,320);addDecal(f.x,true);
+  F.shake=13;F.shakeX=f.face;F.flash=reduced?.2:.45;
+  if(foe&&Math.abs(foe.x-f.x)<300&&!foe.dead)
+    foe.vx=(foe.x>=f.x?1:-1)*8.5; /* a aura empurra quem esta colado */
+  sCharge();sBoom();
+  return true;
 }
 function inCancelWindow(f,action){
   if(!f.atk||!f.atk.connected)return false;
@@ -2212,8 +2400,14 @@ function startDash(f,dir){
     }
     return false;
   }
+  if(f.kind==="amaterasu"&&f.mana<TELEPORT_COST){
+    if(f.isPlayer&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+      floater(f.x,f.y-f.h-24,"TELEPORTE: SEM MANA ("+TELEPORT_COST+")","#5db9f5")}
+    return false;
+  }
   f.atk=null;f.dashDir=dir;
   if(f.kind==="amaterasu"){
+    f.mana-=TELEPORT_COST;
     /* TELEPORTE DE SOMBRA: some daqui, aparece la — atraves das sombras.
        Recarga longa (na lore, 1 minuto): e o dash mais forte do elenco. */
     F.entities.push({type:"amafx",frame:5,x:f.x,y:GROUND+8,vx:0,vy:0,dir:dir,
@@ -2237,6 +2431,7 @@ function startDash(f,dir){
   return true;
 }
 function tryAction(f,foe,action,dir){
+  if(action==="berserk")return startBerserk(f,foe);
   if(!canAct(f,action))return false;
   var air=!grounded(f);
   if(action==="dash"){
@@ -2252,6 +2447,14 @@ function tryAction(f,foe,action,dir){
   }
   if(action==="special")return startSpecial(f,foe);
   if(action==="light"||action==="heavy"){
+    if(action==="heavy"){ /* habilidade consome mana */
+      if(f.mana<HEAVY_COST){
+        if(f===F.player&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+          floater(f.x,f.y-f.h-24,"SEM MANA ("+HEAVY_COST+")","#5db9f5")}
+        return false;
+      }
+      f.mana-=HEAVY_COST;
+    }
     if(grounded(f))f.face=foe.x>=f.x?1:-1;
     var kind;
     if(air){kind=action==="heavy"?"airHeavy":"air";f.airAtks++}
@@ -2277,7 +2480,7 @@ function specialName(att){
 }
 function startSpecial(att,def){
   if(meterOf(att)<SUPER_COST){
-    if(att===F.player)floater(att.x,att.y-att.h-24,"ESPECIAL: "+Math.floor(F.meter)+"%","#b9aede");
+    if(att===F.player)floater(att.x,att.y-att.h-24,"ESPECIAL: "+Math.floor(att.mana)+"/"+SUPER_COST+" DE MANA","#5db9f5");
     return false;
   }
   addMeter(att,-SUPER_COST);
@@ -2371,6 +2574,60 @@ function releaseSpecial(att,def){
   burst(att.x+att.face*84,att.y-att.h*.6,color,34,7);
 }
 
+/* ---------- PASSIVA DO AMATERASU: Veneno Sombrio ----------
+   Habilidade de chama que acerta (pesado/especial) envenena por 4s:
+   8 ticks de ~0,45% da vida maxima (~3,6% no total). Nao acumula, so
+   renova; defender evita; Mahoraga adaptado ao golpe encurta pra 2s. */
+var POISON_DUR=240,POISON_TICK=30;
+function applyShadowPoison(att,def,adapted){
+  if(att.kind!=="amaterasu"||def.dead||def.hp<=0)return;
+  var dur=adapted?POISON_DUR/2:POISON_DUR;
+  if(att.berserkT>0)dur=Math.round(dur*1.5); /* chama total: veneno dura mais */
+  var fresh=def.poisonT<=0;
+  def.poisonBy=att;
+  def.poisonDmg=Math.max(2,Math.round(def.max*.0045*(att.berserkT>0?1.5:1)));
+  if(def.poisonT<dur)def.poisonT=dur;
+  if(fresh){
+    def.poisonTickT=POISON_TICK;
+    floater(def.x,def.y-def.h-64,"VENENO SOMBRIO!","#ff7a9a",true);
+    ring(def.x,def.y-def.h*.55,"#a02050",true);
+    burst(def.x,def.y-def.h*.55,"#ff2a3c",16,4.5);
+    burst(def.x,def.y-def.h*.55,"#5e1030",12,3.5);
+    blip(196,.22,"sawtooth",.05);
+  }
+}
+function updateShadowPoison(f){
+  if(f.poisonT<=0||f.dead||F.phase!=="fight"||F.over)return;
+  f.poisonT--;f.poisonTickT--;
+  if(F.frame%4===0){ /* chama sombria subindo pelo corpo */
+    F.parts.push({x:f.x+(Math.random()-.5)*f.h*.34,y:f.y-Math.random()*f.h*.75,
+      vx:(Math.random()-.5)*1.2,vy:-2.2-Math.random()*2,life:26,
+      color:Math.random()<.55?"#ff2a3c":(Math.random()<.5?"#a02050":"#3a0d24"),
+      r:4+Math.random()*5});
+  }
+  if(f.poisonTickT>0)return;
+  f.poisonTickT=POISON_TICK;
+  var att=f.poisonBy||(f===F.player?F.enemy:F.player);
+  var dmg=Math.min(f.poisonDmg||2,Math.ceil(f.hp));
+  f.hp-=dmg;f.poisonFlash=7;
+  floater(f.x+(Math.random()*44-22),f.y-f.h-16,"-"+dmg,"#ff7a9a");
+  burst(f.x,f.y-f.h*.6,"#a02050",7,3.2);
+  blip(164,.1,"sawtooth",.028);
+  if(f.hp<=0){f.hp=0;f.poisonT=0;killFighter(att,f);return}
+  /* o veneno nao pula as fases do Mahoraga */
+  if(f.kind==="mahoraga"&&!f.awakened&&f.hp<=f.max*.5){startTransform(f,att);return}
+  if(f.kind==="mahoraga"&&f.awakened&&f.hp<f.max*.3&&!f.regenUsed){
+    f.regenUsed=true;f.regenT=110;f.adaptFlash=70;f.wheelSpeed=.55;
+    floater(f.x,f.y-f.h-96,"REGENERANDO…","#e08ae0",true);
+    burst(f.x,f.y-f.h*.6,"#e08ae0",30,5);ring(f.x,f.y-f.h*.55,"#e08ae0",true);
+    sAdapt();
+  }
+  if(f.kind==="mahoraga"&&f.hp<f.max*.25&&!f.enraged){
+    f.enraged=true;f.adaptFlash=80;f.wheelSpeed=.7;
+    announce("MAHORAGA FURIOSO","#ff5c8a",44,70);sBoom();F.shake=12;
+  }
+}
+
 /* hurt: devolve true se conectou (acerto ou defesa = cancel liberado) */
 function hurt(att,def,move,opts){
   opts=opts||{};
@@ -2389,6 +2646,8 @@ function hurt(att,def,move,opts){
     def.jumpStartT<=0&&facingAtt&&!opts.unblockable;
   var raw=opts.dmg!=null?opts.dmg:att.baseDmg*move.dmg;
   if(att.enraged)raw*=1.12;
+  if(att.berserkT>0)raw*=(att.berserk.dmg||1.3);
+  if(def.berserkT>0)raw*=(def.berserk.def||.9);
   if(heroFxActive(def)&&G.ability&&G.ability.fx==="tank")raw*=.72;
   if(blocked){
     var chip=Math.max(1,Math.round(raw*.1));
@@ -2480,6 +2739,9 @@ function hurt(att,def,move,opts){
   }
   if(def.isPlayer&&F.mode==="hero")
     G.prof.sobrevivencia=Math.min(10,G.prof.sobrevivencia+.02);
+  /* passiva do Amaterasu: habilidade de chama que acerta envenena (defesa nao) */
+  if(def.hp>0&&(move.cat==="forte"||move.cat==="especial"))
+    applyShadowPoison(att,def,adapted);
   /* regeneracao: na forma desperta, perto dos 30%, a roda gira e ele se cura — interrompivel */
   if(def.kind==="mahoraga"&&def.awakened&&def.hp>0&&def.hp<def.max*.3&&!def.regenUsed){
     def.regenUsed=true;def.regenT=110;def.adaptFlash=70;def.wheelSpeed=.55;
@@ -2499,6 +2761,7 @@ function hurt(att,def,move,opts){
 /* ---------- FASE 2: transformacao pra forma desperta ---------- */
 function startTransform(f,foe){
   f.awakened=true; /* a folha desperta assume: sequencia de chamas roxas */
+  f.poisonT=0;f.poisonBy=null; /* a chama roxa queima o veneno sombrio junto */
   f.atk=null;f.hurtT=0;f.blockStunT=0;f.dashT=0;f.chargeT=0;f.regenT=0;
   f.vx=0;f.vy=0;f.y=GROUND;f.launched=false;f.tumble=0;f.invulnT=999;
   f.adaptFlash=999;f.wheelSpeed=.95;
@@ -2512,8 +2775,7 @@ function startTransform(f,foe){
 function finishTransform(f){
   f.h=Math.round(f.baseH*1.124); /* maior */
   f.baseDmg=f.baseDmg0*1.28;     /* mais forte */
-  f.speed=f.speed0*1.2;          /* mais rapido */
-  f.atkSpeed=1.22;               /* ataques mais rapidos */
+  applyBerserkStats(f);          /* mais rapido, ataques mais rapidos (e o modo supremo soma) */
   f.weight=1.25;f.aura="#c460ff";f.invulnT=0;f.adaptFlash=70;f.wheelSpeed=.7;
   if(f===F.enemy){f.ai.t=14;f.ai.queue=[{a:"dash",dir:f.face},{a:"light"},{a:"light"},{a:"heavy"}]}
   F.phase="fight";F.phaseT=0;F.transformBy=null;
@@ -2536,6 +2798,9 @@ function killFighter(att,def){
 }
 function endRound(winner){
   if(F.phase==="ko")return;
+  F.player.poisonT=0;F.enemy.poisonT=0;
+  F.player.berserkT=0;F.enemy.berserkT=0;
+  applyBerserkStats(F.player);applyBerserkStats(F.enemy);
   F.phase="ko";F.phaseT=0;F.roundWinner=winner;
   if(winner===F.player)F.wins[0]++;else F.wins[1]++;
   F.slowmo=reduced?0:42;F.flash=reduced?.2:.6;F.shake=17;F.shakeX=winner.face;
@@ -2569,7 +2834,7 @@ function playerControl(p,e){
   if(p.dead||F.phase!=="fight")return;
   var dir=(k.right?1:0)-(k.left?1:0);
   /* buffer de entrada: apertou um pouco antes, o golpe sai na janela */
-  ["light","heavy","special","jump","dash"].forEach(function(a){
+  ["light","heavy","special","jump","dash","berserk"].forEach(function(a){
     if(justPressed(a,k[a]))inputBuffer.push({action:a,t:9});
   });
   /* toque duplo na direcao = dash */
@@ -2636,6 +2901,10 @@ function aiControl(me,foe){
   if(ai.blockT>0)ai.blockT--;
   if(ai.reactCd>0)ai.reactCd--;
   if(me.hurtT>0||me.blockStunT>0)return;
+  /* modo supremo: vida baixa ativa na hora; mana cheia, se ja apanhou um pouco */
+  if(berserkReady(me)&&(me.hp<=me.max*.3||me.hp<me.max*.75)){
+    if(tryAction(me,foe,"berserk")){ai.t=40;ai.queue=[];return}
+  }
   /* reacao: um teste por golpe do oponente. Adaptado ao tipo = defende muito mais */
   if(foe.atk&&foe.atk.id!==ai.seenAtk){
     ai.seenAtk=foe.atk.id;
@@ -2753,6 +3022,7 @@ function updateFighter(f,foe){
   if(f.blockStunT>0)f.blockStunT--;
   if(f.blockPose>0)f.blockPose--;
   if(f.flashT>0)f.flashT--;
+  if(f.poisonFlash>0)f.poisonFlash--;
   if(f.armorFlash>0)f.armorFlash--;
   if(f.invulnT>0)f.invulnT--;
   if(f.dashCd>0)f.dashCd--;
@@ -2762,6 +3032,23 @@ function updateFighter(f,foe){
   if(f.superRecT>0)f.superRecT--;
   if(f.comboPopT>0)f.comboPopT--;
   if(f.adaptFlash>0)f.adaptFlash--;
+  /* MANA: regenera com o tempo; no modo supremo, drena ate acabar */
+  if(F.phase==="fight"&&!f.dead){
+    if(f.berserkT>0){
+      f.berserkT++;
+      f.mana-=f.manaMax/600; /* ~10s com a mana cheia; pool maior, modo mais longo */
+      if(F.frame%2===0)F.parts.push({x:f.x+(Math.random()-.5)*f.h*.5,y:GROUND+4,
+        vx:(Math.random()-.5)*1.6,vy:-3.6-Math.random()*4.6,life:30,
+        color:(f.berserk&&f.berserk.color)||f.aura||"#ffd970",r:3+Math.random()*4});
+      if(f.mana<=0){
+        f.mana=0;f.berserkT=0;applyBerserkStats(f);
+        floater(f.x,f.y-f.h-30,"MODO SUPREMO ACABOU","#b9aede");
+        burst(f.x,f.y-f.h*.55,"#b9aede",14,3.5);
+      }
+    }else{
+      f.mana=Math.min(f.manaMax,f.mana+f.manaRegen/60);
+    }
+  }
   f.wheelAngle+=f.wheelSpeed;f.wheelSpeed*=.965;
   if(f.adaptFlash>0)f.wheelSpeed=Math.max(f.wheelSpeed,.16);
   /* adaptacao enfraquece se o golpe nao se repete */
@@ -3032,6 +3319,7 @@ function stepFight(){
         e.x=Math.max(STAGE_L,Math.min(STAGE_R,e.x-push));
       }
       updateEntities();
+      updateShadowPoison(p);updateShadowPoison(e);
     }
   }
   else if(F.phase==="ko"){
@@ -3241,13 +3529,14 @@ function poseOf(f){
 }
 function drawAura(f,power){
   if(!f.aura||f.dead)return;
+  var auraCol=f.berserkT>0?((f.berserk&&f.berserk.color)||f.aura):f.aura;
   var now=F.clock*16.7;
   var h=f.h,w=(f.kind==="rei"||f.kind==="mahoraga"||f.kind==="amaterasu")?h*.62:h*(f.img.naturalWidth/f.img.naturalHeight||.7);
   ctx.save();ctx.translate(f.x,f.y+8);
   ctx.globalCompositeOperation="lighter";
   for(var layer=0;layer<2;layer++){
     var sc=layer===0?1:.62;
-    ctx.fillStyle=layer===0?f.aura:"#fff3c4";
+    ctx.fillStyle=layer===0?auraCol:"#fff3c4";
     for(var i=-4;i<=4;i++){
       var seed=i*1.93+f.phase;
       var flick=reduced?1:.86+.22*Math.sin(now/72+seed*3.1)+.1*Math.sin(now/41+seed*7);
@@ -3508,15 +3797,40 @@ function drawFighter(f){
   ctx.beginPath();ctx.ellipse(f.x+pose.dx*.6,GROUND+20,
     w*.36*Math.max(.38,1-airH/680),14,0,0,Math.PI*2);ctx.fill();ctx.restore();
   var auraPower=0;
-  if(F.phase==="transform"&&F.transformBy===f)auraPower=1.45;
+  if(f.berserkT>0&&!f.dead)auraPower=1.55;
+  else if(F.phase==="transform"&&F.transformBy===f)auraPower=1.45;
   else if(f.chargeT>0)auraPower=.75+(1-f.chargeT/46)*.95;
   else if(f.enraged)auraPower=1.15;
   else if(f.regenT>0)auraPower=.9;
   else if(f.kind==="mahoraga"&&f.awakened)auraPower=.78;
   else if(f.kind==="mahoraga"||f.kind==="rei"||f.kind==="amaterasu")auraPower=.46;
-  else if(f===F.player&&F.meter>=SUPER_COST)auraPower=.5;
+  else if(f===F.player&&f.mana>=SUPER_COST)auraPower=.5;
   else if(F.phase==="ko"&&!f.dead)auraPower=.85;
   if(auraPower>0)drawAura(f,auraPower);
+  /* VENENO SOMBRIO no alvo: chamas escuras lambendo o corpo */
+  if(f.poisonT>0&&!f.dead){
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    var pf=reduced?.6:.75+Math.sin(F.clock*.55+f.phase)*.25;
+    for(var pi=0;pi<7;pi++){
+      var px2=f.x+Math.sin(pi*2.4+F.clock*.3)*w*.30;
+      var ph2=f.h*(.34+.30*Math.abs(Math.sin(F.clock*.22+pi*1.7)));
+      var pw2=w*.13*(1+Math.sin(F.clock*.4+pi)*.25);
+      ctx.globalAlpha=.30*pf;
+      ctx.fillStyle=pi%2?"#a02050":"#ff2a3c";
+      ctx.beginPath();
+      ctx.moveTo(px2-pw2,f.y+8);
+      ctx.quadraticCurveTo(px2-pw2*.4,f.y-ph2*.55,px2+Math.sin(F.clock*.5+pi*2)*10,f.y-ph2);
+      ctx.quadraticCurveTo(px2+pw2*.4,f.y-ph2*.55,px2+pw2,f.y+8);
+      ctx.closePath();ctx.fill();
+    }
+    ctx.globalAlpha=.16*pf;ctx.fillStyle="#5e1030";
+    ctx.beginPath();ctx.ellipse(f.x,f.y-f.h*.48,w*.42,f.h*.52,0,0,Math.PI*2);ctx.fill();
+    if(f.poisonFlash>0){
+      ctx.globalAlpha=f.poisonFlash/7*.34;ctx.fillStyle="#ff4d6d";
+      ctx.beginPath();ctx.ellipse(f.x,f.y-f.h*.52,w*.38,f.h*.5,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
   f.ghosts.forEach(function(g){
     if(f.kind==="rei"&&reiSheetImg.complete&&reiSheetImg.naturalWidth){
       var gf={kind:"rei",h:f.h,x:g.x,y:g.y,face:g.face,atk:f.atk,hurtT:f.hurtT,
@@ -3935,7 +4249,7 @@ function drawEntities(){
   });
 }
 /* ---------- HUD arcade ---------- */
-function drawBar(x,y,w,frac,ghostFrac,color,flip){
+function drawBar(x,y,w,frac,ghostFrac,color,flip,poisonFrac){
   ctx.save();
   ctx.transform(1,0,flip?.14:-.14,1,0,0);
   var bx=flip?x-y*.14:x+y*.14;
@@ -3948,25 +4262,58 @@ function drawBar(x,y,w,frac,ghostFrac,color,flip){
   g.addColorStop(0,"#ffffff");g.addColorStop(.28,color);g.addColorStop(1,color);
   ctx.fillStyle=g;ctx.fillRect(flip?bx+w-fw:bx,y,fw,24);
   ctx.fillStyle="rgba(255,255,255,.4)";ctx.fillRect(flip?bx+w-fw:bx,y,fw,7);
-  ctx.strokeStyle="rgba(242,193,78,.85)";ctx.lineWidth=2;ctx.strokeRect(bx-4,y-4,w+8,32);
+  /* veneno sombrio: o trecho roxo e a vida que o dano continuo ainda vai tirar */
+  if(poisonFrac>0&&fw>0){
+    var pw=Math.min(fw,w*poisonFrac);
+    var pulse=reduced?.85:.68+Math.sin(F.clock*.45)*.3;
+    ctx.globalAlpha=pulse;
+    var pg=ctx.createLinearGradient(0,y,0,y+24);
+    pg.addColorStop(0,"#ff7a9a");pg.addColorStop(.45,"#c9184a");pg.addColorStop(1,"#5e1030");
+    ctx.fillStyle=pg;
+    ctx.fillRect(flip?bx+w-fw:bx+fw-pw,y,pw,24);
+    ctx.globalAlpha=1;ctx.fillStyle="rgba(10,8,32,.55)";
+    for(var sx=0;sx<pw;sx+=9)
+      ctx.fillRect((flip?bx+w-fw:bx+fw-pw)+sx,y,3,24);
+  }
+  ctx.strokeStyle=poisonFrac>0?"#ff7a9a":"rgba(242,193,78,.85)";
+  ctx.lineWidth=poisonFrac>0?3:2;ctx.strokeRect(bx-4,y-4,w+8,32);
   ctx.restore();
 }
-function drawMeter(x,y,w,meter,flip,label){
+function poisonFracOf(f){
+  if(f.poisonT<=0||f.dead)return 0;
+  return Math.ceil(f.poisonT/POISON_TICK)*(f.poisonDmg||0)/f.max;
+}
+function drawMeter(x,y,w,f,flip){
   ctx.save();
+  var full=f.mana>=f.manaMax-.01,active=f.berserkT>0;
   ctx.fillStyle="rgba(10,8,32,.88)";ctx.fillRect(x-4,y-4,w+8,26);
-  ctx.strokeStyle="#f2c14e";ctx.lineWidth=2;ctx.strokeRect(x-4,y-4,w+8,26);
+  ctx.strokeStyle=active?((f.berserk&&f.berserk.color)||"#ffd970"):(full?"#ffd970":"#3a6ab5");
+  ctx.lineWidth=active||full?3:2;ctx.strokeRect(x-4,y-4,w+8,26);
   var g=ctx.createLinearGradient(x,0,x+w,0);
-  g.addColorStop(0,flip?"#ffd970":"#c98f1b");g.addColorStop(1,flip?"#c98f1b":"#ffd970");
-  ctx.fillStyle=meter>=SUPER_COST?g:"#6a5326";
-  var fw=w*meter/100;
+  if(active){var bc=(f.berserk&&f.berserk.color)||"#ffd970";
+    g.addColorStop(0,flip?"#ffffff":bc);g.addColorStop(1,flip?bc:"#ffffff")}
+  else if(full){g.addColorStop(0,flip?"#ffe27a":"#c98f1b");g.addColorStop(1,flip?"#c98f1b":"#ffe27a")}
+  else{g.addColorStop(0,flip?"#8fd4ff":"#1e6fd9");g.addColorStop(1,flip?"#1e6fd9":"#8fd4ff")}
+  ctx.fillStyle=g;
+  var fw=w*Math.max(0,Math.min(1,f.mana/f.manaMax));
   ctx.fillRect(flip?x+w-fw:x,y,fw,18);
+  ctx.fillStyle="rgba(255,255,255,.35)";
+  ctx.fillRect(flip?x+w-fw:x,y,fw,5);
+  /* marca dos 40 de mana do especial */
   ctx.fillStyle="#0a0820";
-  [.4,.8].forEach(function(q){ctx.fillRect(x+w*q-2,y,4,18)});
-  ctx.font="20px VT323, monospace";ctx.fillStyle="#f4ecd8";
+  var tickX=flip?x+w-w*SUPER_COST/f.manaMax:x+w*SUPER_COST/f.manaMax;
+  ctx.fillRect(tickX-2,y,4,18);
+  ctx.font="20px VT323, monospace";
   ctx.textAlign=flip?"right":"left";
-  var ready=meter>=SUPER_COST&&(reduced||Math.floor(F.clock/16)%2===0);
-  ctx.fillText(label+" "+Math.floor(meter)+"%"+(ready?" ★ PRONTO ★":""),
-    flip?x+w:x,y-10);
+  var blink=reduced||Math.floor(F.clock/16)%2===0;
+  var label="MANA "+Math.floor(f.mana)+"/"+f.manaMax;
+  if(active)label+=" · "+f.berserk.type.toUpperCase()+" ATIVO";
+  else if(full&&blink)label+=" ★ MODO PRONTO ★";
+  else if(f.mana>=SUPER_COST&&blink)label+=" · ESPECIAL PRONTO";
+  ctx.fillStyle=active?"#ffd970":(full?"#ffe27a":"#bfe0ff");
+  ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
+  ctx.strokeText(label,flip?x+w:x,y-10);
+  ctx.fillText(label,flip?x+w:x,y-10);
   ctx.restore();
 }
 function drawPortraitChip(f,x,flip){
@@ -3988,15 +4335,26 @@ function drawHud(){
   var nameL=arena?104:30,nameR=arena?W-104:W-30,barW=arena?418:492;
   if(arena){drawPortraitChip(p,26,false);drawPortraitChip(e,W-88,true)}
   ctx.font="16px 'Press Start 2P', monospace";
-  ctx.textAlign="left";ctx.fillStyle="#f2c14e";
+  ctx.textAlign="left";ctx.fillStyle=p.berserkT>0?"#ffe27a":"#f2c14e";
   ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
   var pName=p.kind==="mahoraga"&&p.awakened&&p.charId!=="mahoraga2"?"MAHORAGA DESPERTO":p.name;
   ctx.strokeText(pName.slice(0,18),nameL,34);ctx.fillText(pName.slice(0,18),nameL,34);
   ctx.textAlign="right";ctx.fillStyle=e.awakened?"#e08ae0":"#ff9a8a";
   var eName=e.kind==="mahoraga"&&e.awakened&&e.charId!=="mahoraga2"?"MAHORAGA DESPERTO":e.name;
   ctx.strokeText(eName.slice(0,20),nameR,34);ctx.fillText(eName.slice(0,20),nameR,34);
-  drawBar(nameL,46,barW,p.hp/p.max,p.ghostHp/p.max,p.hp/p.max<.25?"#ff5c5c":"#5fce7a",false);
-  drawBar(nameR-barW,46,barW,e.hp/e.max,e.ghostHp/e.max,"#c93b4a",true);
+  drawBar(nameL,46,barW,p.hp/p.max,p.ghostHp/p.max,p.hp/p.max<.25?"#ff5c5c":"#5fce7a",false,poisonFracOf(p));
+  drawBar(nameR-barW,46,barW,e.hp/e.max,e.ghostHp/e.max,"#c93b4a",true,poisonFracOf(e));
+  /* selo do veneno sombrio embaixo da barra, com o tempo que falta */
+  [[p,false],[e,true]].forEach(function(pair){
+    var f=pair[0];if(f.poisonT<=0||f.dead)return;
+    var secs=(f.poisonT/60).toFixed(1).replace(".",",");
+    ctx.font="21px VT323, monospace";
+    ctx.textAlign=pair[1]?"left":"right";
+    ctx.fillStyle="#ff7a9a";ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
+    var vx=pair[1]?nameR-barW:nameL+barW;
+    var vt="VENENO SOMBRIO · "+secs+"s";
+    ctx.strokeText(vt,vx,90);ctx.fillText(vt,vx,90);
+  });
   /* vitorias de round */
   for(var i=0;i<F.roundsToWin;i++){
     [[(arena?118:44)+i*30,F.wins[0]>i],[(arena?W-118:W-44)-i*30,F.wins[1]>i]].forEach(function(pr){
@@ -4044,8 +4402,28 @@ function drawHud(){
     var tt=p.dashCd>0?"TELEPORTE DE SOMBRA: "+Math.ceil(p.dashCd/60)+"s":"TELEPORTE DE SOMBRA: PRONTO (dash)";
     ctx.strokeText(tt,30,128);ctx.fillText(tt,30,128);
   }
-  drawMeter(30,H-40,400,F.meter,false,(p.moves?p.moves.special:"ESPECIAL").slice(0,22));
-  drawMeter(W-430,H-40,400,F.eMeter,true,(e.moves?e.moves.special:"ESPECIAL DELE").slice(0,22));
+  /* botao do especial acende com 40 de mana; o do modo, com mana cheia ou vida baixa */
+  if(specialBtnEl){
+    var ready=p.mana>=SUPER_COST&&F.phase==="fight";
+    if(specialBtnEl.classList.contains("ready")!==ready){
+      specialBtnEl.classList.toggle("ready",ready);
+      $("#btnSpecialHint").textContent=ready?"★ PRONTO ★":"40 de mana";
+    }
+  }
+  var berserkBtnEl=document.querySelector('.fightBtns button[data-k="berserk"]');
+  if(berserkBtnEl){
+    var bState=p.berserkT>0?"active":
+      (berserkReady(p)&&F.phase==="fight"?"ready":(p.berserkUsed?"used":"wait"));
+    if(berserkBtnEl.dataset.state!==bState){
+      berserkBtnEl.dataset.state=bState;
+      berserkBtnEl.classList.toggle("ready",bState==="ready");
+      berserkBtnEl.classList.toggle("active",bState==="active");
+      $("#btnBerserkHint").textContent=bState==="active"?"★ ATIVO ★":
+        bState==="ready"?"★ PRONTO ★":bState==="used"?"já usado":"mana cheia";
+    }
+  }
+  drawMeter(30,H-40,400,p,false);
+  drawMeter(W-430,H-40,400,e,true);
   /* combo gigante */
   [[p,"left"],[e,"right"]].forEach(function(pair){
     var f=pair[0];if(f.combo<2)return;
