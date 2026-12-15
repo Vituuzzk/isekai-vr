@@ -84,10 +84,19 @@ section{padding:52px 0}
 .lenda .portrait img{height:430px;max-width:100%;image-rendering:pixelated;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
 .lenda p{margin:0 0 14px;font-size:23px}
 .lenda b{color:var(--gold)}
-.mahoCard{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:center;background:linear-gradient(135deg,#191233,#2a1030);
+.mahoCard{display:grid;grid-template-columns:1fr 452px;gap:24px;align-items:center;background:linear-gradient(135deg,#191233,#2a1030);
   border:3px solid #0a0820;box-shadow:inset 0 0 0 2px #6a2a5a;padding:24px;margin-top:26px}
 @media(max-width:820px){.mahoCard{grid-template-columns:1fr}}
 .mahoCard img{width:100%;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 26px rgba(150,60,200,.45))}
+.mahoForms{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-width:0}
+.mahoForms figure{margin:0;text-align:center;flex:1 1 0;min-width:0}
+.mahoForms figcaption{font-size:18px;color:#e8b8e8;margin-top:2px}
+.mahoSprite{position:relative;margin:0 auto;background-image:url(assets/img-15-d0e5d2825a5f.webp);background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 0 22px rgba(150,60,200,.45))}
+.mahoSprite.desperta{background-image:url(assets/img-16-b9630fcfb088.webp)}
+.mahoBox{position:relative;height:292px;overflow:hidden}
+.mahoBox .mahoSprite{position:absolute;left:50%;bottom:0}
+.mahoBox.small{height:238px}
+.bookCard .mahoBox{height:238px}
 .mahoCard h3{color:#e08ae0;font-size:16px;line-height:1.6;margin:0 0 10px}
 /* criacao */
 .pickRow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -191,13 +200,14 @@ details.frameData th{color:var(--ink)}
 .reiSprite{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background-image:url(assets/img-13-f89be083ee78.webp);background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
 #reiActor{width:200px;height:330px}#cutGolem img{height:min(400px,52vh)}
 #cutHero img{height:min(270px,36vh)}#cutGoblin img{height:min(250px,33vh)}#cutLobo img{height:min(230px,31vh)}
-#cutMahoraga img{height:min(480px,62vh);filter:drop-shadow(0 14px 22px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(140,50,200,.4))}
+#cutMahoraga{width:min(300px,54vw);height:min(430px,56vh);transform-origin:50% 100%}
+#cutMahoraga .mahoSprite{position:absolute;bottom:0;left:50%;margin-left:0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(140,50,200,.4))}
 @media(max-width:640px){#cutRei{width:64vw;height:52vh}#cutGolem img{width:50vw;height:auto}
   #cutHero img{width:36vw;height:auto}#cutGoblin img{width:32vw;height:auto}#cutLobo img{width:35vw;height:auto}
-  #cutMahoraga img{width:68vw;height:auto}}
+  #cutMahoraga{width:54vw;height:50vh}}
 /* roda negra do Mahoraga: gira devagar, dispara ao se adaptar */
-.mahoRig{position:relative}
-.cutWheel{position:absolute;left:72.4%;top:13.6%;width:21.5%;aspect-ratio:1;transform:translate(-50%,-50%);
+#cutMahoraga .mahoRig{position:absolute;inset:0}
+.cutWheel{position:absolute;left:50%;top:10%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);
   pointer-events:none;transition:filter .3s ease}
 .cutWheel svg{width:100%;height:100%;display:block;transform-origin:50% 50%;
   animation:wheelSpin 18s linear infinite}
@@ -314,10 +324,18 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
             para <b>invocá-lo</b>.</p>
           <p>Mas quem invoca, não controla. O Mahoraga <b>se adapta a tudo</b>: apanhou do mesmo golpe duas vezes,
             na terceira ele nem sente. E ele ataca todo mundo — <b>inclusive quem o chamou</b>.</p>
+          <p>E quando a vida dele chega na <b>metade</b>, a batalha para: a roda gira, chamas roxas engolem o corpo
+            e ele volta na <b>forma desperta</b> — maior, mais musculoso, chifres longos, mais rápido e mais forte.
+            Chefe de verdade tem fase dois.</p>
           <p style="color:var(--muted)">No jornal, cada invocação vira manchete. E quem morre pra própria invocação
             vira manchete também.</p>
         </div>
-        <img class="rig-idle" src="assets/img-03-99edc88bbfa5.webp" alt="Mahoraga: corpo musculoso pálido agachado, sem olhos, só o sorriso de dentes, quatro pontas longas saindo da cabeça, roda negra de oito raios com esferas flutuando sobre a cabeça, lâmina longa no braço, calça larga preta com faixa branca na cintura e pés descalços">
+        <div class="mahoForms" role="img" aria-label="Mahoraga na forma inicial e, ao lado, maior e mais musculoso na forma desperta, com chifres longos e roda negra">
+          <figure><div class="mahoBox"><div class="mahoSprite" id="mahoCardSprite"></div></div>
+            <figcaption>Forma inicial</figcaption></figure>
+          <figure><div class="mahoBox"><div class="mahoSprite desperta" id="mahoCardDesperta"></div></div>
+            <figcaption>Forma desperta · 50%</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -455,7 +473,11 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       Defender segura quase tudo, mas empurra pra trás — no canto, não tem pra onde fugir.<br>
       <b style="color:#e08ae0">A roda negra:</b> o Mahoraga se adapta por tipo de golpe. Acertou o mesmo tipo 2 vezes,
       a roda gira e aquele golpe passa a causar só 35% — e ele aprende a defender. Varie: corte, lançar, aéreo, especial.
-      A adaptação enfraquece se você parar de repetir. E no meio da vida ele regenera: interrompa com LANÇAR ou especial.</p>
+      A adaptação enfraquece se você parar de repetir.<br>
+      <b style="color:#c460ff">FASE 2 — FORMA DESPERTA:</b> aos <b style="color:var(--ink)">50% de vida</b> a batalha para,
+      a roda gira rápido, chamas roxas transformam o Mahoraga e a música aperta. Ele volta maior, mais agressivo,
+      com ataques mais rápidos e fortes, ondas de energia roxa e a Expansão de Domínio com cristais.
+      Na forma desperta, perto dos 30% ele tenta regenerar: interrompa com LANÇAR ou especial.</p>
     <details class="frameData">
       <summary>Frame data do Rei (60 fps — startup / ativo / recuperação)</summary>
       <table>
@@ -566,8 +588,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
     <div class="cutActor" id="cutGoblin"><div class="rig d1"><img src="assets/img-07-dd12cb9b5620.webp" alt=""></div></div>
     <div class="cutActor" id="cutLobo"><div class="rig d2"><img src="assets/img-08-45548528159b.webp" alt=""></div></div>
     <div class="cutActor" id="cutGolem"><div class="rig d3"><img src="assets/img-09-f7ad3b15ad0f.webp" alt=""></div></div>
-    <div class="cutActor" id="cutMahoraga"><div class="rig d1 mahoRig"><img src="assets/img-03-99edc88bbfa5.webp" alt="">
-      <div class="cutWheel" id="cutWheel" aria-hidden="true"><svg viewBox="0 0 100 100">
+    <div class="cutActor" id="cutMahoraga"><div class="mahoRig"><div class="mahoSprite" id="mahoCutSprite"><div class="cutWheel" id="cutWheel" aria-hidden="true"><svg viewBox="0 0 100 100">
         <g stroke="#0b0b10" stroke-width="5" stroke-linecap="round">
           <line x1="50" y1="50" x2="92" y2="50"/><line x1="50" y1="50" x2="79.7" y2="79.7"/>
           <line x1="50" y1="50" x2="50" y2="92"/><line x1="50" y1="50" x2="20.3" y2="79.7"/>
@@ -583,7 +604,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
           <circle cx="50" cy="8" r="7.5"/><circle cx="79.7" cy="20.3" r="7.5"/>
         </g>
         <circle cx="50" cy="50" r="6" fill="#0b0b10"/>
-      </svg></div>
+      </svg></div></div>
     </div></div>
     <div class="cutActor" id="cutHero"><div class="rig"><img id="cutHeroImg" src="assets/img-04-a607b6348d52.webp" alt=""></div></div>
   </div>
@@ -671,6 +692,63 @@ function reiDomLoop(now){
 requestAnimationFrame(reiDomLoop);
 
 
+
+/* ===== sprite sheets oficiais do Mahoraga: forma inicial e forma desperta =====
+   Cada frame: [x,y,largura,altura,ancoraX,escala] no atlas da forma.
+   Sprites olham pra direita; a folha desperta traz a transformacao em chamas roxas. */
+var MAHO_ATLAS={w:898,h:2275};
+var MAHO_FRAMES={"portrait":[[4,4,196,349,101.9,1]],"idle":[[4,358,113,179,56.5,1],[121,357,106,180,53.0,1],[231,359,101,178,50.5,1],[336,359,91,178,45.5,1]],"vista":[[4,541,114,180,57.0,1],[122,548,108,173,54.0,1],[234,541,102,180,51.0,1],[340,543,114,178,57.0,1]],"andar":[[4,731,88,129,44.0,1],[96,727,85,133,42.5,1],[185,730,86,130,43.0,1],[275,725,84,135,42.0,1],[363,725,95,135,47.5,1]],"correr":[[4,865,105,133,52.5,1],[113,866,108,132,54.0,1],[225,868,117,130,58.5,1],[346,867,101,131,50.5,1],[451,864,127,134,63.5,1]],"pular":[[4,1024,88,122,44.0,1],[96,1002,102,144,51.0,1],[202,1019,107,127,53.5,1],[313,1015,99,131,49.5,1],[416,1028,87,118,43.5,1]],"leve":[[4,1159,129,128,51.6,1],[137,1152,123,135,49.2,1],[264,1150,152,137,60.8,1],[420,1154,111,133,44.4,1]],"pesado":[[4,1296,134,135,50.9,1],[142,1291,192,140,73.0,1]],"defesa":[[4,1435,89,127,44.5,1],[97,1445,87,117,43.5,1],[188,1451,91,111,45.5,1]],"esquiva":[[4,1566,90,122,45.0,1],[98,1566,115,122,57.5,1],[217,1591,92,97,46.0,1]],"hit":[[4,1692,92,125,46.0,1],[100,1701,98,116,49.0,1],[202,1697,96,120,48.0,1]],"morte":[[4,1821,82,127,41.0,1],[90,1846,83,102,41.5,1],[177,1875,87,73,43.5,1],[268,1900,104,48,52.0,1]],"especial":[[4,1959,100,165,50.0,1],[108,1964,126,160,63.0,1],[238,1952,178,172,89.0,0.92],[420,1956,226,168,113.0,0.9],[650,1953,244,171,122.0,0.88]],"efeito":[[4,2142,123,129,61.5,1],[131,2139,150,132,75.0,1],[285,2128,108,143,54.0,1],[397,2172,62,99,31.0,1],[463,2132,107,139,53.5,1]]};
+var MAHO2_ATLAS={w:793,h:1653};
+var MAHO2_FRAMES={"transform":[[4,100,124,172,62.0,1.08],[132,71,152,201,76.0,0.95],[288,40,143,232,71.5,0.86],[435,33,156,239,78.0,0.86],[595,4,194,268,97.0,0.8]],"portrait":[[4,276,222,243,111.0,1]],"idle":[[4,526,95,119,47.5,1],[103,525,91,120,45.5,1],[198,523,104,122,52.0,1],[306,526,95,119,47.5,1]],"andar":[[4,651,84,87,42.0,1],[92,652,90,86,45.0,1],[186,649,109,89,54.5,1],[299,649,120,89,60.0,1]],"pular":[[4,746,68,94,34.0,1],[76,755,63,85,31.5,1],[143,742,68,98,34.0,1]],"leve":[[4,852,98,94,43.1,1],[106,844,69,102,30.4,1],[179,846,82,100,36.1,1]],"pesado":[[4,962,123,94,51.7,1],[131,957,85,99,35.7,1],[220,950,120,106,50.4,1]],"especial":[[4,1082,171,94,85.5,1],[179,1060,174,116,87.0,1],[357,1067,174,109,87.0,0.95],[535,1066,152,110,76.0,0.95]],"defesa":[[4,1182,66,98,33.0,1],[74,1180,69,100,34.5,1],[147,1192,74,88,37.0,1]],"esquiva":[[4,1295,95,95,47.5,1],[103,1284,109,106,54.5,1],[216,1285,105,105,52.5,1]],"hit":[[4,1394,77,106,38.5,1],[85,1399,75,101,37.5,1],[164,1416,81,84,40.5,1]],"morte":[[4,1505,67,29,33.5,1],[75,1504,60,30,30.0,1]],"efeito":[[4,1542,123,107,61.5,1],[131,1545,50,104,25.0,1],[185,1549,60,100,30.0,1],[249,1547,92,102,46.0,1],[345,1538,132,111,66.0,1]]};
+var MAHO_ANIM_SCALE={portrait:.50,idle:.96,vista:.96,andar:1.28,correr:1.28,pular:1.22,
+  leve:1.28,pesado:1.28,defesa:1.38,esquiva:1.38,hit:1.38,morte:1.38,especial:1.02,efeito:1.15};
+var MAHO2_ANIM_SCALE={transform:.92,portrait:.71,idle:1.44,andar:1.82,pular:1.68,
+  leve:1.66,pesado:1.66,especial:1.50,defesa:1.72,esquiva:1.58,hit:1.66,morte:1.66,efeito:1.50};
+function mahoSheet(awakened){return awakened?
+  {frames:MAHO2_FRAMES,atlas:MAHO2_ATLAS,scale:MAHO2_ANIM_SCALE}:
+  {frames:MAHO_FRAMES,atlas:MAHO_ATLAS,scale:MAHO_ANIM_SCALE}}
+function setDomMaho(el,anim,idx,scale,flip,awakened){
+  if(!el)return;
+  var sh=mahoSheet(awakened),fr=sh.frames[anim]&&sh.frames[anim][idx];if(!fr)return;
+  var sc=scale*(sh.scale[anim]||1)*(fr[5]||1);
+  var key=(awakened?"2":"1")+anim+idx+"|"+sc.toFixed(3)+"|"+flip;
+  if(el._mahoKey===key)return;el._mahoKey=key;
+  el.style.width=(fr[2]*sc)+"px";el.style.height=(fr[3]*sc)+"px";
+  el.style.backgroundSize=(sh.atlas.w*sc)+"px "+(sh.atlas.h*sc)+"px";
+  el.style.backgroundPosition=(-fr[0]*sc)+"px "+(-fr[1]*sc)+"px";
+  el.style.marginLeft=(-fr[4]*sc)+"px";
+  el.style.transformOrigin=(fr[4]*sc)+"px 100%";
+  el.style.transform="scaleX("+(flip||1)+")";
+}
+/* animacao pontual do Mahoraga na abertura (idle por padrao) */
+var cutMaho={anim:null,t0:0,dur:0};
+function playCutMaho(anim,dur){if(reduced)return;cutMaho={anim:anim,t0:performance.now(),dur:dur||700}}
+function mahoDomLoop(now){
+  requestAnimationFrame(mahoDomLoop);
+  var idleIdx=reduced?0:Math.floor(now/340)%4;
+  if($("#scr-home").classList.contains("on")){
+    var cw=$("#mahoCardSprite").parentElement.clientWidth||220;
+    var cScale=Math.max(.9,Math.min(1.52,cw/150));
+    setDomMaho($("#mahoCardSprite"),"idle",idleIdx,cScale,1,false);
+    var dIdx=reduced?0:Math.floor(now/340+2)%4;
+    setDomMaho($("#mahoCardDesperta"),"idle",dIdx,cScale,1,true);
+  }
+  if($("#scr-livro").classList.contains("on"))
+    setDomMaho($("#mahoBookSprite"),"idle",idleIdx,1.28,1,false);
+  if($("#cutOverlay").classList.contains("on")){
+    var anim="idle",idx=idleIdx;
+    if(cutMaho.anim){
+      var q=(now-cutMaho.t0)/cutMaho.dur;
+      if(q<1){anim=cutMaho.anim;
+        idx=Math.min(MAHO_FRAMES[anim].length-1,Math.floor(q*MAHO_FRAMES[anim].length))}
+      else cutMaho.anim=null;
+    }
+    var boxH=$("#cutMahoraga").clientHeight||480;
+    setDomMaho($("#mahoCutSprite"),anim,idx,Math.max(1.3,Math.min(2.2,boxH/248)),-1,false);
+  }
+}
+requestAnimationFrame(mahoDomLoop);
+
 /* ================= estado ================= */
 var FORMAS={espada:{img:"assets/img-04-a607b6348d52.webp",nome:"O Reencarnado"},
             arco:{img:"assets/img-05-4c1a5e3b1b91.webp",nome:"A Caçadora"},
@@ -694,7 +772,7 @@ var MONSTERS={
  goblin:{img:"assets/img-07-dd12cb9b5620.webp",h:292,hp:36,dmg:4,spd:2.4,xp:22,gold:14,desc:"Pequeno, barulhento e covarde — até estar em bando."},
  lobo:{img:"assets/img-08-45548528159b.webp",h:272,hp:55,dmg:6,spd:3.6,xp:30,gold:10,desc:"Olhos âmbar na escuridão. Ele caça quem foge."},
  golem:{img:"assets/img-09-f7ad3b15ad0f.webp",battleImg:"assets/img-10-5395251ecc34.webp",native:-1,h:418,hp:130,dmg:11,spd:1.6,xp:70,gold:55,desc:"Pedra viva com um coração de magma. A masmorra anda com ele."},
- mahoraga:{img:"assets/img-03-99edc88bbfa5.webp",native:-1,h:408,hp:260,dmg:14,spd:2.9,xp:220,gold:0,desc:"Sem olhos, só o sorriso. Roda negra sobre a cabeça, lâmina no braço e calça larga preta. A sombra que se adapta a tudo — quem invoca, não controla."}};
+ mahoraga:{img:"assets/img-17-1862e78afc1b.webp",native:1,h:431,hp:260,dmg:14,spd:2.9,xp:220,gold:0,desc:"Sem olhos, só o sorriso. Roda sobre a cabeça, calça larga preta e pés descalços. A sombra que se adapta a tudo — e aos 50% de vida desperta em chamas roxas, maior e mais forte. Quem invoca, não controla."}};
 var G={created:false,name:"Reencarnado",forma:"espada",reino:"Reino de Victor",aura:"#f2c14e",
   ability:null,level:1,xp:0,points:0,gold:0,potions:1,horse:false,hp:30,
   attrs:{for:1,def:1,vit:1,agi:1,mag:1,sor:1},
@@ -708,7 +786,7 @@ var news=[
  {hl:"SOMBRA COM A RODA NEGRA: LENDA OU AMEAÇA?",p:"Anciãos lembram da luta em que o Rei, ainda fraco, quase caiu. O Mahoraga espera alguém chamá-lo de volta."}];
 var hall=[
  {pos:1,img:"assets/img-14-3322e3a1f54d.webp",who:"Rei Victor",feat:"Fechou 47 masmorras sozinho. O Escudo do Mundo."},
- {pos:2,img:"assets/img-03-99edc88bbfa5.webp",who:"Mahoraga",feat:"Quase matou o Rei quando ele era fraco. Ninguém o derrotou."},
+ {pos:2,img:"assets/img-18-11854a7bbb8f.webp",who:"Mahoraga",feat:"Quase matou o Rei quando ele era fraco. Ninguém o derrotou."},
  {pos:3,img:"assets/img-09-f7ad3b15ad0f.webp",who:"O Guardião de Magma",feat:"Guarda o fundo da Masmorra da Fenda há cem anos."}];
 
 /* ================= som ================= */
@@ -821,7 +899,10 @@ function renderBook(){
   $("#bookGrid").innerHTML=order.map(function(k){
     var m=MONSTERS[k],d=G.discovered[k];
     var known=d||k==="mahoraga";
-    return '<div class="bookCard"><img class="rig-idle '+(known?"":"sil")+'" src="'+m.img+'" alt="'+(known?k:"Monstro desconhecido")+'">'+
+    var art=k==="mahoraga"?
+      '<div class="mahoBox small" role="img" aria-label="Mahoraga respirando, roda sobre a cabeça e calça larga preta"><div class="mahoSprite" id="mahoBookSprite"></div></div>':
+      '<img class="rig-idle '+(known?"":"sil")+'" src="'+m.img+'" alt="'+(known?k:"Monstro desconhecido")+'">';
+    return '<div class="bookCard">'+art+
       '<h4>'+(known?(d&&d.name?esc(d.name):k.toUpperCase()):"??? DESCONHECIDO")+'</h4>'+
       '<p>'+(known?m.desc:"Ninguém sobreviveu pra contar. Seja o primeiro a registrar.")+'</p>'+
       (d?'<p style="color:var(--gold);margin-top:8px">Descoberto por '+esc(d.by)+'</p>':
@@ -916,6 +997,7 @@ function resetCut(){
   place("#cutGolem",1.52,0,0,1,0,0);
   place("#cutMahoraga",1.45,0,0,1.08,0,0);
   $("#cutWheel").classList.remove("adapt");
+  cutMaho.anim=null;
   place("#cutHero",.58,H*.8,0,1,0,0);
   void stage.offsetWidth; /* aplica o reset antes de religar as transicoes */
   stage.classList.remove("noanim");
@@ -944,6 +1026,7 @@ var cutScenes=[
    place("#cutRei",.26,0,0,1,1,.8);
    place("#cutMahoraga",1.45,0,0,1.08,0,0); /* nasce fora da tela, no escuro */
    void $("#cutStage").offsetWidth;
+   playCutMaho("correr",1150);
    place("#cutMahoraga",.74,0,0,1.08,1,1.15,"cubic-bezier(.3,.7,.3,1)");
    cutLater(function(){blip(98,.5,"sawtooth",.07);blip(65,.6,"triangle",.1)},350);
    cutLater(function(){cutShake();cutDust(.74,14)},1080)}},
@@ -955,10 +1038,12 @@ var cutScenes=[
      place("#cutRei",.46,0,5,1.04,1,.38,"cubic-bezier(.5,0,.8,.4)");
    },350);
    cutLater(function(){sHit(true);cutShake();cutDust(.60,8);
+     playCutMaho("hit",620);
      place("#cutMahoraga",.76,0,1.5,1.08,1,.3); /* ele nem se mexe */
    },720);
    cutLater(function(){place("#cutRei",.34,0,0,1,1,.55)},1050);
    cutLater(function(){ /* a roda gira: adaptacao */
+     playCutMaho("defesa",760);
      $("#cutWheel").classList.add("adapt");
      blip(320,.35,"sawtooth",.08);setTimeout(function(){blip(480,.3,"sawtooth",.07)},180);
      place("#cutMahoraga",.74,0,0,1.12,1,.5);
@@ -968,6 +1053,7 @@ var cutScenes=[
      place("#cutRei",.47,0,5,1.04,1,.36,"cubic-bezier(.5,0,.8,.4)");
    },2150);
    cutLater(function(){sHit(true);
+     playCutMaho("leve",640);
      place("#cutMahoraga",.67,0,-2,1.12,1,.32,"cubic-bezier(.5,0,.8,.4)"); /* contra-ataca */
    },2500);
    cutLater(function(){cutShake();cutDust(.24,16);blip(70,.4,"triangle",.13);
@@ -976,6 +1062,7 @@ var cutScenes=[
    },2820)}},
  {t:"Mas um homem só não tanka um mundo inteiro pra sempre…",setup:function(){
    $("#cutWheel").classList.remove("adapt");
+   playCutMaho("esquiva",900);
    place("#cutMahoraga",1.45,0,0,1.08,0,1.0); /* volta pra sombra, esperando invocacao */
    place("#cutRei",.28,0,0,1,1,.9);
    place("#cutGoblin",1.28,0,0,1,0,0);
@@ -1130,8 +1217,8 @@ function interact(id){
   }
   else if(id==="mercado")openMarket();
   else if(id==="mahoraga"){
-    showModal({img:"assets/img-03-99edc88bbfa5.webp",title:"ALTAR DA SOMBRA",
-      body:"A roda negra gira no escuro, sobre a cabeça dele. Invocar o Mahoraga é chamar um monstro que se adapta a tudo — e que ataca inclusive quem o chamou. O jornal inteiro vai saber.",
+    showModal({img:"assets/img-17-1862e78afc1b.webp",title:"ALTAR DA SOMBRA",
+      body:"A roda gira no escuro, sobre a cabeça dele. Invocar o Mahoraga é chamar um monstro que se adapta a tudo — e que aos 50% de vida desperta em chamas roxas, atacando inclusive quem o chamou. O jornal inteiro vai saber.",
       buttons:[{label:"Invocar o Mahoraga",cls:"red",fn:function(){
         addNews("MAHORAGA FOI INVOCADO NA VILA DO PORTÃO",
           G.name+" chamou a sombra que se adapta. Moradores foram orientados a correr. O invocador, a rezar.");
@@ -1202,8 +1289,10 @@ var W=1280,H=720,GROUND=612,STAGE_L=110,STAGE_R=1570,WORLD_W=1680;
 var bgImg=new Image();bgImg.src="assets/img-01-1c2ac62ab9f5.webp";
 var imgCache={};
 function loadImg(src){if(!imgCache[src]){var i=new Image();i.src=src;imgCache[src]=i}return imgCache[src]}
-["assets/img-14-3322e3a1f54d.webp","assets/img-03-99edc88bbfa5.webp","assets/img-11-c79d7680718f.webp"].forEach(loadImg);
+["assets/img-14-3322e3a1f54d.webp","assets/img-17-1862e78afc1b.webp","assets/img-18-11854a7bbb8f.webp","assets/img-11-c79d7680718f.webp"].forEach(loadImg);
 var reiSheetImg=loadImg("assets/img-13-f89be083ee78.webp"); /* folha oficial do Rei, frame a frame */
+var mahoSheetImg=loadImg("assets/img-15-d0e5d2825a5f.webp"); /* Mahoraga forma inicial */
+var maho2SheetImg=loadImg("assets/img-16-b9630fcfb088.webp"); /* Mahoraga forma desperta + transformacao */
 function flashVersion(img){
   if(img._flash)return img._flash;
   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
@@ -1249,6 +1338,27 @@ function sCharge(){if(!soundOn)return;var ac=audio();if(!ac)return;
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.78);
   o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.8)}
 function sBoom(){noiseHit(260,.65,.65);blip(44,.75,"triangle",.32)}
+/* trilha da luta: baixo em la menor; na forma desperta acelera e ganha bateria+arpejo */
+var musicStep=0,musicNext=0;
+function musicTick(){
+  if(!soundOn||!F||F.over||F.paused)return;
+  if(F.phase!=="fight"&&F.phase!=="super"&&F.phase!=="transform"&&F.phase!=="intro")return;
+  var intense=F.enemy.kind==="mahoraga"&&F.enemy.awakened;
+  var interval=F.phase==="transform"?6:(intense?11:15);
+  if(F.clock<musicNext)return;
+  musicNext=F.clock+interval;
+  var bass=[55,55,65.41,55,49,55,73.42,82.41,55,55,65.41,55,98,87.31,73.42,65.41];
+  var i=musicStep%16;musicStep++;
+  blip(bass[i],.24,"triangle",intense?.085:.06);
+  if(i%2===0)noiseHit(6000,.04,intense?.05:.028,"highpass"); /* chimbal */
+  if(intense){
+    if(i%4===0){blip(52,.2,"sine",.16);noiseHit(300,.14,.12)} /* bumbo */
+    if(i%4===2)noiseHit(1800,.09,.09,"bandpass"); /* caixa */
+    var arp=[220,261.63,329.63,440,392,329.63,261.63,329.63];
+    if(i%2===1)blip(arp[(i>>1)%8],.13,"square",.028);
+  }
+  if(F.phase==="transform"&&i%2===0)noiseHit(900+musicStep*30,.12,.1,"bandpass");
+}
 function sBeam(){noiseHit(700,.55,.4,"bandpass");blip(66,.55,"sawtooth",.16)}
 
 /* ---------- frame data (60fps) ---------- */
@@ -1291,6 +1401,7 @@ function mkFighter(o){
     homeX:o.x,spawnX:o.x,phase:Math.random()*6.28,stepIdx:0,rise:1,ghostHp:o.hp,
     ghosts:[],adapt:{corte:0,forte:0,aereo:0,especial:0},adaptDecay:{},adaptFlash:0,
     wheelAngle:0,wheelSpeed:0,regenT:0,regenUsed:false,enraged:false,armorFlash:0,
+    awakened:false,baseH:o.h,baseDmg0:o.baseDmg||10,speed0:o.speed||4.2,atkSpeed:1,waveCd:0,
     ai:{t:40,queue:[],blockT:0,moveDir:0,seenAtk:0,reactCd:0,memory:{},blockMem:0}};
 }
 function fighterImgPlayer(){return G.forma==="espada"?"assets/img-11-c79d7680718f.webp":FORMAS[G.forma].img}
@@ -1318,7 +1429,7 @@ function startReiVsMahoraga(){
   var rei=mkFighter({img:"assets/img-14-3322e3a1f54d.webp",x:590,face:1,native:1,h:444,hp:640,
     name:"REI VICTOR",kind:"rei",aura:"#f2c14e",baseDmg:34,speed:4.7,reach:42,isPlayer:true});
   rei.spawnX=290;
-  var maho=mkFighter({img:"assets/img-03-99edc88bbfa5.webp",x:1090,face:-1,native:-1,h:500,hp:800,
+  var maho=mkFighter({img:"assets/img-17-1862e78afc1b.webp",x:1090,face:-1,native:1,h:500,hp:800,
     name:"MAHORAGA",kind:"mahoraga",aura:"#a04ad0",baseDmg:30,speed:4.05,reach:52,weight:1.12});
   maho.spawnX=maho.homeX;
   newFight(rei,maho,{kind:"mahoraga",place:"Arena da Sombra",mode:"rei"});
@@ -1352,6 +1463,8 @@ function resetRound(){
     f.dead=false;f.deadT=0;f.deadDust=false;f.deadGroundT=0;f.launched=false;f.tumble=0;f.juggle=0;
     f.adapt={corte:0,forte:0,aereo:0,especial:0};f.adaptDecay={};f.adaptFlash=0;
     f.regenT=0;f.regenUsed=false;f.enraged=false;f.ghosts=[];f.ai.queue=[];f.ai.t=50;
+    f.awakened=false;f.h=f.baseH;f.baseDmg=f.baseDmg0;f.speed=f.speed0;f.atkSpeed=1;f.waveCd=0;
+    if(f.kind==="mahoraga"){f.aura="#a04ad0";f.weight=1.12}
     f.x=f.homeX;f.prevX=f.x;f.rise=1;
   });
   p.face=1;e.face=-1;
@@ -1498,7 +1611,7 @@ function tryAction(f,foe,action,dir){
 }
 function specialName(att){
   if(att.kind==="rei")return "CORTE DIVINO";
-  if(att.kind==="mahoraga")return "RODA DA ADAPTAÇÃO";
+  if(att.kind==="mahoraga")return att.awakened?"EXPANSÃO DESPERTA":"EXPANSÃO DE DOMÍNIO";
   if(att.kind==="golem")return "CORAÇÃO DE MAGMA";
   if(att.isPlayer&&G.ability)return G.ability.n.toUpperCase();
   return "HABILIDADE ÚNICA";
@@ -1538,11 +1651,15 @@ function releaseSpecial(att,def){
       t:0,life:30,scale:2.9,ground:true});
     sBeam();
   }else if(att.kind==="mahoraga"){
-    /* a sombra explode do chao atras dele: 3 erupcoes perseguindo */
-    var base=def.x;
-    for(var i=0;i<3;i++)F.entities.push({type:"spike",from:att,
-      x:base,off:def.face*(i-1)*110,
-      t:-i*17,state:"wait",color:"#a04ad0"});
+    /* EXPANSAO DE DOMINIO: o dominio de cristais da folha explode do chao.
+       Forma inicial: 3 erupcoes. Desperta: 5, mais rapidas, e onda de energia. */
+    F.entities.push({type:"domain",from:att,x:att.x,t:0,life:56,awakened:att.awakened});
+    var base=def.x,nC=att.awakened?5:3,gap=att.awakened?13:17;
+    for(var i=0;i<nC;i++)F.entities.push({type:"spike",crystal:true,from:att,
+      x:base,off:def.face*(i-(nC-1)/2)*112,frame:i%2,awakened:att.awakened,
+      t:-i*gap,state:"wait",color:"#a04ad0"});
+    if(att.awakened)F.entities.push({type:"wave",from:att,
+      x:att.x+att.face*130,y:GROUND-120,vx:att.face*11.5,t:0,dmg:att.baseDmg*.8});
     att._spikeHits=0;att.adaptFlash=70;att.wheelSpeed=.6;ring(att.x,att.y-att.h*.55,"#a04ad0",true);
     sBoom();
   }else{
@@ -1587,6 +1704,8 @@ function hurt(att,def,move,opts){
     floater(def.x,def.y-def.h-18,"DEFENDEU "+chip,"#ffd970");
     sBlock();addMeter(att,3);addMeter(def,4);
     if(def.hp<=0){def.hp=0;killFighter(att,def)}
+    else if(def.kind==="mahoraga"&&!def.awakened&&def.hp<=def.max*.5&&F.phase==="fight")
+      startTransform(def,att);
     return true;
   }
   /* adaptacao do Mahoraga: mesmo tipo 2x e a roda gira */
@@ -1665,8 +1784,8 @@ function hurt(att,def,move,opts){
   }
   if(def.isPlayer&&F.mode==="hero")
     G.prof.sobrevivencia=Math.min(10,G.prof.sobrevivencia+.02);
-  /* regeneracao: no meio da vida a roda gira e ele se cura — interrompivel */
-  if(def.kind==="mahoraga"&&def.hp>0&&def.hp<def.max*.5&&!def.regenUsed){
+  /* regeneracao: na forma desperta, perto dos 30%, a roda gira e ele se cura — interrompivel */
+  if(def.kind==="mahoraga"&&def.awakened&&def.hp>0&&def.hp<def.max*.3&&!def.regenUsed){
     def.regenUsed=true;def.regenT=110;def.adaptFlash=70;def.wheelSpeed=.55;
     floater(def.x,def.y-def.h-96,"REGENERANDO…","#e08ae0",true);
     burst(def.x,def.y-def.h*.6,"#e08ae0",30,5);ring(def.x,def.y-def.h*.55,"#e08ae0",true);
@@ -1677,7 +1796,32 @@ function hurt(att,def,move,opts){
     announce("MAHORAGA FURIOSO","#ff5c8a",44,70);sBoom();F.shake=12;
   }
   if(def.hp<=0){def.hp=0;killFighter(att,def)}
+  else if(def.kind==="mahoraga"&&!def.awakened&&def.hp<=def.max*.5&&F.phase==="fight")
+    startTransform(def,att); /* FASE 2: aos 50% a batalha para e ele desperta */
   return true;
+}
+/* ---------- FASE 2: transformacao pra forma desperta ---------- */
+function startTransform(f,foe){
+  f.awakened=true; /* a folha desperta assume: sequencia de chamas roxas */
+  f.atk=null;f.hurtT=0;f.blockStunT=0;f.dashT=0;f.chargeT=0;f.regenT=0;
+  f.vx=0;f.vy=0;f.y=GROUND;f.launched=false;f.tumble=0;f.invulnT=999;
+  f.adaptFlash=999;f.wheelSpeed=.95;
+  if(foe){foe.atk=null;foe.vx=(foe.x>=f.x?1:-1)*7;foe.combo=0;foe.comboT=0}
+  F.entities=F.entities.filter(function(en){return en.type==="fx"});
+  F.phase="transform";F.phaseT=0;F.transformBy=f;F.hitstop=0;F.slowmo=0;
+  announce("A RODA GIRA…","#e08ae0",46,74);
+  sAdapt();sBoom();F.shake=11;F.shakeX=f.face;F.flash=reduced?.18:.4;
+  ring(f.x,GROUND-60,"#c460ff",true);dustCloud(f.x,GROUND+6,16,320);
+}
+function finishTransform(f){
+  f.h=Math.round(f.baseH*1.124); /* maior */
+  f.baseDmg=f.baseDmg0*1.28;     /* mais forte */
+  f.speed=f.speed0*1.2;          /* mais rapido */
+  f.atkSpeed=1.22;               /* ataques mais rapidos */
+  f.weight=1.25;f.aura="#c460ff";f.invulnT=0;f.adaptFlash=70;f.wheelSpeed=.7;
+  f.ai.t=14;f.ai.queue=[{a:"dash",dir:f.face},{a:"light"},{a:"light"},{a:"heavy"}];
+  F.phase="fight";F.phaseT=0;F.transformBy=null;
+  floater(f.x,f.y-f.h-30,"MAIS RÁPIDO. MAIS FORTE.","#e08ae0",true);
 }
 function killFighter(att,def){
   if(def.isPlayer&&F.mode==="hero"&&G.ability&&G.ability.fx==="phoenix"&&!G.phoenixUsed){
@@ -1772,7 +1916,9 @@ function applyMovement(f,foe){
 
 /* ---------- IA: o Mahoraga aprende ---------- */
 function aiProfile(me){
-  if(me.kind==="mahoraga")return{react:.34,aggro:.82,combo:3,antiAir:.5,punish:.55};
+  if(me.kind==="mahoraga")return me.awakened?
+    {react:.46,aggro:.96,combo:3,antiAir:.66,punish:.72}:
+    {react:.34,aggro:.82,combo:3,antiAir:.5,punish:.55};
   if(me.kind==="golem")return{react:.16,aggro:.5,combo:2,antiAir:.3,punish:.4};
   if(me.kind==="lobo")return{react:.24,aggro:.8,combo:2,antiAir:.35,punish:.5};
   return{react:.2,aggro:.62,combo:2,antiAir:.3,punish:.45};
@@ -1783,7 +1929,7 @@ function aiControl(me,foe){
   if(me.dead||F.phase!=="fight"){me.blockHeld=false;return}
   var dx=foe.x-me.x,adx=Math.abs(dx),dirTo=dx>0?1:-1;
   var slow=(foe.isPlayer&&F.mode==="hero"&&G.ability&&G.ability.fx==="slow")?1.7:1;
-  var phaseBoost=me.enraged?1.45:(me.hp<me.max*.55?1.18:1);
+  var phaseBoost=me.enraged?1.55:(me.awakened?1.38:(me.hp<me.max*.55?1.18:1));
   me.blockHeld=ai.blockT>0;
   if(ai.blockT>0)ai.blockT--;
   if(ai.reactCd>0)ai.reactCd--;
@@ -1826,7 +1972,7 @@ function aiControl(me,foe){
   if(me.atk||me.dashT>0||me.jumpStartT>0)return;
   ai.t--;
   /* especial: de longe, ou pra fechar combo no cancel */
-  if(meterOf(me)>=SUPER_COST&&adx>430&&Math.random()<.02*phaseBoost){
+  if(meterOf(me)>=SUPER_COST&&adx>(me.awakened?300:430)&&Math.random()<.02*phaseBoost){
     if(tryAction(me,foe,"special")){ai.t=70;return}
   }
   if(ai.t>0){
@@ -1839,7 +1985,9 @@ function aiControl(me,foe){
   ai.t=(36+Math.random()*42)*slow/phaseBoost;
   var r2=Math.random();
   if(adx>620){
-    if(r2<.42){tryAction(me,foe,"dash",dirTo);ai.queue=[{a:"light"},{a:"light"}]}
+    if(me.awakened&&r2<.3){tryAction(me,foe,"dash",dirTo);
+      ai.queue=[{a:"dash",dir:dirTo},{a:"heavy"}]} /* dash duplo + lancar */
+    else if(r2<.42){tryAction(me,foe,"dash",dirTo);ai.queue=[{a:"light"},{a:"light"}]}
     else if(r2<.58){tryAction(me,foe,"jump");ai.queue=[{a:"light",wait:15}];me.moveDir=dirTo}
     else me.moveDir=dirTo;
     return;
@@ -1857,8 +2005,13 @@ function aiControl(me,foe){
   if(r2<.5*prof.aggro+ (foeBlocking?-.12:.1)){
     tryAction(me,foe,"light");
     ai.queue=prof.combo>=3?
-      (Math.random()<.55?[{a:"light"},{a:"light"}]:[{a:"light"},{a:"heavy"},{a:"jump"},{a:"light",wait:14}]):
+      (me.awakened&&Math.random()<.4?
+        [{a:"light"},{a:"light"},{a:"heavy"},{a:"jump"},{a:"heavy",wait:13}]: /* juggle com mergulho */
+       Math.random()<.55?[{a:"light"},{a:"light"}]:[{a:"light"},{a:"heavy"},{a:"jump"},{a:"light",wait:14}]):
       [{a:"light"}];
+  }
+  else if(me.awakened&&r2<.6&&meterOf(me)>=SUPER_COST){ /* especial colado, sem aviso */
+    tryAction(me,foe,"dash",-dirTo);ai.queue=[{a:"special"}];
   }
   else if(r2<.68)tryAction(me,foe,"heavy");
   else if(r2<.78){ai.blockT=22;me.blockHeld=true}
@@ -1870,9 +2023,19 @@ function aiControl(me,foe){
 function updateFighter(f,foe){
   /* ataque: frame data andando */
   if(f.atk){
-    f.atk.frame++;
+    f.atk.frame+=f.atkSpeed||1;
     var m=MOVES[f.atk.kind];
-    if(f.atk.frame===m.startup)sWhoosh(m.hitstop>=7);
+    if(f.atk.frame>=m.startup&&!f.atk.whooshed){f.atk.whooshed=true;sWhoosh(m.hitstop>=7);
+      /* forma desperta: o golpe pesado solta uma onda de energia roxa */
+      if(f.kind==="mahoraga"&&f.awakened&&(f.atk.kind==="heavy"||f.atk.kind==="light3")&&f.waveCd<=0){
+        f.waveCd=150;
+        F.entities.push({type:"wave",from:f,x:f.x+f.face*140,y:f.y-130,
+          vx:f.face*12.5,t:0,dmg:f.baseDmg*.55});
+        ring(f.x+f.face*110,f.y-f.h*.55,"#c460ff");
+      }
+      if(f.kind==="mahoraga"&&f.awakened)
+        burst(f.x+f.face*120,f.y-f.h*.55,"#c460ff",10,4);
+    }
     if(!f.atk.hitDone&&f.atk.frame>=m.startup&&f.atk.frame<m.startup+m.active)
       resolveHit(f,foe);
     if(f.atk.frame>=m.total)f.atk=null;
@@ -1884,6 +2047,7 @@ function updateFighter(f,foe){
   if(f.armorFlash>0)f.armorFlash--;
   if(f.invulnT>0)f.invulnT--;
   if(f.dashCd>0)f.dashCd--;
+  if(f.waveCd>0)f.waveCd--;
   if(f.landT>0)f.landT--;
   if(f.chargeT>0)f.chargeT--;
   if(f.superRecT>0)f.superRecT--;
@@ -1914,7 +2078,7 @@ function updateFighter(f,foe){
       F.shake=Math.max(F.shake,9);sImpact(true)}}
   /* dash */
   if(f.dashT>0){
-    f.dashT--;f.x+=f.dashDir*12.5;
+    f.dashT--;f.x+=f.dashDir*12.5*(f.awakened?1.18:1);
     if(F.frame%2===0)ghost(f);
     if(f.dashT===0)f._dodgeShown=false;
   }
@@ -2021,6 +2185,18 @@ function updateEntities(){
       }
       return en.t<44;
     }
+    if(en.type==="wave"){ /* onda de energia roxa da forma desperta */
+      en.t++;en.x+=en.vx;
+      if(F.frame%2===0)F.parts.push({x:en.x,y:en.y+(Math.random()-.5)*90,
+        vx:-en.vx*.12,vy:(Math.random()-.5)*2,life:18,color:"#c460ff",r:5});
+      if(Math.abs(en.x-target.x)<76&&Math.abs(en.y-(target.y-target.h/2))<target.h/2+24){
+        hurt(en.from,target,MOVES.light,{dmg:en.dmg,countAdapt:false});
+        ring(target.x,target.y-target.h*.55,"#c460ff",true);
+        return false;
+      }
+      return en.t<70&&en.x>STAGE_L-160&&en.x<STAGE_R+160;
+    }
+    if(en.type==="domain"){en.t++;return en.t<en.life}
     if(en.type==="fx"){ /* efeito dourado da folha do Rei */
       en.t++;en.x+=en.vx;en.y+=en.vy;
       return en.t<en.life&&en.x>STAGE_L-260&&en.x<STAGE_R+260;
@@ -2075,6 +2251,29 @@ function stepFight(){
       p.prevX=p.x;e.prevX=e.x}
     updateFighter(p,e);updateFighter(e,p);
   }
+  else if(F.phase==="transform"){
+    /* a batalha para: roda girando rapido, chamas roxas, forma desperta */
+    var tf=F.transformBy;
+    tf.wheelSpeed=.95;tf.adaptFlash=Math.max(tf.adaptFlash,20);
+    tf.face=p.x>=tf.x?1:-1;
+    if(F.frame%2===0)F.parts.push({x:tf.x+(Math.random()-.5)*300,y:GROUND+6,
+      vx:(Math.random()-.5)*1.6,vy:-3.4-Math.random()*5,life:36,
+      color:Math.random()<.7?"#a04ad0":"#e08ae0",r:3+Math.random()*5});
+    if(F.phaseT===30||F.phaseT===64||F.phaseT===98){
+      ring(tf.x,GROUND-70,"#c460ff",true);sAdapt();F.shake=9;F.shakeX=tf.face;
+      dustCloud(tf.x,GROUND+6,12,320);
+    }
+    if(F.phaseT===118){
+      announce("FORMA DESPERTA","#c460ff",54,84);
+      sBoom();F.shake=16;F.flash=reduced?.2:.55;
+      burst(tf.x,GROUND-260,"#c460ff",52,8);ring(tf.x,GROUND-160,"#e08ae0",true);
+      dustCloud(tf.x,GROUND+6,22,420);addDecal(tf.x,true);
+    }
+    if(F.phaseT>=168)finishTransform(tf);
+    updateFighter(tf,tf===p?e:p);
+    var other=tf===p?e:p;
+    other.ghosts=other.ghosts.filter(function(g){g.life--;return g.life>0});
+  }
   else if(F.phase==="super"){
     F.superT++;
     var att=F.superBy,def=att===p?e:p;
@@ -2123,11 +2322,13 @@ function stepFight(){
   }
   updateFx();
   updateCamera();
+  musicTick();
 }
 function updateCamera(){
   var p=F.player,e=F.enemy;
   var zoomTarget,camTargetX=(p.x+e.x)/2,camTargetY=0;
-  if(F.phase==="super"&&F.superBy){zoomTarget=1.34;camTargetX=F.superBy.x;camTargetY=-40}
+  if(F.phase==="transform"&&F.transformBy){zoomTarget=reduced?1:1.22;camTargetX=F.transformBy.x;camTargetY=-34}
+  else if(F.phase==="super"&&F.superBy){zoomTarget=1.34;camTargetX=F.superBy.x;camTargetY=-40}
   else if(F.phase==="ko"){var loser=p.dead?p:e;zoomTarget=1.16;camTargetX=loser.x;camTargetY=-16}
   else if(F.phase==="intro")zoomTarget=.92;
   else{
@@ -2142,7 +2343,7 @@ function updateCamera(){
   camTargetX=Math.max(viewW/2-40,Math.min(WORLD_W-viewW/2+40,camTargetX));
   F.camX+=(camTargetX-F.camX)*.075;
   F.camY+=(camTargetY-F.camY)*.075;
-  var lbTarget=(F.phase==="intro"||F.phase==="super"||F.phase==="ko")?1:0;
+  var lbTarget=(F.phase==="intro"||F.phase==="super"||F.phase==="ko"||F.phase==="transform")?1:0;
   F.letterbox+=(lbTarget-F.letterbox)*.09;
 }
 function usePotion(){
@@ -2167,13 +2368,14 @@ function resolveFight(winner){
   var o=F.opts;
   if(F.mode==="rei"){
     var reiWon=winner===F.player;
-    showModal({img:reiWon?"assets/img-14-3322e3a1f54d.webp":"assets/img-03-99edc88bbfa5.webp",
+    showModal({img:reiWon?"assets/img-14-3322e3a1f54d.webp":
+      (F.enemy.awakened?"assets/img-18-11854a7bbb8f.webp":"assets/img-17-1862e78afc1b.webp"),
       title:reiWon?"O ESCUDO DO MUNDO VENCE":"A RODA GIROU POR ÚLTIMO",
       body:(reiWon?
-        "O Mahoraga se adaptou a tudo que você repetiu — e mesmo assim caiu, porque você variou. "+
+        "O Mahoraga se adaptou, despertou em chamas roxas aos 50% — e mesmo assim caiu, porque você variou. "+
         "É assim que o Rei tanka o mundo: combo de "+F.maxCombo+" hits e nenhuma teimosia."
-        :"Ele estudou cada golpe repetido, regenerou no meio da luta e devolveu tudo. "+
-        "Varie os tipos de golpe, interrompa a regeneração com Lançar e não deixe ele ler você.")+
+        :"Ele estudou cada golpe repetido, despertou aos 50% de vida e devolveu tudo mais rápido e mais forte. "+
+        "Varie os tipos de golpe, guarde barra pra fase dois e interrompa a regeneração com Lançar.")+
         " Placar: "+F.wins[0]+" × "+F.wins[1]+".",
       buttons:[{label:"Revanche",cls:"gold",fn:function(){startReiVsMahoraga()}},
                {label:"Voltar ao início",fn:function(){go("home")}}]});
@@ -2298,7 +2500,7 @@ function poseOf(f){
   if(f.hurtT>0){var hq=Math.min(1,f.hurtT/16);
     p.dx-=f.face*18*hq;p.rot-=f.face*.22*hq;p.sx*=1-.07*hq;p.sy*=1+.05*hq}
   p.sx+=f.squash;p.sy-=f.squash*.8;
-  if(f.kind==="rei"){ /* nada de boneco duro: quem anima e a folha, nao o rig */
+  if(f.kind==="rei"||f.kind==="mahoraga"){ /* nada de boneco duro: quem anima e a folha, nao o rig */
     p.rot*=.22;p.dx*=.4;p.dy*=.5;
     p.sx=1+(p.sx-1)*.3;p.sy=1+(p.sy-1)*.3;p.smear=0;
     if(f.dead)p.rot=0;
@@ -2308,7 +2510,7 @@ function poseOf(f){
 function drawAura(f,power){
   if(!f.aura||f.dead)return;
   var now=F.clock*16.7;
-  var h=f.h,w=f.kind==="rei"?h*.62:h*(f.img.naturalWidth/f.img.naturalHeight||.7);
+  var h=f.h,w=(f.kind==="rei"||f.kind==="mahoraga")?h*.62:h*(f.img.naturalWidth/f.img.naturalHeight||.7);
   ctx.save();ctx.translate(f.x,f.y+8);
   ctx.globalCompositeOperation="lighter";
   for(var layer=0;layer<2;layer++){
@@ -2400,6 +2602,108 @@ function drawReiFrame(f,pose,tintColor,alpha,extraScale){
   ctx.restore();
   return sel;
 }
+
+/* ---------- Mahoraga: frame da folha oficial por estado da luta ---------- */
+function mahoFrameOf(f){
+  var clock=F.clock,aw=f.awakened;
+  if(F.phase==="transform"&&F.transformBy===f){
+    var tt=F.phaseT;
+    return ["transform",tt<26?0:(tt<60?1:(tt<94?2:(tt<128?3:4)))];
+  }
+  if(f.dead){
+    if(!grounded(f))return ["hit",2];
+    if(aw)return f.deadGroundT<20?["hit",2]:(f.deadGroundT<52?["morte",0]:["morte",1]);
+    return ["morte",Math.min(3,Math.floor(f.deadGroundT/16))];
+  }
+  if(F.phase==="ko")return aw?["portrait",0]:["especial",4]; /* vencedor no dominio */
+  if(f.chargeT>0){ /* carregando a Expansao de Dominio */
+    var cq=1-f.chargeT/46;
+    return aw?["especial",cq<.6?0:1]:["especial",cq<.55?0:1];
+  }
+  if(f.superRecT>0){ /* soltou: cristais explodindo */
+    var se=MOVES.special.recovery-f.superRecT;
+    return aw?["especial",se<14?1:(se<24?2:3)]:["especial",se<12?2:(se<23?3:4)];
+  }
+  if(f.atk){
+    var m=MOVES[f.atk.kind],fr=f.atk.frame,k=f.atk.kind;
+    var phase=fr<m.startup?0:(fr<m.startup+m.active?1:2);
+    var sp=m.startup?Math.min(1,fr/m.startup):1;
+    if(aw){
+      if(k==="light"||k==="light2"||k==="light3"||k==="air")return ["leve",phase];
+      if(k==="heavy")return ["pesado",phase===0?(sp<.55?0:1):2];
+      if(k==="airHeavy")return phase===0?["esquiva",2]:["pesado",2];
+    }else{
+      if(k==="light")return ["leve",[0,2,3][phase]];
+      if(k==="light2")return ["leve",[1,2,3][phase]];
+      if(k==="light3")return ["leve",[0,2,3][phase]];
+      if(k==="air")return ["leve",[1,2,3][phase]];
+      if(k==="heavy")return ["pesado",phase===0?0:1];
+      if(k==="airHeavy")return phase===0?["esquiva",2]:["pesado",1];
+    }
+  }
+  if(f.hurtT>0){
+    if(!grounded(f))return ["hit",2];
+    var hp2=1-f.hurtT/Math.max(1,f.hurtMax);
+    return ["hit",Math.min(2,Math.floor(hp2*3))];
+  }
+  if(f.dashT>0){ /* esquiva da folha */
+    var total=f.dashDir===f.face?16:18;
+    var di=Math.min(2,Math.floor((1-f.dashT/total)*3));
+    return ["esquiva",f.dashDir===f.face?di:2-di];
+  }
+  if(f.jumpStartT>0)return ["pular",0];
+  if(f.landT>0)return ["pular",aw?2:4];
+  if(!grounded(f)){
+    if(aw)return ["pular",f.vy<-2.5?1:2];
+    return ["pular",f.vy<-6?1:(f.vy<-1?2:(f.vy<5?3:4))];
+  }
+  if(f.blockStunT>0)return ["defesa",1+(Math.floor(clock/5)%2)];
+  if(f.blockHeld||f.blockPose>0)return ["defesa",Math.floor(clock/10)%3];
+  if(F.phase==="intro"&&f.rise>=1)
+    return aw?["andar",Math.floor(clock/6)%4]:["correr",Math.floor(clock/6)%5];
+  if(Math.abs(f.moveAmt)>1.1){
+    if(aw)return ["andar",Math.floor(f.walkPhase/(Math.PI/2.4))%4];
+    var wi=Math.floor(f.walkPhase/(Math.PI/2.6))%5;
+    return [Math.abs(f.vx)>4.1?"correr":"andar",wi];
+  }
+  /* idle/respiracao da folha, frame a frame */
+  return ["idle",Math.floor(clock/26)%4];
+}
+function drawMahoFrame(f,pose,tintColor,alpha,extraScale){
+  var sel=mahoFrameOf(f),anim=sel[0];
+  var sh=mahoSheet(f.awakened),fr=sh.frames[anim][sel[1]];
+  var img=f.awakened?maho2SheetImg:mahoSheetImg;
+  if(tintColor)img=tintVersion(img,tintColor);
+  var sc=(f.h/172)*(sh.scale[anim]||1)*(fr[5]||1)*(extraScale||1);
+  ctx.save();
+  if(alpha!=null)ctx.globalAlpha=alpha;
+  if(f.rise<1){
+    ctx.beginPath();ctx.rect(f.x-f.h*1.3,-320,f.h*2.6,GROUND+18+320);ctx.clip();
+    ctx.globalAlpha=(alpha==null?1:alpha)*(0.3+0.7*f.rise);
+  }
+  ctx.translate(f.x+pose.dx,f.y+pose.dy+(f.rise<1?(1-f.rise)*f.h*.58:0));
+  ctx.rotate(pose.rot);
+  ctx.scale(f.face*pose.sx,pose.sy);
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
+    -fr[4]*sc,-fr[3]*sc+4*sc,fr[2]*sc,fr[3]*sc);
+  ctx.restore();
+  return {anim:anim,drawnH:fr[3]*sc,drawnW:fr[2]*sc};
+}
+/* frame solto da folha do Mahoraga (cristais do dominio, onda de energia) */
+function drawMahoEntity(anim,idx,awakened,x,yBottom,scale,flip,alpha){
+  var sh=mahoSheet(awakened),fr=sh.frames[anim][idx];
+  var img=awakened?maho2SheetImg:mahoSheetImg;
+  if(!img.complete||!img.naturalWidth)return;
+  var sc=scale*(sh.scale[anim]||1)*(fr[5]||1);
+  ctx.save();
+  if(alpha!=null)ctx.globalAlpha=alpha;
+  ctx.translate(x,yBottom);ctx.scale(flip||1,1);
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],-fr[4]*sc,-fr[3]*sc,fr[2]*sc,fr[3]*sc);
+  ctx.restore();
+}
+
 function drawFighter(f){
   var img=f.img;if(!img.complete||!img.naturalWidth)return;
   var now=F.clock*16.7;
@@ -2410,9 +2714,11 @@ function drawFighter(f){
   ctx.beginPath();ctx.ellipse(f.x+pose.dx*.6,GROUND+20,
     w*.36*Math.max(.38,1-airH/680),14,0,0,Math.PI*2);ctx.fill();ctx.restore();
   var auraPower=0;
-  if(f.chargeT>0)auraPower=.75+(1-f.chargeT/46)*.95;
-  else if(f.enraged)auraPower=1.05;
+  if(F.phase==="transform"&&F.transformBy===f)auraPower=1.45;
+  else if(f.chargeT>0)auraPower=.75+(1-f.chargeT/46)*.95;
+  else if(f.enraged)auraPower=1.15;
   else if(f.regenT>0)auraPower=.9;
+  else if(f.kind==="mahoraga"&&f.awakened)auraPower=.78;
   else if(f.kind==="mahoraga"||f.kind==="rei")auraPower=.46;
   else if(f===F.player&&F.meter>=SUPER_COST)auraPower=.5;
   else if(F.phase==="ko"&&!f.dead)auraPower=.85;
@@ -2428,11 +2734,20 @@ function drawFighter(f){
       drawReiFrame(gf,{dx:0,dy:0,rot:0,sx:1.1,sy:.95},g.color,g.life/16*.42);
       return;
     }
+    if(f.kind==="mahoraga"&&(f.awakened?maho2SheetImg:mahoSheetImg).complete){
+      var mg={kind:"mahoraga",awakened:f.awakened,h:f.h,x:g.x,y:g.y,face:g.face,atk:f.atk,
+        hurtT:f.hurtT,hurtMax:f.hurtMax,dashT:f.dashT,dashDir:f.dashDir,chargeT:f.chargeT,
+        superRecT:f.superRecT,dead:f.dead,deadGroundT:f.deadGroundT,jumpStartT:f.jumpStartT,
+        landT:f.landT,vy:f.vy,blockHeld:f.blockHeld,blockPose:f.blockPose,
+        blockStunT:f.blockStunT,moveAmt:f.moveAmt,vx:f.vx,walkPhase:f.walkPhase,rise:1};
+      drawMahoFrame(mg,{dx:0,dy:0,rot:0,sx:1.08,sy:.96},g.color,g.life/16*.42);
+      return;
+    }
     ctx.save();ctx.globalAlpha=g.life/16*.42;
     ctx.translate(g.x,g.y);ctx.scale((g.face===f.native?1:-1)*1.13,.94);
     ctx.drawImage(tintVersion(img,g.color),-w/2,-h,w,h);ctx.restore();
   });
-  if(pose.smear>.2){
+  if(pose.smear>.2&&f.kind!=="mahoraga"){
     ctx.save();ctx.globalAlpha=pose.smear*.5;
     ctx.translate(f.x+pose.dx+f.face*52,f.y+pose.dy);
     ctx.rotate(pose.rot);ctx.scale((f.face===f.native?1:-1)*pose.sx*1.36,pose.sy*.9);
@@ -2445,10 +2760,16 @@ function drawFighter(f){
     ctx.beginPath();ctx.ellipse(f.x,GROUND+18,w*.44*(0.4+0.6*f.rise),18,0,0,Math.PI*2);ctx.stroke();
     ctx.restore();
   }
+  var mahoDrawn=null;
   if(f.kind==="rei"&&reiSheetImg.complete&&reiSheetImg.naturalWidth){
     var reiAlpha=f.invulnT>0&&f.dashT>0?.78:1;
     drawReiFrame(f,pose,null,reiAlpha);
     if(f.flashT>0)drawReiFrame(f,pose,"#ffffff",.85);
+  }else if(f.kind==="mahoraga"&&(f.awakened?maho2SheetImg:mahoSheetImg).complete&&
+      (f.awakened?maho2SheetImg:mahoSheetImg).naturalWidth){
+    var mahoAlpha=f.invulnT>0&&f.dashT>0?.78:1;
+    mahoDrawn=drawMahoFrame(f,pose,null,mahoAlpha);
+    if(f.flashT>0)drawMahoFrame(f,pose,"#ffffff",.85);
   }else{
   ctx.save();
   if(f.rise<1){
@@ -2474,8 +2795,8 @@ function drawFighter(f){
   }
   ctx.restore();
   }
-  /* arco do corte */
-  if(f.atk&&!f.dead&&f.kind!=="rei"){
+  /* arco do corte (Rei e Mahoraga ja tem o corte desenhado na folha) */
+  if(f.atk&&!f.dead&&f.kind!=="rei"&&f.kind!=="mahoraga"){
     var m=MOVES[f.atk.kind],fr=f.atk.frame;
     if(fr>=m.startup-2&&fr<m.startup+m.active+7){
       var prg=Math.min(1,Math.max(0,(fr-m.startup+2)/(m.active+9)));
@@ -2506,13 +2827,16 @@ function drawFighter(f){
     ctx.beginPath();ctx.arc(f.x+f.face*44,f.y-h*.52,pr,-1.15,1.15,f.face<0);ctx.stroke();
     ctx.restore();
   }
-  /* roda negra girando por cima da roda da arte, alinhada com ela */
-  if(f.kind==="mahoraga"&&(f.adaptFlash>0||f.chargeT>0||f.regenT>0||(f.rise>0&&f.rise<1))){
-    var flip=(f.face===f.native?1:-1);
+  /* roda girando por cima da roda da folha: dispara ao se adaptar e na transformacao */
+  if(f.kind==="mahoraga"&&!f.dead&&(f.adaptFlash>0||f.chargeT>0||f.regenT>0||
+      F.phase==="transform"||(f.rise>0&&f.rise<1))){
     var riseDy=f.rise<1?(1-f.rise)*h*.58:0;
+    var wheelY={idle:.90,vista:.90,defesa:.88,especial:.90,portrait:.92,transform:.90,
+      andar:.80,correr:.80,leve:.80,pesado:.80,hit:.84,esquiva:.82,pular:.86};
+    var wy=mahoDrawn?mahoDrawn.drawnH*(wheelY[mahoDrawn.anim]||.86):h*.86;
     ctx.save();
     ctx.globalAlpha=f.adaptFlash>0?Math.min(1,f.adaptFlash/10):1;
-    ctx.translate(f.x+pose.dx+flip*w*.224,f.y+pose.dy+riseDy-h*.864);
+    ctx.translate(f.x+pose.dx,f.y+pose.dy+riseDy-wy);
     ctx.rotate(reduced?0:f.wheelAngle);
     ctx.shadowColor="#c460ff";ctx.shadowBlur=12;
     ctx.strokeStyle="#0b0b10";ctx.lineWidth=h*.02;
@@ -2637,6 +2961,20 @@ function drawEntities(){
         ctx.drawImage(reiSheetImg,fr[0],fr[1],fr[2],fr[3],-fr[4],ay,fr[2],fr[3]);
         ctx.restore();
       }
+    }else if(en.type==="domain"){
+      /* o dominio de cristais da folha atras dele */
+      var dq=Math.min(1,en.t/10)*Math.min(1,(en.life-en.t)/14);
+      if(en.awakened){
+        drawMahoEntity("especial",2,true,en.x-230,GROUND+12,2.2,1,Math.max(0,dq)*.9);
+        drawMahoEntity("especial",3,true,en.x+230,GROUND+12,2.2,1,Math.max(0,dq)*.9);
+      }else{
+        drawMahoEntity("especial",4,false,en.x,GROUND+12,2.5,1,Math.max(0,dq)*.92);
+      }
+    }else if(en.type==="wave"){
+      ctx.save();ctx.globalCompositeOperation="lighter";
+      drawMahoEntity("efeito",en.from.awakened?3:1,en.from.awakened,
+        en.x,en.y+80,1.7,en.vx>0?1:-1,.95);
+      ctx.restore();
     }else if(en.type==="spike"){
       if(en.t<0)return;
       if(en.state!=="up"){ /* telegrafia: a sombra ferve onde vai explodir */
@@ -2646,6 +2984,14 @@ function drawEntities(){
         ctx.strokeStyle="rgba(196,96,255,"+(.4+.6*q)+")";ctx.lineWidth=3;
         ctx.beginPath();ctx.ellipse(en.x,GROUND+14,96*q+20,17,0,0,Math.PI*2);ctx.stroke();
         ctx.restore();
+      }else if(en.crystal){
+        /* erupcao de cristais da folha de dominio */
+        var cq2=Math.min(1,(en.t-20)/5),cfade=en.t>34?1-(en.t-34)/10:1;
+        var rise=(1-easeOut(cq2))*330;
+        if(en.awakened)
+          drawMahoEntity("especial",2+en.frame,true,en.x,GROUND+14+rise,2.1,1,cfade);
+        else
+          drawMahoEntity("especial",2+en.frame,false,en.x,GROUND+14+rise,2.0,1,cfade);
       }else{
         var sq=Math.min(1,(en.t-20)/5),fade=en.t>34?1-(en.t-34)/10:1;
         ctx.save();ctx.globalAlpha=fade;ctx.translate(en.x,GROUND+10);
@@ -2702,8 +3048,9 @@ function drawHud(){
   ctx.textAlign="left";ctx.fillStyle="#f2c14e";
   ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
   ctx.strokeText(p.name.slice(0,18),30,34);ctx.fillText(p.name.slice(0,18),30,34);
-  ctx.textAlign="right";ctx.fillStyle="#ff9a8a";
-  ctx.strokeText(e.name.slice(0,18),W-30,34);ctx.fillText(e.name.slice(0,18),W-30,34);
+  ctx.textAlign="right";ctx.fillStyle=e.awakened?"#e08ae0":"#ff9a8a";
+  var eName=e.kind==="mahoraga"&&e.awakened?"MAHORAGA DESPERTO":e.name;
+  ctx.strokeText(eName.slice(0,20),W-30,34);ctx.fillText(eName.slice(0,20),W-30,34);
   drawBar(30,46,492,p.hp/p.max,p.ghostHp/p.max,p.hp/p.max<.25?"#ff5c5c":"#5fce7a",false);
   drawBar(W-522,46,492,e.hp/e.max,e.ghostHp/e.max,"#c93b4a",true);
   /* vitorias de round */
@@ -2792,7 +3139,14 @@ function drawCutIn(){
   ctx.globalAlpha=1;
   ctx.save();
   ctx.translate(panelX+panelW/2,H-40);
-  if(att.kind==="rei"&&reiSheetImg.complete&&reiSheetImg.naturalWidth){
+  if(att.kind==="mahoraga"&&(att.awakened?maho2SheetImg:mahoSheetImg).complete){
+    var msh=mahoSheet(att.awakened);
+    var mfr=att.awakened?msh.frames.portrait[0]:msh.frames.especial[4];
+    var msc=(H-90)/mfr[3];
+    ctx.scale(att.face*msc,msc);ctx.imageSmoothingEnabled=true;
+    var mimg=att.awakened?maho2SheetImg:mahoSheetImg;
+    ctx.drawImage(mimg,mfr[0],mfr[1],mfr[2],mfr[3],-mfr[4],-mfr[3],mfr[2],mfr[3]);
+  }else if(att.kind==="rei"&&reiSheetImg.complete&&reiSheetImg.naturalWidth){
     var sfr=REI_FRAMES.especial[2],ssc=(H-90)/sfr[3];
     ctx.scale(att.face*ssc,ssc);ctx.imageSmoothingEnabled=false;
     ctx.drawImage(reiSheetImg,sfr[0],sfr[1],sfr[2],sfr[3],-sfr[4],-sfr[3],sfr[2],sfr[3]);
@@ -2813,6 +3167,9 @@ function drawCutIn(){
 }
 function render(){
   var p=F.player,e=F.enemy;
+  for(var ri=0;ri<8;ri++)ctx.restore(); /* limpa save/clip vazado de frame anterior */
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  ctx.globalCompositeOperation="source-over";ctx.shadowBlur=0;
   ctx.clearRect(0,0,W,H);
   ctx.save();
   if(F.shake>.4&&!reduced)ctx.translate(F.shakeX*F.shake*.7+(Math.random()-.5)*F.shake,
@@ -2897,10 +3254,15 @@ function fightLoop(ts){
   if(!F.paused){
     F.acc+=dt;
     var step=1000/60,guard=0;
-    while(F.acc>=step&&guard<4){stepFight();F.acc-=step;guard++}
+    while(F.acc>=step&&guard<4){
+      try{stepFight()}catch(err){if(!F._errLogged){F._errLogged=true;
+        if(window.console)console.error("stepFight",err)}}
+      F.acc-=step;guard++;
+    }
     if(guard===4)F.acc=0;
   }
-  render();
+  try{render()}catch(err){if(!F._errLogged){F._errLogged=true;
+    if(window.console)console.error("render",err)}}
 }
 
 syncSprites();renderNews();renderBook();renderHall();renderStatus();
