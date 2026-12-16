@@ -1345,13 +1345,13 @@ var ROSTER=[
   kind:"rei",h:444,hp:640,dmg:34,speed:4.7,reach:42,weight:1,atkSpeed:1,aura:"#f2c14e",
   stats:[9,7,8],moves:{light:"CORTE REAL",heavy:"LANÇAR",special:"CORTE DIVINO"},
   manaMax:300,manaRegen:6,berserk:{type:"Modo Berserk",name:"REINO QUE NÃO CAI",color:"#ffd970",dmg:1.35,spd:1.18,atk:1.12,def:.78,desc:"O Berserk do Rei: o chão vira o reino dele, a coroa brilha e ele tanka o que vier — muito mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar."},
-  quote:"“Um homem só não tanka um mundo inteiro pra sempre. Mas hoje, ele tenta.”",
+  quote:"“Você vai perder... Agora”",
   lore:"Quando as masmorras surgiram, os reinos entraram em pânico. Cidades caíam, exércitos inteiros voltavam em silêncio. Só um homem ficou de pé entre o mundo e o fim: Victor, rei de um país pequeno que ninguém levava a sério — até ele fechar, sozinho, a primeira masmorra.",
   history:"Num mundo medieval onde os humanos não têm mana — logo, não têm habilidades —, Victor é a exceção que ninguém explica: quanto mais impossível a batalha, mais forte ele fica. Todas as bênçãos, todos os status no 99. Foi ele quem fez alguma coisa lá e conseguiu invocar outros humanos, os reencarnados, pra dividir o peso. E o detalhe que o povo sussurra nas tavernas: de vez em quando, o rei tira a coroa, veste roupa de aventureiro comum e sai pelo mundo como qualquer herói — sem ninguém saber que é ele.",
   abilities:["<b>Corte Real</b> — a sequência de três cortes da folha oficial, encadeando no cancel.",
     "<b>Lançar</b> — corte de baixo pra cima que joga o oponente pro alto, pronto pro juggle.",
     "<b>Corte Divino</b> (especial) — selo dourado, pilares de luz e um feixe que atravessa a arena inteira. Pule por cima ou defenda.",
-    "<b>Modo Berserk — Reino Que Não Cai</b> — com cutscene em vídeo: chamas douradas, coroa de fogo e o reino inteiro atrás dele. Mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar.",
+    "<b>Modo Berserk — Reino Que Não Cai</b> — com cutscene em vídeo: a armadura racha em chamas, a coroa de fogo acende sobre o elmo e ele avisa: “Você vai perder... Agora”. Mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar.",
     "<b>Todas as bênçãos</b> — todos os atributos no 99."],
   feats:["Fechou <b>47 masmorras sozinho</b> — e saiu andando, sem um arranhão, pedindo pão na padaria da vila.",
     "Ficou de pé entre o mundo e o fim quando os reinos caíam.",
@@ -2554,7 +2554,7 @@ function playAmaCutscene(f){
   $("#amaCutTitleB").innerHTML=rei?"MODO BERSERK<br>REINO QUE NÃO CAI":
     "MODO BERSERK<br>DEMÔNIO DAS SOMBRAS";
   $("#amaCutTitleSpan").textContent=rei?
-    "“Um homem só não tanka um mundo inteiro pra sempre. Mas hoje, ele tenta.”":
+    "“Você vai perder... Agora”":
     "“Agora... eu sou o demônio.”";
   amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;
   amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
