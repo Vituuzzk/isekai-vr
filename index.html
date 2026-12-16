@@ -655,7 +655,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #onlineBar .onDot.bad{background:#ff5c5c;box-shadow:0 0 10px rgba(255,92,92,.8)}
 #onlineBar b{color:#9fd8ff}
 #onlineBar .onPingVal{color:#5fce7a}
-/* ===== jornal vivo, recompensas, equipamentos, criador ===== */
+/* ===== jornal vivo, recompensas, equipamentos ===== */
 .headline.mine{background:rgba(201,143,27,.13);border:2px solid #b3925a;padding:12px;margin:10px 0}
 .headline .when{font-size:18px;color:#8a6a35;margin-top:2px}
 .headline .mineTag{display:inline-block;background:#5a3a10;color:#f0dfb2;font-size:17px;padding:0 8px;margin-left:8px;vertical-align:2px}
@@ -683,28 +683,6 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .recCell{background:#0a0820;border:2px solid var(--line);padding:12px;text-align:center}
 .recCell b{display:block;font-family:"Press Start 2P",monospace;font-size:19px;color:var(--gold);margin-bottom:6px}
 .recCell span{color:var(--muted);font-size:19px}
-.rosterCard .createdTag{position:absolute;top:6px;left:6px;z-index:3;background:#144a72;color:#cfeaff;border:2px solid #5db9f5;font-size:16px;padding:0 7px}
-.rosterCard{position:relative}
-.creatorGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
-@media(max-width:860px){.creatorGrid{grid-template-columns:1fr}}
-.creatorGrid textarea{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"VT323",monospace;font-size:22px;padding:10px 14px;min-height:84px;resize:vertical}
-.creatorGrid textarea:focus,.creatorGrid select:focus,.creatorGrid input[type=color]:focus{outline:2px solid var(--gold)}
-.creatorGrid select{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"VT323",monospace;font-size:23px;padding:10px;min-height:52px}
-.creatorGrid input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
-.creatorGrid input[type=color]{width:84px;height:52px;background:#0a0820;border:3px solid var(--line);padding:4px;cursor:pointer}
-.creatorGrid input[type=file]{color:var(--muted);font-family:"VT323",monospace;font-size:20px;max-width:100%}
-.formRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.formRow{grid-template-columns:1fr}}
-#creatorPreview{text-align:center;background:radial-gradient(ellipse at 50% 88%,rgba(93,185,245,.22),transparent 62%)}
-#creatorPreviewImg{height:300px;max-width:100%}
-#creatorPreviewName{font-family:"Press Start 2P",monospace;font-size:15px;color:var(--gold);line-height:1.7;margin-top:8px;overflow-wrap:anywhere}
-.customRow{display:flex;gap:12px;align-items:center;border-bottom:2px dotted var(--line);padding:10px 2px;flex-wrap:wrap}
-.customRow img{height:72px;max-width:84px}
-.customRow .cuInfo{flex:1;min-width:160px}
-.customRow .cuName{font-size:25px}
-.customRow .cuTitle{color:var(--muted);font-size:19px}
-.customRow button{padding:7px 13px;min-height:46px;font-size:20px}
-#exportCode,#importCode{min-height:96px;font-size:18px;word-break:break-all}
 #worldPanel{margin-bottom:22px}
 #worldPanel .wRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #worldPanel input{flex:1 1 220px}
@@ -741,7 +719,6 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button data-go="jornal">Jornal</button>
       <button data-go="livro">Livro</button>
       <button data-go="hall">Hall da Fama</button>
-      <button data-go="criador">✎ Criador</button>
     </nav>
     <span class="sp"></span>
     <span class="chip" id="hudGold" hidden>Ouro <b>0</b></span>
@@ -972,7 +949,6 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button id="fightStartBtn">⚔ LUTAR</button>
       <button id="onlineBtn">🌐 ONLINE</button>
       <button class="btn" id="randomEnemyBtn">Oponente aleatório</button>
-      <button class="btn" id="creatorBtn">✎ Criar personagem</button>
       <button class="btn" id="arenaBackBtn">Voltar ao início</button>
     </div>
     <p style="color:#a99ac0;text-align:center;margin:8px 0 0">Espelho vale: dá pra lutar contra você mesmo.
@@ -1165,134 +1141,6 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
     </div>
     <div class="recGrid" id="recordsGrid"></div>
     <div class="panel" id="hallList"></div>
-  </div></section>
-</main>
-
-<!-- ============ CRIADOR DE PERSONAGEM ============ -->
-<main class="screen" id="scr-criador">
-  <section style="padding-top:26px"><div class="wrap">
-    <h2 class="secTitle">Criador de Personagem</h2>
-    <p class="secSub">O elenco do Isekai VR cresce com <b style="color:var(--gold)">personagem de lore</b>, não boneco vazio:
-      crie o seu — ou cadastre o do seu amigo — com história, habilidades, passiva e Modo Berserk próprios.
-      Ele entra na <b style="color:var(--gold)">seleção da Arena</b> e na <b style="color:var(--gold)">ficha ?</b>, salvo neste aparelho.
-      Até a folha oficial dele chegar, ele luta com um sprite base tingido na cor dele.</p>
-    <div class="creatorGrid">
-      <form class="panel" id="creatorForm" autocomplete="off">
-        <div class="formRow">
-          <div><label class="f" for="cuName">NOME *</label>
-            <input type="text" id="cuName" maxlength="24" placeholder="Ex.: Kael, o Sem Medo"></div>
-          <div><label class="f" for="cuTitle">TÍTULO</label>
-            <input type="text" id="cuTitle" maxlength="48" placeholder="Ex.: O Espadachim da Fenda"></div>
-        </div>
-        <label class="f" for="cuQuote">FRASE DELE</label>
-        <input type="text" id="cuQuote" maxlength="90" placeholder="Ex.: “Você já perdeu. Só não percebeu.”">
-        <label class="f" for="cuLore">LORE — QUEM ELE É</label>
-        <textarea id="cuLore" maxlength="700" placeholder="De onde ele veio, o que ele quer, por que luta…"></textarea>
-        <label class="f" for="cuHistory">HISTÓRIA — O QUE JÁ ACONTECEU COM ELE</label>
-        <textarea id="cuHistory" maxlength="700" placeholder="A queda, a invocação, a primeira masmorra…"></textarea>
-        <div class="formRow">
-          <div><label class="f" for="cuLight">GOLPE LEVE</label>
-            <input type="text" id="cuLight" maxlength="24" placeholder="CORTE"></div>
-          <div><label class="f" for="cuHeavy">GOLPE PESADO (10 de mana)</label>
-            <input type="text" id="cuHeavy" maxlength="24" placeholder="LANÇAR"></div>
-        </div>
-        <label class="f" for="cuSpecial">HABILIDADE ÚNICA / ESPECIAL (40 de mana)</label>
-        <input type="text" id="cuSpecial" maxlength="32" placeholder="Ex.: CHAMA DO ABISMO">
-        <label class="f" for="cuAbilities">HABILIDADES (uma por linha)</label>
-        <textarea id="cuAbilities" maxlength="600" placeholder="Ex.: Teleporte de sombra — some e aparece atrás do inimigo."></textarea>
-        <div class="formRow">
-          <div><label class="f" for="cuPassiveName">PASSIVA — NOME</label>
-            <input type="text" id="cuPassiveName" maxlength="32" placeholder="Ex.: Veneno Sombrio"></div>
-          <div><label class="f" for="cuPassiveFx">PASSIVA — EFEITO NA LUTA</label>
-            <select id="cuPassiveFx">
-              <option value="nenhuma">Nenhum (só lore)</option>
-              <option value="veneno">Veneno: pesado/especial envenena</option>
-              <option value="roubo">Roubo de vida ao acertar</option>
-              <option value="critico">Críticos mais frequentes</option>
-              <option value="pedra">Pele dura: recebe menos dano</option>
-              <option value="mana">Mana regenera mais rápido</option>
-              <option value="velocidade">Mais rápido que o normal</option>
-            </select></div>
-        </div>
-        <label class="f" for="cuPassiveDesc">PASSIVA — DESCRIÇÃO</label>
-        <input type="text" id="cuPassiveDesc" maxlength="160" placeholder="Ex.: a chama dele continua queimando depois do golpe.">
-        <div class="formRow">
-          <div><label class="f" for="cuBerserk">MODO BERSERK — SUBTÍTULO *</label>
-            <input type="text" id="cuBerserk" maxlength="36" placeholder="Ex.: DEMÔNIO DAS SOMBRAS"></div>
-          <div><label class="f" for="cuEmoji">EMOJI DELE</label>
-            <input type="text" id="cuEmoji" maxlength="4" placeholder="⚔️"></div>
-        </div>
-        <label class="f" for="cuBerserkDesc">MODO BERSERK — O QUE ACONTECE</label>
-        <textarea id="cuBerserkDesc" maxlength="400" placeholder="A transformação dele: aparência, aura, o que muda na luta…"></textarea>
-        <p style="color:var(--muted);margin:10px 0 0">Berserk é o <b style="color:var(--gold)">tipo de despertar</b> deste jogo:
-          cada personagem tem o seu, diferente dos outros — e alguns têm <b style="color:var(--gold)">mais de um</b>
-          (o Mahoraga, por exemplo, tem a forma desperta e outro ainda por revelar). O primeiro é o que ativa na luta.</p>
-        <div class="formRow">
-          <div><label class="f" for="cuBerserk2">2º BERSERK — SUBTÍTULO (opcional)</label>
-            <input type="text" id="cuBerserk2" maxlength="36" placeholder="Ex.: FORMA DESPERTA"></div>
-          <div><label class="f" for="cuBerserk3">3º BERSERK — SUBTÍTULO (opcional)</label>
-            <input type="text" id="cuBerserk3" maxlength="36" placeholder="Ex.: ??? (por revelar)"></div>
-        </div>
-        <label class="f" for="cuBerserk2Desc">2º / 3º BERSERK — O QUE ACONTECE</label>
-        <textarea id="cuBerserk2Desc" maxlength="400" placeholder="Como ele desperta de novo, o que muda, o que ainda é mistério…"></textarea>
-        <div class="formRow">
-          <div><label class="f" for="cuBase">SPRITE BASE (até a folha oficial)</label>
-            <select id="cuBase">
-              <option value="espada">Espadachim</option>
-              <option value="arco">Arqueira</option>
-              <option value="sombra">Sombra encapuzada</option>
-              <option value="goblin">Goblin</option>
-              <option value="lobo">Lobo</option>
-              <option value="golem">Golem de magma</option>
-            </select></div>
-          <div><label class="f" for="cuColor">COR / AURA DELE</label>
-            <input type="color" id="cuColor" value="#5db9f5"></div>
-        </div>
-        <label class="f" for="cuImg">IMAGEM DELE (do aparelho, opcional)</label>
-        <input type="file" id="cuImg" accept="image/*">
-        <p style="color:var(--muted);margin:6px 0 0" id="cuImgNote">Sem imagem, ele usa o sprite base tingido na cor escolhida.</p>
-        <label class="f" for="cuPoder">PODER <b id="cuPoderVal" style="color:var(--gold)">5</b></label>
-        <input type="range" id="cuPoder" min="1" max="10" step="1" value="5">
-        <label class="f" for="cuVeloc">VELOCIDADE <b id="cuVelocVal" style="color:var(--gold)">5</b></label>
-        <input type="range" id="cuVeloc" min="1" max="10" step="1" value="5">
-        <label class="f" for="cuVida">VIDA <b id="cuVidaVal" style="color:var(--gold)">5</b></label>
-        <input type="range" id="cuVida" min="1" max="10" step="1" value="5">
-        <label class="f" for="cuMana">MANA <b id="cuManaVal" style="color:var(--gold)">120</b> <span style="letter-spacing:0">(o Rei e o Mahoraga têm 300)</span></label>
-        <input type="range" id="cuMana" min="60" max="200" step="10" value="120">
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-          <button type="submit" class="btn gold" id="cuSaveBtn">Salvar personagem</button>
-          <button type="button" class="btn" id="cuClearBtn">Limpar formulário</button>
-        </div>
-      </form>
-      <div>
-        <div class="panel" id="creatorPreview" style="margin-bottom:22px">
-          <img id="creatorPreviewImg" class="rig-idle" src="assets/img-11-c79d7680718f.webp" alt="Prévia do personagem">
-          <div id="creatorPreviewName">SEU PERSONAGEM</div>
-          <div style="color:var(--muted)" id="creatorPreviewTitle">O título dele aparece aqui</div>
-          <div style="color:var(--parch);margin-top:6px" id="creatorPreviewQuote"></div>
-          <div class="statBars" id="creatorPreviewStats" style="text-align:left;margin-top:14px"></div>
-        </div>
-        <div class="panel" style="margin-bottom:22px">
-          <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 10px">PERSONAGENS CRIADOS</h3>
-          <div id="customList"></div>
-        </div>
-        <div class="panel">
-          <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 10px;line-height:1.8">MANDAR / RECEBER PERSONAGEM</h3>
-          <p style="color:var(--muted);margin:0 0 10px">Exporte o código do personagem e mande pro seu amigo (ou peça o dele):
-            quem importar recebe o lutador completo, com lore e tudo.</p>
-          <label class="f" for="exportCode">CÓDIGO DO PERSONAGEM</label>
-          <textarea id="exportCode" readonly placeholder="Toque em “Exportar” num personagem criado e o código aparece aqui."></textarea>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px">
-            <button type="button" class="btn gold" id="copyCodeBtn">Copiar código</button>
-          </div>
-          <label class="f" for="importCode">IMPORTAR CÓDIGO RECEBIDO</label>
-          <textarea id="importCode" placeholder="Cole aqui o código que seu amigo mandou…"></textarea>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-            <button type="button" class="btn red" id="importCodeBtn">Importar personagem</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div></section>
 </main>
 
@@ -1613,7 +1461,7 @@ var G={created:false,name:"Reencarnado",forma:"espada",reino:"Reino de Victor",a
   prof:{espada:1,habilidade:1,sobrevivencia:1},
   discovered:{},feats:[],dungeonTier:0,phoenixUsed:false,
   equip:{arma:null,armadura:null,amuleto:null},owned:{},
-  records:{arenaWins:0,arenaLosses:0,heroWins:0,mahoragaWins:0,berserk:0,bestCombo:0,monsters:0,created:0}};
+  records:{arenaWins:0,arenaLosses:0,heroWins:0,mahoragaWins:0,berserk:0,bestCombo:0,monsters:0}};
 function maxHp(){return 30+(G.attrs.vit-1)*8+(G.level-1)*4+equipBonus().hp}
 var news=[
  {hl:"REI VICTOR FECHA A 47ª MASMORRA SOZINHO",p:"Testemunhas dizem que ele saiu andando, sem um arranhão, e ainda pediu pão na padaria da vila."},
@@ -1625,9 +1473,9 @@ var hall=[
  {pos:1,img:"assets/img-14-3322e3a1f54d.webp",who:"Rei Victor",feat:"Fechou 47 masmorras sozinho. O Escudo do Mundo."},
  {pos:2,img:"assets/img-18-11854a7bbb8f.webp",who:"Mahoraga",feat:"Quase matou o Rei quando ele era fraco. Ninguém o derrotou."},
  {pos:3,img:"assets/img-09-f7ad3b15ad0f.webp",who:"O Guardião de Magma",feat:"Guarda o fundo da Masmorra da Fenda há cem anos."}];
-/* ================= progresso local: jornal vivo, recordes, equipamentos, criados =================
+/* ================= progresso local: jornal vivo, recordes, equipamentos =================
    Tudo que o jogador faz de verdade fica registrado NESTE aparelho (jornal com
-   data, Hall da Fama, XP/ouro, equipamentos e personagens criados), ate o
+   data, Hall da Fama, XP/ouro e equipamentos), ate o
    servidor compartilhado chegar e o mundo inteiro passar a ver junto. */
 var EQUIP=[
  {id:"lamina-ferro",slot:"arma",slotName:"Arma",n:"Lâmina de Ferro",cost:60,dmg:3,desc:"+3 de dano em cada golpe"},
@@ -1657,81 +1505,14 @@ function addFeat(text){
   if(!exists){G.feats.push({t:text,at:Date.now()});
     if(typeof publishHallDeed==="function")publishHallDeed(text)}
 }
-/* ---------- personagens criados (lore de verdade, elenco que cresce) ---------- */
-var CUSTOM=[];          /* registros crus, salvos neste aparelho */
-var REMOTE_CUSTOM={};   /* personagem do oponente online, so nesta sessao */
-var CUSTOM_BASES={espada:"assets/img-11-c79d7680718f.webp",arco:"assets/img-05-4c1a5e3b1b91.webp",
-  sombra:"assets/img-06-d7e10d652a12.webp",goblin:"assets/img-07-dd12cb9b5620.webp",
-  lobo:"assets/img-08-45548528159b.webp",golem:"assets/img-10-5395251ecc34.webp"};
-var PASSIVE_NAMES={nenhuma:"Sem efeito (só lore)",veneno:"Veneno",roubo:"Roubo de vida",
-  critico:"Críticos",pedra:"Pele dura",mana:"Mana viva",velocidade:"Passo veloz"};
-function clampNum(v,min,max,fb){v=+v;return isFinite(v)?Math.max(min,Math.min(max,v)):fb}
-function cleanStr(v,max,fb){return typeof v==="string"&&v.trim()?v.trim().slice(0,max):(fb||"")}
-function sanitizeCustom(c){
-  if(!c||typeof c!=="object")return null;
-  var name=cleanStr(c.name,24,"");
-  if(!name)return null;
-  var color=/^#[0-9a-fA-F]{6}$/.test(c.color||"")?c.color:"#5db9f5";
-  var img=(typeof c.img==="string"&&/^data:image\/(png|jpeg|webp);base64,/.test(c.img)&&c.img.length<420000)?c.img:null;
-  var fx=["nenhuma","veneno","roubo","critico","pedra","mana","velocidade"].indexOf(c.passiveFx)>=0?c.passiveFx:"nenhuma";
-  return {
-    id:/^[A-Za-z0-9_-]{1,40}$/.test(c.id||"")?c.id:("custom-"+Date.now().toString(36)+Math.floor(Math.random()*999)),
-    name:name,title:cleanStr(c.title,48,"O Invocado"),
-    quote:cleanStr(c.quote,90,"“...”"),
-    lore:cleanStr(c.lore,700,"Ainda sem lore escrita — o criador dele promete contar."),
-    history:cleanStr(c.history,700,"A história dele está sendo escrita agora, luta a luta."),
-    light:cleanStr(c.light,24,"CORTE").toUpperCase(),
-    heavy:cleanStr(c.heavy,24,"LANÇAR").toUpperCase(),
-    special:cleanStr(c.special,32,"HABILIDADE ÚNICA").toUpperCase(),
-    abilities:cleanStr(c.abilities,600,""),
-    passiveName:cleanStr(c.passiveName,32,PASSIVE_NAMES[fx]),
-    passiveFx:fx,passiveDesc:cleanStr(c.passiveDesc,160,""),
-    berserk:cleanStr(c.berserk,36,"DESPERTAR").toUpperCase(),
-    berserkDesc:cleanStr(c.berserkDesc,400,""),
-    berserks:(Array.isArray(c.berserks)?c.berserks:[])
-      .map(function(b){return b&&typeof b==="object"?
-        {name:cleanStr(b.name,36,"").toUpperCase(),desc:cleanStr(b.desc,400,"")}:null})
-      .filter(function(b){return b&&b.name}).slice(0,3),
-    emoji:cleanStr(c.emoji,4,"⚔️"),color:color,
-    base:CUSTOM_BASES[c.base]?c.base:"espada",img:img,
-    poder:clampNum(c.poder,1,10,5),veloc:clampNum(c.veloc,1,10,5),
-    vida:clampNum(c.vida,1,10,5),mana:clampNum(c.mana,60,200,120),
-    createdAt:c.createdAt||Date.now()};
-}
-function customDef(c){
-  var img=c.img||CUSTOM_BASES[c.base];
-  var abilities=(c.abilities?c.abilities.split("\n").filter(function(x){return x.trim()})
-    .map(function(x){return esc(x.trim())}):[]);
-  abilities.push("<b>"+esc(c.special)+"</b> — a habilidade única dele (40 de mana).");
-  if(c.passiveFx!=="nenhuma"||c.passiveDesc)
-    abilities.push("<b>Passiva — "+esc(c.passiveName)+"</b>"+
-      (c.passiveDesc?": "+esc(c.passiveDesc):" ("+PASSIVE_NAMES[c.passiveFx]+")."));
-  return {id:c.id,name:c.name.toUpperCase(),title:c.title,img:img,battleImg:img,fichaImg:img,
-    kind:"custom",custom:true,customImg:!!c.img,emoji:c.emoji,color:c.color,raw:c,
-    h:404,hp:Math.round(380+c.vida*45),dmg:18+c.poder*2.2,
-    speed:3.6+c.veloc*.22+(c.passiveFx==="velocidade"?.35:0),
-    reach:32,weight:1,atkSpeed:1,aura:c.color,
-    stats:[c.poder,c.veloc,c.vida],
-    moves:{light:c.light,heavy:c.heavy,special:c.special},
-    manaMax:c.mana,manaRegen:5+(c.passiveFx==="mana"?2.5:0),
-    passive:c.passiveFx,
-    berserk:{type:"Modo Berserk",name:c.berserk,color:c.color,dmg:1.32,spd:1.22,atk:1.16,def:.88,
-      desc:c.berserkDesc||("O Berserk de "+c.name+": a aura toma o corpo dele — mais dano, mais velocidade, enquanto a mana durar.")},
-    berserksList:(c.berserks&&c.berserks.length?c.berserks:
-      [{name:c.berserk,desc:c.berserkDesc}]).map(function(b){
-        return {type:"Modo Berserk",name:b.name,desc:b.desc||c.berserkDesc||""}}),
-    quote:c.quote,lore:esc(c.lore),history:esc(c.history),abilities:abilities,
-    feats:["Personagem criado com lore própria — entrou pro elenco em "+fmtDate(c.createdAt)+".",
-           "Sprite oficial ainda a caminho: por enquanto luta com sprite base tingido na cor dele."]};
-}
-function rosterAll(){return ROSTER.concat(CUSTOM.map(customDef))}
-function customById(id){for(var i=0;i<CUSTOM.length;i++)if(CUSTOM[i].id===id)return CUSTOM[i];return null}
+/* elenco oficial: personagens entram so pela lore, via atualizacao do jogo */
+function rosterAll(){return ROSTER.slice()}
 /* ---------- salvar / carregar neste aparelho ---------- */
 var SAVE_KEY="isekai-vr-save-v1";
 function saveGame(){
   try{
     localStorage.setItem(SAVE_KEY,JSON.stringify({
-      v:1,G:G,custom:CUSTOM,
+      v:1,G:G,
       news:news.filter(function(n){return n.mine}).slice(0,80)}));
     if(typeof scheduleWorldSync==="function")scheduleWorldSync();
   }catch(e){/* aparelho sem espaco/permissao: o jogo continua nesta sessao */}
@@ -1752,8 +1533,6 @@ function loadGame(){
       G.discovered=G.discovered||{};G.feats=Array.isArray(G.feats)?G.feats:[];
       if(G.ability&&typeof G.ability==="object"&&!G.ability.n)G.ability=null;
     }
-    if(Array.isArray(data.custom))
-      CUSTOM=data.custom.map(sanitizeCustom).filter(Boolean).slice(0,40);
     if(Array.isArray(data.news)&&data.news.length)
       news=data.news.filter(function(n){return n&&n.hl}).map(function(n){
         return {hl:String(n.hl).slice(0,160),p:String(n.p||"").slice(0,600),at:n.at||null,mine:true}
@@ -1916,7 +1695,6 @@ var ROSTER=[
 function rosterById(id){
   var all=rosterAll();
   for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
-  if(REMOTE_CUSTOM[id])return customDef(REMOTE_CUSTOM[id]);
   return ROSTER[0];
 }
 /* o heroi personalizado entra na arena do jeito que voce montou ele */
@@ -1993,7 +1771,6 @@ function go(name){
   if(name==="hall")renderHall();if(name==="status")renderStatus();
   if(name==="mundo")syncWorld();
   if(name==="luta")renderArenaSelect();
-  if(name==="criador"){renderCustomList();updateCreatorPreview()}
 }
 $("#mainNav").addEventListener("click",function(e){var b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("#ctaReencarnar").addEventListener("click",function(){go("criar")});
@@ -2084,7 +1861,7 @@ function renderHall(){
   var cells=[[r.arenaWins||0,"vitórias na Arena"],[r.mahoragaWins||0,"vezes que o Mahoraga caiu"],
     [r.bestCombo||0,"maior combo (hits)"],[r.berserk||0,"Modo Berserk ativado"],
     [r.monsters||0,"monstros batizados no Livro"],[G.level,"nível do seu herói"],
-    [r.heroWins||0,"monstros derrotados no mundo"],[CUSTOM.length,"personagens criados"],
+    [r.heroWins||0,"monstros derrotados no mundo"],[ROSTER.length,"lutadores no elenco oficial"],
     [G.gold,"ouro no bolso"]];
   $("#recordsGrid").innerHTML=cells.map(function(c){
     return '<div class="recCell"><b>'+c[0]+"</b><span>"+c[1]+"</span></div>"}).join("");
@@ -2093,9 +1870,6 @@ function renderHall(){
     var t=typeof f==="string"?f:f.t,at=typeof f==="string"?null:f.at;
     rows.push({pos:rows.length+1,img:FORMAS[G.forma].img,who:G.name,
       feat:t+(at?" ("+fmtDate(at)+")":"")})});
-  CUSTOM.forEach(function(c){
-    rows.push({pos:rows.length+1,img:c.img||CUSTOM_BASES[c.base],who:c.name,
-      feat:"Entrou pro elenco com lore própria: "+c.title+" ("+fmtDate(c.createdAt)+")."})});
   $("#hallList").innerHTML=rows.map(function(rw){
     return '<div class="hallRow"><span class="pos">'+rw.pos+'º</span><img src="'+rw.img+'" alt="">'+
       '<div><div class="who2">'+esc(rw.who)+'</div><div class="feat">'+esc(rw.feat)+'</div></div></div>'}).join("");
@@ -2538,8 +2312,6 @@ function renderArenaSelect(){
   var mirror=arenaPick.player===arenaPick.enemy;
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
-  $("#selPlayerImg").style.filter=p.custom&&!p.customImg?"drop-shadow(0 0 18px "+p.color+")":"";
-  $("#selEnemyImg").style.filter=e.custom&&!e.customImg?"drop-shadow(0 0 18px "+e.color+")":"";
   $("#selEnemyImg").classList.toggle("mirrorTint",mirror);
   $("#selPlayerName").textContent=p.name;
   $("#selEnemyName").textContent=e.name;
@@ -2560,12 +2332,10 @@ function renderArenaSelect(){
     var cls="rosterCard"+(arenaPick.player===r.id?" selP":"")+(arenaPick.enemy===r.id?" selE":"");
     return '<div class="'+cls+'">'+
       '<span class="selTag">VOCÊ</span><span class="selTag foe">OPONENTE</span>'+
-      (d.custom?'<span class="createdTag">✎ CRIADO</span>':"")+
       '<button class="fichaBtn" data-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
       '<button class="pickMain" data-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
-      '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"'+
-        (d.custom&&!d.customImg?' style="filter:drop-shadow(0 0 14px '+d.color+')"':"")+'></span>'+
-      '<span class="rName">'+(d.emoji?esc(d.emoji)+" ":"")+esc(d.name)+'</span>'+
+      '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"'+'></span>'+
+      '<span class="rName">'+esc(d.name)+'</span>'+
       '<span class="rTitle">'+esc(d.title)+'</span></button></div>';
   }).join("");
 }
@@ -2640,9 +2410,6 @@ function fichaHtml(id){
     '<div class="fichaSec"><h4>LORE</h4><p>'+d.lore+"</p></div>"+
     '<div class="fichaSec"><h4>HISTÓRIA</h4><p>'+d.history+"</p></div>"+
     bookHtml+
-    (d.custom?'<div class="fichaSec"><h4>✎ PERSONAGEM CRIADO</h4><p>Entrou pro elenco com lore própria'+
-      (d.customImg?" e imagem do criador.":" — por enquanto luta com sprite base tingido na cor dele, até a folha oficial chegar.")+
-      "</p></div>":"")+
     '<div class="fichaSec"><h4>HABILIDADES</h4><ul>'+
       abilities.map(function(a){return "<li>"+a+"</li>"}).join("")+"</ul></div>"+
     '<div class="fichaSec"><h4>MANA E BERSERK</h4>'+
@@ -2693,191 +2460,6 @@ $("#fichaModal").addEventListener("click",function(ev){
   if(ev.target===this)closeFicha(); /* fecha e volta pra selecao sem perder a escolha */
 });
 
-/* ================= CRIADOR DE PERSONAGEM =================
-   O elenco cresce com personagem de lore: formulario completo, salvo neste
-   aparelho, na selecao da Arena e na ficha ?. Exportar/importar por codigo
-   pra um amigo mandar o dele. Sprite base tingido ate a folha oficial. */
-var editingCustomId=null,creatorImgData=null;
-function creatorField(id){return $("#"+id).value}
-function readCreatorForm(){
-  return sanitizeCustom({
-    id:editingCustomId||("custom-"+Date.now().toString(36)+Math.floor(Math.random()*999)),
-    name:creatorField("cuName"),title:creatorField("cuTitle"),quote:creatorField("cuQuote"),
-    lore:creatorField("cuLore"),history:creatorField("cuHistory"),
-    light:creatorField("cuLight"),heavy:creatorField("cuHeavy"),special:creatorField("cuSpecial"),
-    abilities:creatorField("cuAbilities"),
-    passiveName:creatorField("cuPassiveName"),passiveFx:creatorField("cuPassiveFx"),
-    passiveDesc:creatorField("cuPassiveDesc"),
-    berserk:creatorField("cuBerserk"),berserkDesc:creatorField("cuBerserkDesc"),
-    berserks:[{name:creatorField("cuBerserk"),desc:creatorField("cuBerserkDesc")},
-      {name:creatorField("cuBerserk2"),desc:creatorField("cuBerserk2Desc")},
-      {name:creatorField("cuBerserk3"),desc:""}].filter(function(b){return b.name.trim()}),
-    emoji:creatorField("cuEmoji"),color:creatorField("cuColor"),base:creatorField("cuBase"),
-    img:creatorImgData,
-    poder:creatorField("cuPoder"),veloc:creatorField("cuVeloc"),
-    vida:creatorField("cuVida"),mana:creatorField("cuMana"),
-    createdAt:editingCustomId&&customById(editingCustomId)?customById(editingCustomId).createdAt:Date.now()});
-}
-function updateCreatorPreview(){
-  var c=readCreatorForm()||sanitizeCustom({name:"Seu Personagem"});
-  var d=customDef(c);
-  var img=$("#creatorPreviewImg");
-  img.src=d.img;img.alt=d.name;
-  img.style.filter=c.img?"":"drop-shadow(0 0 20px "+c.color+")";
-  $("#creatorPreviewName").textContent=(c.emoji?c.emoji+" ":"")+d.name;
-  $("#creatorPreviewTitle").textContent=d.title;
-  $("#creatorPreviewQuote").textContent=c.quote!=="“...”"?c.quote:"";
-  $("#creatorPreviewStats").innerHTML=statBarsHtml(d)+
-    '<div class="vsMoves" style="display:block">'+movesHtml(d)+"</div>";
-  $("#cuPoderVal").textContent=creatorField("cuPoder");
-  $("#cuVelocVal").textContent=creatorField("cuVeloc");
-  $("#cuVidaVal").textContent=creatorField("cuVida");
-  $("#cuManaVal").textContent=creatorField("cuMana");
-}
-function fillCreatorForm(c){
-  editingCustomId=c?c.id:null;creatorImgData=c?c.img:null;
-  var set=function(id,v){$("#"+id).value=v==null?"":v};
-  set("cuName",c&&c.name);set("cuTitle",c&&c.title);set("cuQuote",c&&c.quote!=="“...”"?c.quote:"");
-  set("cuLore",c&&c.lore);set("cuHistory",c&&c.history);
-  set("cuLight",c&&c.light);set("cuHeavy",c&&c.heavy);set("cuSpecial",c&&c.special);
-  set("cuAbilities",c&&c.abilities);set("cuPassiveName",c&&c.passiveName);
-  set("cuPassiveFx",c?c.passiveFx:"nenhuma");set("cuPassiveDesc",c&&c.passiveDesc);
-  set("cuBerserk",c&&c.berserk);set("cuBerserkDesc",c&&c.berserkDesc);
-  set("cuBerserk2",c&&c.berserks&&c.berserks[1]&&c.berserks[1].name);
-  set("cuBerserk3",c&&c.berserks&&c.berserks[2]&&c.berserks[2].name);
-  set("cuBerserk2Desc",c&&c.berserks&&c.berserks[1]&&c.berserks[1].desc);
-  set("cuEmoji",c&&c.emoji);set("cuColor",c?c.color:"#5db9f5");set("cuBase",c?c.base:"espada");
-  set("cuPoder",c?c.poder:5);set("cuVeloc",c?c.veloc:5);set("cuVida",c?c.vida:5);set("cuMana",c?c.mana:120);
-  $("#cuImg").value="";
-  $("#cuImgNote").textContent=c&&c.img?"Imagem do personagem carregada. Envie outra pra trocar.":
-    "Sem imagem, ele usa o sprite base tingido na cor escolhida.";
-  $("#cuSaveBtn").textContent=c?"Salvar alterações de "+c.name:"Salvar personagem";
-  updateCreatorPreview();
-}
-function renderCustomList(){
-  var box=$("#customList");if(!box)return;
-  if(!CUSTOM.length){
-    box.innerHTML='<p style="color:var(--muted);margin:0">Nenhum personagem criado ainda. '+
-      "O próximo nome do elenco pode ser o seu — ou o do seu amigo.</p>";return;
-  }
-  box.innerHTML=CUSTOM.map(function(c){
-    return '<div class="customRow"><img src="'+(c.img||CUSTOM_BASES[c.base])+'" alt=""'+
-      (c.img?"":' style="filter:drop-shadow(0 0 10px '+c.color+')"')+">"+
-      '<div class="cuInfo"><div class="cuName">'+esc(c.emoji)+" "+esc(c.name)+"</div>"+
-      '<div class="cuTitle">'+esc(c.title)+" · Modo Berserk — "+esc(c.berserk)+"</div></div>"+
-      '<button class="btn gold" data-cu-arena="'+esc(c.id)+'">Arena</button>'+
-      '<button class="btn" data-cu-ficha="'+esc(c.id)+'">? Ficha</button>'+
-      '<button class="btn" data-cu-export="'+esc(c.id)+'">Exportar</button>'+
-      '<button class="btn" data-cu-edit="'+esc(c.id)+'">Editar</button>'+
-      '<button class="btn" data-cu-del="'+esc(c.id)+'">Excluir</button></div>';
-  }).join("");
-}
-function exportCustomCode(c){
-  var payload={};for(var k in c)payload[k]=c[k];
-  var note="";
-  if(payload.img&&payload.img.length>180000){delete payload.img;
-    note=" (imagem grande demais pro código: ele vai com sprite base tingido)"}
-  var code="ISEKAI-VR-PERSONAGEM:"+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-  $("#exportCode").value=code;
-  toast("Código de "+c.name+" pronto pra mandar"+note+".");
-  return code;
-}
-function importCustomCode(text){
-  text=(text||"").trim();
-  var prefix="ISEKAI-VR-PERSONAGEM:";
-  var i=text.indexOf(prefix);
-  if(i<0)throw new Error("sem prefixo");
-  var json=decodeURIComponent(escape(atob(text.slice(i+prefix.length).replace(/\s+/g,""))));
-  var c=sanitizeCustom(JSON.parse(json));
-  if(!c)throw new Error("invalido");
-  if(customById(c.id)||rosterById(c.id).id===c.id&&!customById(c.id))
-    c.id="custom-"+Date.now().toString(36)+Math.floor(Math.random()*999);
-  c.createdAt=Date.now();
-  CUSTOM.push(c);G.records.created=(G.records.created||0)+1;
-  addNews("NOVO LUTADOR NO ELENCO: "+c.name.toUpperCase(),
-    c.name+", "+c.title+", chegou com lore própria e o Modo Berserk — "+c.berserk+
-    ". O Arauto registra: o elenco cresce com história, não com boneco vazio.");
-  saveGame();renderCustomList();loadImg(c.img||CUSTOM_BASES[c.base]);
-  return c;
-}
-$("#creatorForm").addEventListener("input",updateCreatorPreview);
-$("#creatorForm").addEventListener("submit",function(ev){
-  ev.preventDefault();audio();
-  if(!creatorField("cuName").trim()){toast("Dá um nome pra ele primeiro — personagem de lore tem nome.");$("#cuName").focus();return}
-  if(!creatorField("cuBerserk").trim()){toast("Berserk é o despertar dele: dá o subtítulo do primeiro.");$("#cuBerserk").focus();return}
-  var c=readCreatorForm();if(!c)return;
-  var existing=customById(c.id);
-  if(existing){CUSTOM[CUSTOM.indexOf(existing)]=c;toast(c.name+" atualizado! A ficha e a Arena já mostram a nova versão.")}
-  else{
-    CUSTOM.push(c);G.records.created=(G.records.created||0)+1;
-    addNews("NOVO LUTADOR NO ELENCO: "+c.name.toUpperCase(),
-      c.name+", "+c.title+", entrou pro Isekai VR com lore própria. Frase dele: "+c.quote+
-      " Modo Berserk — "+c.berserk+". Que os reinos se preparem.");
-    toast("⚔️ "+c.name+" entrou pro elenco! Já está na seleção da Arena.");
-    sLevel();
-  }
-  loadImg(c.img||CUSTOM_BASES[c.base]);
-  saveGame();renderCustomList();fillCreatorForm(c);
-});
-$("#cuClearBtn").addEventListener("click",function(){fillCreatorForm(null);toast("Formulário limpo. Um novo nome espera.")});
-$("#cuImg").addEventListener("change",function(){
-  var file=this.files&&this.files[0];if(!file)return;
-  var url=URL.createObjectURL(file),im=new Image();
-  im.onload=function(){
-    var scale=Math.min(1,512/Math.max(im.naturalWidth,im.naturalHeight));
-    var cv=document.createElement("canvas");
-    cv.width=Math.max(1,Math.round(im.naturalWidth*scale));
-    cv.height=Math.max(1,Math.round(im.naturalHeight*scale));
-    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-    creatorImgData=cv.toDataURL("image/webp",.82);
-    if(creatorImgData.length>420000)creatorImgData=cv.toDataURL("image/jpeg",.72);
-    URL.revokeObjectURL(url);
-    $("#cuImgNote").textContent="Imagem carregada do aparelho — ela vira o sprite dele até a folha oficial.";
-    updateCreatorPreview();
-  };
-  im.onerror=function(){toast("Não consegui ler essa imagem. Tenta outra.")};
-  im.src=url;
-});
-$("#customList").addEventListener("click",function(ev){
-  var b=ev.target.closest("button");if(!b)return;
-  var id=b.dataset.cuArena||b.dataset.cuFicha||b.dataset.cuExport||b.dataset.cuEdit||b.dataset.cuDel;
-  var c=customById(id);if(!c)return;
-  audio();
-  if(b.dataset.cuArena){arenaPick.player=c.id;arenaPick.side="enemy";go("luta");
-    toast(c.name+" escolhido! Agora escolhe o oponente.")}
-  else if(b.dataset.cuFicha){fichaContext="arena";openFicha(c.id,b)}
-  else if(b.dataset.cuExport){exportCustomCode(c);$("#exportCode").select()}
-  else if(b.dataset.cuEdit){fillCreatorForm(c);window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
-    toast("Editando "+c.name+".")}
-  else if(b.dataset.cuDel){
-    showModal({img:c.img||CUSTOM_BASES[c.base],title:"EXCLUIR "+c.name.toUpperCase()+"?",
-      body:"Ele sai da Arena e da ficha neste aparelho. Se você exportou o código dele, dá pra importar de volta.",
-      buttons:[{label:"Excluir",cls:"red",fn:function(){
-        CUSTOM=CUSTOM.filter(function(x){return x.id!==c.id});
-        if(arenaPick.player===c.id)arenaPick.player="rei";
-        if(arenaPick.enemy===c.id)arenaPick.enemy="mahoraga";
-        if(editingCustomId===c.id)fillCreatorForm(null);
-        saveGame();renderCustomList();toast(c.name+" saiu do elenco deste aparelho.");
-      }},{label:"Manter",cls:"gold"}]});
-  }
-});
-$("#copyCodeBtn").addEventListener("click",function(){
-  var code=$("#exportCode").value.trim();
-  if(!code){toast("Primeiro toque em Exportar num personagem criado.");return}
-  var done=function(){toast("Código copiado! Manda pro seu amigo importar.")};
-  if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(code).then(done,function(){$("#exportCode").select();toast("Código selecionado — copia aí.")});
-  else{$("#exportCode").select();toast("Código selecionado — copia aí.")}
-});
-$("#importCodeBtn").addEventListener("click",function(){
-  audio();
-  try{
-    var c=importCustomCode($("#importCode").value);
-    $("#importCode").value="";sLevel();
-    toast("⚔️ "+c.name+" importado! Já está na Arena e na ficha ?.");
-  }catch(e){toast("Esse código não parece de personagem do Isekai VR. Confere se colou inteiro.");blip(220,.12,"sawtooth",.06)}
-});
-$("#creatorBtn").addEventListener("click",function(){audio();go("criador")});
 /* tela VS: os dois frente a frente antes do ROUND 1 */
 function showVs(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
@@ -3056,7 +2638,6 @@ function berserkFor(kind,charId){
   var i;
   var all=rosterAll();
   if(charId)for(i=0;i<all.length;i++)if(all[i].id===charId)return all[i].berserk;
-  if(REMOTE_CUSTOM[charId])return customDef(REMOTE_CUSTOM[charId]).berserk;
   if(kind)for(i=0;i<all.length;i++)if(all[i].kind===kind)return all[i].berserk;
   return rosterById("heroi").berserk;
 }
@@ -3120,7 +2701,7 @@ function arenaFighter(id,isPlayer,mirror){
     heroAbility:(id==="heroi"&&isPlayer&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
     heroSor:G.attrs.sor,passive:d.passive||null,
     defMul:id==="heroi"&&isPlayer?equipBonus().def:1,
-    tint:mirror&&!isPlayer?"#ff5c5c":(d.custom&&!d.customImg?d.color:null),isPlayer:isPlayer});
+    tint:mirror&&!isPlayer?"#ff5c5c":null,isPlayer:isPlayer});
   f.spawnX=isPlayer?290:1390;
   if(d.kind==="mahoraga"&&!isPlayer&&!d.startAwakened)f.spawnX=f.homeX; /* sobe da sombra */
   return f;
@@ -4325,11 +3906,6 @@ function aiProfile(me){
   if(me.charId==="cacadora")return{react:.28,aggro:.7,combo:2,antiAir:.45,punish:.5};
   if(me.charId==="goblin")return{react:.22,aggro:.85,combo:2,antiAir:.3,punish:.45};
   if(me.charId==="heroi")return{react:.3,aggro:.75,combo:3,antiAir:.45,punish:.55};
-  if(me.kind==="custom"){ /* criado luta com a identidade dos status dele */
-    var d=me.charId?fighterDef(me.charId):null,st=d?d.stats:[5,5,5];
-    return{react:.2+st[1]*.02,aggro:.5+st[0]*.045,combo:st[0]>=7?3:2,
-      antiAir:.3+st[1]*.03,punish:.4+st[0]*.03};
-  }
   return{react:.2,aggro:.62,combo:2,antiAir:.3,punish:.45};
 }
 function aiControl(me,foe){
@@ -6263,7 +5839,6 @@ function playCue(name){
 function onlineCard(id){
   var d=fighterDef(id);
   return {id:id,name:d.name,title:d.title,img:d.img,battleImg:d.battleImg||d.img,
-    custom:d.custom?d.raw:null,
     aura:d.aura,moves:{light:d.moves.light,heavy:d.moves.heavy,special:d.moves.special},
     hp:d.hp,dmg:d.dmg,speed:d.speed,manaMax:d.manaMax,manaRegen:d.manaRegen,
     heroAbility:(id==="heroi"&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
@@ -6271,17 +5846,6 @@ function onlineCard(id){
 }
 function sanitizeCard(c){
   if(!c||typeof c!=="object")return null;
-  if(c.custom){ /* personagem criado do oponente: entra so nesta sessao */
-    var raw=sanitizeCustom(c.custom);
-    if(raw){
-      raw.id="remoto-"+raw.id.slice(0,28);
-      REMOTE_CUSTOM[raw.id]=raw;
-      var cd=customDef(raw);
-      return {id:raw.id,name:cd.name,title:cd.title,img:cd.img,battleImg:cd.battleImg,
-        custom:raw,aura:cd.aura,moves:cd.moves,hp:cd.hp,dmg:cd.dmg,speed:cd.speed,
-        manaMax:cd.manaMax,manaRegen:cd.manaRegen,heroAbility:null,heroSor:1};
-    }
-  }
   var d=null,i;
   for(i=0;i<ROSTER.length;i++)if(ROSTER[i].id===c.id)d=ROSTER[i];
   if(!d)return null;
@@ -7263,7 +6827,6 @@ $("#copySqlBtn").addEventListener("click",function(){
 if(G.username){$("#worldUser").value=G.username;enterWorld(G.username,true)}
 else refreshWorld();
 syncSprites();renderNews();renderBook();renderHall();renderStatus();syncWorld();
-renderCustomList();updateCreatorPreview();
 </script>
 </body>
 </html>
