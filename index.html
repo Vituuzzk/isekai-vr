@@ -355,6 +355,122 @@ img[src*="amaterasu"]{image-rendering:pixelated}
   font-family:"Press Start 2P",monospace;font-size:12px;color:#fff;background:rgba(42,13,22,.88);
   border:3px solid #ff2a3c;padding:14px 18px;cursor:pointer;min-height:48px}
 #amaCutSkip:active{background:#6a1420}
+#amaCut.rei .amaCutTitle b{color:#ffd970;text-shadow:0 3px 0 #2a1a05,0 0 26px rgba(255,190,60,.9)}
+#amaCut.rei .amaCutTitle span{color:#fff3d6}
+#amaCut.rei #amaCutSkip{border-color:#ffd970}
+#amaCut video[hidden]{display:none}
+
+/* tela animada de ativacao do Modo Berserk (cada personagem, sua cor) */
+#supCut{position:fixed;inset:0;z-index:107;background:#000;display:none;overflow:hidden;--sup:#ffd970}
+#supCut.on{display:block}
+#supCut.out{animation:supOut .28s ease both}
+@keyframes supOut{to{opacity:0}}
+.supShade{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 58%,transparent 0%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.94) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.35) 42%,rgba(0,0,0,.92));
+  animation:supDarken .4s ease both}
+@keyframes supDarken{from{opacity:0}to{opacity:1}}
+.supGlow{position:absolute;left:50%;top:56%;width:120vmax;height:120vmax;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--sup) 0%,transparent 42%);opacity:.22;
+  animation:supPulse 1.15s ease-in-out infinite alternate}
+@keyframes supPulse{from{opacity:.13}to{opacity:.3}}
+.supRays{position:absolute;left:50%;top:56%;width:165vmax;height:165vmax;border-radius:50%;
+  transform:translate(-50%,-50%);opacity:.13;pointer-events:none;
+  background:repeating-conic-gradient(var(--sup) 0deg 5deg,transparent 5deg 13deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 62%);
+  mask-image:radial-gradient(circle,#000 0%,transparent 62%);
+  animation:supSpin 26s linear infinite}
+@keyframes supSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.supFlash{position:absolute;inset:0;background:var(--sup);opacity:0;pointer-events:none;
+  animation:supFlashA .5s ease-out both}
+@keyframes supFlashA{0%{opacity:.5}100%{opacity:0}}
+.supFlames{position:absolute;left:-4%;right:-4%;bottom:-6vh;height:38vh;display:none;pointer-events:none;
+  opacity:.5;filter:blur(16px) saturate(1.5);transform-origin:50% 100%;
+  background:
+   radial-gradient(ellipse 34% 92% at 18% 108%,var(--sup) 0%,transparent 70%),
+   radial-gradient(ellipse 40% 110% at 50% 112%,var(--sup) 0%,transparent 72%),
+   radial-gradient(ellipse 34% 92% at 82% 108%,var(--sup) 0%,transparent 70%);
+  animation:supFlame .85s ease-in-out infinite alternate}
+#supCut.flames .supFlames{display:block}
+@keyframes supFlame{from{transform:scaleY(.86) skewX(-1.6deg)}to{transform:scaleY(1.12) skewX(1.6deg)}}
+.supCastle{position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh;display:none;pointer-events:none}
+#supCut[data-decor="rei"] .supCastle{display:block}
+.supParts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.supParts i{position:absolute;bottom:-14px;display:block;background:var(--sup);
+  box-shadow:0 0 12px var(--sup);opacity:0;animation:supRise linear both}
+@keyframes supRise{0%{transform:translateY(0) rotate(0deg);opacity:0}
+ 12%{opacity:.95}100%{transform:translateY(-108vh) rotate(300deg);opacity:0}}
+.supStage{position:absolute;inset:0;display:flex;align-items:center;
+  padding:max(18px,env(safe-area-inset-top,0px)) clamp(16px,5vw,72px)
+          calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#supCut.fromRight .supStage{flex-direction:row-reverse}
+.supPortrait{position:relative;flex:0 1 44%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.supPortrait img{position:relative;z-index:2;max-width:100%;max-height:84vh;width:auto;height:auto;
+  filter:drop-shadow(0 0 30px var(--sup)) drop-shadow(0 20px 24px rgba(0,0,0,.85));
+  animation:supInL .55s cubic-bezier(.18,1.25,.3,1) both,supBreathe 2.2s ease-in-out .6s infinite}
+#supCut.fromRight .supPortrait img{animation-name:supInR,supBreathe}
+#supCut[data-decor="maho"] .supPortrait img,#supCut[data-decor="rei"] .supPortrait img{image-rendering:pixelated}
+@keyframes supInL{from{transform:translateX(-46vw) scale(.92);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes supInR{from{transform:translateX(46vw) scale(.92);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
+@keyframes supBreathe{0%,100%{margin-bottom:0}50%{margin-bottom:10px}}
+.supGround{position:absolute;z-index:1;left:8%;right:8%;bottom:2.5vh;height:44px;border-radius:50%;
+  background:radial-gradient(ellipse at center,var(--sup) 0%,transparent 68%);opacity:.45;
+  animation:supPulse 1s ease-in-out infinite alternate}
+.supWheel{position:absolute;z-index:1;left:50%;top:4%;width:min(46vmin,430px);aspect-ratio:1;
+  transform:translateX(-50%);display:none;pointer-events:none;
+  filter:drop-shadow(0 0 20px rgba(196,96,255,.9))}
+#supCut[data-decor="maho"] .supWheel{display:block}
+.supWheel svg{width:100%;height:100%;display:block;transform-origin:50% 50%;
+  animation:wheelSpin .85s linear infinite}
+.supText{flex:1 1 56%;min-width:0;padding:0 clamp(4px,2.5vw,36px)}
+#supCut.fromRight .supText{text-align:right}
+.supCrown{display:none;width:clamp(64px,9vw,104px);height:auto;margin-bottom:10px;
+  filter:drop-shadow(0 0 18px rgba(255,217,112,.85));
+  animation:supCrownIn .6s cubic-bezier(.2,1.5,.3,1) .3s both}
+#supCut[data-decor="rei"] .supCrown{display:block}
+#supCut.fromRight .supCrown{margin-left:auto}
+@keyframes supCrownIn{from{transform:translateY(-56px) rotate(-9deg);opacity:0}
+  to{transform:translateY(0) rotate(0deg);opacity:1}}
+.supWho{font-family:"Press Start 2P",monospace;font-size:clamp(11px,2vw,16px);line-height:1.8;
+  color:#f4ecd8;opacity:0;animation:supFadeUp .45s ease .28s both;text-shadow:0 2px 0 #000}
+.supType{font-family:"Press Start 2P",monospace;font-size:clamp(14px,3vw,24px);line-height:1.7;
+  color:var(--sup);margin-top:8px;opacity:0;animation:supFadeUp .45s ease .42s both;
+  text-shadow:0 3px 0 #000,0 0 22px var(--sup)}
+.supName{font-family:"Press Start 2P",monospace;font-size:clamp(27px,6.4vw,74px);line-height:1.38;
+  color:#fff;margin-top:12px;overflow-wrap:break-word;
+  text-shadow:0 5px 0 #000,4px 4px 0 rgba(0,0,0,.85),0 0 38px var(--sup),0 0 90px var(--sup);
+  animation:supSlam .52s cubic-bezier(.16,1.45,.3,1) .58s both}
+@keyframes supSlam{0%{transform:scale(2.35);opacity:0;letter-spacing:.34em}
+ 60%{opacity:1}100%{transform:scale(1);opacity:1;letter-spacing:0}}
+.supBar{height:6px;margin-top:16px;background:linear-gradient(90deg,var(--sup),transparent);
+  transform-origin:0 50%;animation:supBarIn .5s ease .95s both}
+#supCut.fromRight .supBar{background:linear-gradient(270deg,var(--sup),transparent);transform-origin:100% 50%}
+@keyframes supBarIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.supQuote{font-size:clamp(23px,3.6vw,36px);font-style:italic;color:#f4ecd8;margin-top:16px;
+  opacity:0;animation:supFadeUp .55s ease 1.08s both;text-shadow:0 2px 10px #000}
+.supNote{font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.8vw,13px);line-height:1.9;
+  color:var(--sup);margin-top:12px;opacity:0;animation:supFadeUp .5s ease 1.3s both}
+@keyframes supFadeUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+#supCutSkip{position:absolute;z-index:5;right:16px;
+  bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  font-family:"Press Start 2P",monospace;font-size:12px;color:#fff;background:rgba(10,6,18,.88);
+  border:3px solid var(--sup);padding:14px 18px;cursor:pointer;min-height:48px}
+#supCutSkip:active{background:rgba(60,44,10,.95)}
+@media(max-width:640px){
+ .supPortrait{flex-basis:48%}
+ .supPortrait img{max-height:76vh}
+ .supText{padding:0 2px}
+ .supName{font-size:clamp(20px,6.8vw,38px)}
+ .supQuote{font-size:22px}
+ .supWheel{width:44vmin;top:9%}
+}
+@media(prefers-reduced-motion:reduce){
+ #supCut .supRays,#supCut .supGlow,#supCut .supFlames,#supCut .supGround,
+ #supCut .supWheel svg,#supCut .supParts i{animation:none}
+ #supCut .supPortrait img,#supCut .supCrown,#supCut .supWho,#supCut .supType,
+ #supCut .supName,#supCut .supBar,#supCut .supQuote,#supCut .supNote,
+ #supCut .supShade,#supCut .supFlash{animation-duration:.01s;animation-delay:0s}
+}
 /* jornal / livro / hall */
 .paper{background:var(--parch);color:var(--parch-ink);border:3px solid #0a0820;padding:26px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
 .paper h3{font-size:15px;text-align:center;margin:0 0 4px;color:#5a3a10;line-height:1.7}
@@ -703,7 +819,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
     <h2 class="arenaTitle">ESCOLHA SEU LUTADOR</h2>
     <p class="arenaSub">A tela de luta do Isekai VR: escolha <b>quem você é</b>, escolha <b>quem você enfrenta</b>
       e vença <b>2 rounds</b>. Toque no <b>?</b> de cada lutador pra abrir a ficha dele.
-      Todo mundo tem <b>mana</b> e um <b>modo supremo</b> próprio — Berserk, Bankai ou Expansão de Domínio.
+      Todo mundo tem <b>mana</b> e o seu <b>Modo Berserk</b> próprio, com tela animada de ativação.
       O Rei Victor e o Mahoraga têm <b>muita</b> mana. Os outros, nem tanto.</p>
 
     <div class="vsStage" aria-live="polite">
@@ -766,13 +882,13 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button data-k="light"><span id="btnLightLabel">CORTE</span><small>3x combo</small></button>
       <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pro alto</small></button>
       <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">40 de mana</small></button>
-      <button data-k="berserk" aria-label="Ativar o modo supremo"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
+      <button data-k="berserk" aria-label="Ativar o Modo Berserk"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
     </div>
     <p id="fightMatchInfo" style="color:#e8b8b8;margin:14px 0 0"></p>
     <p id="fightHelp" style="color:var(--muted);margin:8px 0 0">Teclado: <b style="color:var(--ink)">A/D</b> andar (segurar pra trás defende) ·
       <b style="color:var(--ink)">W</b> pular · <b style="color:var(--ink)">S</b> defender ·
       <b style="color:var(--ink)">Shift</b> ou toque duplo dash · <b style="color:var(--ink)">J</b> corte ·
-      <b style="color:var(--ink)">K</b> lançar · <b style="color:var(--ink)">L</b> Corte Divino (40 de mana) · <b style="color:var(--ink)">U</b> modo supremo (mana cheia ou vida ≤30%) ·
+      <b style="color:var(--ink)">K</b> lançar · <b style="color:var(--ink)">L</b> Corte Divino (40 de mana) · <b style="color:var(--ink)">U</b> Modo Berserk (mana cheia ou vida ≤30%) ·
       <b style="color:var(--ink)">P</b> poção · <b style="color:var(--ink)">Esc</b> pausa<br>
       <b style="color:var(--gold)">Combo de verdade:</b> CORTE, CORTE, CORTE encadeia no cancel — aperte o próximo durante o golpe.
       CORTE, CORTE, <b style="color:var(--gold)">LANÇAR</b> joga o Mahoraga pro alto: pule atrás e continue batendo no ar (juggle);
@@ -950,11 +1066,69 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   </div>
 </div>
 
-<div id="amaCut" role="dialog" aria-label="Cutscene: Amaterasu se transforma no Demônio das Sombras">
+<div id="amaCut" role="dialog" aria-label="Cutscene do Modo Berserk">
   <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline></video>
+  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline hidden></video>
   <div class="amaCutShade"></div>
-  <div class="amaCutTitle"><b>MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span>“Agora... eu sou o demônio.”</span></div>
+  <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
   <button id="amaCutSkip" type="button">PULAR ▸▸</button>
+</div>
+
+<!-- tela animada de ativacao do Modo Berserk -->
+<div id="supCut" role="dialog" aria-label="Ativação do Modo Berserk">
+  <div class="supShade"></div>
+  <div class="supGlow"></div>
+  <div class="supRays"></div>
+  <svg class="supCastle" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#04020a" d="M0 220V150h60v-38h26v38h44V96h20V66h14v30h20v54h66V84h24V52h16v32h24v66h72V118h52v-30h18v30h52v32h76V70h22V40h16v30h22v80h70V104h46V74h16v30h46v46h78V92h24V60h16v32h24v58h64V128h58v-26h16v26h58v92z"/>
+    <g fill="#ffd970" opacity=".85">
+      <rect x="150" y="118" width="7" height="12"/><rect x="262" y="104" width="7" height="12"/>
+      <rect x="472" y="96" width="7" height="12"/><rect x="610" y="126" width="7" height="12"/>
+      <rect x="742" y="112" width="7" height="12"/><rect x="938" y="118" width="7" height="12"/>
+      <rect x="1076" y="140" width="7" height="12"/>
+    </g>
+  </svg>
+  <div class="supFlames"></div>
+  <div class="supStage">
+    <div class="supPortrait">
+      <div class="supWheel"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#0b0b10" stroke-width="5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="92" y2="50"/><line x1="50" y1="50" x2="79.7" y2="79.7"/>
+          <line x1="50" y1="50" x2="50" y2="92"/><line x1="50" y1="50" x2="20.3" y2="79.7"/>
+          <line x1="50" y1="50" x2="8" y2="50"/><line x1="50" y1="50" x2="20.3" y2="20.3"/>
+          <line x1="50" y1="50" x2="50" y2="8"/><line x1="50" y1="50" x2="79.7" y2="20.3"/>
+        </g>
+        <circle cx="50" cy="50" r="35.5" fill="none" stroke="rgba(244,236,216,.55)" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="31" fill="none" stroke="#0b0b10" stroke-width="7"/>
+        <g fill="#0b0b10" stroke="rgba(244,236,216,.75)" stroke-width="1.4">
+          <circle cx="92" cy="50" r="7.5"/><circle cx="79.7" cy="79.7" r="7.5"/>
+          <circle cx="50" cy="92" r="7.5"/><circle cx="20.3" cy="79.7" r="7.5"/>
+          <circle cx="8" cy="50" r="7.5"/><circle cx="20.3" cy="20.3" r="7.5"/>
+          <circle cx="50" cy="8" r="7.5"/><circle cx="79.7" cy="20.3" r="7.5"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#0b0b10"/>
+      </svg></div>
+      <div class="supGround"></div>
+      <img id="supCutImg" src="assets/img-12-e73c0485a01d.webp" alt="">
+    </div>
+    <div class="supText">
+      <svg class="supCrown" viewBox="0 0 120 78" aria-hidden="true">
+        <path d="M8 66L2 18l34 24L60 6l24 36 34-24-6 48z" fill="#f2c14e" stroke="#7a5410" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="8" y="64" width="104" height="10" fill="#d99a26" stroke="#7a5410" stroke-width="3"/>
+        <circle cx="60" cy="50" r="7" fill="#c22e3e"/><circle cx="28" cy="54" r="5" fill="#2e6fc2"/>
+        <circle cx="92" cy="54" r="5" fill="#2e6fc2"/>
+      </svg>
+      <div class="supWho" id="supCutWho"></div>
+      <div class="supType" id="supCutType">MODO BERSERK</div>
+      <div class="supName" id="supCutName"></div>
+      <div class="supBar"></div>
+      <div class="supQuote" id="supCutQuote"></div>
+      <div class="supNote" id="supCutNote" hidden></div>
+    </div>
+  </div>
+  <div class="supParts" id="supCutParts" aria-hidden="true"></div>
+  <div class="supFlash"></div>
+  <button id="supCutSkip" type="button">PULAR ▸▸</button>
 </div>
 <!-- arena online: sala P2P com codigo -->
 <div class="modal" id="onlineModal" role="dialog" aria-modal="true" aria-label="Arena online">
@@ -986,7 +1160,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* estado da Arena Online (PeerJS/WebRTC P2P); o modulo online fica no fim do script */
 var NET={state:"idle",role:null,peer:null,conn:null,code:null,myCard:null,peerCard:null,
   myReady:false,peerReady:false,remoteInput:null,remoteBuf:null,ping:null,lastMsgAt:0,
-  lastSnapAt:0,lastInputAt:0,soundCues:[],cutPeerReady:false,cutActive:false,
+  lastSnapAt:0,lastInputAt:0,soundCues:[],cutPeerReady:false,cutActive:false,cutKind:null,cutSide:0,
   rematchMe:false,rematchPeer:false,watchdog:null,pingTimer:null,leaving:false,started:false,
   latchedInput:{}};
 function isHumanFighter(f){return f===F.player||!!(F&&F.online&&NET.role==="host"&&f===F.enemy)}
@@ -1170,13 +1344,14 @@ var ROSTER=[
  {id:"rei",name:"REI VICTOR",title:"O Escudo do Mundo",img:"assets/img-14-3322e3a1f54d.webp",
   kind:"rei",h:444,hp:640,dmg:34,speed:4.7,reach:42,weight:1,atkSpeed:1,aura:"#f2c14e",
   stats:[9,7,8],moves:{light:"CORTE REAL",heavy:"LANÇAR",special:"CORTE DIVINO"},
-  manaMax:300,manaRegen:6,berserk:{type:"Expansão de Domínio",name:"REINO QUE NÃO CAI",color:"#ffd970",dmg:1.35,spd:1.18,atk:1.12,def:.78,desc:"O domínio do Rei: o chão vira o reino dele e ele tanka o que vier — muito mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar."},
+  manaMax:300,manaRegen:6,berserk:{type:"Modo Berserk",name:"REINO QUE NÃO CAI",color:"#ffd970",dmg:1.35,spd:1.18,atk:1.12,def:.78,desc:"O Berserk do Rei: o chão vira o reino dele, a coroa brilha e ele tanka o que vier — muito mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar."},
   quote:"“Um homem só não tanka um mundo inteiro pra sempre. Mas hoje, ele tenta.”",
   lore:"Quando as masmorras surgiram, os reinos entraram em pânico. Cidades caíam, exércitos inteiros voltavam em silêncio. Só um homem ficou de pé entre o mundo e o fim: Victor, rei de um país pequeno que ninguém levava a sério — até ele fechar, sozinho, a primeira masmorra.",
   history:"Num mundo medieval onde os humanos não têm mana — logo, não têm habilidades —, Victor é a exceção que ninguém explica: quanto mais impossível a batalha, mais forte ele fica. Todas as bênçãos, todos os status no 99. Foi ele quem fez alguma coisa lá e conseguiu invocar outros humanos, os reencarnados, pra dividir o peso. E o detalhe que o povo sussurra nas tavernas: de vez em quando, o rei tira a coroa, veste roupa de aventureiro comum e sai pelo mundo como qualquer herói — sem ninguém saber que é ele.",
   abilities:["<b>Corte Real</b> — a sequência de três cortes da folha oficial, encadeando no cancel.",
     "<b>Lançar</b> — corte de baixo pra cima que joga o oponente pro alto, pronto pro juggle.",
     "<b>Corte Divino</b> (especial) — selo dourado, pilares de luz e um feixe que atravessa a arena inteira. Pule por cima ou defenda.",
+    "<b>Modo Berserk — Reino Que Não Cai</b> — com cutscene em vídeo: chamas douradas, coroa de fogo e o reino inteiro atrás dele. Mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar.",
     "<b>Todas as bênçãos</b> — todos os atributos no 99."],
   feats:["Fechou <b>47 masmorras sozinho</b> — e saiu andando, sem um arranhão, pedindo pão na padaria da vila.",
     "Ficou de pé entre o mundo e o fim quando os reinos caíam.",
@@ -1185,7 +1360,7 @@ var ROSTER=[
  {id:"mahoraga",name:"MAHORAGA",title:"A Sombra que se Adapta",img:"assets/img-17-1862e78afc1b.webp",
   kind:"mahoraga",h:500,hp:800,dmg:30,speed:4.05,reach:52,weight:1.12,atkSpeed:1,aura:"#a04ad0",
   stats:[8,6,10],moves:{light:"LÂMINA",heavy:"LANÇAR",special:"EXPANSÃO DE DOMÍNIO"},
-  manaMax:300,manaRegen:6,berserk:{type:"Outro modo",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem outro modo — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
+  manaMax:300,manaRegen:6,berserk:{type:"Modo Berserk",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem o Modo Berserk dele — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
   quote:"“Sem olhos. Só o sorriso. E a roda girando.”",
   lore:"Ele também veio de outro mundo. Quando chegou, o Rei ainda era fraco — e quase não sobreviveu. Hoje o Mahoraga não anda pelo mapa: ele é uma sombra, esperando alguém com a habilidade certa para invocá-lo. Mas quem invoca, não controla.",
   history:"O Mahoraga se adapta a tudo: apanhou do mesmo golpe duas vezes, na terceira ele nem sente — a roda negra sobre a cabeça gira e aquele golpe passa a causar só 35%. Ele ataca todo mundo, inclusive quem o chamou. E quando a vida dele chega na metade, a batalha para: a roda gira rápido, chamas roxas engolem o corpo e ele volta na forma desperta.",
@@ -1200,7 +1375,7 @@ var ROSTER=[
  {id:"mahoraga2",name:"MAHORAGA DESPERTO",title:"A Forma Desperta · chamas roxas",img:"assets/img-18-11854a7bbb8f.webp",
   kind:"mahoraga",startAwakened:true,h:562,hp:760,dmg:38,speed:4.86,reach:52,weight:1.25,atkSpeed:1.22,aura:"#c460ff",
   stats:[10,8,10],moves:{light:"LÂMINA DESPERTA",heavy:"LANÇAR",special:"EXPANSÃO DESPERTA"},
-  manaMax:340,manaRegen:7,berserk:{type:"Outro modo",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem outro modo — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
+  manaMax:340,manaRegen:7,berserk:{type:"Modo Berserk",name:"???",reserved:true,color:"#c460ff",dmg:1.32,spd:1.2,atk:1.15,def:.85,desc:"Além da forma desperta, o Mahoraga ainda tem o Modo Berserk dele — esse ainda não foi revelado. O espaço dele está reservado aqui, esperando a hora certa."},
   quote:"“A roda já girou. Agora é tarde pra rezar.”",
   lore:"A segunda forma do Mahoraga: maior, mais musculoso, chifres longos e chamas roxas envolvendo o corpo. É o que acontece quando a vida dele chega na metade e a batalha para por um instante — aqui, ele já entra assim, desde o primeiro round.",
   history:"Na forma desperta os movimentos deixam de ser contidos: ataques mais rápidos e fortes, ondas de energia roxa soltadas dos golpes pesados e padrões de combate novos. A música aperta, a roda gira sem parar e ele volta atacando antes de você entender o que aconteceu. Chefe de verdade tem fase dois — esta é a fase dois.",
@@ -1225,7 +1400,7 @@ var ROSTER=[
     "<b>Teleporte de Sombra</b> (dash) — se teleporta através das sombras, aparecendo em qualquer lugar num instante. Recarga de <b>1 minuto</b> — na arena, a recarga é curta pra luta fluir, mas continua sendo o dash mais forte do elenco: some daqui, aparece lá, invencível no caminho.",
     "<b>Katana Negra</b> — a sequência rápida de cortes da folha, terminando no arco de chama vermelha.",
     "<b>Expansão de Domínio — Prisão das Sombras</b> (especial, habilidade única) — o olho se abre sobre a arena, correntes de sombra prendem o oponente e o chão explode em erupções de chama negra ao redor dele.",
-    "<b>Modo Berserk — Demônio das Sombras</b> (modo supremo) — a transformação completa, com cutscene: nova aparência de manto e correntes, aura de chama total e golpes mais rápidos e fortes. No Berserk, o especial vira a <b>Expansão de Domínio Supremo</b>: mais erupções e o oponente preso nas correntes. \u201cAgora... eu sou o demônio.\u201d"],
+    "<b>Modo Berserk — Demônio das Sombras</b> — a transformação completa, com cutscene: nova aparência de manto e correntes, aura de chama total e golpes mais rápidos e fortes. No Berserk, o especial vira a <b>Expansão de Domínio Supremo</b>: mais erupções e o oponente preso nas correntes. \u201cAgora... eu sou o demônio.\u201d"],
   feats:["No mundo dele, luta contra <b>anjos e demônios</b> para sobreviver — e para salvar a humanidade.",
     "Foi invocado <b>por acaso</b>, pela própria habilidade, ao se chocar com um monstro poderoso do mundo corrompido dele — e não conhece o Rei Victor.",
     "Atua como <b>anti-herói</b>: não serve a rei nenhum, e mesmo assim aparece quando a humanidade está em risco.",
@@ -1233,7 +1408,7 @@ var ROSTER=[
  {id:"heroi",name:"SEU HERÓI",title:"O Reencarnado",img:"assets/img-04-a607b6348d52.webp",
   kind:"heroi",h:420,hp:600,dmg:30,speed:4.5,reach:30,weight:1,atkSpeed:1,aura:"#f2c14e",
   stats:[7,7,7],moves:{light:"CORTE",heavy:"LANÇAR",special:"HABILIDADE ÚNICA"},
-  manaMax:110,manaRegen:5,berserk:{type:"Bankai",name:"DESPERTAR DO REENCARNADO",color:"#f2c14e",dmg:1.3,spd:1.2,atk:1.15,def:.88,desc:"A habilidade única acorda de verdade: aura estourando, golpes mais fortes e rápidos enquanto a mana durar. Quem chegou com tudo no 1 aprende a virar o jogo."},
+  manaMax:110,manaRegen:5,berserk:{type:"Modo Berserk",name:"DESPERTAR DO REENCARNADO",color:"#f2c14e",dmg:1.3,spd:1.2,atk:1.15,def:.88,desc:"A habilidade única acorda de verdade: aura estourando, golpes mais fortes e rápidos enquanto a mana durar. Quem chegou com tudo no 1 aprende a virar o jogo."},
   quote:"“Status tudo no 1. E mesmo assim, de pé.”",
   lore:"Você acordou num mundo novo com tudo no 1 — igual a qualquer humano normal. Nem segurar a espada direito você sabia. A habilidade única foi o único presente. O resto é suor.",
   history:"Num mundo medieval onde os humanos não têm mana nem habilidades, o Rei Victor conseguiu invocar outros humanos — e os reencarnados começaram a acordar nas vilas, cada um com uma habilidade única. O Rei pede paciência com eles. Na arena, o seu herói luta do jeito que você montou: forma, nome, aura e habilidade valem aqui também.",
@@ -1244,7 +1419,7 @@ var ROSTER=[
  {id:"cacadora",name:"A CAÇADORA",title:"O olho que não erra a presa",img:"assets/img-05-4c1a5e3b1b91.webp",
   kind:"cacadora",h:430,hp:560,dmg:28,speed:4.9,reach:66,weight:.95,atkSpeed:1.08,aura:"#5fce7a",
   stats:[7,8,6],moves:{light:"ARCO",heavy:"TIRO LANÇANTE",special:"FLECHA DO DESTINO"},
-  manaMax:115,manaRegen:5.2,berserk:{type:"Bankai",name:"OLHO DA PRESA FINAL",color:"#5fce7a",dmg:1.32,spd:1.15,atk:1.2,def:.92,desc:"Ela enxerga o ponto exato onde a presa cai: ritmo de tiro absurdo e cada flecha pesando o dobro, enquanto a mana durar."},
+  manaMax:115,manaRegen:5.2,berserk:{type:"Modo Berserk",name:"OLHO DA PRESA FINAL",color:"#5fce7a",dmg:1.32,spd:1.15,atk:1.2,def:.92,desc:"Ela enxerga o ponto exato onde a presa cai: ritmo de tiro absurdo e cada flecha pesando o dobro, enquanto a mana durar."},
   quote:"“Corre. Eu gosto quando corre.”",
   lore:"Manto verde, arco nas costas e cabelo vermelho como brasa. Uma das formas que um reencarnado pode tomar neste mundo — feita pra quem prefere resolver a luta antes do inimigo chegar perto.",
   history:"Na arena ela luta de perto com o arco e de longe com a flecha: o alcance dos golpes dela é o maior do elenco, e o especial dispara três flechas de uma vez, em leque. Quem fica parado na frente dela vira alvo de treino.",
@@ -1255,7 +1430,7 @@ var ROSTER=[
  {id:"sombra",name:"A SOMBRA",title:"Um passado que ninguém conhece",img:"assets/img-06-d7e10d652a12.webp",
   kind:"sombra",h:425,hp:545,dmg:27,speed:5.35,reach:34,weight:.9,atkSpeed:1.16,aura:"#8a6aff",
   stats:[6,10,6],moves:{light:"ADAGAS",heavy:"LANÇAR",special:"DANÇA DAS ADAGAS"},
-  manaMax:125,manaRegen:5.5,berserk:{type:"Expansão de Domínio",name:"DOMÍNIO SEM LUZ",color:"#8a6aff",dmg:1.28,spd:1.28,atk:1.22,def:.92,desc:"A arena apaga e só as adagas brilham: a Sombra fica rápida demais pra acompanhar, enquanto a mana durar."},
+  manaMax:125,manaRegen:5.5,berserk:{type:"Modo Berserk",name:"DOMÍNIO SEM LUZ",color:"#8a6aff",dmg:1.28,spd:1.28,atk:1.22,def:.92,desc:"A arena apaga e só as adagas brilham: a Sombra fica rápida demais pra acompanhar, enquanto a mana durar."},
   quote:"“Você já perdeu. Só não percebeu ainda.”",
   lore:"Capuz roxo, duas adagas e um passado que ninguém conhece. Uma das formas que um reencarnado pode tomar neste mundo — a mais rápida do elenco, feita pra quem gosta de estar em dois lugares ao mesmo tempo.",
   history:"Na arena, a Sombra é velocidade pura: anda mais rápido, bate mais rápido e o dash dela atravessa golpe como se não fosse nada. O preço é a vida curta — dois erros e ela cai. Quem joga com ela não defende: some.",
@@ -1291,7 +1466,7 @@ var ROSTER=[
  {id:"golem",name:"GOLEM",title:"O Guardião de Magma",img:"assets/img-10-5395251ecc34.webp",
   kind:"golem",native:-1,h:500,hp:860,dmg:36,speed:3.2,reach:26,weight:1.35,atkSpeed:.82,aura:"#ff7a2a",
   stats:[10,3,10],moves:{light:"PUNHO DE PEDRA",heavy:"PUNHO SÍSMICO",special:"CORAÇÃO DE MAGMA"},
-  manaMax:120,manaRegen:4.4,berserk:{type:"Expansão de Domínio",name:"MASMORRA VIVA",color:"#ff7a2a",dmg:1.38,spd:1.12,atk:1.1,def:.7,desc:"A masmorra inteira acorda com ele: pedra e magma, dano brutal e um corpo que quase não sente golpe, enquanto a mana durar."},
+  manaMax:120,manaRegen:4.4,berserk:{type:"Modo Berserk",name:"MASMORRA VIVA",color:"#ff7a2a",dmg:1.38,spd:1.12,atk:1.1,def:.7,desc:"A masmorra inteira acorda com ele: pedra e magma, dano brutal e um corpo que quase não sente golpe, enquanto a mana durar."},
   quote:"“A masmorra anda com ele.”",
   lore:"Pedra viva com um coração de magma. A masmorra anda com ele. O Guardião de Magma guarda o fundo da Masmorra da Fenda há cem anos — e em cem anos, ninguém passou sem pagar o preço.",
   history:"Na arena ele é a montanha: a maior vida do elenco, o soco mais pesado e armadura no golpe pesado — apanha de golpe leve sem interromper o que estava fazendo. O preço é a lentidão: quem tem paciência e dash, dança em volta dele. Quem não tem, vira estatística no jornal.",
@@ -1840,6 +2015,7 @@ function movesHtml(d){
 function renderArenaSelect(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
   if(arenaPick.player==="amaterasu"||arenaPick.enemy==="amaterasu")preloadAmaCut();
+  if(arenaPick.player==="rei"||arenaPick.enemy==="rei")preloadReiCut();
   var mirror=arenaPick.player===arenaPick.enemy;
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
@@ -1931,17 +2107,18 @@ function fichaHtml(id){
     bookHtml+
     '<div class="fichaSec"><h4>HABILIDADES</h4><ul>'+
       abilities.map(function(a){return "<li>"+a+"</li>"}).join("")+"</ul></div>"+
-    '<div class="fichaSec"><h4>MANA E MODO SUPREMO</h4>'+
+    '<div class="fichaSec"><h4>MANA E MODO BERSERK</h4>'+
       "<p>Mana: <b>"+d.manaMax+"</b>"+
       (d.manaMax>=300?" — <b>muita</b> mana, bem acima do resto do elenco.":" — balanceada com o resto do elenco.")+
       " Regenera com o tempo ("+String(d.manaRegen).replace(".",",")+"/s) e ao acertar golpes."+
       " O especial custa <b>40 de mana</b>, o golpe pesado <b>10</b>"+
       (id==="amaterasu"?", o Teleporte de Sombra <b>12</b>":"")+".</p>"+
       "<p><b>"+esc(d.berserk.type)+" — "+esc(d.berserk.name)+"</b>: "+esc(d.berserk.desc)+"</p>"+
-      "<p>Ativa com a <b>mana cheia</b> ou com a <b>vida em 30% ou menos</b> (botão do modo supremo ou tecla <b>U</b>), "+
+      "<p>Ativa com a <b>mana cheia</b> ou com a <b>vida em 30% ou menos</b> (botão <b>BERSERK</b> ou tecla <b>U</b>): "+
+      "a luta pausa e entra a <b>tela animada de ativação</b> dele. "+
       "uma vez por round. Enquanto dura, a mana drena — pool maior, modo mais longo — e dá pra soltar especial no meio, "+
       "encurtando o modo.</p>"+
-      (d.berserk.reserved?"<p><b>Espaço reservado:</b> o nome e a forma final desse modo ainda não foram revelados.</p>":"")+
+      (d.berserk.reserved?"<p><b>Espaço reservado:</b> o nome e a forma final do Modo Berserk dele ainda não foram revelados.</p>":"")+
       (d.berserkImg?'<figure style="margin:14px 0 4px;text-align:center"><img src="'+d.berserkImg+'" alt="'+esc(d.name)+' no '+esc(d.berserk.type)+' — '+esc(d.berserk.name)+'" style="max-height:340px;max-width:100%;border:3px solid #6a2432"><figcaption style="color:#e8a0a8;font-size:19px;margin-top:6px">'+esc(d.berserk.type)+" — "+esc(d.berserk.name)+"</figcaption></figure>":"")+
       "</div>"+
     '<div class="fichaSec"><h4>FEITOS</h4><ul>'+
@@ -2219,6 +2396,8 @@ function startArenaFight(playerId,enemyId){
 }
 function newFight(player,enemy,opts){
   if(amaCutState.active)endAmaCutscene(true);
+  if(supCutState.active)endSupCutscene(true,true);
+  preloadSupCut(player);preloadSupCut(enemy);
   var arenaMode=opts.mode==="arena"||opts.mode==="rei";
   F={player:player,enemy:enemy,opts:opts,mode:arenaMode?"arena":"hero",
      online:!!opts.online,onlineRole:opts.onlineRole||null,
@@ -2238,6 +2417,7 @@ function newFight(player,enemy,opts){
   $("#onlineBar").hidden=!opts.online;
   if(opts.online)updateOnlineBar();
   if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
+  if(player.kind==="rei"||enemy.kind==="rei")preloadReiCut();
   $("#fleeBtn").textContent=opts.online?"Sair da luta online":(arenaMode?"Sair da luta":"Fugir da luta");
   $("#pauseBtn").textContent="Pausar";
   /* botoes com os golpes do lutador escolhido */
@@ -2253,9 +2433,7 @@ function newFight(player,enemy,opts){
   $("#btnDashLabel").textContent=player.charId==="amaterasu"?"TELEPORTE":"DASH";
   $("#btnDashLabel").parentElement.style.fontSize=player.charId==="amaterasu"?"14px":"";
   $("#btnDashHint").textContent=player.charId==="amaterasu"?"sombra":"esquiva";
-  var bType=player.berserk.type;
-  $("#btnBerserkLabel").textContent=bType==="Expansão de Domínio"?"DOMÍNIO":
-    bType==="Bankai"?"BANKAI":bType==="Outro modo"?"???":"BERSERK";
+  $("#btnBerserkLabel").textContent="BERSERK";
   $("#btnBerserkLabel").parentElement.style.fontSize=
     $("#btnBerserkLabel").textContent.length>7?"15px":"";
   $("#btnBerserkHint").textContent="mana cheia";
@@ -2266,12 +2444,12 @@ function newFight(player,enemy,opts){
     "<b style='color:var(--gold)'>"+esc(player.name)+"</b> × <b style='color:#ff8a7a'>"+esc(enemy.name)+
     "</b> · Arena da Sombra · melhor de 3 — vença 2 rounds."+
     (player.charId==="amaterasu"?" Seu dash é o <b>Teleporte de Sombra</b>: some e aparece do outro lado."+
-      " O especial é a <b>Expansão de Domínio — Prisão das Sombras</b> e o modo supremo é o <b>Modo Berserk — Demônio das Sombras</b>, com cutscene de transformação. Passiva <b style='color:#ff7a9a'>Veneno Sombrio</b>: "+
+      " O especial é a <b>Expansão de Domínio — Prisão das Sombras</b> e o Modo Berserk dele é o <b>Demônio das Sombras</b>, com cutscene de transformação. Passiva <b style='color:#ff7a9a'>Veneno Sombrio</b>: "+
       "acertar habilidade de chama envenena o oponente por 4s, com dano contínuo.":"")+
     (enemy.kind==="mahoraga"||player.kind==="mahoraga"?
       " A roda negra se adapta a golpe repetido — varie os tipos.":"")+
     "<br><b style='color:#5db9f5'>Mana:</b> você tem <b>"+player.manaMax+"</b>, ele tem <b>"+enemy.manaMax+
-    "</b>. Especial custa 40, pesado 10. Seu modo supremo: <b>"+esc(player.berserk.type)+" — "+
+    "</b>. Especial custa 40, pesado 10. Seu Modo Berserk: <b>"+
     esc(player.berserk.name)+"</b> (mana cheia ou vida ≤30%, tecla U).":"";
   var helpLight=mv.light,helpHeavy=mv.heavy,helpSpecial=mv.special;
   var helpExtra="<br><b style='color:#5db9f5'>Mana:</b> a barra azul embaixo. Regenera com o tempo e ao acertar golpes. "+
@@ -2279,7 +2457,7 @@ function newFight(player,enemy,opts){
     (player.charId==="amaterasu"?" e o Teleporte de Sombra <b style='color:var(--ink)'>12</b>":"")+
     ". Você tem <b style='color:var(--ink)'>"+player.manaMax+" de mana</b> e o oponente <b style='color:var(--ink)'>"+
     enemy.manaMax+"</b> — o Rei Victor e o Mahoraga têm muita, o resto é balanceado."+
-    "<br><b style='color:#ff8a7a'>Modo supremo:</b> todo mundo tem o seu — Berserk, Bankai ou Expansão de Domínio. "+
+    "<br><b style='color:#ff8a7a'>Modo Berserk:</b> todo mundo tem o seu, cada um com seu subtítulo e sua tela animada de ativação. "+
     "Ativa com a <b style='color:var(--ink)'>mana cheia</b> ou com a <b style='color:var(--ink)'>vida em 30% ou menos</b> "+
     "(botão ou tecla <b style='color:var(--ink)'>U</b>), uma vez por round: aura própria, mais dano e velocidade "+
     "enquanto a mana drenar. Soltar especial no meio encurta o modo.";
@@ -2288,7 +2466,7 @@ function newFight(player,enemy,opts){
       "invencível no caminho — mas tem recarga longa (na lore, 1 minuto). "+
       "<b style='color:#ff8a7a'>"+esc(helpHeavy)+"</b> solta uma onda de chama negra; o especial é a "+
       "<b style='color:#ff8a7a'>Expansão de Domínio — Prisão das Sombras</b> (olho, correntes e erupções). "+
-      "O modo supremo é o <b style='color:#ff8a7a'>Modo Berserk — Demônio das Sombras</b>: cutscene de "+
+      "O Modo Berserk dele é o <b style='color:#ff8a7a'>Demônio das Sombras</b>: cutscene de "+
       "transformação, nova aparência lutando e, no Berserk, o especial vira o "+
       "<b style='color:#ff8a7a'>Domínio Supremo</b>, que prende o oponente nas correntes."+
       "<br><b style='color:#ff7a9a'>Passiva — Veneno Sombrio:</b> acertar a habilidade de chama "+
@@ -2337,25 +2515,47 @@ function newFight(player,enemy,opts){
   go("batalha");
   if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
 }
-/* ---------- CUTSCENE: transformacao do Amaterasu ----------
-   O video toma a tela e a luta congela; ao terminar ou pular, volta ja
-   transformado. Se o video nao carregar/tocar, cai pra sequencia de
-   sprites da folha 3 sem travar a luta. */
-var amaCutState={active:false,fighter:null,timer:null,cap:null,watch:null,
-  startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,waitingPeer:false};
+/* ---------- CUTSCENE EM VIDEO: Modo Berserk do Amaterasu e do Rei Victor ----------
+   O video toma a tela e a luta pausa; ao terminar ou pular, volta ja
+   transformado. Se o video nao carregar/tocar, a tela animada do Modo
+   Berserk assume (e os sprites, no caso do Amaterasu) sem travar a luta. */
+var amaCutState={active:false,fighter:null,kind:null,timer:null,cap:null,watch:null,
+  startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false};
 function preloadAmaCut(){
   var vid=$("#amaCutVideo");if(!vid||amaCutState.preloaded)return;
   amaCutState.preloaded=true;
   try{vid.preload="auto";vid.load()}catch(err){}
 }
+function preloadReiCut(){
+  var vid=$("#reiCutVideo");if(!vid||amaCutState.reiPreloaded)return;
+  amaCutState.reiPreloaded=true;
+  try{vid.preload="auto";vid.load()}catch(err){}
+}
+function cutVideoOf(f){return $(f&&f.kind==="rei"?"#reiCutVideo":"#amaCutVideo")}
 function playAmaCutscene(f){
-  var box=$("#amaCut"),vid=$("#amaCutVideo");
+  var box=$("#amaCut"),vid=cutVideoOf(f);
   if(!box||!vid||amaCutState.active)return;
-  preloadAmaCut();
+  var rei=f.kind==="rei";
+  if(rei)preloadReiCut();else preloadAmaCut();
   /* sem dados suficientes, nao congela a luta esperando buffer:
-     a sequencia de sprites da folha 3 assume na hora */
-  if(vid.readyState<2){amaCutState.preloaded=false;preloadAmaCut();return}
-  amaCutState.active=true;amaCutState.fighter=f;
+     a tela animada do Modo Berserk assume na hora */
+  if(vid.readyState<2){
+    if(rei){amaCutState.reiPreloaded=false;preloadReiCut()}
+    else{amaCutState.preloaded=false;preloadAmaCut()}
+    return;
+  }
+  amaCutState.active=true;amaCutState.fighter=f;amaCutState.kind=rei?"rei":"ama";
+  var other=$(rei?"#amaCutVideo":"#reiCutVideo");
+  vid.hidden=false;if(other){other.hidden=true;try{other.pause()}catch(err){}}
+  box.classList.toggle("rei",rei);
+  box.setAttribute("aria-label",rei?
+    "Cutscene: Rei Victor ativa o Modo Berserk — Reino Que Não Cai":
+    "Cutscene: Amaterasu se transforma no Demônio das Sombras");
+  $("#amaCutTitleB").innerHTML=rei?"MODO BERSERK<br>REINO QUE NÃO CAI":
+    "MODO BERSERK<br>DEMÔNIO DAS SOMBRAS";
+  $("#amaCutTitleSpan").textContent=rei?
+    "“Um homem só não tanka um mundo inteiro pra sempre. Mas hoje, ele tenta.”":
+    "“Agora... eu sou o demônio.”";
   amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;
   amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
@@ -2389,8 +2589,9 @@ function playAmaCutscene(f){
 }
 function endAmaCutscene(success){
   if(!amaCutState.active)return;
-  var f=amaCutState.fighter,box=$("#amaCut"),vid=$("#amaCutVideo");
-  amaCutState.active=false;amaCutState.fighter=null;amaCutState.waitingPeer=false;
+  var f=amaCutState.fighter,box=$("#amaCut"),vid=cutVideoOf(f),rei=amaCutState.kind==="rei";
+  amaCutState.active=false;amaCutState.fighter=null;amaCutState.kind=null;
+  amaCutState.waitingPeer=false;
   clearTimeout(amaCutState.timer);clearTimeout(amaCutState.cap);
   clearInterval(amaCutState.watch);amaCutState.watch=null;
   if(box)box.classList.remove("on");
@@ -2404,17 +2605,129 @@ function endAmaCutscene(success){
   }
   if(success&&f&&F&&(f===F.player||f===F.enemy)&&f.berserkT>0&&!f.dead){
     f.transformT=0; /* ja volta transformado */
-    floater(f.x,f.y-f.h-40,"“Agora... eu sou o demônio.”","#ff8a7a",true);
-    ring(f.x,f.y-f.h*.55,"#ff2a3c",true);burst(f.x,f.y-f.h*.55,"#ff2a3c",34,6.5);
+    f.invulnT=Math.max(f.invulnT,36);
+    if(rei){
+      floater(f.x,f.y-f.h-40,"REINO QUE NÃO CAI!","#ffd970",true);
+      ring(f.x,f.y-f.h*.55,"#ffd970",true);burst(f.x,f.y-f.h*.55,"#ffb03c",40,7);
+    }else{
+      floater(f.x,f.y-f.h-40,"“Agora... eu sou o demônio.”","#ff8a7a",true);
+      ring(f.x,f.y-f.h*.55,"#ff2a3c",true);burst(f.x,f.y-f.h*.55,"#ff2a3c",34,6.5);
+    }
     F.shake=Math.max(F.shake,10);F.flash=reduced?.2:.45;sBoom();
   }
-  /* sem sucesso: transformT continua e a sequencia de sprites toca */
-  if(F&&F.online)netCutEnded(success);
+  /* video falhou no meio: a tela animada do Modo Berserk assume na hora
+     (no online, o aviso de "pronto" so vai quando ela terminar) */
+  var fallback=!success&&f&&F&&(f===F.player||f===F.enemy)&&
+    f.berserkT>0&&!f.dead&&playSupCutscene(f);
+  if(!fallback&&F&&F.online)netCutEnded(success);
 }
 (function(){
   var skip=document.getElementById("amaCutSkip"),box=document.getElementById("amaCut");
   if(skip)skip.addEventListener("click",function(e){e.stopPropagation();endAmaCutscene(true)});
   if(box)box.addEventListener("click",function(){endAmaCutscene(true)});
+})();
+
+/* ---------- TELA ANIMADA: ativacao do Modo Berserk ----------
+   Todo personagem tem a sua: a luta pausa brevemente, a tela escurece,
+   entra o retrato grande, "MODO BERSERK" + o subtitulo dele em letras
+   enormes, a frase dele e os efeitos da cor dele (Rei: dourado, coroa,
+   espada e o reino atras; Mahoraga: roda negra girando e chamas roxas).
+   Rei Victor e Amaterasu tem cutscene em video; se o video nao estiver
+   pronto, esta tela assume (coroa/castelo dourados, Demônio das Sombras).
+   Botao pra pular,
+   teto de tempo e watchdog: nunca congela a luta. No online os dois
+   assistem juntos e a luta so volta pros dois ao mesmo tempo. */
+var supCutState={active:false,fighter:null,timer:null,cap:null,startedAt:0,ending:false};
+function supDefOf(f){
+  if(f.charId)return fighterDef(f.charId);
+  if(f.kind)for(var i=0;i<ROSTER.length;i++)if(ROSTER[i].kind===f.kind)return ROSTER[i];
+  return rosterById("heroi");
+}
+function supPortraitOf(f){
+  var id=f.charId||f.kind||"heroi";
+  if(id==="rei")return "assets/img-12-e73c0485a01d.webp";       /* coroa, espada erguida, capa */
+  if(id==="mahoraga"||id==="mahoraga2")
+    return f.awakened?"assets/img-18-11854a7bbb8f.webp":"assets/img-17-1862e78afc1b.webp";
+  if(id==="amaterasu")return "assets/img-22-d95d22930d79.webp";
+  if(id==="heroi"&&f.img&&f.img.src)return f.img.src;   /* a forma que o jogador montou */
+  var d=supDefOf(f);return d.battleImg||d.img;
+}
+function preloadSupCut(f){
+  if(!f)return;var im=new Image();im.src=supPortraitOf(f);
+}
+function cutVideoReady(f){
+  var vid=cutVideoOf(f);return !!(vid&&vid.readyState>=2);
+}
+function playSupCutscene(f){
+  var box=$("#supCut");if(!box||supCutState.active||amaCutState.active)return false;
+  var d=supDefOf(f),b=f.berserk||d.berserk||{};
+  var id=f.charId||f.kind||"heroi";
+  var decor=id==="rei"?"rei":(id==="mahoraga"||id==="mahoraga2")?"maho":
+    id==="amaterasu"?"ama":id==="golem"?"magma":"generic";
+  supCutState.active=true;supCutState.fighter=f;supCutState.ending=false;
+  supCutState.startedAt=Date.now();
+  if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
+  box.dataset.decor=decor;
+  box.style.setProperty("--sup",b.color||f.aura||"#ffd970");
+  box.classList.toggle("flames",decor==="maho"||decor==="ama"||decor==="magma");
+  box.classList.toggle("fromRight",!!(F&&f.homeX>WORLD_W/2));
+  var img=$("#supCutImg");img.src=supPortraitOf(f);img.alt=f.name||d.name;
+  $("#supCutWho").textContent=(f.name||d.name)+(d.title?" · "+d.title.toUpperCase():"");
+  $("#supCutType").textContent="MODO BERSERK";
+  $("#supCutName").textContent=b.name||"???";
+  $("#supCutQuote").textContent=d.quote||"";
+  var note=$("#supCutNote");
+  note.hidden=!b.reserved;
+  note.textContent=b.reserved?"O NOME E A FORMA FINAL AINDA NÃO FORAM REVELADOS":"";
+  box.setAttribute("aria-label","Modo Berserk de "+(f.name||d.name)+": "+(b.name||""));
+  /* brasas subindo na cor dele */
+  var parts=$("#supCutParts");parts.innerHTML="";
+  if(!reduced)for(var i=0;i<30;i++){
+    var el=document.createElement("i"),sz=3+Math.random()*7;
+    el.style.left=(Math.random()*100)+"%";
+    el.style.width=sz+"px";el.style.height=sz+"px";
+    el.style.animationDuration=(1.5+Math.random()*1.7)+"s";
+    el.style.animationDelay=(Math.random()*.9)+"s";
+    parts.appendChild(el);
+  }
+  box.classList.remove("out","on");void box.offsetWidth;box.classList.add("on");
+  var dur=reduced?1500:2900;
+  clearTimeout(supCutState.timer);clearTimeout(supCutState.cap);
+  supCutState.timer=setTimeout(function(){endSupCutscene(true)},dur);
+  supCutState.cap=setTimeout(function(){endSupCutscene(true,true)},dur+2500);
+  return true;
+}
+function endSupCutscene(success,instant){
+  if(!supCutState.active||supCutState.ending)return;
+  supCutState.ending=true;
+  var f=supCutState.fighter,box=$("#supCut");
+  clearTimeout(supCutState.timer);clearTimeout(supCutState.cap);
+  var finish=function(){
+    supCutState.active=false;supCutState.fighter=null;supCutState.ending=false;
+    if(box)box.classList.remove("on","out");
+    if(F){
+      F.cutscene=false;F.acc=0;F.lastTs=0; /* retoma limpa: sem salto de tempo */
+      inputBuffer=[];prevPress={};NET.latchedInput={};
+      if(NET.remoteBuf)NET.remoteBuf.buffer=[];
+      if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
+    }
+    if(success&&f&&F&&(f===F.player||f===F.enemy)&&f.berserkT>0&&!f.dead){
+      f.transformT=0; /* ja volta transformado */
+      f.invulnT=Math.max(f.invulnT,36);
+      var col=(f.berserk&&f.berserk.color)||f.aura||"#ffd970";
+      ring(f.x,f.y-f.h*.55,col,true);burst(f.x,f.y-f.h*.55,col,36,7);
+      F.shake=Math.max(F.shake,9);F.flash=reduced?.18:.4;sBoom();
+    }
+    if(F&&F.online)netCutEnded(success);
+  };
+  if(instant||reduced){finish();return}
+  if(box)box.classList.add("out");
+  supCutState.timer=setTimeout(finish,290);
+}
+(function(){
+  var skip=document.getElementById("supCutSkip"),box=document.getElementById("supCut");
+  if(skip)skip.addEventListener("click",function(e){e.stopPropagation();endSupCutscene(true)});
+  if(box)box.addEventListener("click",function(){endSupCutscene(true)});
 })();
 function announce(text,color,size,dur){
   F.announce={text:text,color:color||"#ffd970",size:size||54,t:0,dur:dur||66};
@@ -2455,7 +2768,8 @@ document.addEventListener("keydown",function(e){
     return;
   }
   if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0)e.preventDefault();
-  if(k==="escape"&&amaCutState.active)endAmaCutscene(true);
+  if(k==="escape"&&supCutState.active)endSupCutscene(true);
+  else if(k==="escape"&&amaCutState.active)endAmaCutscene(true);
   else if(k==="escape"&&F)togglePause();
   keys[k]=true;
   if(!e.repeat)latchAction({j:"light",k:"heavy",l:"special",w:"jump",
@@ -2537,7 +2851,7 @@ function meterOf(f){return f.mana}
 function addMeter(f,amt){ /* ganho de mana ao acertar/defender */
   f.mana=Math.max(0,Math.min(f.manaMax,f.mana+amt));
 }
-/* ---------- MODO SUPREMO: Berserk / Bankai / Expansao de Dominio ----------
+/* ---------- MODO BERSERK (o modo de todo personagem) ----------
    Todo mundo tem o seu. Ativa com mana cheia ou vida em 30% ou menos,
    uma vez por round; enquanto dura, a mana drena (pool maior, modo
    mais longo). Mais dano, mais velocidade, aura propria. */
@@ -2570,8 +2884,7 @@ function startBerserk(f,foe){
   f.invulnT=Math.max(f.invulnT,18);
   applyBerserkStats(f);
   var col=(f.berserk&&f.berserk.color)||f.aura||"#ffd970";
-  announce(f.berserk.name,col,f.berserk.name.length>20?36:46,84);
-  floater(f.x,f.y-f.h-34,f.berserk.type.toUpperCase()+"!",col,true);
+  floater(f.x,f.y-f.h-34,"MODO BERSERK!",col,true);
   burst(f.x,f.y-f.h*.55,col,44,7.5);
   ring(f.x,f.y-f.h*.55,col,true);ring(f.x,GROUND-40,col,true);
   dustCloud(f.x,GROUND+6,16,320);addDecal(f.x,true);
@@ -2579,18 +2892,25 @@ function startBerserk(f,foe){
   if(foe&&Math.abs(foe.x-f.x)<300&&!foe.dead)
     foe.vx=(foe.x>=f.x?1:-1)*8.5; /* a aura empurra quem esta colado */
   sCharge();sBoom();
+  /* TELA DO MODO BERSERK: a luta pausa e entra a tela dele.
+     Rei Victor e Amaterasu: cutscene em video (se o video nao estiver
+     pronto, a tela animada assume). Demais: retrato grande, nome
+     gigante, frase e cor dele. */
+  var useVideo=(f.kind==="amaterasu"||f.kind==="rei")&&cutVideoReady(f);
   if(f.kind==="amaterasu"){
-    /* TRANSFORMACAO: Demônio das Sombras — sequencia de sprites da folha 3,
-       com cutscene em video por cima da arena (se o video falhar, os sprites assumem) */
     f.transformT=78;f.invulnT=Math.max(f.invulnT,84);f.vx=0;
     F.entities.push({type:"amafx",frame:9,x:f.x,y:f.y-f.h*1.12,vx:0,vy:0,dir:f.face,
       t:0,life:80,scale:1.15,berserk:true});
     F.entities.push({type:"amafx",frame:10,x:f.x,y:f.y-f.h*.42,vx:0,vy:0,dir:f.face,
       t:0,life:80,scale:.85,berserk:true});
-    if(F.online&&NET.role==="host")netCutStarted(f); /* pausa autoritativa pros dois */
-    playAmaCutscene(f);
-    if(F.online&&NET.role==="host"&&!amaCutState.active)netCutEnded(false);
   }
+  if(F.online&&NET.role==="host")
+    netCutStarted(f,useVideo?(f.kind==="rei"?"rei":"ama"):"sup");
+  var shown=useVideo?(playAmaCutscene(f),amaCutState.active):playSupCutscene(f);
+  if(!shown)shown=playSupCutscene(f);
+  if(!shown)announce(f.berserk.name,col,f.berserk.name.length>20?36:46,84);
+  if(F.online&&NET.role==="host"&&!amaCutState.active&&!supCutState.active)
+    netCutEnded(false);
   return true;
 }
 function inCancelWindow(f,action){
@@ -3010,7 +3330,7 @@ function startTransform(f,foe){
 function finishTransform(f){
   f.h=Math.round(f.baseH*1.124); /* maior */
   f.baseDmg=f.baseDmg0*1.28;     /* mais forte */
-  applyBerserkStats(f);          /* mais rapido, ataques mais rapidos (e o modo supremo soma) */
+  applyBerserkStats(f);          /* mais rapido, ataques mais rapidos (e o Modo Berserk soma) */
   f.weight=1.25;f.aura="#c460ff";f.invulnT=0;f.adaptFlash=70;f.wheelSpeed=.7;
   if(f===F.enemy&&!F.online){f.ai.t=14;f.ai.queue=[{a:"dash",dir:f.face},{a:"light"},{a:"light"},{a:"heavy"}]}
   F.phase="fight";F.phaseT=0;F.transformBy=null;
@@ -3142,7 +3462,7 @@ function aiControl(me,foe){
   if(ai.blockT>0)ai.blockT--;
   if(ai.reactCd>0)ai.reactCd--;
   if(me.hurtT>0||me.blockStunT>0||me.transformT>0||me.rootT>0)return;
-  /* modo supremo: vida baixa ativa na hora; mana cheia, se ja apanhou um pouco */
+  /* Modo Berserk: vida baixa ativa na hora; mana cheia, se ja apanhou um pouco */
   if(berserkReady(me)&&(me.hp<=me.max*.3||me.hp<me.max*.75)){
     if(tryAction(me,foe,"berserk")){ai.t=40;ai.queue=[];return}
   }
@@ -3285,7 +3605,7 @@ function updateFighter(f,foe){
       vx:0,vy:-1.6,life:22,color:"#a02050",r:3+Math.random()*3});}
   if(f.comboPopT>0)f.comboPopT--;
   if(f.adaptFlash>0)f.adaptFlash--;
-  /* MANA: regenera com o tempo; no modo supremo, drena ate acabar */
+  /* MANA: regenera com o tempo; no Modo Berserk, drena ate acabar */
   if(F.phase==="fight"&&!f.dead){
     if(f.berserkT>0){
       f.berserkT++;
@@ -3295,7 +3615,7 @@ function updateFighter(f,foe){
         color:(f.berserk&&f.berserk.color)||f.aura||"#ffd970",r:3+Math.random()*4});
       if(f.mana<=0){
         f.mana=0;f.berserkT=0;applyBerserkStats(f);
-        floater(f.x,f.y-f.h-30,"MODO SUPREMO ACABOU","#b9aede");
+        floater(f.x,f.y-f.h-30,"MODO BERSERK ACABOU","#b9aede");
         burst(f.x,f.y-f.h*.55,"#b9aede",14,3.5);
       }
     }else{
@@ -4906,7 +5226,8 @@ function fightLoop(ts){
   var dt=Math.min(120,ts-F.lastTs);F.lastTs=ts;
   /* garantia anti-congelamento da cutscene: estado inconsistente ou
      video preso alem do teto encerram e a luta volta, sempre */
-  if(F.cutscene&&!amaCutState.active&&!(F.online&&NET.cutActive))F.cutscene=false;
+  if(F.cutscene&&!amaCutState.active&&!supCutState.active&&!(F.online&&NET.cutActive))F.cutscene=false;
+  if(supCutState.active&&Date.now()-supCutState.startedAt>8000)endSupCutscene(true,true);
   if(amaCutState.active&&Date.now()-amaCutState.startedAt>13000)
     endAmaCutscene(true);
   if(F.online&&NET.role==="guest"){
@@ -5281,6 +5602,7 @@ function onlinePick(id){
   NET.myCard=onlineCard(id);NET.myReady=false;
   arenaPick.player=id;
   if(id==="amaterasu")preloadAmaCut();
+  if(id==="rei")preloadReiCut();
   blip(880,.07,"square",.06);
   netSend({t:"pick",card:NET.myCard,ready:false});
   renderOnline();
@@ -5304,6 +5626,7 @@ function beginOnlineVs(hostCard,guestCard){
   NET.state="vs";NET.started=true;
   NET.hostCard=hostCard;NET.guestCard=guestCard;
   if(hostCard.id==="amaterasu"||guestCard.id==="amaterasu")preloadAmaCut();
+  if(hostCard.id==="rei"||guestCard.id==="rei")preloadReiCut();
   closeOnlineModal();
   $("#modal").classList.remove("on");
   go("luta");
@@ -5473,7 +5796,7 @@ function netSendSnapshot(force){
     superIdx:F.superBy?(F.superBy===F.player?0:1):-1,superT:F.superT,
     transformIdx:F.transformBy?(F.transformBy===F.player?0:1):-1,
     over:!!F.over,maxCombo:F.maxCombo,summonIntro:!!F.summonIntro,
-    cut:!!NET.cutActive,cutSide:NET.cutSide||0,
+    cut:!!NET.cutActive,cutSide:NET.cutSide||0,cutKind:NET.cutKind||null,
     fighters:[snapFighter(F.player),snapFighter(F.enemy)],
     entities:F.entities.map(snapEntity),
     floaters:F.floaters.map(function(fl){return{x:r2(fl.x),y:r2(fl.y),text:fl.text,
@@ -5527,15 +5850,17 @@ function applySnapshot(snap){
   F.floaters=snap.floaters||[];F.sparks=snap.sparks||[];F.rings=snap.rings||[];
   F.parts=snap.parts||[];F.dusts=snap.dusts||[];F.decals=snap.decals||[];
   (snap.cues||[]).forEach(playCue);
-  /* cutscene de transformacao sincronizada */
+  /* tela do Modo Berserk sincronizada: os dois assistem juntos */
   if(snap.cut&&!NET.cutActive){
-    NET.cutActive=true;
+    NET.cutActive=true;NET.cutKind=snap.cutKind||null;
     var cf=snap.cutSide===0?F.enemy:F.player;
-    playAmaCutscene(cf);
-    if(!amaCutState.active)netSend({t:"cutReady"});
+    if(snap.cutKind==="ama"||snap.cutKind==="rei")playAmaCutscene(cf);
+    if(!amaCutState.active&&!supCutState.active)playSupCutscene(cf);
+    if(!amaCutState.active&&!supCutState.active)netSend({t:"cutReady"});
   }else if(!snap.cut&&NET.cutActive){
-    NET.cutActive=false;
+    NET.cutActive=false;NET.cutKind=null;
     if(amaCutState.active)endAmaCutscene(true);
+    if(supCutState.active)endSupCutscene(true,true);
   }
   if(snap.over&&NET.state==="fight"){
     F.over=true;NET.state="over";
@@ -5562,12 +5887,12 @@ function guestTick(dt){
   musicTick();
 }
 /* ---------- cutscene online: os dois assistem, luta volta pros dois juntos ---------- */
-function netCutStarted(f){
+function netCutStarted(f,kind){
   NET.cutActive=true;NET.cutMeReady=false;NET.cutPeerReady=false;
-  NET.cutSide=f===F.player?0:1;
+  NET.cutSide=f===F.player?0:1;NET.cutKind=kind||"sup";
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
   clearTimeout(NET.cutCap);
-  NET.cutCap=setTimeout(hostCutResume,11500);
+  NET.cutCap=setTimeout(hostCutResume,kind==="sup"?8000:11500);
   netSendSnapshot(true);
 }
 function netCutEnded(success){
@@ -5577,13 +5902,13 @@ function netCutEnded(success){
   if(NET.cutPeerReady)hostCutResume();
   else{
     if(F)F.cutscene=true; /* espera o oponente pular/terminar o video */
-    toast("Transformação pronta — aguardando o oponente pular a cutscene…");
+    toast("Modo Berserk pronto — aguardando o oponente pular a tela…");
     netSendSnapshot(true);
   }
 }
 function hostCutResume(){
   if(!NET.cutActive)return;
-  NET.cutActive=false;clearTimeout(NET.cutCap);
+  NET.cutActive=false;NET.cutKind=null;clearTimeout(NET.cutCap);
   if(F){F.cutscene=false;F.acc=0;F.lastTs=0}
   inputBuffer=[];prevPress={};
   if(NET.remoteBuf)NET.remoteBuf.buffer=[];
@@ -5648,6 +5973,7 @@ function leaveOnline(msg){
   NET.leaving=true;
   stopNetTimers();clearTimeout(NET.cutCap);
   if(amaCutState.active)endAmaCutscene(true);
+  if(supCutState.active)endSupCutscene(true,true);
   hideVs();
   var row=$("#vsBar .row");if(row)row.style.display="";
   if(NET.conn){try{NET.conn.close()}catch(err){}}
