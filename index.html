@@ -702,6 +702,38 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .sharedHead .when{color:var(--muted);font-size:18px}
 @media(prefers-reduced-motion:reduce){.rewardBox span,#modalImg.winPose{animation:none}}
 @media(prefers-reduced-motion:reduce){.onSpin{animation:none}}
+/* ===== permissao de download (primeira entrada) ===== */
+#dlGate{position:fixed;inset:0;z-index:125;display:none;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% -10%,#2a1a5e 0%,#120c2e 52%,#07051a 100%)}
+#dlGate.on{display:flex;padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#dlGate .dlBox{width:min(620px,94vw);margin:auto;text-align:center;padding:30px 26px 26px;
+  background:rgba(18,12,46,.92);border:4px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line),0 24px 60px rgba(0,0,0,.7)}
+#dlGate .dlKicker{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--blue);letter-spacing:1px;line-height:1.9}
+#dlGate h2{font-size:clamp(18px,4.6vw,28px);color:var(--gold);line-height:1.55;margin:10px 0 14px;
+  text-shadow:3px 3px 0 #0a0820}
+#dlGate p{color:var(--ink);font-size:23px;margin:0 auto 12px;max-width:520px}
+#dlGate p b{color:var(--gold)}
+#dlGate .dlSize{display:inline-block;background:#0a0820;border:3px solid var(--gold2);color:var(--parch);
+  font-family:"Press Start 2P",monospace;font-size:clamp(15px,4vw,21px);padding:12px 20px;margin:6px 0 16px}
+#dlGate .dlList{color:var(--muted);font-size:20px;margin:0 auto 20px;max-width:500px;line-height:1.5}
+#dlGate .dlBtns{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto}
+#dlGate .dlBtns .btn{width:100%;font-size:25px;padding:16px 18px}
+#dlGate .dlNote{color:var(--muted);font-size:19px;margin:16px auto 0;max-width:500px}
+#dlGate .dlBarWrap{height:30px;background:#0a0820;border:3px solid var(--line);margin:18px auto 10px;max-width:500px;overflow:hidden}
+#dlGate .dlBar{height:100%;width:0%;background:repeating-linear-gradient(45deg,#e0a52e 0 16px,#ffd970 16px 32px);
+  transition:width .25s ease}
+#dlGate .dlPct{font-family:"Press Start 2P",monospace;font-size:clamp(20px,5vw,30px);color:var(--gold)}
+#dlGate .dlFile{color:var(--muted);font-size:20px;min-height:28px;margin-top:6px}
+#dlGate .dlErr{color:#ff8a7a;font-size:22px;margin:10px auto;max-width:500px}
+@media(prefers-reduced-motion:reduce){#dlGate .dlBar{transition:none}}
+/* painel de arquivos no rodape (configuracoes) */
+#dlPanel{max-width:640px;margin:22px auto 0;background:var(--bg2);border:3px solid var(--line);padding:16px 18px}
+#dlPanel .dlPanelTitle{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);line-height:1.9}
+#dlPanel p{color:var(--muted);margin:8px 0 12px;font-size:20px}
+#dlPanel p b{color:var(--ink)}
+#dlPanel .dlPanelBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#dlPanel .btn{font-size:21px;padding:10px 16px;min-height:50px}
+
 @media(prefers-reduced-motion:reduce){.rig-idle,.rig-breathe,.hot,.cutActor .rig,.cutWheel svg,#cutStage.shake{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -1147,6 +1179,14 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 <footer><div class="wrap">
   <div class="px" style="color:var(--gold);font-size:12px;margin-bottom:10px">ISEKAI VR</div>
   Um mundo só. Uma história só. E você dentro dela.
+  <div id="dlPanel">
+    <div class="dlPanelTitle">⚙ ARQUIVOS DO JOGO</div>
+    <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 6,7 MB).</p>
+    <div class="dlPanelBtns">
+      <button class="btn gold" id="dlPanelBtn" type="button">⬇ Baixar arquivos</button>
+      <button class="btn" id="dlClearBtn" type="button" hidden>Limpar download</button>
+    </div>
+  </div>
 </div></footer>
 
 <!-- abertura -->
@@ -1154,9 +1194,9 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   <div id="cutStage">
     <div class="dark"></div>
     <div class="cutActor" id="cutRei"><div class="reiSprite" id="reiCutSprite"></div></div>
-    <div class="cutActor" id="cutGoblin"><div class="rig d1"><img src="assets/img-07-dd12cb9b5620.webp" alt=""></div></div>
-    <div class="cutActor" id="cutLobo"><div class="rig d2"><img src="assets/img-08-45548528159b.webp" alt=""></div></div>
-    <div class="cutActor" id="cutGolem"><div class="rig d3"><img src="assets/img-09-f7ad3b15ad0f.webp" alt=""></div></div>
+    <div class="cutActor" id="cutGoblin"><div class="rig d1"><img loading="lazy" src="assets/img-07-dd12cb9b5620.webp" alt=""></div></div>
+    <div class="cutActor" id="cutLobo"><div class="rig d2"><img loading="lazy" src="assets/img-08-45548528159b.webp" alt=""></div></div>
+    <div class="cutActor" id="cutGolem"><div class="rig d3"><img loading="lazy" src="assets/img-09-f7ad3b15ad0f.webp" alt=""></div></div>
     <div class="cutActor" id="cutMahoraga"><div class="mahoRig"><div class="mahoSprite" id="mahoCutSprite"><div class="cutWheel" id="cutWheel" aria-hidden="true"><svg viewBox="0 0 100 100">
         <g stroke="#0b0b10" stroke-width="5" stroke-linecap="round">
           <line x1="50" y1="50" x2="92" y2="50"/><line x1="50" y1="50" x2="79.7" y2="79.7"/>
@@ -1175,7 +1215,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
         <circle cx="50" cy="50" r="6" fill="#0b0b10"/>
       </svg></div></div>
     </div></div>
-    <div class="cutActor" id="cutHero"><div class="rig"><img id="cutHeroImg" src="assets/img-04-a607b6348d52.webp" alt=""></div></div>
+    <div class="cutActor" id="cutHero"><div class="rig"><img loading="lazy" id="cutHeroImg" src="assets/img-04-a607b6348d52.webp" alt=""></div></div>
   </div>
   <div id="cutText">
     <div class="txt" id="cutTxt"></div>
@@ -1191,13 +1231,13 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 <div id="vsOverlay" role="dialog" aria-label="Confronto da arena">
   <div class="vsArena">
     <div class="vsFighter left">
-      <img id="vsPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt="">
+      <img loading="lazy" id="vsPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt="">
       <div class="vfName" id="vsPlayerName">REI VICTOR</div>
       <div class="vfTitle" id="vsPlayerTitle"></div>
     </div>
     <div class="vsCenter"><div class="vsBig">VS</div></div>
     <div class="vsFighter right">
-      <img id="vsEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt="">
+      <img loading="lazy" id="vsEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt="">
       <div class="vfName" id="vsEnemyName">MAHORAGA</div>
       <div class="vfTitle" id="vsEnemyTitle"></div>
     </div>
@@ -1212,8 +1252,8 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 </div>
 
 <div id="amaCut" role="dialog" aria-label="Cutscene do Modo Berserk">
-  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture></video>
-  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
+  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture></video>
+  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
   <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
   <button id="amaCutSkip" type="button">PULAR ▸▸</button>
@@ -1254,7 +1294,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
         <circle cx="50" cy="50" r="6" fill="#0b0b10"/>
       </svg></div>
       <div class="supGround"></div>
-      <img id="supCutImg" src="assets/img-12-e73c0485a01d.webp" alt="">
+      <img loading="lazy" id="supCutImg" src="assets/img-12-e73c0485a01d.webp" alt="">
     </div>
     <div class="supText">
       <svg class="supCrown" viewBox="0 0 120 78" aria-hidden="true">
@@ -1294,6 +1334,43 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px" id="modalBtns"></div>
 </div></div>
 
+
+<!-- permissao de download: primeira entrada -->
+<div id="dlGate" role="dialog" aria-modal="true" aria-label="Baixar os arquivos do jogo">
+  <div class="dlBox">
+    <div id="dlAsk">
+      <div class="dlKicker">ISEKAI VR</div>
+      <h2>ANTES DE REENCARNAR…</h2>
+      <p>Posso baixar os arquivos do jogo agora, de uma vez? Assim as <b>cutscenes do Modo
+        Berserk</b> e as animações já ficam no aparelho e <b>nada trava no meio da luta</b>.</p>
+      <div class="dlSize">≈ 6,7 MB</div>
+      <p class="dlList">2 cutscenes em vídeo · folhas de animação dos lutadores · artes e cenários.
+        Baixa uma vez só e fica guardado neste aparelho.</p>
+      <div class="dlBtns">
+        <button class="btn gold" id="dlYesBtn" type="button">⬇ Baixar agora</button>
+        <button class="btn" id="dlNoBtn" type="button">Jogar sem baixar</button>
+      </div>
+      <p class="dlNote">Sem baixar, o jogo carrega cada arquivo na hora — pode dar umas travadinhas.
+        Dá pra baixar depois em <b>⚙ Arquivos do jogo</b>, no fim da página.</p>
+    </div>
+    <div id="dlProgress" hidden>
+      <div class="dlKicker">BAIXANDO O MUNDO…</div>
+      <h2 id="dlProgTitle">SEGURA AÍ, REENCARNADO</h2>
+      <div class="dlBarWrap" role="progressbar" aria-label="Progresso do download"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dlBarWrap">
+        <div class="dlBar" id="dlBar"></div>
+      </div>
+      <div class="dlPct" id="dlPct">0%</div>
+      <div class="dlFile" id="dlFile">Preparando…</div>
+      <p class="dlErr" id="dlErr" hidden></p>
+      <div class="dlBtns" style="margin-top:18px">
+        <button class="btn gold" id="dlRetryBtn" type="button" hidden>Tentar de novo</button>
+        <button class="btn" id="dlCancelBtn" type="button">Cancelar e jogar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1302,6 +1379,213 @@ var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})} 
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== PERMISSAO DE DOWNLOAD (primeira entrada) =====
+   Nada pesado baixa sozinho: cutscenes (preload="none") e folhas de
+   animacao so descem depois do "Baixar agora" — ou na hora do uso,
+   pra quem escolheu jogar sem baixar (fallback leve: a tela animada
+   assume se o video nao comecar). Aceitando, baixa tudo com barra de
+   progresso e guarda em Cache Storage; nas proximas entradas detecta
+   o cache e entra direto, com as cutscenes tocando do arquivo local.
+   No rodape (⚙ Arquivos do jogo) da pra baixar de novo ou limpar. */
+var DL=(function(){
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v1";
+  var FILES=[
+    ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
+    ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
+    ["assets/img-13-f89be083ee78.webp",1162406,"Folha de animação do Rei"],
+    ["assets/img-25-dadf4d0ec257.webp",668074,"Folha de animação do Amaterasu"],
+    ["assets/img-26-1cd2f5aaaff2.webp",818316,"Folha do Demônio das Sombras"],
+    ["assets/img-15-d0e5d2825a5f.webp",315750,"Folha de animação do Mahoraga"],
+    ["assets/img-16-b9630fcfb088.webp",235774,"Folha do Mahoraga desperto"],
+    ["assets/img-01-1c2ac62ab9f5.webp",406330,"Cenário da vila"],
+    ["assets/img-02-723a004df58a.webp",171738,"Arte do Rei Victor"],
+    ["assets/img-14-3322e3a1f54d.webp",106428,"Retrato do Rei Victor"],
+    ["assets/img-12-e73c0485a01d.webp",125024,"Rei Victor em batalha"],
+    ["assets/img-03-99edc88bbfa5.webp",169778,"Arte do Mahoraga"],
+    ["assets/img-17-1862e78afc1b.webp",21838,"Mahoraga forma inicial"],
+    ["assets/img-18-11854a7bbb8f.webp",20056,"Mahoraga forma desperta"],
+    ["assets/img-23-6b75e799bfef.webp",64108,"Arte do Amaterasu"],
+    ["assets/img-24-494c11a5f99b.webp",31380,"Retrato do Amaterasu"],
+    ["assets/img-22-d95d22930d79.webp",61318,"Amaterasu Modo Berserk"],
+    ["assets/img-04-a607b6348d52.webp",60732,"Herói de espada"],
+    ["assets/img-05-4c1a5e3b1b91.webp",99164,"Caçadora de arco"],
+    ["assets/img-06-d7e10d652a12.webp",67582,"Sombra"],
+    ["assets/img-11-c79d7680718f.webp",84454,"Herói em batalha"],
+    ["assets/img-07-dd12cb9b5620.webp",67146,"Goblin"],
+    ["assets/img-08-45548528159b.webp",57640,"Lobo"],
+    ["assets/img-09-f7ad3b15ad0f.webp",104680,"Golem"],
+    ["assets/img-10-5395251ecc34.webp",134226,"Golem em batalha"]
+  ];
+  var TOTAL=FILES.reduce(function(a,f){return a+f[1]},0);
+  var flag=null;try{flag=localStorage.getItem(FLAG)}catch(e){}
+  var state=flag==="done"?"done":flag==="declined"?"declined":"ask";
+  var blobURLs={},downloading=false,aborter=null;
+  function setFlag(v){try{if(v)localStorage.setItem(FLAG,v);else localStorage.removeItem(FLAG)}catch(e){}}
+  function mb(n){return (n/1000000).toFixed(1).replace(".",",")+" MB"}
+  function cacheOK(){return "caches" in window}
+  function url(path){return blobURLs[path]||path}
+  function applyVideoBlobs(){
+    [["#reiCutVideo","assets/rei-berserk.mp4"],
+     ["#amaCutVideo","assets/amaterasu-transformacao.mp4"]].forEach(function(pair){
+      var vid=$(pair[0]);if(!vid||!blobURLs[pair[1]])return;
+      if(typeof amaCutState!=="undefined"&&amaCutState.active)return;
+      if(vid.src!==blobURLs[pair[1]]){vid.src=blobURLs[pair[1]];vid.preload="auto";
+        try{vid.load()}catch(e){}}
+    });
+  }
+  function panel(){
+    var st=$("#dlPanelStatus"),btn=$("#dlPanelBtn"),clr=$("#dlClearBtn");
+    if(!st)return;
+    if(state==="done"){
+      st.innerHTML="<b>✓ Baixado neste aparelho</b> ("+mb(TOTAL)+"). Cutscenes e animações abrem do arquivo local, sem travar.";
+      btn.textContent="⬇ Baixar de novo";clr.hidden=false;
+    }else if(state==="declined"){
+      st.innerHTML="Você escolheu <b>jogar sem baixar</b> — os arquivos carregam na hora ("+mb(TOTAL)+" no total).";
+      btn.textContent="⬇ Baixar arquivos ("+mb(TOTAL)+")";clr.hidden=true;
+    }else{
+      st.innerHTML="Cutscenes, folhas de animação e artes ("+mb(TOTAL)+"), guardados neste aparelho.";
+      btn.textContent="⬇ Baixar arquivos ("+mb(TOTAL)+")";clr.hidden=true;
+    }
+  }
+  function showGate(progress){
+    $("#dlAsk").hidden=!!progress;$("#dlProgress").hidden=!progress;
+    $("#dlGate").classList.add("on");
+    var b=progress?$("#dlCancelBtn"):$("#dlYesBtn");
+    if(b)try{b.focus()}catch(e){}
+  }
+  function hideGate(){$("#dlGate").classList.remove("on")}
+  function progressUI(doneBytes,label){
+    var pct=Math.min(100,Math.round(doneBytes/TOTAL*100));
+    $("#dlBar").style.width=pct+"%";
+    $("#dlBarWrap").setAttribute("aria-valuenow",pct);
+    $("#dlPct").textContent=pct+"%";
+    $("#dlFile").textContent=mb(Math.min(doneBytes,TOTAL))+" de "+mb(TOTAL)+(label?" · "+label:"");
+  }
+  function fetchFile(f,onBytes,signal){
+    return fetch(f[0],{signal:signal,cache:"reload"}).then(function(res){
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      if(res.body&&res.body.getReader){
+        var reader=res.body.getReader(),chunks=[],got=0;
+        var pump=function(){return reader.read().then(function(r){
+          if(r.done)return new Blob(chunks,{type:res.headers.get("Content-Type")||""});
+          chunks.push(r.value);got+=r.value.length;onBytes(got);return pump();
+        })};
+        return pump();
+      }
+      return res.blob().then(function(b){onBytes(b.size);return b});
+    });
+  }
+  function download(){
+    if(downloading)return;downloading=true;
+    $("#dlErr").hidden=true;$("#dlRetryBtn").hidden=true;
+    $("#dlCancelBtn").textContent="Cancelar e jogar";
+    $("#dlProgTitle").textContent="SEGURA AÍ, REENCARNADO";
+    showGate(true);progressUI(0,"preparando…");
+    aborter=("AbortController" in window)?new AbortController():null;
+    var signal=aborter?aborter.signal:undefined;
+    var received=0,failed=[],idx=0;
+    var cacheP=cacheOK()?caches.open(CACHE).catch(function(){return null}):Promise.resolve(null);
+    function worker(){
+      if(idx>=FILES.length)return Promise.resolve();
+      var f=FILES[idx++],last=0;
+      return fetchFile(f,function(got){
+          received+=got-last;last=got;progressUI(received,f[2]+"…");
+        },signal).then(function(blob){
+          received+=f[1]-last;progressUI(received,f[2]+" ✓");
+          try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
+          return cacheP.then(function(cache){
+            if(cache)return cache.put(f[0],new Response(blob,
+              {headers:{"Content-Type":blob.type||"application/octet-stream"}}))
+              .catch(function(){});
+          });
+        }).catch(function(err){
+          if(err&&err.name==="AbortError")throw err;
+          failed.push(f);received+=f[1]-last;progressUI(received,"");
+        }).then(worker);
+    }
+    Promise.all([worker(),worker(),worker()]).then(function(){
+      downloading=false;
+      if(failed.length){
+        var err=$("#dlErr");err.hidden=false;
+        err.textContent="⚠ "+failed.length+" arquivo(s) não baixaram (rede?). "+
+          "O resto já está guardado — tenta de novo ou joga assim mesmo.";
+        $("#dlRetryBtn").hidden=false;
+        $("#dlCancelBtn").textContent="Jogar assim mesmo";
+        $("#dlProgTitle").textContent="QUASE LÁ";
+        return;
+      }
+      state="done";setFlag("done");panel();
+      applyVideoBlobs();
+      if(typeof preloadSheets==="function")preloadSheets();
+      progressUI(TOTAL,"tudo guardado ✓");
+      $("#dlProgTitle").textContent="MUNDO BAIXADO! ⚔";
+      setTimeout(function(){hideGate();
+        toast("✓ Arquivos guardados — cutscenes sem travar.");},650);
+    }).catch(function(err){
+      downloading=false;
+      if(err&&err.name==="AbortError")return; /* cancelado: quem clicou ja resolveu */
+      var e2=$("#dlErr");e2.hidden=false;
+      e2.textContent="⚠ O download falhou. Confere a conexão e tenta de novo, ou joga sem baixar.";
+      $("#dlRetryBtn").hidden=false;
+      $("#dlCancelBtn").textContent="Jogar sem baixar";
+    });
+  }
+  function decline(){
+    if(downloading&&aborter)aborter.abort();
+    downloading=false;state="declined";setFlag("declined");panel();hideGate();
+    toast("Beleza — jogando sem baixar. Dá pra baixar depois no fim da página.");
+  }
+  function clearAll(){
+    if(cacheOK())caches.delete(CACHE).catch(function(){});
+    Object.keys(blobURLs).forEach(function(k){try{URL.revokeObjectURL(blobURLs[k])}catch(e){}});
+    blobURLs={};state="ask";setFlag(null);panel();
+    toast("Download limpo. Na próxima entrada eu pergunto de novo.");
+  }
+  function adoptCache(){
+    /* cache completo de uma visita anterior: entra direto, sem perguntar */
+    if(!cacheOK())return Promise.resolve(false);
+    return caches.open(CACHE).then(function(cache){
+      return cache.keys().then(function(keys){
+        var have={};keys.forEach(function(r){
+          try{have[new URL(r.url).pathname.split("/").pop()]=r.url}catch(e){}
+        });
+        var missing=FILES.filter(function(f){return !have[f[0].split("/").pop()]});
+        if(missing.length)return false;
+        return Promise.all(FILES.map(function(f){
+          return cache.match(f[0]).then(function(res){
+            return res?res.blob():null;
+          }).then(function(blob){
+            if(blob)try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
+          }).catch(function(){});
+        })).then(function(){return true});
+      });
+    }).catch(function(){return false});
+  }
+  function init(){
+    panel();
+    $("#dlYesBtn").addEventListener("click",function(){download()});
+    $("#dlNoBtn").addEventListener("click",function(){decline()});
+    $("#dlRetryBtn").addEventListener("click",function(){download()});
+    $("#dlCancelBtn").addEventListener("click",function(){
+      if(downloading)decline();else hideGate();
+    });
+    $("#dlPanelBtn").addEventListener("click",function(){download()});
+    $("#dlClearBtn").addEventListener("click",function(){clearAll()});
+    if(state==="ask")showGate(false);
+    adoptCache().then(function(ok){
+      if(!ok)return;
+      var wasAsk=state==="ask";
+      state="done";setFlag("done");panel();applyVideoBlobs();
+      if(typeof preloadSheets==="function")preloadSheets();
+      if(wasAsk)hideGate(); /* ja tinha tudo guardado: entra direto */
+    });
+  }
+  return{init:init,url:url,download:download,
+    get state(){return state},
+    get allowed(){return state==="done"}};
+})();
+DL.init();
+
 /* estado da Arena Online (PeerJS/WebRTC P2P); o modulo online fica no fim do script */
 var NET={state:"idle",role:null,peer:null,conn:null,code:null,myCard:null,peerCard:null,
   myReady:false,peerReady:false,remoteInput:null,remoteBuf:null,ping:null,lastMsgAt:0,
@@ -2521,14 +2805,23 @@ var cv=$("#arena"),ctx=cv.getContext("2d");
 var W=1280,H=720,GROUND=612,STAGE_L=110,STAGE_R=1570,WORLD_W=1680;
 var bgImg=new Image();bgImg.src="assets/img-01-1c2ac62ab9f5.webp";
 var imgCache={};
-function loadImg(src){if(!imgCache[src]){var i=new Image();i.src=src;imgCache[src]=i}return imgCache[src]}
-["assets/img-14-3322e3a1f54d.webp","assets/img-17-1862e78afc1b.webp","assets/img-18-11854a7bbb8f.webp","assets/img-11-c79d7680718f.webp"].forEach(loadImg);
-var reiSheetImg=loadImg("assets/img-13-f89be083ee78.webp"); /* folha oficial do Rei, frame a frame */
-var mahoSheetImg=loadImg("assets/img-15-d0e5d2825a5f.webp"); /* Mahoraga forma inicial */
-var maho2SheetImg=loadImg("assets/img-16-b9630fcfb088.webp"); /* Mahoraga forma desperta + transformacao */
-var amaSheetImg=loadImg("assets/img-25-dadf4d0ec257.webp"); /* Amaterasu modo normal, folhas novas */
-var amaBerserkSheetImg=loadImg("assets/img-26-1cd2f5aaaff2.webp"); /* Modo Berserk Demonio das Sombras */
-rosterAll().forEach(function(r){loadImg(r.img)});
+function lazyImg(src){if(!imgCache[src])imgCache[src]=new Image();return imgCache[src]}
+function loadImg(src){var i=lazyImg(src);if(!i.src)i.src=DL.url(src);return i}
+var SHEET_PATHS=["assets/img-13-f89be083ee78.webp","assets/img-15-d0e5d2825a5f.webp",
+  "assets/img-16-b9630fcfb088.webp","assets/img-25-dadf4d0ec257.webp",
+  "assets/img-26-1cd2f5aaaff2.webp"];
+function preloadSheets(){
+  SHEET_PATHS.forEach(loadImg);
+  ["assets/img-14-3322e3a1f54d.webp","assets/img-17-1862e78afc1b.webp","assets/img-18-11854a7bbb8f.webp","assets/img-11-c79d7680718f.webp"].forEach(loadImg);
+  rosterAll().forEach(function(r){loadImg(r.img)});
+}
+/* folhas pesadas: so descem com a permissao de download (ou na luta) */
+var reiSheetImg=lazyImg("assets/img-13-f89be083ee78.webp"); /* folha oficial do Rei, frame a frame */
+var mahoSheetImg=lazyImg("assets/img-15-d0e5d2825a5f.webp"); /* Mahoraga forma inicial */
+var maho2SheetImg=lazyImg("assets/img-16-b9630fcfb088.webp"); /* Mahoraga forma desperta + transformacao */
+var amaSheetImg=lazyImg("assets/img-25-dadf4d0ec257.webp"); /* Amaterasu modo normal, folhas novas */
+var amaBerserkSheetImg=lazyImg("assets/img-26-1cd2f5aaaff2.webp"); /* Modo Berserk Demonio das Sombras */
+if(DL.allowed)preloadSheets();
 function flashVersion(img){
   if(img._flash)return img._flash;
   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
@@ -2669,7 +2962,7 @@ function mkFighter(o){
 }
 function fighterImgPlayer(){return G.forma==="espada"?"assets/img-11-c79d7680718f.webp":FORMAS[G.forma].img}
 
-function startFight(o){
+function startFight(o){preloadSheets();
   if(!G.created){go("criar");return}
   audio();G.phoenixUsed=false;
   var m=MONSTERS[o.kind];
@@ -2849,12 +3142,14 @@ var amaCutState={active:false,fighter:null,kind:null,timer:null,cap:null,watch:n
   startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false,
   started:false,retried:false};
 function preloadAmaCut(){
+  if(!DL.allowed)return; /* sem download permitido, nada pre-carrega */
   var vid=$("#amaCutVideo");if(!vid)return;
   if(amaCutState.preloaded&&!vid.error)return;
   amaCutState.preloaded=true;
   try{vid.preload="auto";vid.muted=true;vid.load()}catch(err){}
 }
 function preloadReiCut(){
+  if(!DL.allowed)return;
   var vid=$("#reiCutVideo");if(!vid)return;
   if(amaCutState.reiPreloaded&&!vid.error)return;
   amaCutState.reiPreloaded=true;
