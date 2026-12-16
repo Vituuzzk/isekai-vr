@@ -207,6 +207,52 @@ details.frameData th{color:var(--ink)}
   background:linear-gradient(180deg,#ffe27a,#e0a52e);
   box-shadow:inset 0 0 0 2px #fff2c4,inset 0 -8px 0 rgba(122,82,5,.35),0 6px 0 #7a5205,0 0 26px rgba(242,193,78,.7)}
 .fightBtns button[data-k="berserk"].active small{color:#6a4405}
+/* ===== controles: joystick analogico + botoes que funcionam segurando ===== */
+.fightControls{display:flex;gap:14px;align-items:stretch;margin-top:12px;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#joyZone{flex:0 0 168px;display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:none}
+#joyBase{position:relative;width:156px;height:156px;border-radius:50%;touch-action:none;
+  background:radial-gradient(circle at 50% 42%,#2c2158,#14102e 72%);
+  border:3px solid var(--line);box-shadow:inset 0 0 0 2px #0a0820,0 6px 0 #0a0820}
+#joyBase:before,#joyBase:after{content:"";position:absolute;background:rgba(185,174,222,.16)}
+#joyBase:before{left:50%;top:10px;bottom:10px;width:2px}
+#joyBase:after{top:50%;left:10px;right:10px;height:2px}
+#joyKnob{position:absolute;left:50%;top:50%;width:66px;height:66px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:2;
+  background:radial-gradient(circle at 38% 32%,#ffe9a8,#c98f1b 72%);
+  border:3px solid #0a0820;box-shadow:0 5px 0 #0a0820,0 0 18px rgba(242,193,78,.35)}
+#joyZone.active #joyKnob{filter:brightness(1.18)}
+.joyHint{position:absolute;font-size:15px;color:var(--muted);pointer-events:none;z-index:1}
+.joyHint.up{top:4px;left:50%;transform:translateX(-50%)}
+.joyHint.down{bottom:4px;left:50%;transform:translateX(-50%)}
+.joyHint.left{left:7px;top:50%;transform:translateY(-50%)}
+.joyHint.right{right:7px;top:50%;transform:translateY(-50%)}
+.joyLabel{color:var(--muted);font-size:17px;text-align:center;line-height:1.25}
+.fightControls .fightBtns{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:0}
+.fightControls .fightBtns button{height:auto;min-height:76px;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fightControls .fightBtns button.pressed{transform:translateY(4px) scale(.96);filter:brightness(1.5);
+  box-shadow:inset 0 0 0 3px #fff,0 1px 0 #0a0820}
+@media(max-width:560px){#joyZone{flex-basis:138px}#joyBase{width:132px;height:132px}
+  #joyKnob{width:56px;height:56px}.fightControls .fightBtns button{min-height:68px;font-size:20px}}
+/* ===== modo horizontal: arena larga, controles nas laterais ===== */
+@media(orientation:landscape) and (max-height:620px){
+  #hud .wrap{padding-top:3px;padding-bottom:3px;gap:6px}
+  #hud .logo{font-size:10px}#hud nav button{font-size:17px;padding:2px 7px;min-height:32px}
+  #soundBtn{font-size:16px;min-height:32px;padding:2px 8px}
+  #scr-batalha section{padding:6px 0 10px}
+  #scr-batalha .wrap{max-width:none;padding:0 8px}
+  #arenaWrap{max-width:calc((100dvh - 118px)*16/9);margin:0 auto}
+  #fightMatchInfo,#fightHelp,#scr-batalha details.frameData{display:none}
+  .fightControls{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    z-index:70;margin:0;padding:0 14px;justify-content:space-between;pointer-events:none}
+  #joyZone{pointer-events:auto;flex-basis:132px}
+  #joyBase{width:126px;height:126px;background:radial-gradient(circle at 50% 42%,rgba(44,33,88,.82),rgba(20,16,46,.82) 72%)}
+  .joyLabel{display:none}
+  .fightControls .fightBtns{pointer-events:auto;flex:0 0 min(46vw,430px);gap:8px}
+  .fightControls .fightBtns button{min-height:60px;font-size:20px;opacity:.94}
+  #onlineBar{margin-bottom:6px;padding:4px 10px;font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){.fightBtns button[data-k="special"].ready,.fightBtns button[data-k="berserk"].ready{animation:none}}
 /* ============ ARENA DE LUTA (selecao estilo Mortal Kombat) ============ */
 #scr-luta{background:radial-gradient(ellipse at 50% -10%,#3a0d18 0%,#16060d 46%,#07030a 100%)}
@@ -351,9 +397,10 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 #amaCut .amaCutTitle{position:absolute;left:0;right:0;top:max(18px,env(safe-area-inset-top,0px));text-align:center;pointer-events:none;padding:0 16px}
 #amaCut .amaCutTitle b{display:block;font-family:"Press Start 2P",monospace;font-size:clamp(13px,3.4vw,24px);line-height:1.7;color:#ff5c6c;text-shadow:0 3px 0 #2a0d16,0 0 26px rgba(255,42,60,.8)}
 #amaCut .amaCutTitle span{display:block;font-size:clamp(19px,4vw,27px);font-style:italic;color:#f4d8dc;text-shadow:0 2px 8px #000}
-#amaCutSkip{position:absolute;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  font-family:"Press Start 2P",monospace;font-size:12px;color:#fff;background:rgba(42,13,22,.88);
-  border:3px solid #ff2a3c;padding:14px 18px;cursor:pointer;min-height:48px}
+#amaCutSkip{position:absolute;z-index:20;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  font-family:"Press Start 2P",monospace;font-size:13px;color:#fff;background:rgba(42,13,22,.92);
+  border:3px solid #ff2a3c;padding:16px 22px;cursor:pointer;min-height:56px;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #amaCutSkip:active{background:#6a1420}
 #amaCut.rei .amaCutTitle b{color:#ffd970;text-shadow:0 3px 0 #2a1a05,0 0 26px rgba(255,190,60,.9)}
 #amaCut.rei .amaCutTitle span{color:#fff3d6}
@@ -608,6 +655,74 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #onlineBar .onDot.bad{background:#ff5c5c;box-shadow:0 0 10px rgba(255,92,92,.8)}
 #onlineBar b{color:#9fd8ff}
 #onlineBar .onPingVal{color:#5fce7a}
+/* ===== jornal vivo, recompensas, equipamentos, criador ===== */
+.headline.mine{background:rgba(201,143,27,.13);border:2px solid #b3925a;padding:12px;margin:10px 0}
+.headline .when{font-size:18px;color:#8a6a35;margin-top:2px}
+.headline .mineTag{display:inline-block;background:#5a3a10;color:#f0dfb2;font-size:17px;padding:0 8px;margin-left:8px;vertical-align:2px}
+.localNote{border:2px dashed var(--line);color:var(--muted);padding:10px 14px;margin:0 0 18px;font-size:20px}
+.localNote b{color:var(--gold)}
+.rewardBox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.rewardBox span{background:#0a0820;border:2px solid var(--gold2);color:var(--parch);padding:6px 14px;font-size:22px;animation:rewardPop .45s cubic-bezier(.2,1.6,.4,1) both}
+.rewardBox span:nth-child(2){animation-delay:.12s}.rewardBox span:nth-child(3){animation-delay:.24s}
+.rewardBox b{color:var(--gold)}
+@keyframes rewardPop{from{transform:scale(.4) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal.win .box{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--line),0 0 44px rgba(242,193,78,.35)}
+.modal.lose .box{border-color:#6a2432}
+#modalImg.winPose{animation:winBob 1.1s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 0 22px rgba(242,193,78,.55))}
+#modalImg.losePose{filter:grayscale(.75) brightness(.75);transform:rotate(-3deg)}
+@keyframes winBob{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-16px) scale(.985,1.03)}60%{transform:translateY(0) scale(1.03,.96)}}
+.modalQuote{color:var(--parch);font-size:25px;margin:4px 0 0}
+.equipRow{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:2px dotted var(--line);padding:10px 2px;flex-wrap:wrap}
+.equipRow .eqInfo{min-width:200px;flex:1}
+.equipRow .eqName{font-size:24px;color:var(--ink)}
+.equipRow .eqDesc{color:var(--muted);font-size:19px}
+.equipRow .eqSlot{color:var(--blue);font-size:18px}
+.equipRow button{padding:8px 16px;min-height:48px;font-size:21px}
+.recGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:700px){.recGrid{grid-template-columns:repeat(2,1fr)}}
+.recCell{background:#0a0820;border:2px solid var(--line);padding:12px;text-align:center}
+.recCell b{display:block;font-family:"Press Start 2P",monospace;font-size:19px;color:var(--gold);margin-bottom:6px}
+.recCell span{color:var(--muted);font-size:19px}
+.rosterCard .createdTag{position:absolute;top:6px;left:6px;z-index:3;background:#144a72;color:#cfeaff;border:2px solid #5db9f5;font-size:16px;padding:0 7px}
+.rosterCard{position:relative}
+.creatorGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:860px){.creatorGrid{grid-template-columns:1fr}}
+.creatorGrid textarea{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"VT323",monospace;font-size:22px;padding:10px 14px;min-height:84px;resize:vertical}
+.creatorGrid textarea:focus,.creatorGrid select:focus,.creatorGrid input[type=color]:focus{outline:2px solid var(--gold)}
+.creatorGrid select{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"VT323",monospace;font-size:23px;padding:10px;min-height:52px}
+.creatorGrid input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
+.creatorGrid input[type=color]{width:84px;height:52px;background:#0a0820;border:3px solid var(--line);padding:4px;cursor:pointer}
+.creatorGrid input[type=file]{color:var(--muted);font-family:"VT323",monospace;font-size:20px;max-width:100%}
+.formRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.formRow{grid-template-columns:1fr}}
+#creatorPreview{text-align:center;background:radial-gradient(ellipse at 50% 88%,rgba(93,185,245,.22),transparent 62%)}
+#creatorPreviewImg{height:300px;max-width:100%}
+#creatorPreviewName{font-family:"Press Start 2P",monospace;font-size:15px;color:var(--gold);line-height:1.7;margin-top:8px;overflow-wrap:anywhere}
+.customRow{display:flex;gap:12px;align-items:center;border-bottom:2px dotted var(--line);padding:10px 2px;flex-wrap:wrap}
+.customRow img{height:72px;max-width:84px}
+.customRow .cuInfo{flex:1;min-width:160px}
+.customRow .cuName{font-size:25px}
+.customRow .cuTitle{color:var(--muted);font-size:19px}
+.customRow button{padding:7px 13px;min-height:46px;font-size:20px}
+#exportCode,#importCode{min-height:96px;font-size:18px;word-break:break-all}
+#worldPanel{margin-bottom:22px}
+#worldPanel .wRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#worldPanel input{flex:1 1 220px}
+#worldStatus{color:var(--muted);margin:12px 0 0}
+#worldStatus b{color:var(--gold)}#worldStatus .err{color:#ff8a7a}#worldStatus .ok{color:var(--green)}
+#worldSqlBox{margin-top:14px}
+#worldSqlBox textarea{width:100%;min-height:180px;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:monospace;font-size:14px;padding:10px}
+.rankRow{display:flex;gap:12px;align-items:center;border-bottom:2px dotted var(--line);padding:9px 2px;flex-wrap:wrap}
+.rankRow .pos{font-family:"Press Start 2P",monospace;color:var(--gold);width:46px;text-align:center}
+.rankRow .rWho{flex:1;min-width:150px;font-size:24px}
+.rankRow .rWho small{color:var(--muted);display:block;font-size:18px}
+.rankRow .rStats{color:var(--muted);font-size:20px}
+.rankRow.me{background:rgba(242,193,78,.1);border:2px solid var(--gold2);padding:9px 10px}
+.sharedHead{border-bottom:2px dotted var(--line);padding:10px 2px}
+.sharedHead .hl{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.8;color:var(--gold)}
+.sharedHead p{margin:4px 0 0;color:var(--ink)}
+.sharedHead .when{color:var(--muted);font-size:18px}
+@media(prefers-reduced-motion:reduce){.rewardBox span,#modalImg.winPose{animation:none}}
 @media(prefers-reduced-motion:reduce){.onSpin{animation:none}}
 @media(prefers-reduced-motion:reduce){.rig-idle,.rig-breathe,.hot,.cutActor .rig,.cutWheel svg,#cutStage.shake{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -626,6 +741,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button data-go="jornal">Jornal</button>
       <button data-go="livro">Livro</button>
       <button data-go="hall">Hall da Fama</button>
+      <button data-go="criador">✎ Criador</button>
     </nav>
     <span class="sp"></span>
     <span class="chip" id="hudGold" hidden>Ouro <b>0</b></span>
@@ -856,6 +972,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button id="fightStartBtn">⚔ LUTAR</button>
       <button id="onlineBtn">🌐 ONLINE</button>
       <button class="btn" id="randomEnemyBtn">Oponente aleatório</button>
+      <button class="btn" id="creatorBtn">✎ Criar personagem</button>
       <button class="btn" id="arenaBackBtn">Voltar ao início</button>
     </div>
     <p style="color:#a99ac0;text-align:center;margin:8px 0 0">Espelho vale: dá pra lutar contra você mesmo.
@@ -873,16 +990,23 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <span>Ping <b class="onPingVal" id="onlinePing">—</b></span>
     </div>
     <div id="arenaWrap"><canvas id="arena" width="1280" height="720" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas></div>
-    <div class="fightBtns" aria-label="Controles da luta">
-      <button data-k="left" aria-label="Andar para a esquerda">◀<small>andar</small></button>
-      <button data-k="right" aria-label="Andar para a direita">▶<small>andar</small></button>
-      <button data-k="jump" aria-label="Pular">▲<small>pular</small></button>
-      <button data-k="block" aria-label="Defender, segurar">DEFESA<small>segurar</small></button>
-      <button data-k="dash"><span id="btnDashLabel">DASH</span><small id="btnDashHint">esquiva</small></button>
-      <button data-k="light"><span id="btnLightLabel">CORTE</span><small>3x combo</small></button>
-      <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pro alto</small></button>
-      <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">40 de mana</small></button>
-      <button data-k="berserk" aria-label="Ativar o Modo Berserk"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
+    <div class="fightControls" aria-label="Controles da luta">
+      <div id="joyZone" role="application" aria-label="Joystick: arrastar para andar ou correr, para cima pula, para baixo defende">
+        <div id="joyBase">
+          <span class="joyHint up">▲</span><span class="joyHint down">▼</span>
+          <span class="joyHint left">◀</span><span class="joyHint right">▶</span>
+          <div id="joyKnob"></div>
+        </div>
+        <div class="joyLabel">arrastar: andar · fundo: correr<br>▲ pular · ▼ defender</div>
+      </div>
+      <div class="fightBtns">
+        <button data-k="dash"><span id="btnDashLabel">DASH</span><small id="btnDashHint">esquiva</small></button>
+        <button data-k="light"><span id="btnLightLabel">CORTE</span><small>segurar = combo</small></button>
+        <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pro alto</small></button>
+        <button data-k="block" aria-label="Defender, segurar">DEFESA<small>segurar</small></button>
+        <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">40 de mana</small></button>
+        <button data-k="berserk" aria-label="Ativar o Modo Berserk"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
+      </div>
     </div>
     <p id="fightMatchInfo" style="color:#e8b8b8;margin:14px 0 0"></p>
     <p id="fightHelp" style="color:var(--muted);margin:8px 0 0">Teclado: <b style="color:var(--ink)">A/D</b> andar (segurar pra trás defende) ·
@@ -920,6 +1044,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button class="btn" id="fleeBtn">Sair da luta</button>
       <button class="btn" id="potionBtn">Usar poção</button>
       <button class="btn" id="pauseBtn">Pausar</button>
+      <button class="btn" id="fsBtn">⛶ Tela cheia / girar</button>
       <button class="btn" id="restartBtn">Reiniciar luta</button>
       <button class="btn red" id="changeFightersBtn" hidden>Trocar lutadores</button>
     </div>
@@ -952,6 +1077,12 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
           <div id="profList"></div>
           <p style="color:var(--muted);margin:8px 0 0">Proficiência sobe na prática: lutando, apanhando e sobrevivendo.</p>
         </div>
+        <div class="panel" style="margin-bottom:22px">
+          <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 6px">EQUIPAMENTOS</h3>
+          <p style="color:var(--muted);margin:0 0 8px">Compre com o ouro das vitórias e equipe: o bônus entra de verdade na luta e no mundo. Seu ouro: <b style="color:var(--gold)" id="equipGold">0</b></p>
+          <div id="equipList"></div>
+          <p style="color:var(--muted);margin:10px 0 0" id="equipSummary"></p>
+        </div>
         <div class="panel" style="display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center">
           <img class="rig-breathe" src="assets/img-14-3322e3a1f54d.webp" alt="Rei Victor" style="height:230px;image-rendering:pixelated">
           <div>
@@ -972,9 +1103,36 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   <section style="padding-top:26px"><div class="wrap" style="max-width:860px">
     <h2 class="secTitle">O Arauto dos Reinos</h2>
     <p class="secSub">Fechou uma masmorra? Morreu pra própria invocação? Sai aqui, pra todo mundo ler.</p>
+    <p class="localNote">🗞 <b>Jornal vivo:</b> seus feitos são registrados de verdade, com data. Entre no mundo compartilhado
+      e suas manchetes saem <b>pra todo mundo</b> — sem rede, elas ficam salvas neste aparelho e o jogo continua.</p>
+    <div class="panel" id="worldPanel">
+      <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 10px;line-height:1.8">🌐 MUNDO COMPARTILHADO</h3>
+      <p style="color:var(--muted);margin:0 0 14px">Entre com um <b style="color:var(--gold)">nome de usuário</b> pra criar/recuperar seu jogador:
+        nível, XP, ouro e vitórias sincronizam, seus feitos saem no jornal mundial e você entra no ranking global.
+        Nesta etapa o nome é sua identidade (sem senha ainda) — escolha um que só você use.</p>
+      <div class="wRow">
+        <input type="text" id="worldUser" maxlength="20" placeholder="seu_usuario" autocomplete="off" autocapitalize="none" aria-label="Nome de usuário do mundo compartilhado">
+        <button class="btn gold" id="worldEnterBtn">Entrar no mundo</button>
+        <button class="btn" id="worldRefreshBtn">Atualizar jornal e ranking</button>
+      </div>
+      <p id="worldStatus">Você ainda não entrou no mundo compartilhado. O jogo offline funciona normalmente.</p>
+      <div id="worldSqlBox" hidden>
+        <p style="color:#ff8a7a;margin:0 0 8px">O servidor ainda não tem as tabelas do Isekai VR. Quem administra o Supabase
+          roda este SQL uma vez no SQL Editor do projeto e o mundo compartilhado acende:</p>
+        <textarea id="worldSql" readonly></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn gold" id="copySqlBtn">Copiar SQL</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:22px">
+      <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 6px;line-height:1.8">MANCHETES DO MUNDO</h3>
+      <p style="color:var(--muted);margin:0 0 8px">Feitos reais de todos os jogadores, direto do servidor.</p>
+      <div id="sharedNewsList"><p style="color:var(--muted)">Carregando o jornal mundial…</p></div>
+    </div>
     <div class="paper">
       <h3>O ARAUTO DOS REINOS</h3>
-      <div class="date">Edição do dia em que os invocados chegaram · 1 moeda de cobre</div>
+      <div class="date" id="newsDate">Edição do dia em que os invocados chegaram · 1 moeda de cobre</div>
       <div id="newsList"></div>
     </div>
   </div></section>
@@ -995,7 +1153,146 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   <section style="padding-top:26px"><div class="wrap" style="max-width:860px">
     <h2 class="secTitle">Hall da Fama</h2>
     <p class="secSub">Os maiores feitos gravados pra sempre. Quem está aqui, está na história do mundo.</p>
+    <p class="localNote">🏆 <b>Seus recordes</b> são contados de verdade. Entrando no mundo compartilhado (aba Jornal),
+      você aparece no <b>ranking global</b> e seus feitos entram no Hall de todo mundo.</p>
+    <div class="panel" style="margin-bottom:22px">
+      <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 6px;line-height:1.8">🌐 RANKING GLOBAL</h3>
+      <div id="globalRanking"><p style="color:var(--muted)">Carregando jogadores do mundo…</p></div>
+    </div>
+    <div class="panel" style="margin-bottom:22px">
+      <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 6px;line-height:1.8">FEITOS DO MUNDO</h3>
+      <div id="sharedHallList"><p style="color:var(--muted)">Carregando feitos compartilhados…</p></div>
+    </div>
+    <div class="recGrid" id="recordsGrid"></div>
     <div class="panel" id="hallList"></div>
+  </div></section>
+</main>
+
+<!-- ============ CRIADOR DE PERSONAGEM ============ -->
+<main class="screen" id="scr-criador">
+  <section style="padding-top:26px"><div class="wrap">
+    <h2 class="secTitle">Criador de Personagem</h2>
+    <p class="secSub">O elenco do Isekai VR cresce com <b style="color:var(--gold)">personagem de lore</b>, não boneco vazio:
+      crie o seu — ou cadastre o do seu amigo — com história, habilidades, passiva e Modo Berserk próprios.
+      Ele entra na <b style="color:var(--gold)">seleção da Arena</b> e na <b style="color:var(--gold)">ficha ?</b>, salvo neste aparelho.
+      Até a folha oficial dele chegar, ele luta com um sprite base tingido na cor dele.</p>
+    <div class="creatorGrid">
+      <form class="panel" id="creatorForm" autocomplete="off">
+        <div class="formRow">
+          <div><label class="f" for="cuName">NOME *</label>
+            <input type="text" id="cuName" maxlength="24" placeholder="Ex.: Kael, o Sem Medo"></div>
+          <div><label class="f" for="cuTitle">TÍTULO</label>
+            <input type="text" id="cuTitle" maxlength="48" placeholder="Ex.: O Espadachim da Fenda"></div>
+        </div>
+        <label class="f" for="cuQuote">FRASE DELE</label>
+        <input type="text" id="cuQuote" maxlength="90" placeholder="Ex.: “Você já perdeu. Só não percebeu.”">
+        <label class="f" for="cuLore">LORE — QUEM ELE É</label>
+        <textarea id="cuLore" maxlength="700" placeholder="De onde ele veio, o que ele quer, por que luta…"></textarea>
+        <label class="f" for="cuHistory">HISTÓRIA — O QUE JÁ ACONTECEU COM ELE</label>
+        <textarea id="cuHistory" maxlength="700" placeholder="A queda, a invocação, a primeira masmorra…"></textarea>
+        <div class="formRow">
+          <div><label class="f" for="cuLight">GOLPE LEVE</label>
+            <input type="text" id="cuLight" maxlength="24" placeholder="CORTE"></div>
+          <div><label class="f" for="cuHeavy">GOLPE PESADO (10 de mana)</label>
+            <input type="text" id="cuHeavy" maxlength="24" placeholder="LANÇAR"></div>
+        </div>
+        <label class="f" for="cuSpecial">HABILIDADE ÚNICA / ESPECIAL (40 de mana)</label>
+        <input type="text" id="cuSpecial" maxlength="32" placeholder="Ex.: CHAMA DO ABISMO">
+        <label class="f" for="cuAbilities">HABILIDADES (uma por linha)</label>
+        <textarea id="cuAbilities" maxlength="600" placeholder="Ex.: Teleporte de sombra — some e aparece atrás do inimigo."></textarea>
+        <div class="formRow">
+          <div><label class="f" for="cuPassiveName">PASSIVA — NOME</label>
+            <input type="text" id="cuPassiveName" maxlength="32" placeholder="Ex.: Veneno Sombrio"></div>
+          <div><label class="f" for="cuPassiveFx">PASSIVA — EFEITO NA LUTA</label>
+            <select id="cuPassiveFx">
+              <option value="nenhuma">Nenhum (só lore)</option>
+              <option value="veneno">Veneno: pesado/especial envenena</option>
+              <option value="roubo">Roubo de vida ao acertar</option>
+              <option value="critico">Críticos mais frequentes</option>
+              <option value="pedra">Pele dura: recebe menos dano</option>
+              <option value="mana">Mana regenera mais rápido</option>
+              <option value="velocidade">Mais rápido que o normal</option>
+            </select></div>
+        </div>
+        <label class="f" for="cuPassiveDesc">PASSIVA — DESCRIÇÃO</label>
+        <input type="text" id="cuPassiveDesc" maxlength="160" placeholder="Ex.: a chama dele continua queimando depois do golpe.">
+        <div class="formRow">
+          <div><label class="f" for="cuBerserk">MODO BERSERK — SUBTÍTULO *</label>
+            <input type="text" id="cuBerserk" maxlength="36" placeholder="Ex.: DEMÔNIO DAS SOMBRAS"></div>
+          <div><label class="f" for="cuEmoji">EMOJI DELE</label>
+            <input type="text" id="cuEmoji" maxlength="4" placeholder="⚔️"></div>
+        </div>
+        <label class="f" for="cuBerserkDesc">MODO BERSERK — O QUE ACONTECE</label>
+        <textarea id="cuBerserkDesc" maxlength="400" placeholder="A transformação dele: aparência, aura, o que muda na luta…"></textarea>
+        <p style="color:var(--muted);margin:10px 0 0">Berserk é o <b style="color:var(--gold)">tipo de despertar</b> deste jogo:
+          cada personagem tem o seu, diferente dos outros — e alguns têm <b style="color:var(--gold)">mais de um</b>
+          (o Mahoraga, por exemplo, tem a forma desperta e outro ainda por revelar). O primeiro é o que ativa na luta.</p>
+        <div class="formRow">
+          <div><label class="f" for="cuBerserk2">2º BERSERK — SUBTÍTULO (opcional)</label>
+            <input type="text" id="cuBerserk2" maxlength="36" placeholder="Ex.: FORMA DESPERTA"></div>
+          <div><label class="f" for="cuBerserk3">3º BERSERK — SUBTÍTULO (opcional)</label>
+            <input type="text" id="cuBerserk3" maxlength="36" placeholder="Ex.: ??? (por revelar)"></div>
+        </div>
+        <label class="f" for="cuBerserk2Desc">2º / 3º BERSERK — O QUE ACONTECE</label>
+        <textarea id="cuBerserk2Desc" maxlength="400" placeholder="Como ele desperta de novo, o que muda, o que ainda é mistério…"></textarea>
+        <div class="formRow">
+          <div><label class="f" for="cuBase">SPRITE BASE (até a folha oficial)</label>
+            <select id="cuBase">
+              <option value="espada">Espadachim</option>
+              <option value="arco">Arqueira</option>
+              <option value="sombra">Sombra encapuzada</option>
+              <option value="goblin">Goblin</option>
+              <option value="lobo">Lobo</option>
+              <option value="golem">Golem de magma</option>
+            </select></div>
+          <div><label class="f" for="cuColor">COR / AURA DELE</label>
+            <input type="color" id="cuColor" value="#5db9f5"></div>
+        </div>
+        <label class="f" for="cuImg">IMAGEM DELE (do aparelho, opcional)</label>
+        <input type="file" id="cuImg" accept="image/*">
+        <p style="color:var(--muted);margin:6px 0 0" id="cuImgNote">Sem imagem, ele usa o sprite base tingido na cor escolhida.</p>
+        <label class="f" for="cuPoder">PODER <b id="cuPoderVal" style="color:var(--gold)">5</b></label>
+        <input type="range" id="cuPoder" min="1" max="10" step="1" value="5">
+        <label class="f" for="cuVeloc">VELOCIDADE <b id="cuVelocVal" style="color:var(--gold)">5</b></label>
+        <input type="range" id="cuVeloc" min="1" max="10" step="1" value="5">
+        <label class="f" for="cuVida">VIDA <b id="cuVidaVal" style="color:var(--gold)">5</b></label>
+        <input type="range" id="cuVida" min="1" max="10" step="1" value="5">
+        <label class="f" for="cuMana">MANA <b id="cuManaVal" style="color:var(--gold)">120</b> <span style="letter-spacing:0">(o Rei e o Mahoraga têm 300)</span></label>
+        <input type="range" id="cuMana" min="60" max="200" step="10" value="120">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+          <button type="submit" class="btn gold" id="cuSaveBtn">Salvar personagem</button>
+          <button type="button" class="btn" id="cuClearBtn">Limpar formulário</button>
+        </div>
+      </form>
+      <div>
+        <div class="panel" id="creatorPreview" style="margin-bottom:22px">
+          <img id="creatorPreviewImg" class="rig-idle" src="assets/img-11-c79d7680718f.webp" alt="Prévia do personagem">
+          <div id="creatorPreviewName">SEU PERSONAGEM</div>
+          <div style="color:var(--muted)" id="creatorPreviewTitle">O título dele aparece aqui</div>
+          <div style="color:var(--parch);margin-top:6px" id="creatorPreviewQuote"></div>
+          <div class="statBars" id="creatorPreviewStats" style="text-align:left;margin-top:14px"></div>
+        </div>
+        <div class="panel" style="margin-bottom:22px">
+          <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 10px">PERSONAGENS CRIADOS</h3>
+          <div id="customList"></div>
+        </div>
+        <div class="panel">
+          <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 10px;line-height:1.8">MANDAR / RECEBER PERSONAGEM</h3>
+          <p style="color:var(--muted);margin:0 0 10px">Exporte o código do personagem e mande pro seu amigo (ou peça o dele):
+            quem importar recebe o lutador completo, com lore e tudo.</p>
+          <label class="f" for="exportCode">CÓDIGO DO PERSONAGEM</label>
+          <textarea id="exportCode" readonly placeholder="Toque em “Exportar” num personagem criado e o código aparece aqui."></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px">
+            <button type="button" class="btn gold" id="copyCodeBtn">Copiar código</button>
+          </div>
+          <label class="f" for="importCode">IMPORTAR CÓDIGO RECEBIDO</label>
+          <textarea id="importCode" placeholder="Cole aqui o código que seu amigo mandou…"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="btn red" id="importCodeBtn">Importar personagem</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div></section>
 </main>
 
@@ -1067,8 +1364,8 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 </div>
 
 <div id="amaCut" role="dialog" aria-label="Cutscene do Modo Berserk">
-  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline></video>
-  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline hidden></video>
+  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline muted disablepictureinpicture></video>
+  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
   <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
   <button id="amaCutSkip" type="button">PULAR ▸▸</button>
@@ -1314,8 +1611,10 @@ var G={created:false,name:"Reencarnado",forma:"espada",reino:"Reino de Victor",a
   ability:null,level:1,xp:0,points:0,gold:0,potions:1,horse:false,hp:30,
   attrs:{for:1,def:1,vit:1,agi:1,mag:1,sor:1},
   prof:{espada:1,habilidade:1,sobrevivencia:1},
-  discovered:{},feats:[],dungeonTier:0,phoenixUsed:false};
-function maxHp(){return 30+(G.attrs.vit-1)*8+(G.level-1)*4}
+  discovered:{},feats:[],dungeonTier:0,phoenixUsed:false,
+  equip:{arma:null,armadura:null,amuleto:null},owned:{},
+  records:{arenaWins:0,arenaLosses:0,heroWins:0,mahoragaWins:0,berserk:0,bestCombo:0,monsters:0,created:0}};
+function maxHp(){return 30+(G.attrs.vit-1)*8+(G.level-1)*4+equipBonus().hp}
 var news=[
  {hl:"REI VICTOR FECHA A 47ª MASMORRA SOZINHO",p:"Testemunhas dizem que ele saiu andando, sem um arranhão, e ainda pediu pão na padaria da vila."},
  {hl:"O REI INVOCA HUMANOS DE OUTRO MUNDO",p:"Num mundo onde ninguém tem mana nem habilidades, o Rei Victor fez alguma coisa lá — e conseguiu invocar outros humanos. Eles acordam nas vilas com status no 1 e uma habilidade única cada um. O Rei pede paciência com eles."},
@@ -1326,6 +1625,143 @@ var hall=[
  {pos:1,img:"assets/img-14-3322e3a1f54d.webp",who:"Rei Victor",feat:"Fechou 47 masmorras sozinho. O Escudo do Mundo."},
  {pos:2,img:"assets/img-18-11854a7bbb8f.webp",who:"Mahoraga",feat:"Quase matou o Rei quando ele era fraco. Ninguém o derrotou."},
  {pos:3,img:"assets/img-09-f7ad3b15ad0f.webp",who:"O Guardião de Magma",feat:"Guarda o fundo da Masmorra da Fenda há cem anos."}];
+/* ================= progresso local: jornal vivo, recordes, equipamentos, criados =================
+   Tudo que o jogador faz de verdade fica registrado NESTE aparelho (jornal com
+   data, Hall da Fama, XP/ouro, equipamentos e personagens criados), ate o
+   servidor compartilhado chegar e o mundo inteiro passar a ver junto. */
+var EQUIP=[
+ {id:"lamina-ferro",slot:"arma",slotName:"Arma",n:"Lâmina de Ferro",cost:60,dmg:3,desc:"+3 de dano em cada golpe"},
+ {id:"lamina-reino",slot:"arma",slotName:"Arma",n:"Lâmina do Reino",cost:180,dmg:7,desc:"+7 de dano — forjada pros guardas do Rei"},
+ {id:"cota-couro",slot:"armadura",slotName:"Armadura",n:"Cota de Couro",cost:50,def:.92,hp:10,desc:"-8% de dano recebido · +10 de HP máximo"},
+ {id:"armadura-forja",slot:"armadura",slotName:"Armadura",n:"Armadura da Forja",cost:170,def:.84,hp:26,desc:"-16% de dano recebido · +26 de HP máximo"},
+ {id:"amuleto-mana",slot:"amuleto",slotName:"Acessório",n:"Amuleto de Mana",cost:70,mana:30,regen:.8,desc:"+30 de mana máxima · regenera mais rápido"},
+ {id:"botas-vento",slot:"amuleto",slotName:"Acessório",n:"Botas do Vento",cost:110,spd:.45,desc:"+velocidade de movimento na luta"}];
+function equipById(id){for(var i=0;i<EQUIP.length;i++)if(EQUIP[i].id===id)return EQUIP[i];return null}
+function equipBonus(){
+  var b={dmg:0,def:1,hp:0,mana:0,regen:0,spd:0};
+  if(!G.equip)return b;
+  ["arma","armadura","amuleto"].forEach(function(slot){
+    var e=equipById(G.equip[slot]);if(!e)return;
+    b.dmg+=e.dmg||0;b.hp+=e.hp||0;b.mana+=e.mana||0;b.regen+=e.regen||0;b.spd+=e.spd||0;
+    if(e.def)b.def*=e.def;
+  });
+  return b;
+}
+function fmtDate(ts){
+  var d=new Date(ts||Date.now());
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})+
+    " às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+function addFeat(text){
+  var exists=G.feats.some(function(f){return (typeof f==="string"?f:f.t)===text});
+  if(!exists){G.feats.push({t:text,at:Date.now()});
+    if(typeof publishHallDeed==="function")publishHallDeed(text)}
+}
+/* ---------- personagens criados (lore de verdade, elenco que cresce) ---------- */
+var CUSTOM=[];          /* registros crus, salvos neste aparelho */
+var REMOTE_CUSTOM={};   /* personagem do oponente online, so nesta sessao */
+var CUSTOM_BASES={espada:"assets/img-11-c79d7680718f.webp",arco:"assets/img-05-4c1a5e3b1b91.webp",
+  sombra:"assets/img-06-d7e10d652a12.webp",goblin:"assets/img-07-dd12cb9b5620.webp",
+  lobo:"assets/img-08-45548528159b.webp",golem:"assets/img-10-5395251ecc34.webp"};
+var PASSIVE_NAMES={nenhuma:"Sem efeito (só lore)",veneno:"Veneno",roubo:"Roubo de vida",
+  critico:"Críticos",pedra:"Pele dura",mana:"Mana viva",velocidade:"Passo veloz"};
+function clampNum(v,min,max,fb){v=+v;return isFinite(v)?Math.max(min,Math.min(max,v)):fb}
+function cleanStr(v,max,fb){return typeof v==="string"&&v.trim()?v.trim().slice(0,max):(fb||"")}
+function sanitizeCustom(c){
+  if(!c||typeof c!=="object")return null;
+  var name=cleanStr(c.name,24,"");
+  if(!name)return null;
+  var color=/^#[0-9a-fA-F]{6}$/.test(c.color||"")?c.color:"#5db9f5";
+  var img=(typeof c.img==="string"&&/^data:image\/(png|jpeg|webp);base64,/.test(c.img)&&c.img.length<420000)?c.img:null;
+  var fx=["nenhuma","veneno","roubo","critico","pedra","mana","velocidade"].indexOf(c.passiveFx)>=0?c.passiveFx:"nenhuma";
+  return {
+    id:/^[A-Za-z0-9_-]{1,40}$/.test(c.id||"")?c.id:("custom-"+Date.now().toString(36)+Math.floor(Math.random()*999)),
+    name:name,title:cleanStr(c.title,48,"O Invocado"),
+    quote:cleanStr(c.quote,90,"“...”"),
+    lore:cleanStr(c.lore,700,"Ainda sem lore escrita — o criador dele promete contar."),
+    history:cleanStr(c.history,700,"A história dele está sendo escrita agora, luta a luta."),
+    light:cleanStr(c.light,24,"CORTE").toUpperCase(),
+    heavy:cleanStr(c.heavy,24,"LANÇAR").toUpperCase(),
+    special:cleanStr(c.special,32,"HABILIDADE ÚNICA").toUpperCase(),
+    abilities:cleanStr(c.abilities,600,""),
+    passiveName:cleanStr(c.passiveName,32,PASSIVE_NAMES[fx]),
+    passiveFx:fx,passiveDesc:cleanStr(c.passiveDesc,160,""),
+    berserk:cleanStr(c.berserk,36,"DESPERTAR").toUpperCase(),
+    berserkDesc:cleanStr(c.berserkDesc,400,""),
+    berserks:(Array.isArray(c.berserks)?c.berserks:[])
+      .map(function(b){return b&&typeof b==="object"?
+        {name:cleanStr(b.name,36,"").toUpperCase(),desc:cleanStr(b.desc,400,"")}:null})
+      .filter(function(b){return b&&b.name}).slice(0,3),
+    emoji:cleanStr(c.emoji,4,"⚔️"),color:color,
+    base:CUSTOM_BASES[c.base]?c.base:"espada",img:img,
+    poder:clampNum(c.poder,1,10,5),veloc:clampNum(c.veloc,1,10,5),
+    vida:clampNum(c.vida,1,10,5),mana:clampNum(c.mana,60,200,120),
+    createdAt:c.createdAt||Date.now()};
+}
+function customDef(c){
+  var img=c.img||CUSTOM_BASES[c.base];
+  var abilities=(c.abilities?c.abilities.split("\n").filter(function(x){return x.trim()})
+    .map(function(x){return esc(x.trim())}):[]);
+  abilities.push("<b>"+esc(c.special)+"</b> — a habilidade única dele (40 de mana).");
+  if(c.passiveFx!=="nenhuma"||c.passiveDesc)
+    abilities.push("<b>Passiva — "+esc(c.passiveName)+"</b>"+
+      (c.passiveDesc?": "+esc(c.passiveDesc):" ("+PASSIVE_NAMES[c.passiveFx]+")."));
+  return {id:c.id,name:c.name.toUpperCase(),title:c.title,img:img,battleImg:img,fichaImg:img,
+    kind:"custom",custom:true,customImg:!!c.img,emoji:c.emoji,color:c.color,raw:c,
+    h:404,hp:Math.round(380+c.vida*45),dmg:18+c.poder*2.2,
+    speed:3.6+c.veloc*.22+(c.passiveFx==="velocidade"?.35:0),
+    reach:32,weight:1,atkSpeed:1,aura:c.color,
+    stats:[c.poder,c.veloc,c.vida],
+    moves:{light:c.light,heavy:c.heavy,special:c.special},
+    manaMax:c.mana,manaRegen:5+(c.passiveFx==="mana"?2.5:0),
+    passive:c.passiveFx,
+    berserk:{type:"Modo Berserk",name:c.berserk,color:c.color,dmg:1.32,spd:1.22,atk:1.16,def:.88,
+      desc:c.berserkDesc||("O Berserk de "+c.name+": a aura toma o corpo dele — mais dano, mais velocidade, enquanto a mana durar.")},
+    berserksList:(c.berserks&&c.berserks.length?c.berserks:
+      [{name:c.berserk,desc:c.berserkDesc}]).map(function(b){
+        return {type:"Modo Berserk",name:b.name,desc:b.desc||c.berserkDesc||""}}),
+    quote:c.quote,lore:esc(c.lore),history:esc(c.history),abilities:abilities,
+    feats:["Personagem criado com lore própria — entrou pro elenco em "+fmtDate(c.createdAt)+".",
+           "Sprite oficial ainda a caminho: por enquanto luta com sprite base tingido na cor dele."]};
+}
+function rosterAll(){return ROSTER.concat(CUSTOM.map(customDef))}
+function customById(id){for(var i=0;i<CUSTOM.length;i++)if(CUSTOM[i].id===id)return CUSTOM[i];return null}
+/* ---------- salvar / carregar neste aparelho ---------- */
+var SAVE_KEY="isekai-vr-save-v1";
+function saveGame(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({
+      v:1,G:G,custom:CUSTOM,
+      news:news.filter(function(n){return n.mine}).slice(0,80)}));
+    if(typeof scheduleWorldSync==="function")scheduleWorldSync();
+  }catch(e){/* aparelho sem espaco/permissao: o jogo continua nesta sessao */}
+}
+function loadGame(){
+  var raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY)}catch(e){}
+  if(!raw)return;
+  try{
+    var data=JSON.parse(raw);
+    if(data.G&&typeof data.G==="object"){
+      var keep={equip:G.equip,owned:G.owned,records:G.records,attrs:G.attrs,prof:G.prof,discovered:G.discovered};
+      for(var k in data.G)G[k]=data.G[k];
+      G.equip=Object.assign({},keep.equip,G.equip||{});
+      G.owned=G.owned||{};G.records=Object.assign({},keep.records,G.records||{});
+      G.attrs=Object.assign({},keep.attrs,G.attrs||{});
+      G.prof=Object.assign({},keep.prof,G.prof||{});
+      G.discovered=G.discovered||{};G.feats=Array.isArray(G.feats)?G.feats:[];
+      if(G.ability&&typeof G.ability==="object"&&!G.ability.n)G.ability=null;
+    }
+    if(Array.isArray(data.custom))
+      CUSTOM=data.custom.map(sanitizeCustom).filter(Boolean).slice(0,40);
+    if(Array.isArray(data.news)&&data.news.length)
+      news=data.news.filter(function(n){return n&&n.hl}).map(function(n){
+        return {hl:String(n.hl).slice(0,160),p:String(n.p||"").slice(0,600),at:n.at||null,mine:true}
+      }).concat(news);
+  }catch(e){/* save corrompido nao trava o jogo */}
+}
+loadGame();
+
 
 /* ===== Amaterasu, o Ninja da Chama Negra (folhas novas recortadas frame a frame) =====
    Modo normal: folha 1 (idle/andar/correr/pulo/esquiva/defesa/combo/pesado/hit/morte/
@@ -1478,7 +1914,9 @@ var ROSTER=[
     "Está no Hall da Fama, em terceiro lugar — atrás só do Rei e do Mahoraga."]}
 ];
 function rosterById(id){
-  for(var i=0;i<ROSTER.length;i++)if(ROSTER[i].id===id)return ROSTER[i];
+  var all=rosterAll();
+  for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
+  if(REMOTE_CUSTOM[id])return customDef(REMOTE_CUSTOM[id]);
   return ROSTER[0];
 }
 /* o heroi personalizado entra na arena do jeito que voce montou ele */
@@ -1496,9 +1934,11 @@ function fighterDef(id){
   c.manaMax=90+G.attrs.mag*10;            /* mana do heroi vem do atributo Magia */
   c.manaRegen=4.6+G.attrs.mag*.2;
   if(G.created){
-    c.hp=560+G.attrs.vit*22;              /* arena equilibrada, mas teus pontos contam */
-    c.dmg=26+G.attrs.for*1.8;
-    c.speed=4.3+G.attrs.agi*.14;
+    var eb=equipBonus();
+    c.hp=560+G.attrs.vit*22+eb.hp*4;      /* arena equilibrada, mas teus pontos e equipamentos contam */
+    c.dmg=26+G.attrs.for*1.8+eb.dmg*.55;
+    c.speed=4.3+G.attrs.agi*.14+eb.spd;
+    c.manaMax+=eb.mana;c.manaRegen+=eb.regen;
   }
   return c;
 }
@@ -1553,6 +1993,7 @@ function go(name){
   if(name==="hall")renderHall();if(name==="status")renderStatus();
   if(name==="mundo")syncWorld();
   if(name==="luta")renderArenaSelect();
+  if(name==="criador"){renderCustomList();updateCreatorPreview()}
 }
 $("#mainNav").addEventListener("click",function(e){var b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("#ctaReencarnar").addEventListener("click",function(){go("criar")});
@@ -1599,7 +2040,7 @@ $("#rollBtn").addEventListener("click",function(){
 });
 $("#enterBtn").addEventListener("click",function(){
   var nm=$("#heroName").value.trim();G.name=nm||FORMAS[G.forma].nome;
-  G.created=true;G.hp=maxHp();
+  G.created=true;G.hp=maxHp();saveGame();
   $("#hudGold").hidden=false;syncSprites();syncWorld();
   addNews("REENCARNADO ACORDA EM "+G.reino.toUpperCase(),
     G.name+" chegou a este mundo com a habilidade "+G.ability.n+" ("+G.ability.r+"). Status: tudo no 1. Boa sorte.");
@@ -1608,9 +2049,21 @@ $("#enterBtn").addEventListener("click",function(){
 });
 
 /* ================= jornal / livro / hall ================= */
-function addNews(hl,p){news.unshift({hl:hl,p:p})}
-function renderNews(){$("#newsList").innerHTML=news.map(function(n){
-  return '<article class="headline"><div class="hl">'+esc(n.hl)+'</div><p>'+esc(n.p)+'</p></article>'}).join("")}
+function addNews(hl,p,kind){
+  news.unshift({hl:hl,p:p,at:Date.now(),mine:true});
+  if(news.length>120)news.length=120;
+  saveGame();
+  if(typeof publishJournal==="function")publishJournal(kind||"feito",hl,p);
+}
+function renderNews(){
+  $("#newsDate").textContent="Edição de "+new Date().toLocaleDateString("pt-BR",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · 1 moeda de cobre";
+  $("#newsList").innerHTML=news.map(function(n){
+    return '<article class="headline'+(n.mine?" mine":"")+'"><div class="hl">'+esc(n.hl)+
+      (n.mine?'<span class="mineTag">FEITO SEU</span>':"")+"</div>"+
+      (n.at?'<div class="when">Registrado em '+esc(fmtDate(n.at))+" · neste aparelho</div>":"")+
+      "<p>"+esc(n.p)+"</p></article>"}).join("");
+}
 function renderBook(){
   var order=["goblin","lobo","golem","mahoraga"];
   $("#bookGrid").innerHTML=order.map(function(k){
@@ -1627,11 +2080,25 @@ function renderBook(){
       '</div>'}).join("");
 }
 function renderHall(){
+  var r=G.records||{};
+  var cells=[[r.arenaWins||0,"vitórias na Arena"],[r.mahoragaWins||0,"vezes que o Mahoraga caiu"],
+    [r.bestCombo||0,"maior combo (hits)"],[r.berserk||0,"Modo Berserk ativado"],
+    [r.monsters||0,"monstros batizados no Livro"],[G.level,"nível do seu herói"],
+    [r.heroWins||0,"monstros derrotados no mundo"],[CUSTOM.length,"personagens criados"],
+    [G.gold,"ouro no bolso"]];
+  $("#recordsGrid").innerHTML=cells.map(function(c){
+    return '<div class="recCell"><b>'+c[0]+"</b><span>"+c[1]+"</span></div>"}).join("");
   var rows=hall.slice();
-  G.feats.forEach(function(f,i){rows.push({pos:rows.length+1,img:FORMAS[G.forma].img,who:G.name,feat:f})});
-  $("#hallList").innerHTML=rows.map(function(r){
-    return '<div class="hallRow"><span class="pos">'+r.pos+'º</span><img src="'+r.img+'" alt="">'+
-      '<div><div class="who2">'+esc(r.who)+'</div><div class="feat">'+esc(r.feat)+'</div></div></div>'}).join("");
+  G.feats.forEach(function(f){
+    var t=typeof f==="string"?f:f.t,at=typeof f==="string"?null:f.at;
+    rows.push({pos:rows.length+1,img:FORMAS[G.forma].img,who:G.name,
+      feat:t+(at?" ("+fmtDate(at)+")":"")})});
+  CUSTOM.forEach(function(c){
+    rows.push({pos:rows.length+1,img:c.img||CUSTOM_BASES[c.base],who:c.name,
+      feat:"Entrou pro elenco com lore própria: "+c.title+" ("+fmtDate(c.createdAt)+")."})});
+  $("#hallList").innerHTML=rows.map(function(rw){
+    return '<div class="hallRow"><span class="pos">'+rw.pos+'º</span><img src="'+rw.img+'" alt="">'+
+      '<div><div class="who2">'+esc(rw.who)+'</div><div class="feat">'+esc(rw.feat)+'</div></div></div>'}).join("");
 }
 
 /* ================= status ================= */
@@ -1646,6 +2113,7 @@ function renderStatus(){
     return '<div class="attrRow"><span class="an2">'+a[1]+' <small style="color:var(--muted)">· '+a[2]+'</small></span>'+
       '<span class="av">'+G.attrs[a[0]]+'</span>'+
       '<button data-attr="'+a[0]+'" '+(G.points>0?"":"disabled style=opacity:.35")+' aria-label="Aumentar '+a[1]+'">+</button></div>'}).join("");
+  renderEquip();
   var profs=[["espada","Manusear espada"],["habilidade","Dominar a habilidade"],["sobrevivencia","Sobrevivência"]];
   $("#profList").innerHTML=profs.map(function(p){
     return '<div class="statLine"><span>'+p[1]+'</span><b>Nv. '+G.prof[p[0]]+'</b></div>'+
@@ -1655,13 +2123,57 @@ $("#attrList").addEventListener("click",function(e){
   var b=e.target.closest("button[data-attr]");if(!b||G.points<=0)return;
   G.attrs[b.dataset.attr]++;G.points--;blip(920,.07);
   if(b.dataset.attr==="vit")G.hp+=8;
-  renderStatus();syncWorld();
+  saveGame();renderStatus();syncWorld();
+});
+
+/* ---------- equipamentos: comprar, equipar, sentir na luta ---------- */
+function renderEquip(){
+  var list=$("#equipList");if(!list)return;
+  $("#equipGold").textContent=G.gold;
+  list.innerHTML=EQUIP.map(function(e){
+    var owned=!!G.owned[e.id],equipped=G.equip[e.slot]===e.id;
+    var btn=equipped?'<button class="btn" data-equip="'+e.id+'" disabled>✓ Equipado</button>'
+      :owned?'<button class="btn gold" data-equip="'+e.id+'">Equipar</button>'
+      :'<button class="btn" data-buy-equip="'+e.id+'" '+(G.gold<e.cost?'disabled style="opacity:.45"':"")+'>Comprar · '+e.cost+" ouro</button>";
+    return '<div class="equipRow"><div class="eqInfo"><span class="eqSlot">'+e.slotName+"</span> "+
+      '<span class="eqName">'+esc(e.n)+'</span><div class="eqDesc">'+esc(e.desc)+"</div></div>"+btn+"</div>";
+  }).join("");
+  var b=equipBonus(),parts=[];
+  if(b.dmg)parts.push("+"+b.dmg+" de dano");
+  if(b.def<1)parts.push("-"+Math.round((1-b.def)*100)+"% de dano recebido");
+  if(b.hp)parts.push("+"+b.hp+" de HP máximo");
+  if(b.mana)parts.push("+"+b.mana+" de mana");
+  if(b.spd)parts.push("+velocidade");
+  $("#equipSummary").textContent=parts.length?
+    "Equipado agora: "+parts.join(" · ")+". Vale na aventura e com seu herói na Arena.":
+    "Nada equipado ainda. Vença lutas, junte ouro e volte aqui — o bônus é de verdade.";
+}
+$("#equipList").addEventListener("click",function(ev){
+  var buyBtn=ev.target.closest("[data-buy-equip]");
+  var eqBtn=ev.target.closest("[data-equip]");
+  if(buyBtn){
+    var e=equipById(buyBtn.dataset.buyEquip);if(!e)return;
+    if(G.gold<e.cost){toast("Ouro insuficiente. Vença na Arena ou feche uma masmorra.");blip(220,.12,"sawtooth",.06);return}
+    G.gold-=e.cost;G.owned[e.id]=true;G.equip[e.slot]=e.id;sCoin();
+    toast(e.n+" comprado e equipado! "+e.desc+".");
+    addNews(G.name.toUpperCase()+" SE EQUIPA: "+e.n.toUpperCase(),
+      "O reencarnado investiu "+e.cost+" de ouro em "+e.n+" ("+e.desc+"). Os monstros que se cuidem.");
+    saveGame();renderStatus();syncWorld();return;
+  }
+  if(eqBtn){
+    var e2=equipById(eqBtn.dataset.equip);if(!e2||!G.owned[e2.id])return;
+    G.equip[e2.slot]=e2.id;blip(920,.07);
+    toast(e2.n+" equipado. "+e2.desc+".");
+    saveGame();renderStatus();syncWorld();
+  }
 });
 function gainXp(x){
   G.xp+=x;var need=G.level*60;
   while(G.xp>=need){G.xp-=need;G.level++;G.points+=5;G.hp=maxHp();need=G.level*60;
     sLevel();toast("NÍVEL "+G.level+"! +5 pontos pra distribuir na aba Status.");
-    addNews(G.name.toUpperCase()+" SOBE PARA O NÍVEL "+G.level,"O reencarnado que acordou com tudo no 1 está crescendo. Os reinos observam.")}
+    addNews(G.name.toUpperCase()+" SOBE PARA O NÍVEL "+G.level,"O reencarnado que acordou com tudo no 1 está crescendo. Os reinos observam.");
+    if(G.level>=5)addFeat("Chegou ao nível "+G.level+" — de status tudo no 1 pra cá.")}
+  saveGame();
 }
 
 /* ================= abertura ================= */
@@ -1837,8 +2349,10 @@ window.addEventListener("resize",function(){
 /* ================= modal ================= */
 function showModal(o){
   $("#modalImg").hidden=!o.img;if(o.img)$("#modalImg").src=o.img;
+  $("#modalImg").className=o.cls==="win"?"winPose":o.cls==="lose"?"losePose":"rig-breathe";
+  $("#modal").className="modal"+(o.cls?" "+o.cls:"");
   $("#modalTitle").textContent=o.title;$("#modalBody").textContent=o.body||"";
-  $("#modalExtra").innerHTML=o.extra||"";
+  $("#modalExtra").innerHTML=(o.quote?'<p class="modalQuote">'+esc(o.quote)+"</p>":"")+(o.extra||"");
   var bb=$("#modalBtns");bb.innerHTML="";
   (o.buttons||[{label:"Fechar"}]).forEach(function(b){
     var btn=document.createElement("button");btn.className="btn"+(b.cls?" "+b.cls:"");
@@ -1853,6 +2367,8 @@ var px=700,walkDir=0,walkVx=0,walkPhase=0,faceDir=1,turnSquash=0,camX=null,lastS
 var HOTS=[{id:"masmorra",x:330},{id:"mercado",x:900},{id:"rei",x:1330},{id:"treino",x:1680},{id:"mahoraga",x:2010}];
 function say(who,text){$("#dlgWho").textContent=who;typewrite($("#dlgTxt"),text)}
 function syncWorld(){
+  if(G.hp>maxHp())G.hp=maxHp();
+  if(G.created||G.gold>0)$("#hudGold").hidden=false;
   $("#wName").textContent=G.name;$("#wLevel").textContent=G.level;
   $("#wHp").textContent=Math.ceil(G.hp)+"/"+maxHp();
   $("#wGold").textContent=G.gold;$("#wPot").textContent=G.potions;
@@ -1884,9 +2400,11 @@ function worldLoop(now){
     var sy=1+(reduced?0:(moving?Math.sin(walkPhase*2)*.013:Math.sin(now/430)*.009))-turnSquash*.05;
     var pa=$("#playerActor");
     pa.style.left=px+"px";
-    pa.style.transform="translateX(-50%) translateY("+(-bob)+"px) rotate("+lean+"deg) scale("+sx+","+sy+")";
+    var cape=reduced?0:(Math.sin(now/340)*2.2-walkVx*1.15);
+    pa.style.transform="translateX(-50%) translateY("+(-bob)+"px) rotate("+lean+"deg) skewX("+cape+"deg) scale("+sx+","+sy+")";
     var step=Math.floor(walkPhase/Math.PI);
-    if(moving&&step!==lastStep){lastStep=step;spawnDust(px-faceDir*34)}
+    if(moving&&step!==lastStep){lastStep=step;spawnDust(px-faceDir*34);
+      if(Math.abs(walkVx)>3.4)spawnDust(px-faceDir*52)}
     var stage=$("#worldStage");
     var targetCam=Math.max(0,Math.min(2200-stage.clientWidth,px-stage.clientWidth/2));
     if(camX===null||reduced)camX=targetCam;
@@ -1946,7 +2464,7 @@ function interact(id){
 }
 function openMarket(){
   showModal({title:"MERCADO DA VILA",
-    body:"O mercador sorri: “Reencarnado novo? Tenho poção, cavalo e fofoca. A fofoca é grátis: o Rei Demônio foi visto no norte.”",
+    body:"O mercador sorri: “Reencarnado novo? Tenho poção, cavalo e fofoca. Armas e armaduras de verdade ficam na aba Status, em Equipamentos. A fofoca é grátis: o Rei Demônio foi visto no norte.”",
     extra:'<div class="statLine"><span>Seu ouro</span><b>'+G.gold+'</b></div>'+
       '<div class="statLine"><span>Poção de vida (cura 40%)</span><b>15 ouro</b></div>'+
       '<div class="statLine"><span>Cavalo (viagem 2x mais rápida)</span><b>120 ouro</b></div>'+
@@ -1962,7 +2480,7 @@ function openMarket(){
 }
 function buy(cost,fn){
   if(G.gold<cost){toast("Ouro insuficiente. Fecha uma masmorra primeiro, herói.");blip(220,.12,"sawtooth",.06);return}
-  G.gold-=cost;sCoin();fn();syncWorld();openMarketRefresh();
+  G.gold-=cost;sCoin();fn();saveGame();syncWorld();openMarketRefresh();
 }
 function openMarketRefresh(){if($("#modal").classList.contains("on"))openMarket()}
 
@@ -2010,7 +2528,8 @@ function statBarsHtml(d){
 function movesHtml(d){
   return "<b>"+esc(d.moves.light)+"</b> · <b>"+esc(d.moves.heavy)+"</b><br>Especial: <b>"+
     esc(d.moves.special)+"</b> (40 de mana)<br>Mana: <b>"+d.manaMax+"</b> · "+
-    esc(d.berserk.type)+": <b>"+esc(d.berserk.name)+"</b>";
+    "Berserk: <b>"+esc(d.berserk.name)+"</b>"+
+    ((d.berserksList&&d.berserksList.length>1)||d.id==="mahoraga"||d.id==="mahoraga2"?" (+ outro por revelar)":"");
 }
 function renderArenaSelect(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
@@ -2019,6 +2538,8 @@ function renderArenaSelect(){
   var mirror=arenaPick.player===arenaPick.enemy;
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
+  $("#selPlayerImg").style.filter=p.custom&&!p.customImg?"drop-shadow(0 0 18px "+p.color+")":"";
+  $("#selEnemyImg").style.filter=e.custom&&!e.customImg?"drop-shadow(0 0 18px "+e.color+")":"";
   $("#selEnemyImg").classList.toggle("mirrorTint",mirror);
   $("#selPlayerName").textContent=p.name;
   $("#selEnemyName").textContent=e.name;
@@ -2034,15 +2555,17 @@ function renderArenaSelect(){
   $("#tabEnemy").classList.toggle("on",arenaPick.side==="enemy");
   $("#tabPlayer").setAttribute("aria-selected",arenaPick.side==="player");
   $("#tabEnemy").setAttribute("aria-selected",arenaPick.side==="enemy");
-  $("#rosterGrid").innerHTML=ROSTER.map(function(r){
+  $("#rosterGrid").innerHTML=rosterAll().map(function(r){
     var d=fighterDef(r.id);
     var cls="rosterCard"+(arenaPick.player===r.id?" selP":"")+(arenaPick.enemy===r.id?" selE":"");
     return '<div class="'+cls+'">'+
       '<span class="selTag">VOCÊ</span><span class="selTag foe">OPONENTE</span>'+
-      '<button class="fichaBtn" data-ficha="'+r.id+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
-      '<button class="pickMain" data-pick="'+r.id+'" aria-label="Escolher '+esc(d.name)+'">'+
-      '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"></span>'+
-      '<span class="rName">'+esc(d.name)+'</span>'+
+      (d.custom?'<span class="createdTag">✎ CRIADO</span>':"")+
+      '<button class="fichaBtn" data-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
+      '<button class="pickMain" data-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
+      '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"'+
+        (d.custom&&!d.customImg?' style="filter:drop-shadow(0 0 14px '+d.color+')"':"")+'></span>'+
+      '<span class="rName">'+(d.emoji?esc(d.emoji)+" ":"")+esc(d.name)+'</span>'+
       '<span class="rTitle">'+esc(d.title)+'</span></button></div>';
   }).join("");
 }
@@ -2067,13 +2590,25 @@ $("#rosterGrid").addEventListener("click",function(ev){
 });
 $("#randomEnemyBtn").addEventListener("click",function(){
   audio();
-  var pool=ROSTER.filter(function(r){return r.id!==arenaPick.enemy});
+  var pool=rosterAll().filter(function(r){return r.id!==arenaPick.enemy});
   arenaPick.enemy=pool[Math.floor(Math.random()*pool.length)].id;
   arenaPick.side="enemy";renderArenaSelect();sCoin();
   toast("O destino escolheu: "+fighterDef(arenaPick.enemy).name);
 });
 $("#arenaBackBtn").addEventListener("click",function(){go("home")});
 /* ficha do lutador: lore, historia, Livro dos Monstros, habilidades e feitos */
+function berserksHtml(d){
+  var list=d.berserksList;
+  if(!list){
+    if(d.id==="mahoraga"||d.id==="mahoraga2")
+      list=[{name:"FORMA DESPERTA",desc:"Aos 50% de vida a roda gira rápido e ele desperta em chamas roxas: maior, mais rápido, mais forte, com regeneração interrompível perto dos 30%."},
+            {name:"???",desc:"Além da forma desperta, o Mahoraga ainda tem outro Berserk — esse ainda não foi revelado. O espaço dele está reservado, esperando a hora certa."}];
+    else list=[{name:d.berserk.name,desc:d.berserk.desc}];
+  }
+  return list.map(function(b,i){
+    return "<p><b>Berserk"+(list.length>1?" "+(i+1)+" de "+list.length:"")+" — "+esc(b.name)+"</b>"+
+      (b.desc?": "+esc(b.desc):"")+"</p>"}).join("");
+}
 function fichaHtml(id){
   var d=fighterDef(id);
   var bookHtml="";
@@ -2105,15 +2640,20 @@ function fichaHtml(id){
     '<div class="fichaSec"><h4>LORE</h4><p>'+d.lore+"</p></div>"+
     '<div class="fichaSec"><h4>HISTÓRIA</h4><p>'+d.history+"</p></div>"+
     bookHtml+
+    (d.custom?'<div class="fichaSec"><h4>✎ PERSONAGEM CRIADO</h4><p>Entrou pro elenco com lore própria'+
+      (d.customImg?" e imagem do criador.":" — por enquanto luta com sprite base tingido na cor dele, até a folha oficial chegar.")+
+      "</p></div>":"")+
     '<div class="fichaSec"><h4>HABILIDADES</h4><ul>'+
       abilities.map(function(a){return "<li>"+a+"</li>"}).join("")+"</ul></div>"+
-    '<div class="fichaSec"><h4>MANA E MODO BERSERK</h4>'+
+    '<div class="fichaSec"><h4>MANA E BERSERK</h4>'+
+      "<p><b>Berserk</b> é o tipo de despertar deste jogo: cada personagem tem o seu, "+
+      "diferente dos outros — e alguns têm mais de um.</p>"+
       "<p>Mana: <b>"+d.manaMax+"</b>"+
       (d.manaMax>=300?" — <b>muita</b> mana, bem acima do resto do elenco.":" — balanceada com o resto do elenco.")+
       " Regenera com o tempo ("+String(d.manaRegen).replace(".",",")+"/s) e ao acertar golpes."+
       " O especial custa <b>40 de mana</b>, o golpe pesado <b>10</b>"+
       (id==="amaterasu"?", o Teleporte de Sombra <b>12</b>":"")+".</p>"+
-      "<p><b>"+esc(d.berserk.type)+" — "+esc(d.berserk.name)+"</b>: "+esc(d.berserk.desc)+"</p>"+
+      berserksHtml(d)+
       "<p>Ativa com a <b>mana cheia</b> ou com a <b>vida em 30% ou menos</b> (botão <b>BERSERK</b> ou tecla <b>U</b>): "+
       "a luta pausa e entra a <b>tela animada de ativação</b> dele. "+
       "uma vez por round. Enquanto dura, a mana drena — pool maior, modo mais longo — e dá pra soltar especial no meio, "+
@@ -2152,6 +2692,192 @@ function closeFicha(){
 $("#fichaModal").addEventListener("click",function(ev){
   if(ev.target===this)closeFicha(); /* fecha e volta pra selecao sem perder a escolha */
 });
+
+/* ================= CRIADOR DE PERSONAGEM =================
+   O elenco cresce com personagem de lore: formulario completo, salvo neste
+   aparelho, na selecao da Arena e na ficha ?. Exportar/importar por codigo
+   pra um amigo mandar o dele. Sprite base tingido ate a folha oficial. */
+var editingCustomId=null,creatorImgData=null;
+function creatorField(id){return $("#"+id).value}
+function readCreatorForm(){
+  return sanitizeCustom({
+    id:editingCustomId||("custom-"+Date.now().toString(36)+Math.floor(Math.random()*999)),
+    name:creatorField("cuName"),title:creatorField("cuTitle"),quote:creatorField("cuQuote"),
+    lore:creatorField("cuLore"),history:creatorField("cuHistory"),
+    light:creatorField("cuLight"),heavy:creatorField("cuHeavy"),special:creatorField("cuSpecial"),
+    abilities:creatorField("cuAbilities"),
+    passiveName:creatorField("cuPassiveName"),passiveFx:creatorField("cuPassiveFx"),
+    passiveDesc:creatorField("cuPassiveDesc"),
+    berserk:creatorField("cuBerserk"),berserkDesc:creatorField("cuBerserkDesc"),
+    berserks:[{name:creatorField("cuBerserk"),desc:creatorField("cuBerserkDesc")},
+      {name:creatorField("cuBerserk2"),desc:creatorField("cuBerserk2Desc")},
+      {name:creatorField("cuBerserk3"),desc:""}].filter(function(b){return b.name.trim()}),
+    emoji:creatorField("cuEmoji"),color:creatorField("cuColor"),base:creatorField("cuBase"),
+    img:creatorImgData,
+    poder:creatorField("cuPoder"),veloc:creatorField("cuVeloc"),
+    vida:creatorField("cuVida"),mana:creatorField("cuMana"),
+    createdAt:editingCustomId&&customById(editingCustomId)?customById(editingCustomId).createdAt:Date.now()});
+}
+function updateCreatorPreview(){
+  var c=readCreatorForm()||sanitizeCustom({name:"Seu Personagem"});
+  var d=customDef(c);
+  var img=$("#creatorPreviewImg");
+  img.src=d.img;img.alt=d.name;
+  img.style.filter=c.img?"":"drop-shadow(0 0 20px "+c.color+")";
+  $("#creatorPreviewName").textContent=(c.emoji?c.emoji+" ":"")+d.name;
+  $("#creatorPreviewTitle").textContent=d.title;
+  $("#creatorPreviewQuote").textContent=c.quote!=="“...”"?c.quote:"";
+  $("#creatorPreviewStats").innerHTML=statBarsHtml(d)+
+    '<div class="vsMoves" style="display:block">'+movesHtml(d)+"</div>";
+  $("#cuPoderVal").textContent=creatorField("cuPoder");
+  $("#cuVelocVal").textContent=creatorField("cuVeloc");
+  $("#cuVidaVal").textContent=creatorField("cuVida");
+  $("#cuManaVal").textContent=creatorField("cuMana");
+}
+function fillCreatorForm(c){
+  editingCustomId=c?c.id:null;creatorImgData=c?c.img:null;
+  var set=function(id,v){$("#"+id).value=v==null?"":v};
+  set("cuName",c&&c.name);set("cuTitle",c&&c.title);set("cuQuote",c&&c.quote!=="“...”"?c.quote:"");
+  set("cuLore",c&&c.lore);set("cuHistory",c&&c.history);
+  set("cuLight",c&&c.light);set("cuHeavy",c&&c.heavy);set("cuSpecial",c&&c.special);
+  set("cuAbilities",c&&c.abilities);set("cuPassiveName",c&&c.passiveName);
+  set("cuPassiveFx",c?c.passiveFx:"nenhuma");set("cuPassiveDesc",c&&c.passiveDesc);
+  set("cuBerserk",c&&c.berserk);set("cuBerserkDesc",c&&c.berserkDesc);
+  set("cuBerserk2",c&&c.berserks&&c.berserks[1]&&c.berserks[1].name);
+  set("cuBerserk3",c&&c.berserks&&c.berserks[2]&&c.berserks[2].name);
+  set("cuBerserk2Desc",c&&c.berserks&&c.berserks[1]&&c.berserks[1].desc);
+  set("cuEmoji",c&&c.emoji);set("cuColor",c?c.color:"#5db9f5");set("cuBase",c?c.base:"espada");
+  set("cuPoder",c?c.poder:5);set("cuVeloc",c?c.veloc:5);set("cuVida",c?c.vida:5);set("cuMana",c?c.mana:120);
+  $("#cuImg").value="";
+  $("#cuImgNote").textContent=c&&c.img?"Imagem do personagem carregada. Envie outra pra trocar.":
+    "Sem imagem, ele usa o sprite base tingido na cor escolhida.";
+  $("#cuSaveBtn").textContent=c?"Salvar alterações de "+c.name:"Salvar personagem";
+  updateCreatorPreview();
+}
+function renderCustomList(){
+  var box=$("#customList");if(!box)return;
+  if(!CUSTOM.length){
+    box.innerHTML='<p style="color:var(--muted);margin:0">Nenhum personagem criado ainda. '+
+      "O próximo nome do elenco pode ser o seu — ou o do seu amigo.</p>";return;
+  }
+  box.innerHTML=CUSTOM.map(function(c){
+    return '<div class="customRow"><img src="'+(c.img||CUSTOM_BASES[c.base])+'" alt=""'+
+      (c.img?"":' style="filter:drop-shadow(0 0 10px '+c.color+')"')+">"+
+      '<div class="cuInfo"><div class="cuName">'+esc(c.emoji)+" "+esc(c.name)+"</div>"+
+      '<div class="cuTitle">'+esc(c.title)+" · Modo Berserk — "+esc(c.berserk)+"</div></div>"+
+      '<button class="btn gold" data-cu-arena="'+esc(c.id)+'">Arena</button>'+
+      '<button class="btn" data-cu-ficha="'+esc(c.id)+'">? Ficha</button>'+
+      '<button class="btn" data-cu-export="'+esc(c.id)+'">Exportar</button>'+
+      '<button class="btn" data-cu-edit="'+esc(c.id)+'">Editar</button>'+
+      '<button class="btn" data-cu-del="'+esc(c.id)+'">Excluir</button></div>';
+  }).join("");
+}
+function exportCustomCode(c){
+  var payload={};for(var k in c)payload[k]=c[k];
+  var note="";
+  if(payload.img&&payload.img.length>180000){delete payload.img;
+    note=" (imagem grande demais pro código: ele vai com sprite base tingido)"}
+  var code="ISEKAI-VR-PERSONAGEM:"+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  $("#exportCode").value=code;
+  toast("Código de "+c.name+" pronto pra mandar"+note+".");
+  return code;
+}
+function importCustomCode(text){
+  text=(text||"").trim();
+  var prefix="ISEKAI-VR-PERSONAGEM:";
+  var i=text.indexOf(prefix);
+  if(i<0)throw new Error("sem prefixo");
+  var json=decodeURIComponent(escape(atob(text.slice(i+prefix.length).replace(/\s+/g,""))));
+  var c=sanitizeCustom(JSON.parse(json));
+  if(!c)throw new Error("invalido");
+  if(customById(c.id)||rosterById(c.id).id===c.id&&!customById(c.id))
+    c.id="custom-"+Date.now().toString(36)+Math.floor(Math.random()*999);
+  c.createdAt=Date.now();
+  CUSTOM.push(c);G.records.created=(G.records.created||0)+1;
+  addNews("NOVO LUTADOR NO ELENCO: "+c.name.toUpperCase(),
+    c.name+", "+c.title+", chegou com lore própria e o Modo Berserk — "+c.berserk+
+    ". O Arauto registra: o elenco cresce com história, não com boneco vazio.");
+  saveGame();renderCustomList();loadImg(c.img||CUSTOM_BASES[c.base]);
+  return c;
+}
+$("#creatorForm").addEventListener("input",updateCreatorPreview);
+$("#creatorForm").addEventListener("submit",function(ev){
+  ev.preventDefault();audio();
+  if(!creatorField("cuName").trim()){toast("Dá um nome pra ele primeiro — personagem de lore tem nome.");$("#cuName").focus();return}
+  if(!creatorField("cuBerserk").trim()){toast("Berserk é o despertar dele: dá o subtítulo do primeiro.");$("#cuBerserk").focus();return}
+  var c=readCreatorForm();if(!c)return;
+  var existing=customById(c.id);
+  if(existing){CUSTOM[CUSTOM.indexOf(existing)]=c;toast(c.name+" atualizado! A ficha e a Arena já mostram a nova versão.")}
+  else{
+    CUSTOM.push(c);G.records.created=(G.records.created||0)+1;
+    addNews("NOVO LUTADOR NO ELENCO: "+c.name.toUpperCase(),
+      c.name+", "+c.title+", entrou pro Isekai VR com lore própria. Frase dele: "+c.quote+
+      " Modo Berserk — "+c.berserk+". Que os reinos se preparem.");
+    toast("⚔️ "+c.name+" entrou pro elenco! Já está na seleção da Arena.");
+    sLevel();
+  }
+  loadImg(c.img||CUSTOM_BASES[c.base]);
+  saveGame();renderCustomList();fillCreatorForm(c);
+});
+$("#cuClearBtn").addEventListener("click",function(){fillCreatorForm(null);toast("Formulário limpo. Um novo nome espera.")});
+$("#cuImg").addEventListener("change",function(){
+  var file=this.files&&this.files[0];if(!file)return;
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var scale=Math.min(1,512/Math.max(im.naturalWidth,im.naturalHeight));
+    var cv=document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(im.naturalWidth*scale));
+    cv.height=Math.max(1,Math.round(im.naturalHeight*scale));
+    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+    creatorImgData=cv.toDataURL("image/webp",.82);
+    if(creatorImgData.length>420000)creatorImgData=cv.toDataURL("image/jpeg",.72);
+    URL.revokeObjectURL(url);
+    $("#cuImgNote").textContent="Imagem carregada do aparelho — ela vira o sprite dele até a folha oficial.";
+    updateCreatorPreview();
+  };
+  im.onerror=function(){toast("Não consegui ler essa imagem. Tenta outra.")};
+  im.src=url;
+});
+$("#customList").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;
+  var id=b.dataset.cuArena||b.dataset.cuFicha||b.dataset.cuExport||b.dataset.cuEdit||b.dataset.cuDel;
+  var c=customById(id);if(!c)return;
+  audio();
+  if(b.dataset.cuArena){arenaPick.player=c.id;arenaPick.side="enemy";go("luta");
+    toast(c.name+" escolhido! Agora escolhe o oponente.")}
+  else if(b.dataset.cuFicha){fichaContext="arena";openFicha(c.id,b)}
+  else if(b.dataset.cuExport){exportCustomCode(c);$("#exportCode").select()}
+  else if(b.dataset.cuEdit){fillCreatorForm(c);window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+    toast("Editando "+c.name+".")}
+  else if(b.dataset.cuDel){
+    showModal({img:c.img||CUSTOM_BASES[c.base],title:"EXCLUIR "+c.name.toUpperCase()+"?",
+      body:"Ele sai da Arena e da ficha neste aparelho. Se você exportou o código dele, dá pra importar de volta.",
+      buttons:[{label:"Excluir",cls:"red",fn:function(){
+        CUSTOM=CUSTOM.filter(function(x){return x.id!==c.id});
+        if(arenaPick.player===c.id)arenaPick.player="rei";
+        if(arenaPick.enemy===c.id)arenaPick.enemy="mahoraga";
+        if(editingCustomId===c.id)fillCreatorForm(null);
+        saveGame();renderCustomList();toast(c.name+" saiu do elenco deste aparelho.");
+      }},{label:"Manter",cls:"gold"}]});
+  }
+});
+$("#copyCodeBtn").addEventListener("click",function(){
+  var code=$("#exportCode").value.trim();
+  if(!code){toast("Primeiro toque em Exportar num personagem criado.");return}
+  var done=function(){toast("Código copiado! Manda pro seu amigo importar.")};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done,function(){$("#exportCode").select();toast("Código selecionado — copia aí.")});
+  else{$("#exportCode").select();toast("Código selecionado — copia aí.")}
+});
+$("#importCodeBtn").addEventListener("click",function(){
+  audio();
+  try{
+    var c=importCustomCode($("#importCode").value);
+    $("#importCode").value="";sLevel();
+    toast("⚔️ "+c.name+" importado! Já está na Arena e na ficha ?.");
+  }catch(e){toast("Esse código não parece de personagem do Isekai VR. Confere se colou inteiro.");blip(220,.12,"sawtooth",.06)}
+});
+$("#creatorBtn").addEventListener("click",function(){audio();go("criador")});
 /* tela VS: os dois frente a frente antes do ROUND 1 */
 function showVs(){
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
@@ -2195,7 +2921,7 @@ document.addEventListener("keydown",function(ev){
     arenaPick.side=arenaPick.side==="player"?"enemy":"player";renderArenaSelect()}
   else if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){
     ev.preventDefault();
-    var ids=ROSTER.map(function(r){return r.id});
+    var ids=rosterAll().map(function(r){return r.id});
     var i=ids.indexOf(arenaPick[arenaPick.side]);
     i=(i+(ev.key==="ArrowRight"?1:-1)+ids.length)%ids.length;
     arenaPick[arenaPick.side]=ids[i];renderArenaSelect();blip(700,.04);
@@ -2220,7 +2946,7 @@ var mahoSheetImg=loadImg("assets/img-15-d0e5d2825a5f.webp"); /* Mahoraga forma i
 var maho2SheetImg=loadImg("assets/img-16-b9630fcfb088.webp"); /* Mahoraga forma desperta + transformacao */
 var amaSheetImg=loadImg("assets/img-25-dadf4d0ec257.webp"); /* Amaterasu modo normal, folhas novas */
 var amaBerserkSheetImg=loadImg("assets/img-26-1cd2f5aaaff2.webp"); /* Modo Berserk Demonio das Sombras */
-ROSTER.forEach(function(r){loadImg(r.img)});
+rosterAll().forEach(function(r){loadImg(r.img)});
 function flashVersion(img){
   if(img._flash)return img._flash;
   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
@@ -2248,11 +2974,18 @@ function noiseHit(freq,dur,vol,type){
   g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+dur);
   src.connect(f);f.connect(g);g.connect(ac.destination);src.start();src.stop(ac.currentTime+dur);
 }
-function sImpact(heavy){cueSound(heavy?"impactHeavy":"impact");noiseHit(heavy?380:880,heavy?.3:.15,heavy?.55:.32);
-  blip(heavy?58:108,heavy?.32:.16,"triangle",heavy?.24:.14)}
+function sImpact(heavy){cueSound(heavy?"impactHeavy":"impact");
+  noiseHit(heavy?340:820,heavy?.34:.17,heavy?.62:.38);
+  noiseHit(heavy?2400:3600,heavy?.1:.06,heavy?.16:.1,"bandpass"); /* estalo do impacto */
+  blip(heavy?52:102,heavy?.38:.18,"triangle",heavy?.3:.17);
+  blip(heavy?78:154,heavy?.22:.11,"sawtooth",heavy?.12:.07)}
+function sKO(){cueSound("ko");noiseHit(220,.9,.75);blip(40,1,"triangle",.38);
+  [392,311,262,196].forEach(function(f,i){setTimeout(function(){blip(f,.34,"square",.09)},i*150)});
+  setTimeout(function(){blip(1046,.5,"sine",.07)},620)}
 function sWhoosh(heavy){cueSound(heavy?"whooshHeavy":"whoosh");noiseHit(heavy?1500:2400,heavy?.22:.15,heavy?.16:.11,"bandpass")}
-function sBlock(){cueSound("block");blip(1560,.09,"square",.07);blip(2340,.07,"square",.045);
-  noiseHit(4200,.07,.1,"highpass")}
+function sBlock(heavy){cueSound("block");blip(1560,.1,"square",heavy?.1:.07);
+  blip(2340,.08,"square",.05);blip(heavy?96:140,.16,"triangle",heavy?.16:.09);
+  noiseHit(4200,.09,.13,"highpass");noiseHit(900,.12,heavy?.2:.11)}
 function sDash(){cueSound("dash");noiseHit(1100,.18,.13,"bandpass")}
 function sAdapt(){cueSound("adapt");[392,523,659].forEach(function(f,i){
   setTimeout(function(){blip(f,.22,"triangle",.09)},i*85)});
@@ -2321,8 +3054,10 @@ var HEAVY_COST=10;      /* golpe pesado (habilidade): 10 de mana */
 var TELEPORT_COST=12;   /* Teleporte de Sombra do Amaterasu: 12 de mana */
 function berserkFor(kind,charId){
   var i;
-  if(charId)for(i=0;i<ROSTER.length;i++)if(ROSTER[i].id===charId)return ROSTER[i].berserk;
-  if(kind)for(i=0;i<ROSTER.length;i++)if(ROSTER[i].kind===kind)return ROSTER[i].berserk;
+  var all=rosterAll();
+  if(charId)for(i=0;i<all.length;i++)if(all[i].id===charId)return all[i].berserk;
+  if(REMOTE_CUSTOM[charId])return customDef(REMOTE_CUSTOM[charId]).berserk;
+  if(kind)for(i=0;i<all.length;i++)if(all[i].kind===kind)return all[i].berserk;
   return rosterById("heroi").berserk;
 }
 
@@ -2346,6 +3081,7 @@ function mkFighter(o){
     baseH:o.h,baseDmg0:o.baseDmg||10,speed0:o.speed||4.2,
     atkSpeed:o.atkSpeed||1,atkSpeed0:o.atkSpeed||1,weight0:o.weight||1,aura0:o.aura||null,waveCd:0,
     heroAbility:o.heroAbility||null,heroSor:o.heroSor!=null?o.heroSor:1,phoenixUsed:false,
+    passive:o.passive||null,defMul:o.defMul||1,
     ai:{t:40,queue:[],blockT:0,moveDir:0,seenAtk:0,reactCd:0,memory:{},blockMem:0}};
 }
 function fighterImgPlayer(){return G.forma==="espada"?"assets/img-11-c79d7680718f.webp":FORMAS[G.forma].img}
@@ -2355,10 +3091,11 @@ function startFight(o){
   audio();G.phoenixUsed=false;
   var m=MONSTERS[o.kind];
   var scale=o.boss?1.7:(o.training?.55:1+G.dungeonTier*.12);
+  var eb2=equipBonus();
   var player=mkFighter({img:fighterImgPlayer(),x:590,face:1,native:1,h:392,hp:G.hp,
-    name:G.name.toUpperCase(),isPlayer:true,aura:G.aura,
-    manaMax:90+G.attrs.mag*10,manaRegen:4.6+G.attrs.mag*.2,
-    baseDmg:5+G.attrs.for*1.6+G.prof.espada*.45,speed:3.9+G.attrs.agi*.22,
+    name:G.name.toUpperCase(),isPlayer:true,aura:G.aura,defMul:eb2.def,
+    manaMax:90+G.attrs.mag*10+eb2.mana,manaRegen:4.6+G.attrs.mag*.2+eb2.regen,
+    baseDmg:5+G.attrs.for*1.6+G.prof.espada*.45+eb2.dmg,speed:3.9+G.attrs.agi*.22+eb2.spd,
     heroAbility:G.ability?{n:G.ability.n,fx:G.ability.fx}:null,heroSor:G.attrs.sor});
   player.max=maxHp();player.ghostHp=player.hp;player.spawnX=300;
   var enemy=mkFighter({img:m.battleImg||m.img,x:1090,face:-1,native:m.native||1,
@@ -2381,8 +3118,9 @@ function arenaFighter(id,isPlayer,mirror){
     manaMax:d.manaMax,manaRegen:d.manaRegen,berserk:d.berserk,
     atkSpeed:d.atkSpeed,startAwakened:d.startAwakened,moves:d.moves,
     heroAbility:(id==="heroi"&&isPlayer&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
-    heroSor:G.attrs.sor,
-    tint:mirror&&!isPlayer?"#ff5c5c":null,isPlayer:isPlayer});
+    heroSor:G.attrs.sor,passive:d.passive||null,
+    defMul:id==="heroi"&&isPlayer?equipBonus().def:1,
+    tint:mirror&&!isPlayer?"#ff5c5c":(d.custom&&!d.customImg?d.color:null),isPlayer:isPlayer});
   f.spawnX=isPlayer?290:1390;
   if(d.kind==="mahoraga"&&!isPlayer&&!d.startAwakened)f.spawnX=f.homeX; /* sobe da sombra */
   return f;
@@ -2404,6 +3142,7 @@ function newFight(player,enemy,opts){
      timer:99*60,phase:"intro",phaseT:0,round:1,wins:[0,0],roundsToWin:arenaMode?2:1,
      parts:[],floaters:[],entities:[],sparks:[],rings:[],dusts:[],decals:[],events:[],
      shake:0,shakeX:1,hitstop:0,slowmo:0,flash:0,letterbox:1,zoom:.9,camX:WORLD_W/2,camY:0,
+     camPulse:0,camFocusX:null,berserkNews:false,
      over:false,paused:false,
      superBy:null,superT:0,announce:null,maxCombo:0,frame:0,clock:0,
      summonIntro:enemy.kind==="mahoraga"&&!enemy.startAwakened,
@@ -2416,8 +3155,10 @@ function newFight(player,enemy,opts){
   $("#restartBtn").hidden=!!opts.online;
   $("#onlineBar").hidden=!opts.online;
   if(opts.online)updateOnlineBar();
-  if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
-  if(player.kind==="rei"||enemy.kind==="rei")preloadReiCut();
+  if(!weakDeviceForVideo()){
+    if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
+    if(player.kind==="rei"||enemy.kind==="rei")preloadReiCut();
+  }
   $("#fleeBtn").textContent=opts.online?"Sair da luta online":(arenaMode?"Sair da luta":"Fugir da luta");
   $("#pauseBtn").textContent="Pausar";
   /* botoes com os golpes do lutador escolhido */
@@ -2520,7 +3261,19 @@ function newFight(player,enemy,opts){
    transformado. Se o video nao carregar/tocar, a tela animada do Modo
    Berserk assume (e os sprites, no caso do Amaterasu) sem travar a luta. */
 var amaCutState={active:false,fighter:null,kind:null,timer:null,cap:null,watch:null,
-  startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false};
+  startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false,
+  videoBroken:false,started:false};
+/* aparelho fraco/rede fraca/movimento reduzido: nem tenta video,
+   vai direto pra tela animada de sprites — nunca trava */
+function weakDeviceForVideo(){
+  if(reduced||amaCutState.videoBroken)return true;
+  var nav=navigator||{};
+  if(nav.hardwareConcurrency&&nav.hardwareConcurrency<=4)return true;
+  if(nav.deviceMemory&&nav.deviceMemory<=2)return true;
+  var conn=nav.connection;
+  if(conn&&(conn.saveData||/^(slow-)?2g$|^3g$/.test(conn.effectiveType||"")))return true;
+  return false;
+}
 function preloadAmaCut(){
   var vid=$("#amaCutVideo");if(!vid||amaCutState.preloaded)return;
   amaCutState.preloaded=true;
@@ -2539,7 +3292,7 @@ function playAmaCutscene(f){
   if(rei)preloadReiCut();else preloadAmaCut();
   /* sem dados suficientes, nao congela a luta esperando buffer:
      a tela animada do Modo Berserk assume na hora */
-  if(vid.readyState<2){
+  if(weakDeviceForVideo()||vid.readyState<3||vid.error){
     if(rei){amaCutState.reiPreloaded=false;preloadReiCut()}
     else{amaCutState.preloaded=false;preloadAmaCut()}
     return;
@@ -2556,36 +3309,38 @@ function playAmaCutscene(f){
   $("#amaCutTitleSpan").textContent=rei?
     "“Você vai perder... Agora”":
     "“Agora... eu sou o demônio.”";
-  amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;
+  amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;amaCutState.started=false;
   amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
   box.classList.add("on");
-  var fail=function(){endAmaCutscene(false)};
+  var fail=function(){amaCutState.videoBroken=true;endAmaCutscene(false)};
   vid.onerror=fail;
   vid.onended=function(){endAmaCutscene(true)};
-  vid.onstalled=fail;
-  try{vid.currentTime=0}catch(err){}
-  vid.muted=false;
-  var p=vid.play();
-  if(p&&p.catch)p.catch(function(){
-    if(!amaCutState.active)return;
-    vid.muted=true;
-    var p2=vid.play();
-    if(p2&&p2.catch)p2.catch(fail);
-  });
-  /* watchdog: se o video nao comecar ou travar no meio (buffer/rede),
-     encerra e volta pra luta — nunca deixa o mundo congelado */
+  vid.onstalled=function(){if(!amaCutState.started)fail()};
+  vid.onplaying=function(){
+    amaCutState.started=true;amaCutState.lastAdvanceAt=Date.now();
+    if(soundOn)vid.muted=false; /* som so depois que ja esta tocando */
+  };
+  if(vid.currentTime>.08){try{vid.currentTime=0}catch(err){}}
+  vid.muted=true; /* muted primeiro: play nao fica pendurado esperando permissao */
+  var p=null;
+  try{p=vid.play()}catch(err){fail();return}
+  if(p&&p.catch)p.catch(fail);
+  /* watchdog agressivo: nao comecou em 1,2s -> tela animada assume;
+     travou 900ms no meio -> volta pra luta na hora. Teto total 7s. */
   amaCutState.watch=setInterval(function(){
     if(!amaCutState.active)return;
     var now=Date.now();
-    if(!vid.paused&&vid.currentTime>amaCutState.lastTime+.05){
+    if(!vid.paused&&vid.currentTime>amaCutState.lastTime+.03){
       amaCutState.lastTime=vid.currentTime;amaCutState.lastAdvanceAt=now;
+      amaCutState.started=true;
     }
-    if(now-amaCutState.lastAdvanceAt>2200)endAmaCutscene(false);
-  },400);
-  var dur=(vid.duration&&isFinite(vid.duration))?vid.duration*1000:10000;
-  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},
-    Math.min(11500,dur+1800));
+    if(!amaCutState.started&&now-amaCutState.startedAt>1200)fail();
+    else if(amaCutState.started&&now-amaCutState.lastAdvanceAt>900)
+      endAmaCutscene(true);
+    else if(now-amaCutState.startedAt>7000)endAmaCutscene(true);
+  },200);
+  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},7200);
 }
 function endAmaCutscene(success){
   if(!amaCutState.active)return;
@@ -2595,8 +3350,8 @@ function endAmaCutscene(success){
   clearTimeout(amaCutState.timer);clearTimeout(amaCutState.cap);
   clearInterval(amaCutState.watch);amaCutState.watch=null;
   if(box)box.classList.remove("on");
-  if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;
-    try{vid.pause()}catch(err){}}
+  if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;vid.onplaying=null;
+    try{vid.pause();vid.muted=true;vid.load()}catch(err){} /* recarrega e bufferiza pro proximo round */}
   if(F){
     F.cutscene=false;F.acc=0;F.lastTs=0; /* retoma limpa: sem salto de tempo */
     inputBuffer=[];prevPress={};NET.latchedInput={};
@@ -2623,8 +3378,11 @@ function endAmaCutscene(success){
 }
 (function(){
   var skip=document.getElementById("amaCutSkip"),box=document.getElementById("amaCut");
-  if(skip)skip.addEventListener("click",function(e){e.stopPropagation();endAmaCutscene(true)});
-  if(box)box.addEventListener("click",function(){endAmaCutscene(true)});
+  var doSkip=function(e){if(e){e.preventDefault();e.stopPropagation()}endAmaCutscene(true)};
+  if(skip){skip.addEventListener("pointerdown",doSkip);skip.addEventListener("click",doSkip);
+    skip.addEventListener("touchstart",doSkip,{passive:false});
+    skip.addEventListener("contextmenu",function(e){e.preventDefault()})}
+  if(box){box.addEventListener("pointerdown",doSkip);box.addEventListener("click",doSkip)}
 })();
 
 /* ---------- TELA ANIMADA: ativacao do Modo Berserk ----------
@@ -2640,7 +3398,7 @@ function endAmaCutscene(success){
 var supCutState={active:false,fighter:null,timer:null,cap:null,startedAt:0,ending:false};
 function supDefOf(f){
   if(f.charId)return fighterDef(f.charId);
-  if(f.kind)for(var i=0;i<ROSTER.length;i++)if(ROSTER[i].kind===f.kind)return ROSTER[i];
+  if(f.kind){var all2=rosterAll();for(var i=0;i<all2.length;i++)if(all2[i].kind===f.kind)return all2[i]}
   return rosterById("heroi");
 }
 function supPortraitOf(f){
@@ -2656,7 +3414,10 @@ function preloadSupCut(f){
   if(!f)return;var im=new Image();im.src=supPortraitOf(f);
 }
 function cutVideoReady(f){
-  var vid=cutVideoOf(f);return !!(vid&&vid.readyState>=2);
+  if(weakDeviceForVideo())return false;
+  var vid=cutVideoOf(f);
+  /* so entra em video com dados futuros bufferizados (readyState>=3) */
+  return !!(vid&&vid.readyState>=3&&!vid.error);
 }
 function playSupCutscene(f){
   var box=$("#supCut");if(!box||supCutState.active||amaCutState.active)return false;
@@ -2726,8 +3487,10 @@ function endSupCutscene(success,instant){
 }
 (function(){
   var skip=document.getElementById("supCutSkip"),box=document.getElementById("supCut");
-  if(skip)skip.addEventListener("click",function(e){e.stopPropagation();endSupCutscene(true)});
-  if(box)box.addEventListener("click",function(){endSupCutscene(true)});
+  var doSkip2=function(e){if(e){e.preventDefault();e.stopPropagation()}endSupCutscene(true)};
+  if(skip){skip.addEventListener("pointerdown",doSkip2);skip.addEventListener("click",doSkip2);
+    skip.addEventListener("touchstart",doSkip2,{passive:false})}
+  if(box){box.addEventListener("pointerdown",doSkip2);box.addEventListener("click",doSkip2)}
 })();
 function announce(text,color,size,dur){
   F.announce={text:text,color:color||"#ffd970",size:size||54,t:0,dur:dur||66};
@@ -2782,16 +3545,95 @@ document.addEventListener("keyup",function(e){
   if((e.key==="ArrowRight"||k==="d")&&walkDir===1)walkDir=0;
 });
 var specialBtnEl=document.querySelector('.fightBtns button[data-k="special"]');
+/* botoes de ataque segurando: multi-toque de verdade, cada dedo conta;
+   o botao so solta quando o ultimo dedo sai dele */
 $$(".fightBtns button").forEach(function(b){
-  var k=b.dataset.k;
-  function on(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(err){}
-    keys[k]=true;latchAction(k);b.classList.add("pressed");audio();
-    try{if(navigator.vibrate)navigator.vibrate(8)}catch(err){}}
-  function off(e){if(e)e.preventDefault();keys[k]=false;b.classList.remove("pressed")}
-  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);
-  b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);
-  b.addEventListener("lostpointercapture",function(){off(null)});
+  var k=b.dataset.k,pointers={};
+  function on(e){
+    e.preventDefault();e.stopPropagation();
+    try{b.setPointerCapture(e.pointerId)}catch(err){}
+    pointers[e.pointerId]=true;
+    if(!keys[k])latchAction(k);
+    keys[k]=true;b.classList.add("pressed");audio();
+    try{if(navigator.vibrate)navigator.vibrate(8)}catch(err){}
+  }
+  function off(e){
+    if(e){e.preventDefault();delete pointers[e.pointerId]}
+    if(Object.keys(pointers).length)return;
+    keys[k]=false;b.classList.remove("pressed");
+  }
+  b.addEventListener("pointerdown",on);
+  b.addEventListener("pointerup",off);
+  b.addEventListener("pointercancel",off);
+  b.addEventListener("lostpointercapture",off);
+  ["touchstart","touchmove","touchend","touchcancel"].forEach(function(ev){
+    b.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
   b.addEventListener("contextmenu",function(e){e.preventDefault()});
+});
+/* joystick analogico: arrastar anda, empurrar ate o fundo corre,
+   cima pula, baixo defende. Funciona junto com os botoes (multi-toque). */
+var joy={id:null,mag:1,jumpLatched:false};
+(function(){
+  var zone=$("#joyZone"),base=$("#joyBase"),knob=$("#joyKnob");
+  if(!zone||!base)return;
+  function setKnob(dx,dy){
+    knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
+  }
+  function reset(){
+    joy.id=null;joy.mag=1;joy.jumpLatched=false;
+    keys.left=false;keys.right=false;keys.jump=false;keys.block=false;
+    zone.classList.remove("active");setKnob(0,0);
+  }
+  function move(e){
+    var r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=e.clientX-cx,dy=e.clientY-cy,max=r.width/2-14;
+    var len=Math.hypot(dx,dy);
+    if(len>max){dx=dx/len*max;dy=dy/len*max;len=max}
+    setKnob(dx,dy);
+    var nx=dx/max,ny=dy/max;
+    keys.left=nx<-.26;keys.right=nx>.26;
+    joy.mag=Math.abs(nx)<.26?1:(Math.abs(nx)>.88?1.24:.55+Math.abs(nx)*.62);
+    if(ny<-.55){
+      keys.jump=true;
+      if(!joy.jumpLatched){joy.jumpLatched=true;latchAction("jump")}
+    }else{keys.jump=false;if(ny>-.3)joy.jumpLatched=false}
+    keys.block=ny>.55;
+  }
+  zone.addEventListener("pointerdown",function(e){
+    e.preventDefault();e.stopPropagation();
+    if(joy.id!==null)return;
+    joy.id=e.pointerId;
+    try{zone.setPointerCapture(e.pointerId)}catch(err){}
+    zone.classList.add("active");audio();move(e);
+  });
+  zone.addEventListener("pointermove",function(e){
+    if(e.pointerId!==joy.id)return;e.preventDefault();move(e);
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){
+    zone.addEventListener(ev,function(e){
+      if(e.pointerId!==joy.id)return;e.preventDefault();reset();
+    })});
+  ["touchstart","touchmove","touchend","touchcancel"].forEach(function(ev){
+    zone.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+  zone.addEventListener("contextmenu",function(e){e.preventDefault()});
+})();
+/* tela cheia + girar pra horizontal, quando o navegador permite */
+$("#fsBtn").addEventListener("click",function(){
+  audio();
+  var el=document.documentElement;
+  var done=function(){
+    if(screen.orientation&&screen.orientation.lock)
+      screen.orientation.lock("landscape").catch(function(){});
+    toast("Modo horizontal: arena larga, joystick de um lado e ataques do outro.");
+  };
+  if(document.fullscreenElement){
+    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+    document.exitFullscreen().catch(function(){});
+    return;
+  }
+  if(el.requestFullscreen)el.requestFullscreen().then(done).catch(function(){
+    toast("Este navegador não deixou tela cheia aqui — gira o celular que a arena se adapta sozinha.")});
+  else toast("Gira o celular: deitado, a arena fica larga com controles nas laterais.");
 });
 function pressed(){
   return {left:!!(keys["a"]||keys["arrowleft"]||keys["left"]),
@@ -2801,7 +3643,7 @@ function pressed(){
     dash:!!(keys["shift"]||keys["dash"]),
     light:!!(keys["j"]||keys["light"]),heavy:!!(keys["k"]||keys["heavy"]),
     special:!!(keys["l"]||keys["special"]),
-    berserk:!!(keys["u"]||keys["berserk"])};
+    berserk:!!(keys["u"]||keys["berserk"]),mag:joy.mag||1};
 }
 function justPressed(name,now){var v=now&&!prevPress[name];prevPress[name]=now;return v}
 function latchAction(action){
@@ -2896,6 +3738,15 @@ function startBerserk(f,foe){
      Rei Victor e Amaterasu: cutscene em video (se o video nao estiver
      pronto, a tela animada assume). Demais: retrato grande, nome
      gigante, frase e cor dele. */
+  if(isHumanFighter(f)&&!F.berserkNews){
+    F.berserkNews=true;G.records.berserk=(G.records.berserk||0)+1;
+    addNews(f.name+" ATIVA O MODO BERSERK — "+(f.berserk.name||"").toUpperCase(),
+      "Testemunhas da Arena da Sombra relatam a tela escurecendo e a aura tomando o corpo de "+
+      f.name+". O Arauto confirma: o Modo Berserk é real, e assusta.");
+    if(G.records.berserk===1)addFeat("Ativou o Modo Berserk pela primeira vez — a arena inteira sentiu.");
+    saveGame();
+  }
+  F.camPulse=reduced?0:.07;F.camFocusX=f.x;
   var useVideo=(f.kind==="amaterasu"||f.kind==="rei")&&cutVideoReady(f);
   if(f.kind==="amaterasu"){
     f.transformT=78;f.invulnT=Math.max(f.invulnT,84);f.vx=0;
@@ -3135,7 +3986,7 @@ function releaseSpecial(att,def){
    renova; defender evita; Mahoraga adaptado ao golpe encurta pra 2s. */
 var POISON_DUR=240,POISON_TICK=30;
 function applyShadowPoison(att,def,adapted){
-  if(att.kind!=="amaterasu"||def.dead||def.hp<=0)return;
+  if((att.kind!=="amaterasu"&&att.passive!=="veneno")||def.dead||def.hp<=0)return;
   var dur=adapted?POISON_DUR/2:POISON_DUR;
   if(att.berserkT>0)dur=Math.round(dur*1.5); /* Demonio das Sombras: veneno dura mais */
   var fresh=def.poisonT<=0;
@@ -3144,7 +3995,7 @@ function applyShadowPoison(att,def,adapted){
   if(def.poisonT<dur)def.poisonT=dur;
   if(fresh){
     def.poisonTickT=POISON_TICK;
-    floater(def.x,def.y-def.h-64,"VENENO SOMBRIO!","#ff7a9a",true);
+    floater(def.x,def.y-def.h-64,att.kind==="amaterasu"?"VENENO SOMBRIO!":"ENVENENADO!","#ff7a9a",true);
     ring(def.x,def.y-def.h*.55,"#a02050",true);
     burst(def.x,def.y-def.h*.55,"#ff2a3c",16,4.5);
     burst(def.x,def.y-def.h*.55,"#5e1030",12,3.5);
@@ -3203,16 +4054,21 @@ function hurt(att,def,move,opts){
   if(att.enraged)raw*=1.12;
   if(att.berserkT>0)raw*=(att.berserk.dmg||1.3);
   if(def.berserkT>0)raw*=(def.berserk.def||.9);
+  if(def.defMul)raw*=def.defMul;
+  if(def.passive==="pedra")raw*=.82;
   if(heroFxActive(def)&&def.heroAbility.fx==="tank")raw*=.72;
   if(blocked){
     var chip=Math.max(1,Math.round(raw*.1));
     def.hp-=chip;def.blockStunT=move.blockstun;def.blockPose=move.blockstun;
     def.vx=att.face*move.blockPush;
     if(def.x<=STAGE_L+6||def.x>=STAGE_R-6)att.vx-=att.face*move.blockPush*.8; /* canto: quem empurra e o atacante */
-    F.hitstop=Math.max(F.hitstop,reduced?1:3);
-    spark(cx,cy,"#ffd970",move.hitstop>=7);
+    F.hitstop=Math.max(F.hitstop,reduced?1:(move.hitstop>=7?4:3));
+    F.shake=Math.max(F.shake,reduced?1:(move.hitstop>=7?6:3.5));F.shakeX=att.face;
+    spark(cx,cy,"#ffd970",move.hitstop>=7);spark(cx,cy,"#ffffff",false);
+    burst(cx,cy,"#ffd970",move.hitstop>=7?12:7,4.5);
+    ring(cx,cy,"#ffd970",move.hitstop>=7);
     floater(def.x,def.y-def.h-18,"DEFENDEU "+chip,"#ffd970");
-    sBlock();addMeter(att,3);addMeter(def,4);
+    sBlock(move.hitstop>=7);addMeter(att,3);addMeter(def,4);
     if(def.hp<=0){def.hp=0;killFighter(att,def)}
     else if(def.kind==="mahoraga"&&!def.awakened&&def.hp<=def.max*.5&&F.phase==="fight")
       startTransform(def,att);
@@ -3236,8 +4092,9 @@ function hurt(att,def,move,opts){
   if(att.comboT<=0){att.combo=0;att.comboDmg=0}
   var scaling=Math.max(.35,1-att.combo*.09);
   var crit=false;
-  if(heroFxActive(att)&&Math.random()<.04+(att.heroSor||1)*.012+
-     (att.heroAbility.fx==="crit"?.14:0)){raw*=1.8;crit=true}
+  if((heroFxActive(att)&&Math.random()<.04+(att.heroSor||1)*.012+
+     (att.heroAbility.fx==="crit"?.14:0))||
+     (att.passive==="critico"&&Math.random()<.14)){raw*=1.8;crit=true}
   var dmg=Math.max(1,Math.round(raw*scaling*(counter?1.3:1)*(0.92+Math.random()*.16)));
   def.hp-=dmg;
   var heavy=move.hitstop>=7;
@@ -3252,12 +4109,18 @@ function hurt(att,def,move,opts){
       def.regenT=0;floater(def.x,def.y-def.h-84,"REGENERAÇÃO INTERROMPIDA!","#5fce7a",true);
     }
   }
-  def.flashT=heavy?4:3;def.squash=-.13;def.squashV-=.04;def._dodgeShown=false;
-  F.hitstop=Math.max(F.hitstop,reduced?1:move.hitstop+(counter?3:0));
-  F.shake=Math.min(17,(heavy?10:5)+dmg*.12);F.shakeX=att.face;
+  def.flashT=heavy?5:3;def.squash=-.13;def.squashV-=.04;def._dodgeShown=false;
+  var power=Math.min(1,dmg/Math.max(1,def.max)*4.2); /* golpe grande = impacto grande */
+  F.hitstop=Math.max(F.hitstop,reduced?1:move.hitstop+(counter?3:0)+(heavy?1:0));
+  F.shake=Math.max(F.shake,reduced?1.5:Math.min(20,(heavy?9:4.5)+dmg*.16+(counter?4:0)));
+  F.shakeX=att.face;
+  if(heavy||counter||crit)F.flash=Math.max(F.flash,reduced?.08:(crit?.24:heavy?.17:.2));
+  if(heavy||counter){F.camPulse=reduced?0:Math.max(F.camPulse,.035+power*.05);F.camFocusX=cx}
   spark(cx,cy,counter?"#ffffff":(att===F.player?"#ffd970":"#ff8a7a"),heavy||counter);
-  burst(cx,cy,"#ffffff",heavy?22:13,heavy?7:5);
-  burst(cx,cy,att.aura||"#ffd970",10,4);
+  if(heavy||counter||crit){spark(cx,cy,"#ffffff",true);ring(cx,cy,crit?"#ffd970":"#ffffff",heavy)}
+  burst(cx,cy,"#ffffff",Math.round((heavy?24:13)*(1+power*.7)),heavy?7.5:5.5);
+  burst(cx,cy,att.aura||"#ffd970",Math.round(10+power*12),4.5);
+  if(heavy&&grounded(def))dustCloud(def.x,GROUND+4,10,150);
   if(counter)floater(def.x,def.y-def.h-62,"COUNTER!","#ffffff",true);
   if(crit)floater(def.x,def.y-def.h-62,"CRÍTICO!","#ffd970",true);
   floater(def.x+(Math.random()*52-26),def.y-def.h-16,"-"+dmg,
@@ -3294,7 +4157,10 @@ function hurt(att,def,move,opts){
   }
   if(def.isPlayer&&F.mode==="hero")
     G.prof.sobrevivencia=Math.min(10,G.prof.sobrevivencia+.02);
-  /* passiva do Amaterasu: habilidade de chama que acerta envenena (defesa nao) */
+  if(att.passive==="roubo"&&!def.dead&&att.hp<att.max){
+    att.hp=Math.min(att.max,att.hp+2);
+    if(F.frame%18===0)floater(att.x,att.y-att.h-20,"+2","#5fce7a");}
+  /* passiva do Amaterasu (e de criado com veneno): habilidade que acerta envenena (defesa nao) */
   if(def.hp>0&&(move.cat==="forte"||move.cat==="especial"))
     applyShadowPoison(att,def,adapted);
   /* regeneracao: na forma desperta, perto dos 30%, a roda gira e ele se cura — interrompivel */
@@ -3358,12 +4224,16 @@ function endRound(winner){
   applyBerserkStats(F.player);applyBerserkStats(F.enemy);
   F.phase="ko";F.phaseT=0;F.roundWinner=winner;
   if(winner===F.player)F.wins[0]++;else F.wins[1]++;
-  F.slowmo=reduced?0:42;F.flash=reduced?.2:.6;F.shake=17;F.shakeX=winner.face;
+  F.slowmo=reduced?0:42;F.flash=reduced?.2:.6;F.shake=19;F.shakeX=winner.face;
+  F.camPulse=reduced?0:.12;F.camFocusX=(winner===F.player?F.enemy:F.player).x;
   announce("K.O.!","#ff5c5c",96,110);
   var loser=winner===F.player?F.enemy:F.player;
-  burst(loser.x,loser.y-loser.h*.6,"#ffd970",46,8);
+  burst(loser.x,loser.y-loser.h*.6,"#ffd970",58,9);
+  burst(loser.x,loser.y-loser.h*.6,winner.aura||"#ffffff",30,6.5);
   ring(loser.x,loser.y-loser.h*.55,"#ffd970",true);
-  sBoom();schedule(14,function(){sImpact(true)});
+  ring(loser.x,GROUND-30,"#ffffff",true);
+  dustCloud(loser.x,GROUND+6,16,280);addDecal(loser.x,true);
+  sKO();schedule(16,function(){sImpact(true)});
 }
 function resolveHit(att,def){
   var m=MOVES[att.atk.kind];
@@ -3397,6 +4267,11 @@ function playerControl(p,e,k,buf){
   ["light","heavy","special","jump","dash","berserk"].forEach(function(a){
     if(jp(a,k[a]))buffer.push({action:a,t:9});
   });
+  /* segurar o botao continua batendo: combo sem ficar tocando */
+  if(k.light&&F.frame%7===0)buffer.push({action:"light",t:9});
+  if(k.heavy&&F.frame%9===0)buffer.push({action:"heavy",t:9});
+  if(k.special&&F.frame%22===0)buffer.push({action:"special",t:9});
+  if(k.berserk&&F.frame%22===0)buffer.push({action:"berserk",t:9});
   /* toque duplo na direcao = dash */
   if(jp("left",k.left)||jp("right",k.right)){
     var d=k.left?-1:1;
@@ -3416,6 +4291,7 @@ function playerControl(p,e,k,buf){
     F.entities.some(function(en){return en.from===e&&Math.abs(en.x-p.x)<420});
   p.blockHeld=!!k.block||(away&&threat);
   p.moveDir=(p.blockHeld&&k.block)?0:dir;
+  p.moveMag=k.mag||1;
 }
 function applyMovement(f,foe){
   if(f.dead||F.phase!=="fight")return;
@@ -3425,7 +4301,7 @@ function applyMovement(f,foe){
   if(actionable&&grounded(f)){
     if(dir!==0&&!f.blockHeld){
       var back=dir===(foe.x>f.x?-1:1);
-      f.vx=dir*f.speed*(back?.82:1);
+      f.vx=dir*f.speed*(back?.82:1)*(f.moveMag||1);
       f.face=dir;
     }else{
       f.vx*=.55;
@@ -3449,6 +4325,11 @@ function aiProfile(me){
   if(me.charId==="cacadora")return{react:.28,aggro:.7,combo:2,antiAir:.45,punish:.5};
   if(me.charId==="goblin")return{react:.22,aggro:.85,combo:2,antiAir:.3,punish:.45};
   if(me.charId==="heroi")return{react:.3,aggro:.75,combo:3,antiAir:.45,punish:.55};
+  if(me.kind==="custom"){ /* criado luta com a identidade dos status dele */
+    var d=me.charId?fighterDef(me.charId):null,st=d?d.stats:[5,5,5];
+    return{react:.2+st[1]*.02,aggro:.5+st[0]*.045,combo:st[0]>=7?3:2,
+      antiAir:.3+st[1]*.03,punish:.4+st[0]*.03};
+  }
   return{react:.2,aggro:.62,combo:2,antiAir:.3,punish:.45};
 }
 function aiControl(me,foe){
@@ -3458,6 +4339,7 @@ function aiControl(me,foe){
   var dx=foe.x-me.x,adx=Math.abs(dx),dirTo=dx>0?1:-1;
   var slow=(heroFxActive(foe)&&foe.heroAbility.fx==="slow")?1.7:1;
   var phaseBoost=me.enraged?1.55:(me.awakened?1.38:(me.hp<me.max*.55?1.18:1));
+  if(me.hp<me.max*.22)phaseBoost*=1.22; /* desespero: chefe encurralado acelera */
   me.blockHeld=ai.blockT>0;
   if(ai.blockT>0)ai.blockT--;
   if(ai.reactCd>0)ai.reactCd--;
@@ -3532,6 +4414,12 @@ function aiControl(me,foe){
     else me.moveDir=dirTo;
     return;
   }
+  /* padrao de chefe: golem avanca com pesado blindado; rei espera e contra-ataca */
+  if(me.kind==="golem"&&adx<430&&r2<.3){tryAction(me,foe,"heavy");ai.t=64*slow;return}
+  if(me.kind==="rei"&&foe.atk&&adx<380&&r2<.5){ai.blockT=18;me.blockHeld=true;
+    ai.queue=[{a:"light"},{a:"light"},{a:"heavy"}];ai.t=46*slow;return}
+  if(me.kind==="mahoraga"&&me.awakened&&adx>430&&adx<760&&r2<.34){
+    tryAction(me,foe,"heavy");ai.t=58*slow;return} /* onda roxa de longe */
   /* perto: varia pra nao ser lido, e pune quem so defende com Lancar */
   var foeBlocking=foe.blockHeld;
   if(r2<.5*prof.aggro+ (foeBlocking?-.12:.1)){
@@ -3692,7 +4580,10 @@ function updateFighter(f,foe){
   f.walkPhase+=Math.abs(dx)*.045;
   var stp=Math.floor(f.walkPhase/Math.PI);
   if(grounded(f)&&Math.abs(dx)>1.8&&stp!==f.stepIdx){f.stepIdx=stp;
-    F.dusts.push({x:f.x-f.face*34,y:GROUND+8,vx:-f.face*1.6,vy:-.7,r:11,life:24,max:24})}
+    var running=Math.abs(dx)>4.2;
+    F.dusts.push({x:f.x-f.face*34,y:GROUND+8,vx:-f.face*(running?2.6:1.6),vy:-.7,
+      r:running?16:11,life:running?30:24,max:30});
+    if(running)F.dusts.push({x:f.x-f.face*58,y:GROUND+10,vx:-f.face*1.8,vy:-.4,r:12,life:24,max:24})}
   f.ghosts=f.ghosts.filter(function(g){g.life--;return g.life>0});
   if(f.comboT>0){f.comboT--;if(f.comboT===0){f.combo=0;f.comboDmg=0}}
   if(f.ghostHp>f.hp)f.ghostHp=Math.max(f.hp,f.ghostHp-(f.max*.0016));
@@ -3794,6 +4685,7 @@ function updateFx(){
   F.rings=F.rings.filter(function(r){r.t++;return r.t<22});
   F.floaters=F.floaters.filter(function(fl){fl.t++;fl.y-=fl.t<10?1.7:.8;fl.life--;return fl.life>0});
   F.shake*=.86;
+  if(F.camPulse)F.camPulse*=.9;
   if(F.flash>0)F.flash=Math.max(0,F.flash-.045);
   if(F.announce){F.announce.t++;if(F.announce.t>F.announce.dur)F.announce=null}
 }
@@ -3903,8 +4795,12 @@ function stepFight(){
     }
   }
   else if(F.phase==="ko"){
-    if(F.phaseT===88&&F.roundWinner)
+    if(F.phaseT===88&&F.roundWinner){
       announce(F.roundWinner.name+" VENCE","#ffd970",44,62);
+      var wDef=F.roundWinner.charId?fighterDef(F.roundWinner.charId):null;
+      if(wDef&&wDef.quote)floater(F.roundWinner.x,F.roundWinner.y-F.roundWinner.h-46,wDef.quote,"#f0dfb2",true);
+      burst(F.roundWinner.x,F.roundWinner.y-F.roundWinner.h*.7,"#ffd970",26,5);
+    }
     updateFighter(p,e);updateFighter(e,p);updateEntities();
     if(F.phaseT>150&&!F.over){
       if(F.wins[0]>=F.roundsToWin||F.wins[1]>=F.roundsToWin){
@@ -3926,9 +4822,12 @@ function updateCamera(){
   else{
     var dist=Math.abs(p.x-e.x);
     zoomTarget=Math.max(.78,Math.min(1.24,1.3-dist/1500));
+    if(F.camFocusX!=null&&F.camPulse>.01)
+      camTargetX=camTargetX*.72+F.camFocusX*.28; /* camera olha pro impacto */
     var high=Math.min(p.y,e.y);
     camTargetY=high<GROUND-130?-46:(high<GROUND-70?-24:0);
   }
+  zoomTarget+=(F.camPulse||0);
   if(reduced){zoomTarget=Math.min(zoomTarget,1.02);camTargetY=0}
   F.zoom+=(zoomTarget-F.zoom)*.06;
   var viewW=W/F.zoom;
@@ -3944,7 +4843,7 @@ function usePotion(){
   G.potions--;var heal=Math.round(maxHp()*.4);
   F.player.hp=Math.min(F.player.max,F.player.hp+heal);
   floater(F.player.x,F.player.y-F.player.h-24,"+"+heal+" HP","#5fce7a",true);
-  burst(F.player.x,F.player.y-140,"#5fce7a",20,3);blip(980,.15,"sine",.07);syncWorld();
+  burst(F.player.x,F.player.y-140,"#5fce7a",20,3);blip(980,.15,"sine",.07);saveGame();syncWorld();
 }
 $("#potionBtn").addEventListener("click",usePotion);
 $("#changeFightersBtn").addEventListener("click",function(){
@@ -3962,6 +4861,19 @@ $("#fleeBtn").addEventListener("click",function(){
   go("mundo");
 });
 
+function rewardHtml(xp,gold,extra){
+  return '<div class="rewardBox">'+
+    (xp?'<span>⭐ <b>+'+xp+" XP</b></span>":"")+
+    (gold?'<span>🪙 <b>+'+gold+" de ouro</b></span>":"")+
+    (extra?'<span>'+extra+"</span>":"")+"</div>"+
+    (G.created?"":'<p style="color:var(--muted);margin:8px 0 0">Reencarne pra gastar o ouro em equipamentos e distribuir os pontos de nível.</p>');
+}
+function noteBestCombo(){
+  if(F.maxCombo>(G.records.bestCombo||0)){
+    G.records.bestCombo=F.maxCombo;
+    if(F.maxCombo>=8)addFeat("Combo de "+F.maxCombo+" hits na Arena — a plateia contou junto.");
+  }
+}
 function resolveFight(winner){
   var o=F.opts;
   if(F.online){onlineResolve(winner);return}
@@ -3976,12 +4888,43 @@ function resolveFight(winner){
       special=" A roda girou por último: varie os tipos de golpe pra adaptação não te engolir.";
     else if(o.playerId==="amaterasu"&&won)
       special=" A chama negra apaga outra chama. Nem anjo, nem demônio — hoje foi só o "+eDef.name.toLowerCase()+".";
-    showModal({img:won?pDef.img:eDef.img,
+    var xp=won?Math.round(24+eDef.hp/18+F.maxCombo*2):10;
+    var gold=won?Math.round((14+eDef.hp/30)*(1+G.attrs.sor*.04)):5;
+    G.gold+=gold;noteBestCombo();
+    if(won){
+      G.records.arenaWins=(G.records.arenaWins||0)+1;
+      if(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2"){
+        G.records.mahoragaWins=(G.records.mahoragaWins||0)+1;
+        addFeat("Derrotou o Mahoraga na Arena da Sombra ("+F.wins[0]+" × "+F.wins[1]+").");
+        addNews("MAHORAGA CAI NA ARENA DA SOMBRA",
+          F.player.name+" venceu a sombra que se adapta por "+F.wins[0]+" × "+F.wins[1]+
+          ", variando os golpes pra roda não acompanhar. Combo máximo: "+F.maxCombo+" hits. Os anciãos estão sem palavras.");
+      }else{
+        addNews(F.player.name+" VENCE "+eDef.name+" NA ARENA",
+          "Placar de "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra, combo máximo de "+
+          F.maxCombo+" hits. Recompensa: "+gold+" de ouro. O Arauto registra o feito neste aparelho.");
+      }
+      if(G.records.arenaWins===1)addFeat("Primeira vitória na Arena da Sombra.");
+      if(G.records.arenaWins===5)addFeat("5 vitórias na Arena da Sombra.");
+      if(G.records.arenaWins===10)addFeat("10 vitórias na Arena — nome conhecido nos reinos.");
+      sCoin();
+    }else{
+      G.records.arenaLosses=(G.records.arenaLosses||0)+1;
+      if(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2")
+        addNews(F.player.name+" CAI PRO MAHORAGA NA ARENA",
+          "A roda girou por último: "+F.wins[0]+" × "+F.wins[1]+
+          ". O Arauto recomenda variar os tipos de golpe na revanche.");
+    }
+    gainXp(xp);saveGame();syncWorld();
+    showModal({img:won?pDef.img:eDef.img,cls:won?"win":"lose",
+      quote:won?pDef.quote:eDef.quote,
       title:won?F.player.name+" VENCE!":F.enemy.name+" VENCE",
       body:"Placar final: "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra."+
         (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+special,
+      extra:rewardHtml(xp,gold,won?"🗞 Saiu no Jornal":""),
       buttons:[{label:"Revanche",cls:"gold",fn:function(){startArenaFight(o.playerId,o.enemyId)}},
                {label:"Trocar lutadores",cls:"red",fn:function(){go("luta")}},
+               {label:"Ver o jornal",fn:function(){go("jornal")}},
                {label:"Início",fn:function(){go("home")}}]});
     return;
   }
@@ -3993,7 +4936,13 @@ function resolveFight(winner){
     var xp=o.training?8:m.xp;
     if(G.ability&&G.ability.fx==="devour"&&!o.training){G.attrs.for++;
       toast("DEVORAR: +1 de Força permanente. Você comeu a força dele.")}
-    G.gold+=gold;sCoin();gainXp(xp);
+    G.gold+=gold;sCoin();noteBestCombo();
+    if(!o.training)G.records.heroWins=(G.records.heroWins||0)+1;
+    if(o.kind==="mahoraga"){
+      G.records.mahoragaWins=(G.records.mahoragaWins||0)+1;
+      addFeat("Derrotou o Mahoraga — a sombra que se adapta caiu.");
+    }
+    gainXp(xp);saveGame();
     if(o.dungeon&&G.dungeonTier<2)G.dungeonTier++;
     if(o.dungeon&&o.kind==="golem"){
       G.feats.push("Fechou a Masmorra da Fenda e derrubou o Guardião de Magma.");
@@ -4005,7 +4954,7 @@ function resolveFight(winner){
         G.name+" chamou o Mahoraga e ainda está de pé. Os anciãos não acreditam. O Arauto também não, mas publica.");
     }else if(!o.training){
       addNews(G.name.toUpperCase()+" DERROTA "+o.kind.toUpperCase()+" EM "+o.place.toUpperCase(),
-        "Testemunhas relatam um combo de "+F.maxCombo+" hits, dash e uma habilidade única brilhando no escuro. "+gold+" de ouro em recompensa.");
+        "Testemunhas relatam um combo de "+F.maxCombo+" hits, dash e uma habilidade única brilhando no escuro. "+gold+" de ouro e "+xp+" de XP em recompensa.");
     }
     syncWorld();
     var after=function(){go("mundo");
@@ -4017,14 +4966,19 @@ function resolveFight(winner){
         buttons:[{label:"Registrar no Livro",cls:"gold",fn:function(){
           var nm=($("#monsterName").value||"").trim()||o.kind.toUpperCase();
           G.discovered[o.kind]={name:nm.toUpperCase(),by:G.name};
+          G.records.monsters=(G.records.monsters||0)+1;
+          addFeat("Descobriu e batizou "+nm.toUpperCase()+" no Livro dos Monstros.");
+          saveGame();
           addNews("NOVO MONSTRO NO LIVRO: "+nm.toUpperCase(),
             G.name+" descobriu, derrotou e batizou a criatura. O nome fica pra sempre.");
           toast("Registrado no Livro dos Monstros!");after();
         }}]});
     }else{
-      showModal({img:m.img,title:"VITÓRIA!",body:"+"+xp+" XP"+(gold?" · +"+gold+" de ouro":"")+
-        (F.maxCombo>=4?". Combo máximo: "+F.maxCombo+" hits!":"")+
-        (o.training?" Treino feito: corte, corte, corte encadeia; lançar pro alto.":". O Arauto dos Reinos já sabe."),
+      showModal({img:m.img,cls:"win",title:"VITÓRIA!",
+        quote:"“Status tudo no 1. E mesmo assim, de pé.”",
+        body:(F.maxCombo>=4?"Combo máximo: "+F.maxCombo+" hits! ":"")+
+        (o.training?"Treino feito: corte, corte, corte encadeia; lançar pro alto.":"O Arauto dos Reinos já sabe — e registrou com data."),
+        extra:rewardHtml(xp,gold,o.training?"":"🗞 Saiu no Jornal"),
         buttons:[{label:"Voltar pra vila",cls:"gold",fn:after},
                  {label:"Ver o jornal",fn:function(){go("jornal")}}]});
     }
@@ -4034,7 +4988,9 @@ function resolveFight(winner){
       "Ele chamou o Mahoraga. O Mahoraga atendeu. O Arauto lamenta e publica mesmo assim.");
     else if(!o.training)addNews(G.name.toUpperCase()+" CAI EM "+o.place.toUpperCase(),
       "O reencarnado foi arrastado de volta pra vila. Vivo, pelo menos. O Rei mandou dizer: “levanta e treina.”");
-    showModal({title:"VOCÊ CAIU",img:FORMAS[G.forma].img,
+    saveGame();
+    showModal({title:"VOCÊ CAIU",img:FORMAS[G.forma].img,cls:"lose",
+      quote:"“Levanta e treina.” — Rei Victor",
       body:o.summoned?"O Mahoraga se adaptou a tudo — inclusive a você. Você acorda na vila, com metade do HP e uma manchete de vergonha."
         :"Você acorda na vila com metade do HP. Status tudo no 1 é cruel, mas cada queda ensina.",
       buttons:[{label:"Levantar e treinar",cls:"gold",fn:function(){go("mundo");
@@ -4048,7 +5004,13 @@ function poseOf(f){
   var now=F.clock*16.7;
   var isGrounded=grounded(f);
   var moving=isGrounded&&Math.abs(f.moveAmt)>1.1&&!f.dead&&!f.atk;
-  var p={dx:0,dy:0,rot:0,sx:1,sy:1,smear:0};
+  var p={dx:0,dy:0,rot:0,sx:1,sy:1,smear:0,skew:0};
+  if(F.phase==="ko"&&!f.dead&&isGrounded){ /* pose de vitoria: pula e balanca */
+    var wb=reduced?0:Math.abs(Math.sin(now/190+f.phase));
+    p.dy=-wb*20;p.sy=1+wb*.045;p.sx=1-wb*.03;
+    p.rot=f.face*Math.sin(now/240+f.phase)*.07;p.skew=Math.sin(now/300+f.phase)*.05;
+    return p;
+  }
   if(f.dead){
     var dq=Math.min(1,f.deadT/36),de=easeOut(dq);
     p.rot=f.face*1.42*de;
@@ -4061,7 +5023,8 @@ function poseOf(f){
       p.rot=f.face*.05+Math.sin(f.walkPhase)*.032;
       p.sy=1+Math.sin(f.walkPhase*2)*.02;p.sx=1-Math.sin(f.walkPhase*2)*.015}
     else if(isGrounded){var b=Math.sin(now/270+f.phase);
-      p.dy=-Math.max(0,b)*5.5;p.sy=1+b*.017;p.sx=1-b*.012;p.rot=Math.sin(now/430+f.phase)*.015}
+      p.dy=-Math.max(0,b)*6.5;p.sy=1+b*.02;p.sx=1-b*.014;p.rot=Math.sin(now/430+f.phase)*.02;
+      p.skew=Math.sin(now/520+f.phase*1.7)*.035} /* capa/cabelo respirando atras */
     else{p.rot=f.face*Math.max(-.17,Math.min(.24,f.vy*.014));
       var st=Math.max(-.05,Math.min(.1,-f.vy*.007));p.sy=1+st;p.sx=1-st*.7}
   }
@@ -4085,6 +5048,7 @@ function poseOf(f){
       p.dx=-f.face*24*e1*amp;p.rot-=f.face*.2*e1*dir*amp;
       p.sy*=1-.07*e1;p.sx*=1+.06*e1;p.dy+=5*e1;
       if(k==="heavy"){p.dy+=10*e1;p.sy*=1-.06*e1} /* agacha pra lancar */
+      if(q1>.72&&!reduced){p.dx+=(Math.random()-.5)*3.2;p.dy+=(Math.random()-.5)*2.2} /* tensao antes de soltar */
       if(k==="airHeavy"){p.rot-=f.face*.3*e1;p.dy-=8*e1}
     }else if(fr<m.startup+m.active){ /* SNAP: pose de impacto segurada */
       var q2=(fr-m.startup)/Math.max(1,m.active);
@@ -4505,6 +5469,7 @@ function drawFighter(f){
   if(f.invulnT>0&&f.dashT>0)ctx.globalAlpha=.75;
   ctx.translate(f.x+pose.dx,f.y+pose.dy+(f.rise<1?(1-f.rise)*h*.58:0));
   ctx.rotate(pose.rot);
+  if(pose.skew)ctx.transform(1,0,pose.skew*(f.face===f.native?1:-1),1,0,0);
   ctx.scale((f.face===f.native?1:-1)*pose.sx,pose.sy);
   /* rig fatiado: pes plantados, capa/cabelo/pontas atrasam */
   var strips=16,imgW=img.naturalWidth,imgH=img.naturalHeight;
@@ -5228,7 +6193,7 @@ function fightLoop(ts){
      video preso alem do teto encerram e a luta volta, sempre */
   if(F.cutscene&&!amaCutState.active&&!supCutState.active&&!(F.online&&NET.cutActive))F.cutscene=false;
   if(supCutState.active&&Date.now()-supCutState.startedAt>8000)endSupCutscene(true,true);
-  if(amaCutState.active&&Date.now()-amaCutState.startedAt>13000)
+  if(amaCutState.active&&Date.now()-amaCutState.startedAt>8000)
     endAmaCutscene(true);
   if(F.online&&NET.role==="guest"){
     /* convidado nao simula: manda inputs, interpola o estado do anfitriao */
@@ -5293,10 +6258,12 @@ function playCue(name){
   else if(name==="charge")sCharge();
   else if(name==="boom")sBoom();
   else if(name==="beam")sBeam();
+  else if(name==="ko")sKO();
 }
 function onlineCard(id){
   var d=fighterDef(id);
   return {id:id,name:d.name,title:d.title,img:d.img,battleImg:d.battleImg||d.img,
+    custom:d.custom?d.raw:null,
     aura:d.aura,moves:{light:d.moves.light,heavy:d.moves.heavy,special:d.moves.special},
     hp:d.hp,dmg:d.dmg,speed:d.speed,manaMax:d.manaMax,manaRegen:d.manaRegen,
     heroAbility:(id==="heroi"&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
@@ -5304,6 +6271,17 @@ function onlineCard(id){
 }
 function sanitizeCard(c){
   if(!c||typeof c!=="object")return null;
+  if(c.custom){ /* personagem criado do oponente: entra so nesta sessao */
+    var raw=sanitizeCustom(c.custom);
+    if(raw){
+      raw.id="remoto-"+raw.id.slice(0,28);
+      REMOTE_CUSTOM[raw.id]=raw;
+      var cd=customDef(raw);
+      return {id:raw.id,name:cd.name,title:cd.title,img:cd.img,battleImg:cd.battleImg,
+        custom:raw,aura:cd.aura,moves:cd.moves,hp:cd.hp,dmg:cd.dmg,speed:cd.speed,
+        manaMax:cd.manaMax,manaRegen:cd.manaRegen,heroAbility:null,heroSor:1};
+    }
+  }
   var d=null,i;
   for(i=0;i<ROSTER.length;i++)if(ROSTER[i].id===c.id)d=ROSTER[i];
   if(!d)return null;
@@ -5311,7 +6289,7 @@ function sanitizeCard(c){
   var str=function(v,max,fb){return typeof v==="string"&&v.trim()?v.trim().slice(0,max):fb};
   var num=function(v,min,max,fb){v=+v;return isFinite(v)?Math.max(min,Math.min(max,v)):fb};
   var imgs={};
-  ROSTER.forEach(function(r){imgs[r.img]=1;if(r.battleImg)imgs[r.battleImg]=1;
+  rosterAll().forEach(function(r){imgs[r.img]=1;if(r.battleImg)imgs[r.battleImg]=1;
     if(r.fichaImg)imgs[r.fichaImg]=1});
   Object.keys(FORMAS).forEach(function(k){imgs[FORMAS[k].img]=1});
   imgs["assets/img-11-c79d7680718f.webp"]=1;
@@ -5410,12 +6388,12 @@ function renderOnline(msg,err){
       onlineStatusHtml(msg,err)+
       '<div class="onPing">Conexão direta (P2P) · ping <b id="onlineLobbyPing">'+
       (NET.ping==null?"—":NET.ping+" ms")+"</b></div>"+
-      '<div class="onRoster">'+ROSTER.map(function(r){
+      '<div class="onRoster">'+rosterAll().map(function(r){
         var d=fighterDef(r.id);
         return '<div class="rosterCard'+(me&&me.id===r.id?" selP":"")+'">'+
           '<span class="selTag">VOCÊ</span>'+
-          '<button class="fichaBtn" data-on-ficha="'+r.id+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
-          '<button class="pickMain" data-on-pick="'+r.id+'" aria-label="Escolher '+esc(d.name)+'">'+
+          '<button class="fichaBtn" data-on-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
+          '<button class="pickMain" data-on-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
           '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"></span>'+
           '<span class="rName">'+esc(d.name)+'</span>'+
           '<span class="rTitle">'+esc(d.title)+"</span></button></div>";
@@ -5668,6 +6646,7 @@ function makeOnlineFighter(card,left,isLocal,mirror){
   return f;
 }
 function startOnlineFight(){
+  NET._rewarded=false;
   var hostCard=NET.hostCard,guestCard=NET.guestCard;
   if(!hostCard||!guestCard)return;
   var mirror=hostCard.id===guestCard.id;
@@ -5921,14 +6900,28 @@ function onlineResolve(winner){
   onlineShowResult(winner===F.player);
 }
 function onlineShowResult(won){
+  var xp=0,gold=0;
+  if(!NET._rewarded){
+    NET._rewarded=true;noteBestCombo();
+    xp=won?46:14;gold=won?34:8;G.gold+=gold;
+    if(won){G.records.arenaWins=(G.records.arenaWins||0)+1;
+      var foeCard=NET.role==="host"?NET.guestCard:NET.hostCard;
+      addNews(G.name.toUpperCase()+" VENCE NA ARENA ONLINE",
+        "Vitória contra "+(foeCard?foeCard.name:"um oponente")+" na sala VR-"+(NET.code||"")+
+        ", combo máximo de "+F.maxCombo+" hits. Registrado neste aparelho até o servidor compartilhado.");
+      if(G.records.arenaWins===1)addFeat("Primeira vitória na Arena da Sombra.");
+    }else G.records.arenaLosses=(G.records.arenaLosses||0)+1;
+    gainXp(xp);saveGame();syncWorld();if(won)sCoin();
+  }
   var localCard=NET.role==="host"?NET.hostCard:NET.guestCard;
   var remoteCard=NET.role==="host"?NET.guestCard:NET.hostCard;
   var score=NET.role==="host"?F.wins[0]+" × "+F.wins[1]:F.wins[1]+" × "+F.wins[0];
-  showModal({img:won?localCard.img:remoteCard.img,
+  showModal({img:won?localCard.img:remoteCard.img,cls:won?"win":"lose",
     title:won?"🏆 VOCÊ VENCEU!":remoteCard.name+" VENCE",
     body:"Placar final online: "+score+" na sala VR-"+(NET.code||"")+"."+
       (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+
       (won?" O jornal do reino já está imprimindo seu nome.":" Revanche? Ele não vai recusar."),
+    extra:rewardHtml(xp,gold,won?"🗞 Saiu no Jornal":""),
     buttons:[
       {label:"Revanche",cls:"gold",keep:true,fn:function(){onlineRematch()}},
       {label:"Trocar lutadores",cls:"red",fn:function(){
@@ -6039,7 +7032,238 @@ $("#onlineModal").addEventListener("click",function(ev){
 });
 
 
-syncSprites();renderNews();renderBook();renderHall();renderStatus();
+if(G.created)$("#hudGold").hidden=false;
+
+/* ================= MUNDO COMPARTILHADO (etapa 1) =================
+   Mundo persistente no Supabase do Victor + Arena em tempo real (que ja
+   existe). Entrar com username cria/recupera o jogador; progresso, jornal
+   mundial, ranking e Hall sincronizam. Sem rede/tabelas, o offline continua
+   e o aviso e honesto. Anti-trapaca de servidor: etapa futura. */
+var SB_URL="https://wkakcgqyqpzfbeunedji.supabase.co";
+var SB_KEY="sb_publishable_gia3FwnKYlPaHOPB0zDDDg_dnyDow5X"; /* chave publishable (publica de cliente) */
+var WORLD={user:null,online:false,tablesMissing:false,syncTimer:null,lastTitle:"",lastTitleAt:0};
+var WORLD_SQL=[
+"create table if not exists public.isekai_players (",
+"  username text primary key check (username ~ '^[a-z0-9_]{3,20}$'),",
+"  display_name text not null default '',",
+"  level int not null default 1 check (level between 1 and 999),",
+"  xp int not null default 0 check (xp >= 0),",
+"  gold int not null default 0 check (gold >= 0),",
+"  wins int not null default 0 check (wins >= 0),",
+"  losses int not null default 0 check (losses >= 0),",
+"  reputation int not null default 0 check (reputation >= 0),",
+"  created_at timestamptz not null default now(),",
+"  updated_at timestamptz not null default now()",
+");",
+"create table if not exists public.isekai_journal (",
+"  id bigint generated always as identity primary key,",
+"  username text not null references public.isekai_players(username) on delete cascade,",
+"  kind text not null default 'feito',",
+"  title text not null check (char_length(title) <= 160),",
+"  body text not null default '' check (char_length(body) <= 600),",
+"  created_at timestamptz not null default now()",
+");",
+"create table if not exists public.isekai_hall (",
+"  id bigint generated always as identity primary key,",
+"  username text not null references public.isekai_players(username) on delete cascade,",
+"  deed text not null check (char_length(deed) <= 240),",
+"  created_at timestamptz not null default now()",
+");",
+"alter table public.isekai_players enable row level security;",
+"alter table public.isekai_journal enable row level security;",
+"alter table public.isekai_hall enable row level security;",
+"drop policy if exists isekai_players_read on public.isekai_players;",
+"create policy isekai_players_read on public.isekai_players for select using (true);",
+"drop policy if exists isekai_players_insert on public.isekai_players;",
+"create policy isekai_players_insert on public.isekai_players for insert with check (true);",
+"drop policy if exists isekai_players_update on public.isekai_players;",
+"create policy isekai_players_update on public.isekai_players for update using (true) with check (true);",
+"drop policy if exists isekai_journal_read on public.isekai_journal;",
+"create policy isekai_journal_read on public.isekai_journal for select using (true);",
+"drop policy if exists isekai_journal_insert on public.isekai_journal;",
+"create policy isekai_journal_insert on public.isekai_journal for insert with check (true);",
+"drop policy if exists isekai_hall_read on public.isekai_hall;",
+"create policy isekai_hall_read on public.isekai_hall for select using (true);",
+"drop policy if exists isekai_hall_insert on public.isekai_hall;",
+"create policy isekai_hall_insert on public.isekai_hall for insert with check (true);",
+"grant select, insert, update on public.isekai_players to anon, authenticated;",
+"grant select, insert on public.isekai_journal, public.isekai_hall to anon, authenticated;",
+"grant usage, select on all sequences in schema public to anon, authenticated;"
+].join("\n");
+function worldStatus(html){var el=$("#worldStatus");if(el)el.innerHTML=html}
+function sbFetch(path,opts){
+  opts=opts||{};
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},9000):null;
+  return fetch(SB_URL+"/rest/v1/"+path,{
+    method:opts.method||"GET",
+    headers:Object.assign({"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,
+      "Content-Type":"application/json"},opts.headers||{}),
+    body:opts.body?JSON.stringify(opts.body):undefined,
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(r){
+    if(timer)clearTimeout(timer);
+    return r.text().then(function(t){
+      var data=null;try{data=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){
+        var err=new Error((data&&data.message)||("HTTP "+r.status));
+        err.status=r.status;err.code=data&&data.code;
+        if(r.status===404||err.code==="PGRST205")err.tablesMissing=true;
+        throw err;
+      }
+      return data;
+    });
+  },function(e){if(timer)clearTimeout(timer);throw e});
+}
+function worldOfflineMsg(err){
+  if(err&&err.tablesMissing){
+    WORLD.tablesMissing=true;
+    $("#worldSql").value=WORLD_SQL;$("#worldSqlBox").hidden=false;
+    return '<span class="err">O servidor respondeu, mas as tabelas do Isekai VR ainda não existem nele.</span> '+
+      "Rode o SQL abaixo uma vez no SQL Editor do Supabase. Enquanto isso, tudo fica salvo neste aparelho.";
+  }
+  return '<span class="err">Sem conexão com o mundo compartilhado agora.</span> '+
+    "O jogo continua offline e seu progresso fica salvo neste aparelho — tente atualizar de novo daqui a pouco.";
+}
+function playerPayload(){
+  var wins=(G.records.arenaWins||0)+(G.records.heroWins||0);
+  return {username:WORLD.user,display_name:G.name,level:G.level,xp:G.xp,gold:G.gold,
+    wins:wins,losses:G.records.arenaLosses||0,
+    reputation:wins*2+G.level+(G.records.monsters||0)*3+(G.records.mahoragaWins||0)*5+G.feats.length,
+    updated_at:new Date().toISOString()};
+}
+function scheduleWorldSync(){
+  if(!WORLD.user||WORLD.tablesMissing)return;
+  clearTimeout(WORLD.syncTimer);
+  WORLD.syncTimer=setTimeout(syncWorldProgress,1600);
+}
+function syncWorldProgress(){
+  if(!WORLD.user)return Promise.resolve(false);
+  return sbFetch("isekai_players?on_conflict=username",{method:"POST",
+    headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+    body:playerPayload()}).then(function(){
+      WORLD.online=true;return true;
+    }).catch(function(err){
+      WORLD.online=false;worldStatus(worldOfflineMsg(err));return false;
+    });
+}
+function publishJournal(kind,title,body){
+  if(!WORLD.user||WORLD.tablesMissing)return;
+  var now=Date.now();
+  if(title===WORLD.lastTitle&&now-WORLD.lastTitleAt<60000)return;
+  WORLD.lastTitle=title;WORLD.lastTitleAt=now;
+  sbFetch("isekai_journal",{method:"POST",headers:{"Prefer":"return=minimal"},
+    body:{username:WORLD.user,kind:String(kind||"feito").slice(0,24),
+      title:String(title).slice(0,160),body:String(body||"").slice(0,600)}})
+    .then(function(){loadSharedJournal()})
+    .catch(function(err){WORLD.online=false;worldStatus(worldOfflineMsg(err))});
+}
+function publishHallDeed(deed){
+  if(!WORLD.user||WORLD.tablesMissing)return;
+  sbFetch("isekai_hall",{method:"POST",headers:{"Prefer":"return=minimal"},
+    body:{username:WORLD.user,deed:String(deed).slice(0,240)}})
+    .then(function(){loadSharedHall()}).catch(function(){});
+}
+function loadSharedJournal(){
+  return sbFetch("isekai_journal?select=username,kind,title,body,created_at&order=created_at.desc&limit=30")
+    .then(function(rows){
+      WORLD.online=true;WORLD.tablesMissing=false;$("#worldSqlBox").hidden=true;
+      $("#sharedNewsList").innerHTML=rows&&rows.length?rows.map(function(n){
+        return '<article class="sharedHead"><div class="hl">'+esc(n.title)+"</div>"+
+          '<div class="when">por @'+esc(n.username)+" · "+esc(fmtDate(Date.parse(n.created_at)))+"</div>"+
+          "<p>"+esc(n.body)+"</p></article>"}).join(""):
+        '<p style="color:var(--muted)">Nenhuma manchete no mundo ainda. A primeira pode ser sua.</p>';
+      return true;
+    }).catch(function(err){
+      $("#sharedNewsList").innerHTML='<p style="color:var(--muted)">Jornal mundial indisponível agora — suas manchetes locais estão logo abaixo.</p>';
+      worldStatus(worldOfflineMsg(err));return false;
+    });
+}
+function loadRanking(){
+  return sbFetch("isekai_players?select=username,display_name,level,xp,gold,wins,losses,reputation&order=level.desc,wins.desc,reputation.desc&limit=20")
+    .then(function(rows){
+      $("#globalRanking").innerHTML=rows&&rows.length?rows.map(function(r,i){
+        return '<div class="rankRow'+(WORLD.user===r.username?" me":"")+'"><span class="pos">'+(i+1)+'º</span>'+
+          '<div class="rWho">'+esc(r.display_name||r.username)+"<small>@"+esc(r.username)+"</small></div>"+
+          '<div class="rStats">Nv. '+r.level+" · "+r.wins+"V/"+r.losses+"D · ⭐ "+r.reputation+" reputação · 🪙 "+r.gold+"</div></div>"}).join(""):
+        '<p style="color:var(--muted)">Nenhum jogador no mundo ainda. Entre e seja o primeiro nome do ranking.</p>';
+      return true;
+    }).catch(function(){
+      $("#globalRanking").innerHTML='<p style="color:var(--muted)">Ranking global indisponível agora (offline ou tabelas ainda não criadas).</p>';
+      return false;
+    });
+}
+function loadSharedHall(){
+  return sbFetch("isekai_hall?select=username,deed,created_at&order=created_at.desc&limit=30")
+    .then(function(rows){
+      $("#sharedHallList").innerHTML=rows&&rows.length?rows.map(function(r){
+        return '<div class="hallRow"><span class="pos">★</span><div>'+
+          '<div class="who2">@'+esc(r.username)+'</div><div class="feat">'+esc(r.deed)+
+          " ("+esc(fmtDate(Date.parse(r.created_at)))+")</div></div></div>"}).join(""):
+        '<p style="color:var(--muted)">Nenhum feito compartilhado ainda.</p>';
+      return true;
+    }).catch(function(){
+      $("#sharedHallList").innerHTML='<p style="color:var(--muted)">Hall compartilhado indisponível agora.</p>';
+      return false;
+    });
+}
+function refreshWorld(){
+  return Promise.all([loadSharedJournal(),loadRanking(),loadSharedHall()]);
+}
+function enterWorld(username,silent){
+  username=String(username||"").trim().toLowerCase();
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){
+    if(!silent)toast("Usuário: 3 a 20 letras minúsculas, números ou _. Ex.: victor_rei");
+    return Promise.resolve(false);
+  }
+  if(!silent)worldStatus("Entrando no mundo como <b>@"+esc(username)+"</b>…");
+  return sbFetch("isekai_players?select=*&username=eq."+encodeURIComponent(username))
+    .then(function(rows){
+      var remote=rows&&rows[0];
+      WORLD.user=username;G.username=username;WORLD.online=true;WORLD.tablesMissing=false;
+      $("#worldSqlBox").hidden=true;$("#worldUser").value=username;
+      if(remote){ /* recupera: fica com o maior progresso dos dois lados */
+        G.level=Math.max(G.level,remote.level||1);
+        G.xp=Math.max(G.xp,remote.xp||0);
+        G.gold=Math.max(G.gold,remote.gold||0);
+        G.records.arenaWins=Math.max(G.records.arenaWins||0,remote.wins||0);
+        G.records.arenaLosses=Math.max(G.records.arenaLosses||0,remote.losses||0);
+        if(remote.display_name&&!G.created)G.name=remote.display_name;
+      }
+      saveGame();syncWorld();renderStatus();
+      return syncWorldProgress().then(function(){
+        worldStatus('<span class="ok">🌐 Você está no mundo compartilhado como <b>@'+esc(username)+
+          "</b>.</span> Progresso sincronizado — seus feitos agora saem no jornal pra todo mundo.");
+        if(!silent)toast("🌐 Bem-vindo ao mundo, @"+username+"!");
+        return refreshWorld().then(function(){return true});
+      });
+    }).catch(function(err){
+      WORLD.online=false;worldStatus(worldOfflineMsg(err));
+      if(!silent)toast("Não deu pra entrar no mundo agora — offline continua valendo.");
+      return false;
+    });
+}
+$("#worldEnterBtn").addEventListener("click",function(){audio();enterWorld($("#worldUser").value)});
+$("#worldUser").addEventListener("keydown",function(e){if(e.key==="Enter")enterWorld(this.value)});
+$("#worldRefreshBtn").addEventListener("click",function(){
+  audio();worldStatus("Atualizando jornal mundial, ranking e Hall…");
+  refreshWorld().then(function(){
+    if(WORLD.online)worldStatus('<span class="ok">🌐 Mundo atualizado.</span>'+
+      (WORLD.user?" Você está dentro como <b>@"+esc(WORLD.user)+"</b>.":" Entre com um usuário pra publicar seus feitos."));
+  });
+});
+$("#copySqlBtn").addEventListener("click",function(){
+  var ta=$("#worldSql");ta.select();
+  var done=function(){toast("SQL copiado! Cola no SQL Editor do Supabase e roda uma vez.")};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ta.value).then(done,function(){toast("SQL selecionado — copia aí.")});
+  else toast("SQL selecionado — copia aí.");
+});
+/* ao abrir: carrega o mundo; se ja tinha usuario, entra sozinho */
+if(G.username){$("#worldUser").value=G.username;enterWorld(G.username,true)}
+else refreshWorld();
+syncSprites();renderNews();renderBook();renderHall();renderStatus();syncWorld();
+renderCustomList();updateCreatorPreview();
 </script>
 </body>
 </html>
