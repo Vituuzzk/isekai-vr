@@ -702,6 +702,41 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .sharedHead .when{color:var(--muted);font-size:18px}
 @media(prefers-reduced-motion:reduce){.rewardBox span,#modalImg.winPose{animation:none}}
 @media(prefers-reduced-motion:reduce){.onSpin{animation:none}}
+/* ===== Reino: missoes, chefe mundial, mercado, guildas, elo, eventos ===== */
+.reinoGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.reinoGrid{grid-template-columns:1fr}}
+.reinoPanel{margin-bottom:22px}
+.reinoPanel h3{font-size:13px;color:var(--gold);margin:0 0 6px;line-height:1.8}
+.reinoPanel .sub{color:var(--muted);margin:0 0 12px;font-size:20px}
+.missionRow,.eventRow,.mktRow,.guildRow{display:flex;gap:12px;align-items:center;justify-content:space-between;
+  border-bottom:2px dotted var(--line);padding:10px 2px;flex-wrap:wrap}
+.missionRow .mInfo,.eventRow .mInfo,.mktRow .mInfo,.guildRow .mInfo{flex:1;min-width:190px}
+.missionRow .mName,.mktRow .mName,.guildRow .mName{font-size:24px;color:var(--ink)}
+.missionRow .mDesc,.eventRow .mDesc,.mktRow .mDesc,.guildRow .mDesc{color:var(--muted);font-size:19px}
+.missionRow .bar{margin:6px 0 2px;height:12px}
+.missionRow button,.mktRow button,.guildRow button{padding:8px 16px;min-height:48px;font-size:21px}
+.missionRow.done .mName{color:var(--green)}
+.eventRow.active{background:rgba(242,193,78,.1);border:2px solid var(--gold2);padding:10px}
+.eventRow .evHour{font-family:"Press Start 2P",monospace;color:var(--gold);font-size:13px;min-width:74px}
+.bossBar{height:26px;background:#0a0820;border:3px solid #6a2432;margin:10px 0 6px;position:relative}
+.bossBar i{display:block;height:100%;background:linear-gradient(90deg,#7a1f3a,#c93b4a,#e08ae0);transition:width .5s}
+.bossHpTxt{font-family:"Press Start 2P",monospace;font-size:12px;color:#ffb3bd;line-height:1.8}
+.streakDots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.streakDots span{border:2px solid var(--line);background:#0a0820;color:var(--muted);padding:2px 10px;font-size:19px}
+.streakDots span.on{border-color:var(--gold2);color:var(--gold)}
+.reinoForm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.reinoForm input,.reinoForm select{flex:1 1 180px;background:#0a0820;border:3px solid var(--line);color:var(--ink);
+  font-family:"VT323",monospace;font-size:24px;padding:10px 14px;min-height:52px}
+.reinoForm input:focus,.reinoForm select:focus{outline:2px solid var(--gold)}
+.reinoNote{color:var(--muted);font-size:20px;margin:10px 0 0}
+.reinoNote b{color:var(--gold)}.reinoNote .err{color:#ff8a7a}.reinoNote .ok{color:var(--green)}
+.eloBig{font-family:"Press Start 2P",monospace;font-size:clamp(20px,4vw,30px);color:var(--gold);line-height:1.5}
+.guildTag{color:#9fd8ff}
+.padroes{max-width:760px;margin:22px auto 0;border-top:2px dotted var(--line);padding-top:16px;
+  color:var(--muted);font-size:19px;text-align:left}
+.padroes b{color:var(--gold)}
+.padroes ul{margin:8px 0 0;padding-left:22px}
+.padroes li{margin:4px 0}
 /* ===== permissao de download (primeira entrada) ===== */
 #dlGate{position:fixed;inset:0;z-index:125;display:none;overflow-y:auto;
   background:radial-gradient(ellipse at 50% -10%,#2a1a5e 0%,#120c2e 52%,#07051a 100%)}
@@ -748,6 +783,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <button data-go="mundo">Mundo</button>
       <button data-go="luta">⚔ Arena</button>
       <button data-go="status">Status</button>
+      <button data-go="reino">🏰 Reino</button>
       <button data-go="jornal">Jornal</button>
       <button data-go="livro">Livro</button>
       <button data-go="hall">Hall da Fama</button>
@@ -773,6 +809,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
           <button class="btn gold" id="ctaReencarnar">Reencarnar agora</button>
           <button class="btn" id="ctaAbertura">▶ A abertura</button>
           <button class="btn red" id="ctaReiLuta">⚔ Arena de Luta</button>
+          <button class="btn" id="ctaReino">🏰 Reino: missões do dia</button>
         </div>
       </div>
       <div class="reiBox">
@@ -1176,9 +1213,39 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   </div></section>
 </main>
 
+<!-- ============ REINO: missoes, chefe mundial, mercado, guildas, elo, eventos ============ -->
+<main class="screen" id="scr-reino">
+  <section style="padding-top:26px"><div class="wrap">
+    <h2 class="secTitle">🏰 O Reino, hoje</h2>
+    <p class="secSub">Missões do dia, a presa marcada, o Mahoraga com HP de todo mundo, mercado entre
+      jogadores, guildas, Elo da Arena e a grade de eventos. Tudo que acontece, acontece pra todo mundo.</p>
+    <div class="reinoGrid">
+      <div>
+        <div class="panel reinoPanel" id="reinoHoje"></div>
+        <div class="panel reinoPanel" id="reinoEventos"></div>
+        <div class="panel reinoPanel" id="reinoElo"></div>
+      </div>
+      <div>
+        <div class="panel reinoPanel" id="reinoChefe"></div>
+        <div class="panel reinoPanel" id="reinoMercado"></div>
+        <div class="panel reinoPanel" id="reinoGuildas"></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
 <footer><div class="wrap">
   <div class="px" style="color:var(--gold);font-size:12px;margin-bottom:10px">ISEKAI VR</div>
   Um mundo só. Uma história só. E você dentro dela.
+  <div class="padroes">
+    <b>⚖ Padrões do Isekai VR</b> — pra não ficar bagunçado:
+    <ul>
+      <li>Personagem só entra com <b>lore, ficha completa, mana, passiva e Berserk próprio</b> — nada de boneco vazio.</li>
+      <li>Mínimo de <b>12 animações</b> por personagem: idle, andar, correr, pular, dash, leve, pesado, defesa, dano, morte, vitória e especial.</li>
+      <li><b>Berserk é o tipo de despertar</b> do jogo: cada personagem tem o seu, com nome, cor, frase e tela de ativação próprios — alguns têm mais de um.</li>
+      <li><b>Arena × Mundo</b> separados: a Arena é dos personagens de lore; o mundo é dos reencarnados, que começam do zero.</li>
+    </ul>
+  </div>
   <div id="dlPanel">
     <div class="dlPanelTitle">⚙ ARQUIVOS DO JOGO</div>
     <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 6,7 MB).</p>
@@ -2051,6 +2118,7 @@ function go(name){
   var scr=$("#scr-"+name);if(scr)scr.classList.add("on");
   $$("#mainNav button").forEach(function(b){b.classList.toggle("on",b.dataset.go===name)});
   window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  if(name==="reino"&&typeof renderReino==="function")renderReino();
   if(name==="jornal")renderNews();if(name==="livro")renderBook();
   if(name==="hall")renderHall();if(name==="status")renderStatus();
   if(name==="mundo")syncWorld();
@@ -2162,7 +2230,9 @@ function renderHall(){
 /* ================= status ================= */
 function renderStatus(){
   $("#statusName").textContent=G.name.toUpperCase();
-  $("#statusMeta").textContent="Nível "+G.level+" · "+G.reino+" · HP "+Math.ceil(G.hp)+"/"+maxHp();
+  $("#statusMeta").textContent="Nível "+G.level+" · "+G.reino+" · HP "+Math.ceil(G.hp)+"/"+maxHp()+
+    (G.guild?" · Guilda: "+G.guild:"")+
+    (G.elo?" · Elo "+G.elo.rating+" ("+eloTier(G.elo.rating)+")":"");
   $("#statusAbility").innerHTML=G.ability?
     'Habilidade: <b class="r-'+G.ability.r+'">'+G.ability.n+'</b> ('+G.ability.r+')':"Habilidade: —";
   var need=G.level*60;$("#xpBar").style.width=Math.min(100,G.xp/need*100)+"%";
@@ -2226,6 +2296,7 @@ $("#equipList").addEventListener("click",function(ev){
   }
 });
 function gainXp(x){
+  if(typeof eventActive==="function"&&eventActive("xp"))x=Math.round(x*1.25);
   G.xp+=x;var need=G.level*60;
   while(G.xp>=need){G.xp-=need;G.level++;G.points+=5;G.hp=maxHp();need=G.level*60;
     sLevel();toast("NÍVEL "+G.level+"! +5 pontos pra distribuir na aba Status.");
@@ -3629,6 +3700,7 @@ function startBerserk(f,foe){
      gigante, frase e cor dele. */
   if(isHumanFighter(f)&&!F.berserkNews){
     F.berserkNews=true;G.records.berserk=(G.records.berserk||0)+1;
+    if(typeof trackMission==="function")trackMission("berserk",1);
     addNews(f.name+" ATIVA O MODO BERSERK — "+(f.berserk.name||"").toUpperCase(),
       "Testemunhas da Arena da Sombra relatam a tela escurecendo e a aura tomando o corpo de "+
       f.name+". O Arauto confirma: o Modo Berserk é real, e assusta.");
@@ -4802,6 +4874,14 @@ function resolveFight(winner){
       special=" A chama negra apaga outra chama. Nem anjo, nem demônio — hoje foi só o "+eDef.name.toLowerCase()+".";
     var xp=won?Math.round(24+eDef.hp/18+F.maxCombo*2):10;
     var gold=won?Math.round((14+eDef.hp/30)*(1+G.attrs.sor*.04)):5;
+    var extraBits=won?["🗞 Saiu no Jornal"]:[];
+    if(typeof reinoFightHooks==="function"){
+      var hk=reinoFightHooks({won:won,enemyId:o.enemyId,oppRating:Math.min(1600,Math.round(850+eDef.hp/2)),
+        xp:xp,gold:gold,combo:F.maxCombo,arena:true,
+        bossDmg:(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2")?
+          Math.max(0,Math.round((F.enemy.max-Math.max(0,F.enemy.hp))/10)):0});
+      xp=hk.xp;gold=hk.gold;extraBits=extraBits.concat(hk.bits);
+    }
     G.gold+=gold;noteBestCombo();
     if(won){
       G.records.arenaWins=(G.records.arenaWins||0)+1;
@@ -4833,7 +4913,7 @@ function resolveFight(winner){
       title:won?F.player.name+" VENCE!":F.enemy.name+" VENCE",
       body:"Placar final: "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra."+
         (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+special,
-      extra:rewardHtml(xp,gold,won?"🗞 Saiu no Jornal":""),
+      extra:rewardHtml(xp,gold,extraBits.join(" · ")),
       buttons:[{label:"Revanche",cls:"gold",fn:function(){startArenaFight(o.playerId,o.enemyId)}},
                {label:"Trocar lutadores",cls:"red",fn:function(){go("luta")}},
                {label:"Ver o jornal",fn:function(){go("jornal")}},
@@ -4848,6 +4928,13 @@ function resolveFight(winner){
     var xp=o.training?8:m.xp;
     if(G.ability&&G.ability.fx==="devour"&&!o.training){G.attrs.for++;
       toast("DEVORAR: +1 de Força permanente. Você comeu a força dele.")}
+    var extraBits2=o.training?[]:["🗞 Saiu no Jornal"];
+    if(typeof reinoFightHooks==="function"&&!o.training){
+      var hk2=reinoFightHooks({won:true,enemyId:o.kind,xp:xp,gold:gold,combo:F.maxCombo,
+        monster:true,bossDmg:o.kind==="mahoraga"?
+          Math.max(0,Math.round((F.enemy.max-Math.max(0,F.enemy.hp))/10)):0});
+      xp=hk2.xp;gold=hk2.gold;extraBits2=extraBits2.concat(hk2.bits);
+    }
     G.gold+=gold;sCoin();noteBestCombo();
     if(!o.training)G.records.heroWins=(G.records.heroWins||0)+1;
     if(o.kind==="mahoraga"){
@@ -4890,7 +4977,7 @@ function resolveFight(winner){
         quote:"“Status tudo no 1. E mesmo assim, de pé.”",
         body:(F.maxCombo>=4?"Combo máximo: "+F.maxCombo+" hits! ":"")+
         (o.training?"Treino feito: corte, corte, corte encadeia; lançar pro alto.":"O Arauto dos Reinos já sabe — e registrou com data."),
-        extra:rewardHtml(xp,gold,o.training?"":"🗞 Saiu no Jornal"),
+        extra:rewardHtml(xp,gold,extraBits2.join(" · ")),
         buttons:[{label:"Voltar pra vila",cls:"gold",fn:after},
                  {label:"Ver o jornal",fn:function(){go("jornal")}}]});
     }
@@ -6325,6 +6412,7 @@ function onlineCard(id){
     aura:d.aura,moves:{light:d.moves.light,heavy:d.moves.heavy,special:d.moves.special},
     hp:d.hp,dmg:d.dmg,speed:d.speed,manaMax:d.manaMax,manaRegen:d.manaRegen,
     heroAbility:(id==="heroi"&&G.ability)?{n:G.ability.n,fx:G.ability.fx}:null,
+    elo:(G.elo&&G.elo.rating)||1000,guild:G.guild||"",
     heroSor:G.attrs.sor};
 }
 function sanitizeCard(c){
@@ -6356,6 +6444,8 @@ function sanitizeCard(c){
   base.manaMax=num(c.manaMax,50,400,base.manaMax);
   base.manaRegen=num(c.manaRegen,2,10,base.manaRegen);
   base.heroSor=num(c.heroSor,1,20,1);
+  base.elo=num(c.elo,100,3000,1000);
+  base.guild=str(c.guild,24,"");
   base.heroAbility=null;
   if(c.id==="heroi"&&c.heroAbility){
     var fxs=["crit","tank","dash","echo","fire","lifesteal","slow","twin","phoenix","devour","summon"];
@@ -6951,7 +7041,14 @@ function onlineShowResult(won){
   var xp=0,gold=0;
   if(!NET._rewarded){
     NET._rewarded=true;noteBestCombo();
-    xp=won?46:14;gold=won?34:8;G.gold+=gold;
+    xp=won?46:14;gold=won?34:8;
+    var foe0=NET.role==="host"?NET.guestCard:NET.hostCard;
+    if(typeof reinoFightHooks==="function"){
+      var hk3=reinoFightHooks({won:won,enemyId:foe0?foe0.id:null,
+        oppRating:foe0&&foe0.elo?foe0.elo:1000,xp:xp,gold:gold,combo:F.maxCombo,arena:true});
+      xp=hk3.xp;gold=hk3.gold;NET._eloBits=hk3.bits;
+    }
+    G.gold+=gold;
     if(won){G.records.arenaWins=(G.records.arenaWins||0)+1;
       var foeCard=NET.role==="host"?NET.guestCard:NET.hostCard;
       addNews(G.name.toUpperCase()+" VENCE NA ARENA ONLINE",
@@ -6969,7 +7066,7 @@ function onlineShowResult(won){
     body:"Placar final online: "+score+" na sala VR-"+(NET.code||"")+"."+
       (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+
       (won?" O jornal do reino já está imprimindo seu nome.":" Revanche? Ele não vai recusar."),
-    extra:rewardHtml(xp,gold,won?"🗞 Saiu no Jornal":""),
+    extra:rewardHtml(xp,gold,(won?["🗞 Saiu no Jornal"]:[]).concat(NET._eloBits||[]).join(" · ")),
     buttons:[
       {label:"Revanche",cls:"gold",keep:true,fn:function(){onlineRematch()}},
       {label:"Trocar lutadores",cls:"red",fn:function(){
@@ -7134,8 +7231,59 @@ var WORLD_SQL=[
 "create policy isekai_hall_read on public.isekai_hall for select using (true);",
 "drop policy if exists isekai_hall_insert on public.isekai_hall;",
 "create policy isekai_hall_insert on public.isekai_hall for insert with check (true);",
+"alter table public.isekai_players add column if not exists guild text;",
+"create table if not exists public.isekai_boss (",
+"  id int primary key,",
+"  name text not null default 'Mahoraga',",
+"  hp_max bigint not null default 5000 check (hp_max > 0),",
+"  hp_current bigint not null default 5000,",
+"  cycle int not null default 1 check (cycle >= 1),",
+"  status text not null default 'alive' check (status in ('alive','defeated')),",
+"  contributions jsonb not null default '{}'::jsonb,",
+"  updated_at timestamptz not null default now()",
+");",
+"insert into public.isekai_boss (id,name,hp_max,hp_current) values (1,'Mahoraga',5000,5000)",
+"  on conflict (id) do nothing;",
+"create table if not exists public.isekai_market (",
+"  id bigint generated always as identity primary key,",
+"  seller text not null references public.isekai_players(username) on delete cascade,",
+"  item_id text not null check (char_length(item_id) <= 40),",
+"  item_name text not null check (char_length(item_name) <= 80),",
+"  price int not null check (price between 1 and 100000),",
+"  status text not null default 'active' check (status in ('active','sold','cancelled')),",
+"  buyer text,",
+"  fee int not null default 0 check (fee >= 0),",
+"  claimed boolean not null default false,",
+"  created_at timestamptz not null default now()",
+");",
+"create table if not exists public.isekai_guilds (",
+"  name text primary key check (char_length(name) between 3 and 24),",
+"  leader text not null references public.isekai_players(username) on delete cascade,",
+"  created_at timestamptz not null default now()",
+");",
+"alter table public.isekai_boss enable row level security;",
+"alter table public.isekai_market enable row level security;",
+"alter table public.isekai_guilds enable row level security;",
+"drop policy if exists isekai_boss_read on public.isekai_boss;",
+"create policy isekai_boss_read on public.isekai_boss for select using (true);",
+"drop policy if exists isekai_boss_insert on public.isekai_boss;",
+"create policy isekai_boss_insert on public.isekai_boss for insert with check (true);",
+"drop policy if exists isekai_boss_update on public.isekai_boss;",
+"create policy isekai_boss_update on public.isekai_boss for update using (true) with check (true);",
+"drop policy if exists isekai_market_read on public.isekai_market;",
+"create policy isekai_market_read on public.isekai_market for select using (true);",
+"drop policy if exists isekai_market_insert on public.isekai_market;",
+"create policy isekai_market_insert on public.isekai_market for insert with check (true);",
+"drop policy if exists isekai_market_update on public.isekai_market;",
+"create policy isekai_market_update on public.isekai_market for update using (true) with check (true);",
+"drop policy if exists isekai_guilds_read on public.isekai_guilds;",
+"create policy isekai_guilds_read on public.isekai_guilds for select using (true);",
+"drop policy if exists isekai_guilds_insert on public.isekai_guilds;",
+"create policy isekai_guilds_insert on public.isekai_guilds for insert with check (true);",
 "grant select, insert, update on public.isekai_players to anon, authenticated;",
 "grant select, insert on public.isekai_journal, public.isekai_hall to anon, authenticated;",
+"grant select, insert, update on public.isekai_boss, public.isekai_market to anon, authenticated;",
+"grant select, insert on public.isekai_guilds to anon, authenticated;",
 "grant usage, select on all sequences in schema public to anon, authenticated;"
 ].join("\n");
 function worldStatus(html){var el=$("#worldStatus");if(el)el.innerHTML=html}
@@ -7227,18 +7375,27 @@ function loadSharedJournal(){
       worldStatus(worldOfflineMsg(err));return false;
     });
 }
+function renderRankingRows(rows){
+  $("#globalRanking").innerHTML=rows&&rows.length?rows.map(function(r,i){
+    return '<div class="rankRow'+(WORLD.user===r.username?" me":"")+'"><span class="pos">'+(i+1)+'º</span>'+
+      '<div class="rWho">'+esc(r.display_name||r.username)+
+      (r.guild?' <span class="guildTag">['+esc(r.guild)+']</span>':"")+
+      "<small>@"+esc(r.username)+"</small></div>"+
+      '<div class="rStats">Nv. '+r.level+" · "+r.wins+"V/"+r.losses+"D · ⭐ "+r.reputation+" reputação · 🪙 "+r.gold+"</div></div>"}).join(""):
+    '<p style="color:var(--muted)">Nenhum jogador no mundo ainda. Entre e seja o primeiro nome do ranking.</p>';
+}
 function loadRanking(){
-  return sbFetch("isekai_players?select=username,display_name,level,xp,gold,wins,losses,reputation&order=level.desc,wins.desc,reputation.desc&limit=20")
-    .then(function(rows){
-      $("#globalRanking").innerHTML=rows&&rows.length?rows.map(function(r,i){
-        return '<div class="rankRow'+(WORLD.user===r.username?" me":"")+'"><span class="pos">'+(i+1)+'º</span>'+
-          '<div class="rWho">'+esc(r.display_name||r.username)+"<small>@"+esc(r.username)+"</small></div>"+
-          '<div class="rStats">Nv. '+r.level+" · "+r.wins+"V/"+r.losses+"D · ⭐ "+r.reputation+" reputação · 🪙 "+r.gold+"</div></div>"}).join(""):
-        '<p style="color:var(--muted)">Nenhum jogador no mundo ainda. Entre e seja o primeiro nome do ranking.</p>';
-      return true;
-    }).catch(function(){
-      $("#globalRanking").innerHTML='<p style="color:var(--muted)">Ranking global indisponível agora (offline ou tabelas ainda não criadas).</p>';
-      return false;
+  var base="isekai_players?select=username,display_name,level,xp,gold,wins,losses,reputation";
+  var tail="&order=level.desc,wins.desc,reputation.desc&limit=20";
+  return sbFetch(base+",guild"+tail)
+    .then(function(rows){renderRankingRows(rows);return true})
+    .catch(function(){
+      return sbFetch(base+tail)
+        .then(function(rows){renderRankingRows(rows);return true})
+        .catch(function(){
+          $("#globalRanking").innerHTML='<p style="color:var(--muted)">Ranking global indisponível agora (offline ou tabelas ainda não criadas).</p>';
+          return false;
+        });
     });
 }
 function loadSharedHall(){
@@ -7283,6 +7440,7 @@ function enterWorld(username,silent){
         worldStatus('<span class="ok">🌐 Você está no mundo compartilhado como <b>@'+esc(username)+
           "</b>.</span> Progresso sincronizado — seus feitos agora saem no jornal pra todo mundo.");
         if(!silent)toast("🌐 Bem-vindo ao mundo, @"+username+"!");
+        if(typeof reinoOnlineRefresh==="function")reinoOnlineRefresh();
         return refreshWorld().then(function(){return true});
       });
     }).catch(function(err){
@@ -7307,6 +7465,749 @@ $("#copySqlBtn").addEventListener("click",function(){
     navigator.clipboard.writeText(ta.value).then(done,function(){toast("SQL selecionado — copia aí.")});
   else toast("SQL selecionado — copia aí.");
 });
+
+/* ================= REINO: o que roubamos dos jogos similares =================
+   Missoes diarias rerollaveis + streak (Brawlhalla/Tibia), presa do dia
+   (Tibia), chefe mundial com HP compartilhado (Ragnarok MVP), mercado
+   assincrono com taxa de 5% (ralo de ouro), guildas simples, Elo sazonal
+   com placement e soft reset (Brawlhalla) e grade de eventos no relogio
+   (MU). Sem rede/tabelas, tudo cai pra modo local honesto neste aparelho. */
+var PREY_KINDS=[["goblin","Goblin"],["lobo","Lobo"],["golem","Golem"],["mahoraga","Mahoraga"]];
+var MISSION_POOL=[
+ {id:"arenaWin2",type:"arenaWin",target:2,n:"Vença 2 lutas na Arena",gold:60,xp:30},
+ {id:"arenaPlay3",type:"arenaPlay",target:3,n:"Lute 3 vezes na Arena (vale online)",gold:45,xp:25},
+ {id:"monster3",type:"monster",target:3,n:"Derrote 3 monstros no mundo",gold:55,xp:35},
+ {id:"combo8",type:"combo",target:8,n:"Acerte um combo de 8 hits",gold:70,xp:30},
+ {id:"berserk1",type:"berserk",target:1,n:"Ative o Modo Berserk 1 vez",gold:50,xp:25},
+ {id:"boss3",type:"boss",target:3,n:"Ataque o chefe mundial 3 vezes",gold:80,xp:40},
+ {id:"market1",type:"market",target:1,n:"Compre ou venda 1 item no mercado",gold:40,xp:20},
+ {id:"prey1",type:"prey",target:1,n:"Cace a presa do dia 1 vez",gold:90,xp:45}];
+var KINGDOM_EVENTS=[
+ {h:8,kind:"xp",n:"Bênção da Manhã",d:"+25% de XP em tudo, por 1 hora."},
+ {h:12,kind:"market",n:"Mercado Movimentado",d:"Taxa do mercado zerada (normal: 5%), por 1 hora."},
+ {h:18,kind:"gold",n:"Invasão ao Entardecer",d:"+50% de ouro ao derrotar monstros no mundo, por 1 hora."},
+ {h:21,kind:"boss",n:"Hora do Chefe",d:"Dano dobrado no chefe mundial, por 1 hora. O jornal anuncia."}];
+function todayKey(d){d=d||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayDiff(a,b){return Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/86400000)}
+function seedRand(seed){var x=0;for(var i=0;i<seed.length;i++)x=(x*31+seed.charCodeAt(i))>>>0;
+  return function(){x=(x*1103515245+12345)>>>0;return x/4294967296}}
+function missionDef(id){for(var i=0;i<MISSION_POOL.length;i++)if(MISSION_POOL[i].id===id)return MISSION_POOL[i];return null}
+function pickMissions(day,exclude){
+  var rnd=seedRand("missoes-"+day),pool=MISSION_POOL.slice(),out=[];
+  while(out.length<3&&pool.length){
+    var m=pool.splice(Math.floor(rnd()*pool.length),1)[0];
+    if(exclude&&exclude.indexOf(m.id)>=0)continue;
+    out.push({id:m.id,prog:0,claimed:false});
+  }
+  return out;
+}
+function seasonKey(d){d=d||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function ensureReino(){
+  var today=todayKey();
+  if(!G.daily||G.daily.date!==today)
+    G.daily={date:today,missions:pickMissions(today),rerollUsed:false};
+  if(!G.streak)G.streak={last:null,count:0};
+  if(!G.prey||G.prey.date!==today){
+    var rnd=seedRand("presa-"+today);
+    G.prey={date:today,kind:PREY_KINDS[Math.floor(rnd()*PREY_KINDS.length)][0],rerollUsed:false};
+  }
+  if(!G.elo)G.elo={rating:1000,placement:0,season:seasonKey(),wins:0,losses:0};
+  if(G.elo.season!==seasonKey()){ /* soft reset sazonal */
+    var before=G.elo.rating;
+    G.elo.rating=Math.round(1000+(before-1000)*.5);
+    G.elo.placement=0;G.elo.season=seasonKey();
+    addNews("NOVA TEMPORADA DA ARENA COMEÇA",
+      "O Elo de todo mundo sofreu soft reset: "+G.name+" foi de "+before+" para "+G.elo.rating+
+      ". Placement de 10 lutas de novo — quem é lenda, prova de novo.");
+    toast("🏆 Nova temporada! Elo "+before+" → "+G.elo.rating+" (soft reset).");
+  }
+  if(!G.bossLocal)G.bossLocal={cycle:1,hpMax:5000,hp:5000,myDmg:0,claimed:false};
+  if(!Array.isArray(G.marketLocal))G.marketLocal=[];
+  if(typeof G.guild!=="string")G.guild="";
+  return G;
+}
+function preyName(kind){for(var i=0;i<PREY_KINDS.length;i++)if(PREY_KINDS[i][0]===kind)return PREY_KINDS[i][1];return kind}
+function trackMission(type,amt){
+  ensureReino();var changed=false;
+  G.daily.missions.forEach(function(m){
+    var d=missionDef(m.id);if(!d||d.type!==type||m.claimed)return;
+    var before=m.prog;
+    m.prog=type==="combo"?Math.max(m.prog,amt):Math.min(d.target,m.prog+amt);
+    if(m.prog!==before){changed=true;
+      if(m.prog>=d.target)toast("🎯 Missão completa: "+d.n+" — resgate no Reino!");}
+  });
+  if(changed){saveGame();
+    if($("#scr-reino").classList.contains("on"))renderHoje();}
+}
+function eventActive(kind){
+  var h=new Date().getHours();
+  return KINGDOM_EVENTS.some(function(e){return e.kind===kind&&e.h===h});
+}
+function activeEvent(){var h=new Date().getHours();
+  for(var i=0;i<KINGDOM_EVENTS.length;i++)if(KINGDOM_EVENTS[i].h===h)return KINGDOM_EVENTS[i];
+  return null}
+function nextEvent(){
+  var now=new Date(),mins=now.getHours()*60+now.getMinutes();
+  for(var i=0;i<KINGDOM_EVENTS.length;i++){
+    var e=KINGDOM_EVENTS[i],em=e.h*60;
+    if(em>mins)return {ev:e,inMin:em-mins};
+  }
+  return {ev:KINGDOM_EVENTS[0],inMin:(24*60-mins)+KINGDOM_EVENTS[0].h*60};
+}
+function announceEventIfActive(){
+  if(!$("#scr-reino").classList.contains("on"))return;
+  var e=activeEvent();if(!e)return;
+  ensureReino();
+  var key=todayKey()+"-"+e.kind;
+  if(G.eventAnnounced===key)return;
+  G.eventAnnounced=key;saveGame();
+  addNews("EVENTO DO REINO: "+e.n.toUpperCase()+" ("+e.h+"h)",
+    e.d+" A grade de eventos fica na aba Reino — o relógio do reino não para.");
+}
+function eloTier(r){
+  if(r>=2000)return "Lenda do Reino";if(r>=1700)return "Diamante";
+  if(r>=1450)return "Platina";if(r>=1250)return "Ouro";
+  if(r>=1100)return "Prata";if(r>=950)return "Bronze";return "Reencarnado";
+}
+function applyElo(won,oppRating){
+  ensureReino();
+  var e=G.elo,expected=1/(1+Math.pow(10,(oppRating-e.rating)/400));
+  var k=e.placement<10?40:24;
+  var delta=Math.round(k*((won?1:0)-expected));
+  if(won&&delta<1)delta=1;if(!won&&delta>-1)delta=-1;
+  e.rating=Math.max(100,e.rating+delta);
+  if(e.placement<10)e.placement++;
+  if(won)e.wins++;else e.losses++;
+  return delta;
+}
+/* gancho unico de fim de luta: missoes, presa, evento, elo, chefe */
+function reinoFightHooks(o){
+  ensureReino();
+  var bits=[],xp=o.xp,gold=o.gold;
+  if(o.arena){trackMission("arenaPlay",1);if(o.won)trackMission("arenaWin",1);
+    var delta=applyElo(o.won,o.oppRating||1000);
+    bits.push("🏆 Elo "+(delta>=0?"+":"")+delta+" → "+G.elo.rating+" ("+eloTier(G.elo.rating)+")"+
+      (G.elo.placement<10?" · placement "+G.elo.placement+"/10":""));}
+  if(o.monster)trackMission("monster",1);
+  if(o.combo)trackMission("combo",o.combo);
+  if(o.won&&o.enemyId&&G.prey.kind===o.enemyId){
+    var bx=Math.round(xp*.5),bg=Math.round(gold*.5);
+    xp+=bx;gold+=bg;trackMission("prey",1);
+    bits.push("🎯 Presa do dia ("+preyName(o.enemyId)+"): +"+bx+" XP · +"+bg+" ouro");
+  }
+  if(o.won&&o.monster&&eventActive("gold")){
+    var eg=Math.round(gold*.5);gold+=eg;
+    bits.push("🌆 Invasão ao Entardecer: +"+eg+" ouro");
+  }
+  if(o.bossDmg>0)applyBossDamage(o.bossDmg,"luta contra o Mahoraga");
+  saveGame();
+  return {xp:xp,gold:gold,bits:bits};
+}
+
+/* ---------- chefe mundial (isekai_boss id=1) ---------- */
+var BOSS={mode:"loading",row:null,note:"Carregando o chefe mundial…"};
+function bossMe(){return WORLD.user||("local:"+G.name)}
+function loadBoss(){
+  return sbFetch("isekai_boss?select=*&id=eq.1").then(function(rows){
+    if(rows&&rows[0]){BOSS.mode="online";BOSS.row=rows[0];BOSS.note="";}
+    else return sbFetch("isekai_boss",{method:"POST",
+      headers:{"Prefer":"return=representation"},
+      body:{id:1,name:"Mahoraga",hp_max:5000,hp_current:5000,cycle:1,status:"alive",contributions:{}}})
+      .then(function(r){BOSS.mode="online";BOSS.row=r&&r[0];BOSS.note=""});
+  }).catch(function(err){
+    BOSS.mode="local";BOSS.row=null;
+    BOSS.note=err&&err.tablesMissing?
+      "A tabela do chefe ainda não existe no servidor (rode o SQL atualizado na aba Jornal).":
+      "Sem conexão com o servidor agora.";
+  }).then(function(){renderChefe()});
+}
+function bossView(){
+  ensureReino();
+  if(BOSS.mode==="online"&&BOSS.row){
+    var r=BOSS.row,contrib=r.contributions||{},me=contrib[bossMe()]||{};
+    return {online:true,name:r.name||"Mahoraga",cycle:r.cycle,hp:Math.max(0,r.hp_current),
+      hpMax:r.hp_max,status:r.status,myDmg:me.dmg||0,claimed:!!me.claimed,contrib:contrib};
+  }
+  var l=G.bossLocal,localContrib={};
+  localContrib[bossMe()]={dmg:l.myDmg,claimed:l.claimed};
+  return {online:false,name:"Mahoraga",cycle:l.cycle,hp:Math.max(0,l.hp),hpMax:l.hpMax,
+    status:l.hp<=0?"defeated":"alive",myDmg:l.myDmg,claimed:l.claimed,contrib:localContrib};
+}
+function bossReward(v){
+  var total=0;Object.keys(v.contrib).forEach(function(k){total+=v.contrib[k].dmg||0});
+  var share=total>0?v.myDmg/total:0;
+  return {share:share,gold:100+Math.round(900*share),xp:60+Math.round(240*share)};
+}
+function bossFellNews(v){
+  addNews("O CHEFE MUNDIAL CAIU: MAHORAGA DERROTADO (CICLO "+v.cycle+")",
+    "O HP compartilhado zerou com o dano de todo mundo somado. "+G.name+" contribuiu com "+
+    v.myDmg+" de dano ("+Math.round(bossReward(v).share*100)+"% do total). "+
+    "Recompensa por contribuição esperando na aba Reino. A roda para… por enquanto.");
+  addFeat("Ajudou a derrubar o chefe mundial Mahoraga (ciclo "+v.cycle+").");
+}
+function applyBossDamage(dmg,source){
+  ensureReino();
+  dmg=Math.max(1,Math.round(dmg*(eventActive("boss")?2:1)));
+  trackMission("boss",1);
+  if(BOSS.mode==="online"&&BOSS.row&&!WORLD.user){
+    toast("Entre no mundo compartilhado (aba Jornal) pra bater no chefe de todo mundo — por ora, chefe local.");
+  }
+  if(BOSS.mode!=="online"||!BOSS.row||!WORLD.user){
+    var l=G.bossLocal;
+    if(l.hp<=0){toast("O chefe local já caiu — resgate a recompensa e invoque o próximo ciclo.");return Promise.resolve(false)}
+    l.hp=Math.max(0,l.hp-dmg);l.myDmg+=dmg;saveGame();renderChefe();
+    toast("💥 "+dmg+" de dano no Mahoraga (chefe local deste aparelho). HP: "+l.hp+"/"+l.hpMax);
+    if(l.hp<=0)bossFellNews(bossView());
+    return Promise.resolve(true);
+  }
+  var attempt=function(tries){
+    return sbFetch("isekai_boss?select=*&id=eq.1").then(function(rows){
+      var r=rows&&rows[0];if(!r)throw new Error("sem chefe");
+      BOSS.row=r;
+      if(r.status!=="alive"||r.hp_current<=0){
+        toast("O chefe mundial já caiu neste ciclo — resgate sua parte no Reino.");
+        renderChefe();return false;
+      }
+      var contrib=Object.assign({},r.contributions||{});
+      var me=Object.assign({},contrib[bossMe()]||{dmg:0,claimed:false});
+      me.dmg=(me.dmg||0)+dmg;contrib[bossMe()]=me;
+      var newHp=Math.max(0,r.hp_current-dmg);
+      return sbFetch("isekai_boss?id=eq.1&hp_current=eq."+r.hp_current+"&cycle=eq."+r.cycle,{
+        method:"PATCH",headers:{"Prefer":"return=representation"},
+        body:{hp_current:newHp,contributions:contrib,
+          status:newHp<=0?"defeated":"alive",updated_at:new Date().toISOString()}})
+        .then(function(updated){
+          if(!updated||!updated.length){ /* outro jogador bateu junto: tenta de novo */
+            if(tries<2)return attempt(tries+1);
+            toast("Muita gente batendo no chefe ao mesmo tempo — tenta de novo.");
+            return loadBoss().then(function(){return false});
+          }
+          BOSS.row=updated[0];renderChefe();
+          toast("💥 "+dmg+" de dano no chefe mundial! HP global: "+newHp+"/"+r.hp_max+
+            (source?" ("+source+")":""));
+          if(newHp<=0){bossFellNews(bossView());
+            if(typeof publishJournal==="function")
+              publishJournal("chefe","O CHEFE MUNDIAL CAIU: MAHORAGA DERROTADO (CICLO "+r.cycle+")",
+                "O HP compartilhado do Mahoraga zerou com o dano de todos os reencarnados somado. "+
+                "Recompensas por contribuição na aba Reino.");}
+          return true;
+        });
+    });
+  };
+  return attempt(0).catch(function(){
+    BOSS.mode="local";BOSS.note="A conexão com o chefe mundial caiu no meio do golpe.";
+    renderChefe();
+    toast("Sem conexão com o chefe mundial — o golpe valeu no chefe local.");
+    return applyBossDamageLocalOnly(dmg);
+  });
+}
+function applyBossDamageLocalOnly(dmg){
+  var l=G.bossLocal;if(l.hp<=0)return false;
+  l.hp=Math.max(0,l.hp-dmg);l.myDmg+=dmg;saveGame();renderChefe();
+  if(l.hp<=0)bossFellNews(bossView());
+  return true;
+}
+function claimBossReward(){
+  var v=bossView();
+  if(v.status!=="defeated"||v.myDmg<=0||v.claimed)return;
+  var rw=bossReward(v);
+  var grant=function(){
+    G.gold+=rw.gold;gainXp(rw.xp);sCoin();saveGame();syncWorld();renderChefe();renderHoje();
+    toast("🏆 Recompensa do chefe: +"+rw.gold+" ouro · +"+rw.xp+" XP ("+
+      Math.round(rw.share*100)+"% de contribuição).");
+    addNews(G.name.toUpperCase()+" RESGATA SUA PARTE DO CHEFE MUNDIAL",
+      Math.round(rw.share*100)+"% do dano total no Mahoraga virou "+rw.gold+" de ouro. Quem bate, recebe.");
+  };
+  if(!v.online){G.bossLocal.claimed=true;grant();return}
+  var r=BOSS.row,contrib=Object.assign({},r.contributions||{});
+  var me=Object.assign({},contrib[bossMe()]||{});me.claimed=true;contrib[bossMe()]=me;
+  sbFetch("isekai_boss?id=eq.1&cycle=eq."+r.cycle,{method:"PATCH",
+    headers:{"Prefer":"return=representation"},
+    body:{contributions:contrib,updated_at:new Date().toISOString()}})
+    .then(function(updated){if(updated&&updated[0])BOSS.row=updated[0];grant()})
+    .catch(function(){toast("Sem conexão pra registrar o resgate — tenta de novo daqui a pouco.")});
+}
+function nextBossCycle(){
+  var v=bossView();if(v.status!=="defeated")return;
+  if(v.myDmg>0&&!v.claimed){toast("Resgate sua recompensa antes de invocar o próximo ciclo.");return}
+  var newMax=Math.round(v.hpMax*1.25);
+  if(!v.online){
+    G.bossLocal={cycle:v.cycle+1,hpMax:newMax,hp:newMax,myDmg:0,claimed:false};
+    saveGame();renderChefe();
+    addNews("MAHORAGA INVOCADO DE NOVO (CICLO "+(v.cycle+1)+")".toUpperCase(),
+      "A sombra voltou, maior: "+newMax+" de HP compartilhado. Quem invoca, não controla.");
+    return;
+  }
+  sbFetch("isekai_boss?id=eq.1&cycle=eq."+v.cycle,{method:"PATCH",
+    headers:{"Prefer":"return=representation"},
+    body:{cycle:v.cycle+1,hp_max:newMax,hp_current:newMax,status:"alive",
+      contributions:{},updated_at:new Date().toISOString()}})
+    .then(function(updated){
+      if(updated&&updated[0]){BOSS.row=updated[0];
+        addNews("MAHORAGA INVOCADO DE NOVO (CICLO "+(v.cycle+1)+")".toUpperCase(),
+          "A sombra voltou, maior: "+newMax+" de HP compartilhado pra todo mundo derrubar junto.");
+        if(typeof publishJournal==="function")
+          publishJournal("chefe","MAHORAGA INVOCADO DE NOVO (CICLO "+(v.cycle+1)+")".toUpperCase(),
+            "Novo ciclo do chefe mundial: "+newMax+" de HP compartilhado. Dano de todos soma.");
+      }
+      renderChefe();
+    }).catch(function(){toast("Sem conexão pra invocar o próximo ciclo agora.")});
+}
+
+/* ---------- mercado assincrono (isekai_market, taxa 5%) ---------- */
+var MKT={mode:"loading",rows:[],mineSold:[],note:"Carregando o mercado…"};
+function marketFee(price){return eventActive("market")?0:Math.round(price*.05)}
+function loadMarket(){
+  return sbFetch("isekai_market?select=*&status=eq.active&order=created_at.desc&limit=30")
+    .then(function(rows){
+      MKT.mode="online";MKT.rows=rows||[];MKT.note="";
+      if(WORLD.user)
+        return sbFetch("isekai_market?select=*&seller=eq."+encodeURIComponent(WORLD.user)+
+          "&status=eq.sold&claimed=eq.false")
+          .then(function(sold){MKT.mineSold=sold||[]})
+          .catch(function(){MKT.mineSold=[]});
+      MKT.mineSold=[];
+    }).catch(function(err){
+      MKT.mode="local";MKT.rows=[];MKT.mineSold=[];
+      MKT.note=err&&err.tablesMissing?
+        "A tabela do mercado ainda não existe no servidor (rode o SQL atualizado na aba Jornal).":
+        "Sem conexão com o servidor agora.";
+    }).then(function(){renderMercado()});
+}
+function sellItem(itemId,price){
+  ensureReino();
+  var e=equipById(itemId);
+  if(!e||!G.owned[itemId]){toast("Você não tem esse item pra vender.");return}
+  price=Math.round(+price);
+  if(!isFinite(price)||price<1||price>100000){toast("Preço entre 1 e 100.000 de ouro.");return}
+  var removeOwned=function(){
+    delete G.owned[itemId];
+    if(G.equip[e.slot]===itemId)G.equip[e.slot]=null;
+  };
+  if(MKT.mode==="online"){
+    if(!WORLD.user){toast("Entre no mundo compartilhado (aba Jornal) pra vender pra outros jogadores.");return}
+    sbFetch("isekai_market",{method:"POST",headers:{"Prefer":"return=representation"},
+      body:{seller:WORLD.user,item_id:itemId,item_name:e.n,price:price}})
+      .then(function(){removeOwned();saveGame();renderStatus();loadMarket();
+        toast("🏪 "+e.n+" anunciado por "+price+" de ouro. Taxa de 5% só quando vender.");})
+      .catch(function(){toast("Não deu pra anunciar agora — sem conexão com o mercado.")});
+    return;
+  }
+  removeOwned();
+  G.marketLocal.push({id:"local-"+Date.now(),item_id:itemId,item_name:e.n,price:price});
+  saveGame();renderStatus();renderMercado();
+  toast("🏪 "+e.n+" na sua lojinha local por "+price+" de ouro.");
+}
+function buyListing(id){
+  ensureReino();
+  var row=null,i;
+  for(i=0;i<MKT.rows.length;i++)if(String(MKT.rows[i].id)===String(id))row=MKT.rows[i];
+  if(!row)return;
+  if(WORLD.user&&row.seller===WORLD.user){toast("Esse anúncio é seu — cancele pra pegar o item de volta.");return}
+  if(!WORLD.user){toast("Entre no mundo compartilhado (aba Jornal) pra comprar de outros jogadores.");return}
+  if(G.gold<row.price){toast("Ouro insuficiente: custa "+row.price+", você tem "+G.gold+".");return}
+  if(G.owned[row.item_id]){toast("Você já tem "+row.item_name+".");return}
+  var fee=marketFee(row.price);
+  sbFetch("isekai_market?id=eq."+row.id+"&status=eq.active",{method:"PATCH",
+    headers:{"Prefer":"return=representation"},
+    body:{status:"sold",buyer:WORLD.user,fee:fee}})
+    .then(function(updated){
+      if(!updated||!updated.length){toast("Alguém comprou antes de você! Atualizando o mercado…");loadMarket();return}
+      G.gold-=row.price;G.owned[row.item_id]=true;
+      trackMission("market",1);saveGame();syncWorld();renderStatus();loadMarket();renderHoje();
+      sCoin();
+      toast("🛒 "+row.item_name+" é seu por "+row.price+" de ouro. Equipe na aba Status!");
+      addNews(G.name.toUpperCase()+" COMPRA "+row.item_name.toUpperCase()+" NO MERCADO",
+        "Pagou "+row.price+" de ouro pra @"+row.seller+" (taxa do reino: "+fee+"). O mercado gira, o reino enriquece.");
+    }).catch(function(){toast("Sem conexão pra fechar a compra agora.")});
+}
+function cancelListing(id){
+  var row=null,i;
+  for(i=0;i<MKT.rows.length;i++)if(String(MKT.rows[i].id)===String(id))row=MKT.rows[i];
+  if(!row||!WORLD.user||row.seller!==WORLD.user)return;
+  sbFetch("isekai_market?id=eq."+row.id+"&status=eq.active&seller=eq."+encodeURIComponent(WORLD.user),
+    {method:"PATCH",headers:{"Prefer":"return=representation"},body:{status:"cancelled"}})
+    .then(function(updated){
+      if(updated&&updated.length){G.owned[row.item_id]=true;saveGame();renderStatus();
+        toast(row.item_name+" voltou pra sua mochila.");}
+      loadMarket();
+    }).catch(function(){toast("Sem conexão pra cancelar agora.")});
+}
+function claimMarketSales(){
+  if(!MKT.mineSold.length)return;
+  var total=0,pending=MKT.mineSold.slice();
+  var step=function(){
+    var row=pending.shift();
+    if(!row){
+      if(total>0){G.gold+=total;sCoin();saveGame();syncWorld();renderHoje();
+        toast("💰 Vendas resgatadas: +"+total+" de ouro (já sem a taxa de 5%).");
+        addNews(G.name.toUpperCase()+" RESGATA "+total+" DE OURO DO MERCADO",
+          "As lojinhas venderam enquanto ele lutava. Taxa de 5% ficou pro reino — ralo de ouro funcionando.");}
+      loadMarket();return;
+    }
+    sbFetch("isekai_market?id=eq."+row.id+"&claimed=eq.false",{method:"PATCH",
+      headers:{"Prefer":"return=representation"},body:{claimed:true}})
+      .then(function(updated){
+        if(updated&&updated.length)total+=row.price-(row.fee||0);
+        step();
+      }).catch(function(){step()});
+  };
+  step();
+}
+function npcBuyLocal(id){
+  ensureReino();
+  var idx=-1,i;
+  for(i=0;i<G.marketLocal.length;i++)if(G.marketLocal[i].id===id)idx=i;
+  if(idx<0)return;
+  var row=G.marketLocal[idx],e=equipById(row.item_id);
+  var base=e?e.cost:row.price;
+  var pay=Math.min(row.price,base),fee=marketFee(pay);
+  G.marketLocal.splice(idx,1);
+  G.gold+=pay-fee;trackMission("market",1);
+  saveGame();syncWorld();sCoin();renderMercado();renderHoje();
+  toast("🧳 O mercador viajante pagou "+(pay-fee)+" de ouro por "+row.item_name+
+    (fee?" (taxa de 5%: "+fee+")":" (sem taxa no Mercado Movimentado!)")+".");
+}
+
+/* ---------- guildas (isekai_guilds) ---------- */
+var GUILDS={mode:"loading",rows:[],counts:{},note:"Carregando as guildas…"};
+function loadGuilds(){
+  return sbFetch("isekai_guilds?select=name,leader,created_at&order=created_at.asc&limit=30")
+    .then(function(rows){
+      GUILDS.mode="online";GUILDS.rows=rows||[];GUILDS.note="";
+      return sbFetch("isekai_players?select=guild&limit=500").then(function(players){
+        GUILDS.counts={};
+        (players||[]).forEach(function(p){if(p.guild)GUILDS.counts[p.guild]=(GUILDS.counts[p.guild]||0)+1});
+      }).catch(function(){GUILDS.counts={}});
+    }).catch(function(err){
+      GUILDS.mode="local";GUILDS.rows=[];GUILDS.counts={};
+      GUILDS.note=err&&err.tablesMissing?
+        "A tabela de guildas ainda não existe no servidor (rode o SQL atualizado na aba Jornal).":
+        "Sem conexão com o servidor agora.";
+    }).then(function(){renderGuildas();syncLocalGuild()});
+}
+function syncLocalGuild(){
+  ensureReino();
+  if(GUILDS.mode!=="online"||!WORLD.user||!G.guild)return;
+  var key=WORLD.user+"|"+G.guild;
+  if(GUILDS.syncedFor===key)return;
+  GUILDS.syncedFor=key;
+  var exists=GUILDS.rows.some(function(g){return g.name===G.guild});
+  var link=function(){setGuildOnline(G.guild,function(ok){
+    if(ok)toast("🛡 Guilda "+G.guild+" sincronizada com o mundo compartilhado.")})};
+  if(exists)link();
+  else sbFetch("isekai_guilds",{method:"POST",headers:{"Prefer":"return=minimal"},
+    body:{name:G.guild,leader:WORLD.user}}).then(link).catch(function(){});
+}
+function setGuildOnline(name,done){
+  if(!WORLD.user){done(false);return}
+  sbFetch("isekai_players?username=eq."+encodeURIComponent(WORLD.user),{method:"PATCH",
+    headers:{"Prefer":"return=representation"},body:{guild:name||null}})
+    .then(function(updated){done(!!(updated&&updated.length))})
+    .catch(function(){done(false)});
+}
+function joinGuild(name){
+  ensureReino();
+  var finish=function(online){
+    G.guild=name;saveGame();renderGuildas();renderStatus();
+    toast("🛡 Você agora é da guilda "+name+(online?"":" (registrado neste aparelho)")+".");
+    addNews(G.name.toUpperCase()+" ENTRA PRA GUILDA "+name.toUpperCase(),
+      "O nome da guilda agora aparece no perfil e no ranking. Sozinho ninguém tanka o mundo.");
+    loadGuilds();
+  };
+  if(GUILDS.mode==="online"&&WORLD.user)setGuildOnline(name,function(ok){finish(ok)});
+  else finish(false);
+}
+function createGuild(name){
+  ensureReino();
+  name=String(name||"").trim().replace(/\s+/g," ");
+  if(!/^[\p{L}0-9 ]{3,24}$/u.test(name)){
+    toast("Nome da guilda: 3 a 24 letras, números ou espaços.");return}
+  if(GUILDS.mode==="online"){
+    if(!WORLD.user){toast("Entre no mundo compartilhado (aba Jornal) pra fundar uma guilda de verdade.");return}
+    sbFetch("isekai_guilds",{method:"POST",headers:{"Prefer":"return=representation"},
+      body:{name:name,leader:WORLD.user}})
+      .then(function(){joinGuild(name);
+        if(typeof publishJournal==="function")
+          publishJournal("guilda","NOVA GUILDA FUNDADA: "+name.toUpperCase(),
+            "@"+WORLD.user+" fundou a guilda "+name+". Recrutando reencarnados corajosos.");})
+      .catch(function(err){
+        toast(err&&err.status===409?"Já existe uma guilda com esse nome. Entra nela!":
+          "Não deu pra fundar agora — sem conexão com o servidor.");});
+    return;
+  }
+  joinGuild(name);
+}
+function leaveGuild(){
+  ensureReino();
+  var old=G.guild;if(!old)return;
+  var finish=function(){
+    G.guild="";saveGame();renderGuildas();renderStatus();loadGuilds();
+    toast("Você saiu da guilda "+old+".");
+  };
+  if(GUILDS.mode==="online"&&WORLD.user)setGuildOnline(null,function(){finish()});
+  else finish();
+}
+
+/* ---------- render do Reino ---------- */
+function renderHoje(){
+  ensureReino();announceEventIfActive();
+  var el=$("#reinoHoje");if(!el)return;
+  var today=todayKey(),st=G.streak;
+  var claimedToday=st.last===today;
+  var nextCount=claimedToday?st.count:(st.last&&dayDiff(st.last,today)<=2?st.count+1:1);
+  var reward=20+10*Math.min(nextCount,7);
+  var dots="";
+  for(var i=1;i<=7;i++)dots+='<span class="'+(i<=Math.min(claimedToday?st.count:nextCount,7)?"on":"")+'">Dia '+i+"</span>";
+  var missions=G.daily.missions.map(function(m,idx){
+    var d=missionDef(m.id);if(!d)return "";
+    var done=m.prog>=d.target;
+    var btn=m.claimed?'<button class="btn" disabled>✓ Resgatada</button>'
+      :done?'<button class="btn gold" data-reino="claim-mission" data-i="'+idx+'">Resgatar +'+d.gold+" ouro</button>"
+      :'<button class="btn" data-reino="reroll-mission" data-i="'+idx+'" '+
+        (G.daily.rerollUsed?'disabled title="Reroll de hoje já usado"':"")+'>🎲 Trocar</button>';
+    return '<div class="missionRow'+(done&&!m.claimed?" done":"")+'"><div class="mInfo">'+
+      '<span class="mName">'+(done?"✅ ":"🎯 ")+esc(d.n)+"</span>"+
+      '<div class="bar"><i style="width:'+Math.min(100,m.prog/d.target*100)+'%"></i></div>'+
+      '<span class="mDesc">'+Math.min(m.prog,d.target)+"/"+d.target+" · recompensa "+d.gold+" ouro + "+d.xp+" XP</span></div>"+btn+"</div>";
+  }).join("");
+  el.innerHTML='<h3>📜 HOJE NO REINO</h3>'+
+    '<p class="sub">Três missões por dia, um reroll grátis. Faltou um dia? O streak perdoa uma vez.</p>'+
+    '<div class="missionRow"><div class="mInfo"><span class="mName">🔥 Streak de login: '+
+    (claimedToday?st.count:nextCount)+" dia(s)</span>"+
+    '<div class="streakDots">'+dots+"</div>"+
+    '<span class="mDesc">Recompensa de hoje: '+reward+" de ouro"+(nextCount%3===0?" + 1 poção":"")+"</span></div>"+
+    (claimedToday?'<button class="btn" disabled>✓ Coletado hoje</button>'
+      :'<button class="btn gold" data-reino="claim-streak">Coletar</button>')+"</div>"+
+    missions+
+    '<div class="missionRow"><div class="mInfo"><span class="mName">🎯 Presa do dia: '+
+    esc(preyName(G.prey.kind))+"</span>"+
+    '<div class="mDesc">Derrote '+esc(preyName(G.prey.kind))+' hoje (mundo ou Arena) e ganhe +50% de XP e ouro.</div></div>'+
+    '<button class="btn" data-reino="reroll-prey" '+(G.prey.rerollUsed?"disabled":"")+">🎲 Outra presa · 30 ouro</button></div>"+
+    '<p class="reinoNote">Seu ouro: <b>'+G.gold+"</b> · Poções: <b>"+G.potions+"</b>"+
+    (G.guild?' · Guilda: <span class="guildTag">['+esc(G.guild)+"]</span>":"")+"</p>";
+}
+function renderEventos(){
+  var el=$("#reinoEventos");if(!el)return;
+  var act=activeEvent(),nxt=nextEvent();
+  var rows=KINGDOM_EVENTS.map(function(e){
+    var on=act&&act.kind===e.kind;
+    return '<div class="eventRow'+(on?" active":"")+'"><span class="evHour">'+
+      String(e.h).padStart(2,"0")+':00</span><div class="mInfo"><span class="mName">'+
+      esc(e.n)+(on?' <b style="color:var(--green)">· ACONTECENDO AGORA</b>':"")+"</span>"+
+      '<div class="mDesc">'+esc(e.d)+"</div></div></div>";
+  }).join("");
+  el.innerHTML='<h3>🕰 GRADE DE EVENTOS DO REINO</h3>'+
+    '<p class="sub">Horários fixos, todo dia, anunciados no jornal. '+
+    (act?"<b style=\"color:var(--green)\">"+esc(act.n)+" está ativo agora!</b>":
+      "Próximo: <b style=\"color:var(--gold)\">"+esc(nxt.ev.n)+"</b> em "+
+      Math.floor(nxt.inMin/60)+"h"+String(nxt.inMin%60).padStart(2,"0")+".")+"</p>"+rows;
+}
+function renderElo(){
+  ensureReino();
+  var el=$("#reinoElo");if(!el)return;
+  var e=G.elo;
+  el.innerHTML='<h3>🏆 ELO DA ARENA — TEMPORADA '+esc(e.season)+"</h3>"+
+    '<div class="eloBig">'+e.rating+' <span style="font-size:14px">'+esc(eloTier(e.rating))+"</span></div>"+
+    '<p class="sub">'+(e.placement<10?
+      "Placement: <b style=\"color:var(--gold)\">"+e.placement+"/10 lutas</b> — Elo mexe mais rápido até fechar as 10.":
+      "Placement fechado. Vitórias na temporada: "+e.wins+" · Derrotas: "+e.losses+".")+"</p>"+
+    '<p class="reinoNote">Vale na Arena local (contra a IA, pelo nível do oponente) e na Arena online '+
+    "(contra o Elo do outro jogador). Todo mês, <b>soft reset</b>: o Elo anda metade do caminho de volta pra 1000 "+
+    "e o placement recomeça. Título de temporada ninguém tira de você.</p>";
+}
+function renderChefe(){
+  var el=$("#reinoChefe");if(!el)return;
+  ensureReino();
+  var v=bossView();
+  var pct=v.hpMax>0?Math.max(0,Math.min(100,v.hp/v.hpMax*100)):0;
+  var top=Object.keys(v.contrib).map(function(k){
+    return {who:k,dmg:v.contrib[k].dmg||0}}).sort(function(a,b){return b.dmg-a.dmg}).slice(0,5);
+  var topHtml=top.length?top.map(function(t,i){
+    return '<div class="rankRow"><span class="pos">'+(i+1)+'º</span><div class="rWho">'+
+      esc(t.who.replace(/^local:/,""))+"</div>"+
+      '<div class="rStats">'+t.dmg+" de dano</div></div>"}).join(""):
+    '<p class="reinoNote">Ninguém bateu ainda neste ciclo. Seja o primeiro nome da lista.</p>';
+  var cdLeft=Math.max(0,Math.ceil(((G.bossCdUntil||0)-Date.now())/1000));
+  var action="";
+  if(v.status==="defeated"){
+    var rw=bossReward(v);
+    if(v.myDmg>0&&!v.claimed)
+      action='<button class="btn gold" data-reino="claim-boss">🏆 Resgatar recompensa: +'+rw.gold+
+        " ouro · +"+rw.xp+" XP ("+Math.round(rw.share*100)+"% do dano)</button>";
+    else action='<button class="btn red" data-reino="next-boss">👹 Invocar o próximo ciclo ('+
+      Math.round(v.hpMax*1.25)+" de HP)</button>";
+  }else{
+    action='<button class="btn red" data-reino="attack-boss" '+(cdLeft>0?"disabled":"")+">⚔ Atacar o Mahoraga"+
+      (cdLeft>0?" ("+cdLeft+"s)":"")+"</button>";
+  }
+  el.innerHTML='<h3>👹 CHEFE MUNDIAL — MAHORAGA · CICLO '+v.cycle+"</h3>"+
+    '<p class="sub">'+(v.online?
+      "HP compartilhado de verdade: o dano de <b>todo mundo</b> soma na mesma barra. Quando cair, sai no jornal mundial e cada um recebe pela contribuição.":
+      "Modo local: "+esc(BOSS.note)+" Este é o chefe deste aparelho: dano soma e recompensa por contribuição funcionam aqui, separados do HP global.")+"</p>"+
+    '<div class="bossBar" role="progressbar" aria-label="HP do chefe mundial" aria-valuemin="0" aria-valuemax="'+
+    v.hpMax+'" aria-valuenow="'+v.hp+'"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="bossHpTxt">HP '+v.hp.toLocaleString("pt-BR")+" / "+v.hpMax.toLocaleString("pt-BR")+
+    (v.status==="defeated"?" · CAIU!":"")+"</div>"+
+    '<p class="reinoNote">Sua contribuição neste ciclo: <b>'+v.myDmg+" de dano</b>"+
+    (eventActive("boss")?' · <b style="color:var(--green)">Hora do Chefe: dano dobrado!</b>':"")+
+    "<br>Lutar contra o Mahoraga na Arena ou no mundo também tira HP daqui.</p>"+
+    '<div class="reinoForm">'+action+
+    '<button class="btn" data-reino="refresh-boss">Atualizar HP</button></div>'+
+    "<h3 style=\"margin-top:16px\">MAIORES CONTRIBUIÇÕES</h3>"+topHtml;
+}
+function renderMercado(){
+  var el=$("#reinoMercado");if(!el)return;
+  ensureReino();
+  var owned=EQUIP.filter(function(e){return G.owned[e.id]});
+  var sellForm=owned.length?
+    '<div class="reinoForm"><select id="mktItem" aria-label="Item pra vender">'+
+    owned.map(function(e){return '<option value="'+e.id+'">'+esc(e.n)+" (loja: "+e.cost+" ouro)</option>"}).join("")+
+    '</select><input type="number" id="mktPrice" min="1" max="100000" placeholder="Preço em ouro" aria-label="Preço em ouro">'+
+    '<button class="btn gold" data-reino="sell">Anunciar</button></div>'
+    :'<p class="reinoNote">Você não tem equipamento sobrando pra vender. Compre na aba Status ou vença lutas e volte.</p>';
+  var body="";
+  if(MKT.mode==="online"){
+    if(MKT.mineSold.length){
+      var total=MKT.mineSold.reduce(function(s,r){return s+r.price-(r.fee||0)},0);
+      body+='<div class="missionRow done"><div class="mInfo"><span class="mName">💰 Você vendeu '+
+        MKT.mineSold.length+" item(ns)!</span><div class=\"mDesc\">Resgate: "+total+
+        " de ouro, já sem a taxa de 5%.</div></div>"+
+        '<button class="btn gold" data-reino="claim-sales">Resgatar</button></div>';
+    }
+    body+=MKT.rows.length?MKT.rows.map(function(r){
+      var mine=WORLD.user&&r.seller===WORLD.user;
+      return '<div class="mktRow"><div class="mInfo"><span class="mName">'+esc(r.item_name)+"</span>"+
+        '<div class="mDesc">vendedor @'+esc(r.seller)+" · "+esc(fmtDate(Date.parse(r.created_at)))+"</div></div>"+
+        "<b style=\"color:var(--gold)\">"+r.price+" ouro</b>"+
+        (mine?'<button class="btn" data-reino="cancel-listing" data-id="'+r.id+'">Cancelar anúncio</button>'
+          :'<button class="btn gold" data-reino="buy" data-id="'+r.id+'">Comprar</button>')+"</div>";
+    }).join(""):'<p class="reinoNote">Nenhum anúncio agora. O primeiro pode ser seu.</p>';
+    if(!WORLD.user)body+='<p class="reinoNote">Pra comprar e vender entre jogadores, entre no mundo compartilhado na aba Jornal.</p>';
+  }else if(MKT.mode==="local"){
+    body+='<p class="reinoNote"><span class="err">Mercado entre jogadores indisponível.</span> '+
+      esc(MKT.note)+" Enquanto isso, sua lojinha local vende pro mercador viajante "+
+      "(paga até o preço de loja, menos a taxa de 5%).</p>";
+    body+=G.marketLocal.length?G.marketLocal.map(function(r){
+      return '<div class="mktRow"><div class="mInfo"><span class="mName">'+esc(r.item_name)+"</span>"+
+        '<div class="mDesc">sua lojinha local</div></div>'+
+        "<b style=\"color:var(--gold)\">"+r.price+" ouro</b>"+
+        '<button class="btn gold" data-reino="npc-buy" data-id="'+esc(r.id)+'">Vender pro viajante</button></div>';
+    }).join(""):'<p class="reinoNote">Sua lojinha está vazia.</p>';
+  }else body='<p class="reinoNote">'+esc(MKT.note)+"</p>";
+  el.innerHTML='<h3>🏪 MERCADO DOS REENCARNADOS</h3>'+
+    '<p class="sub">Lojinha assíncrona entre jogadores: anuncia, sai pra lutar, o ouro espera. '+
+    "Taxa de <b>5%</b> na venda (ralo de ouro do reino)"+
+    (eventActive("market")?' — <b style="color:var(--green)">zerada agora no Mercado Movimentado!</b>':".")+"</p>"+
+    sellForm+body+
+    '<div class="reinoForm"><button class="btn" data-reino="refresh-market">Atualizar mercado</button></div>';
+}
+function renderGuildas(){
+  var el=$("#reinoGuildas");if(!el)return;
+  ensureReino();
+  var body="";
+  if(G.guild)
+    body+='<div class="guildRow"><div class="mInfo"><span class="mName">🛡 <span class="guildTag">['+
+      esc(G.guild)+"]</span></span>"+
+      '<div class="mDesc">Sua guilda — o nome aparece no seu perfil (Status) e no ranking global.</div></div>'+
+      '<button class="btn" data-reino="leave-guild">Sair</button></div>';
+  if(GUILDS.mode==="online"){
+    body+=GUILDS.rows.length?GUILDS.rows.map(function(g){
+      var mine=G.guild===g.name;
+      return '<div class="guildRow"><div class="mInfo"><span class="mName">'+esc(g.name)+"</span>"+
+        '<div class="mDesc">líder @'+esc(g.leader)+" · "+(GUILDS.counts[g.name]||0)+" membro(s)</div></div>"+
+        (mine?'<button class="btn" disabled>✓ Sua guilda</button>'
+          :'<button class="btn gold" data-reino="join-guild" data-name="'+esc(g.name)+'">Entrar</button>')+"</div>";
+    }).join(""):'<p class="reinoNote">Nenhuma guilda fundada ainda. A primeira leva seu nome na história.</p>';
+    if(!WORLD.user)body+='<p class="reinoNote">Pra fundar/entrar de verdade, entre no mundo compartilhado na aba Jornal.</p>';
+  }else if(GUILDS.mode==="local"){
+    body+='<p class="reinoNote"><span class="err">Guildas do servidor indisponíveis.</span> '+
+      esc(GUILDS.note)+" Você ainda pode registrar uma guilda neste aparelho — ela entra no seu perfil e sincroniza depois.</p>";
+  }else body+='<p class="reinoNote">'+esc(GUILDS.note)+"</p>";
+  el.innerHTML='<h3>🛡 GUILDAS</h3>'+
+    '<p class="sub">Crie ou entre numa guilda: o nome vai pro seu perfil e pro ranking. '+
+    "Guerra de castelo vem numa próxima etapa — primeiro, juntar o povo.</p>"+body+
+    '<div class="reinoForm"><input type="text" id="guildName" maxlength="24" '+
+    'placeholder="Nome da nova guilda" aria-label="Nome da nova guilda">'+
+    '<button class="btn gold" data-reino="create-guild">Fundar guilda</button>'+
+    '<button class="btn" data-reino="refresh-guilds">Atualizar</button></div>';
+}
+function renderReino(){
+  ensureReino();announceEventIfActive();
+  renderHoje();renderEventos();renderElo();renderChefe();renderMercado();renderGuildas();
+}
+function reinoOnlineRefresh(){loadBoss();loadMarket();loadGuilds()}
+$("#scr-reino").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-reino]");if(!b||b.disabled)return;
+  var act=b.dataset.reino;ensureReino();audio();
+  if(act==="claim-streak"){
+    var today=todayKey(),st=G.streak;
+    if(st.last===today)return;
+    st.count=(st.last&&dayDiff(st.last,today)<=2)?st.count+1:1;
+    st.last=today;
+    var reward=20+10*Math.min(st.count,7);
+    G.gold+=reward;if(st.count%3===0)G.potions++;
+    sCoin();saveGame();syncWorld();renderHoje();
+    toast("🔥 Dia "+st.count+" de streak: +"+reward+" de ouro"+(st.count%3===0?" e +1 poção":"")+"!");
+    if(st.count>=7)addFeat("Streak de 7 dias de login — o reino já reconhece o rosto.");
+  }
+  else if(act==="claim-mission"){
+    var m=G.daily.missions[+b.dataset.i],d=m&&missionDef(m.id);
+    if(!d||m.claimed||m.prog<d.target)return;
+    m.claimed=true;G.gold+=d.gold;gainXp(d.xp);sCoin();saveGame();syncWorld();renderHoje();
+    toast("🎯 Missão resgatada: +"+d.gold+" ouro · +"+d.xp+" XP.");
+  }
+  else if(act==="reroll-mission"){
+    if(G.daily.rerollUsed){toast("O reroll grátis de hoje já foi usado.");return}
+    var idx=+b.dataset.i,current=G.daily.missions.map(function(x){return x.id});
+    var fresh=pickMissions(todayKey()+"-reroll-"+Date.now(),current);
+    if(!fresh.length){toast("Sem missão nova pra trocar hoje.");return}
+    G.daily.missions[idx]=fresh[0];G.daily.rerollUsed=true;
+    saveGame();renderHoje();blip(880,.08,"square",.05);
+    toast("🎲 Missão trocada: "+missionDef(fresh[0].id).n);
+  }
+  else if(act==="reroll-prey"){
+    if(G.prey.rerollUsed){toast("A presa de hoje já foi trocada uma vez.");return}
+    if(G.gold<30){toast("Trocar a presa custa 30 de ouro — você tem "+G.gold+".");return}
+    var options=PREY_KINDS.filter(function(p){return p[0]!==G.prey.kind});
+    G.gold-=30;G.prey.kind=options[Math.floor(Math.random()*options.length)][0];
+    G.prey.rerollUsed=true;saveGame();syncWorld();renderHoje();
+    toast("🎯 Nova presa do dia: "+preyName(G.prey.kind)+" (+50% XP e ouro).");
+  }
+  else if(act==="attack-boss"){
+    if(Date.now()<(G.bossCdUntil||0))return;
+    var dmg=40+G.level*6+G.attrs.for*4+equipBonus().dmg*3+Math.floor(Math.random()*31);
+    G.bossCdUntil=Date.now()+15000;saveGame();renderChefe();
+    applyBossDamage(dmg,"ataque direto do Reino");
+    setTimeout(function(){if($("#scr-reino").classList.contains("on"))renderChefe()},15100);
+  }
+  else if(act==="claim-boss")claimBossReward();
+  else if(act==="next-boss")nextBossCycle();
+  else if(act==="refresh-boss")loadBoss();
+  else if(act==="sell"){
+    var sel=$("#mktItem"),price=$("#mktPrice");
+    if(sel)sellItem(sel.value,price?price.value:0);
+  }
+  else if(act==="buy")buyListing(b.dataset.id);
+  else if(act==="cancel-listing")cancelListing(b.dataset.id);
+  else if(act==="claim-sales")claimMarketSales();
+  else if(act==="npc-buy")npcBuyLocal(b.dataset.id);
+  else if(act==="refresh-market")loadMarket();
+  else if(act==="create-guild"){var gn=$("#guildName");createGuild(gn?gn.value:"")}
+  else if(act==="join-guild")joinGuild(b.dataset.name);
+  else if(act==="leave-guild")leaveGuild();
+  else if(act==="refresh-guilds")loadGuilds();
+});
+$("#ctaReino").addEventListener("click",function(){go("reino")});
+ensureReino();announceEventIfActive();renderReino();
+reinoOnlineRefresh();
+setInterval(function(){
+  if($("#scr-reino").classList.contains("on")){renderEventos();renderChefe()}
+},30000);
+
+
 /* ao abrir: carrega o mundo; se ja tinha usuario, entra sozinho */
 if(G.username){$("#worldUser").value=G.username;enterWorld(G.username,true)}
 else refreshWorld();
