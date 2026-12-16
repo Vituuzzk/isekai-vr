@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>Isekai VR — HD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rajdhani:wght@500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0d0b1a;--bg2:#171233;--panel:#1e1842;--panel2:#261d55;--line:#4a3a8a;
@@ -20,12 +20,12 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;t
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"VT323",monospace;font-size:21px;line-height:1.35;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rajdhani","Noto Sans Symbols 2",system-ui,sans-serif;font-size:21px;line-height:1.35;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{image-rendering:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-h1,h2,h3,.px{font-family:"Press Start 2P",monospace;font-weight:400}
-button{font-family:"VT323",monospace;cursor:pointer;min-height:44px}
+h1,h2,h3,.px{font-family:"Silkscreen","Rajdhani",sans-serif;font-weight:400}
+button{font-family:"Rajdhani","Noto Sans Symbols 2",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 /* ---------- botoes pixel ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--panel2);color:var(--ink);
@@ -42,7 +42,7 @@ button{font-family:"VT323",monospace;cursor:pointer;min-height:44px}
 /* ---------- HUD ---------- */
 #hud{position:sticky;top:0;z-index:60;background:rgba(13,11,26,.94);border-bottom:3px solid var(--line);backdrop-filter:blur(6px)}
 #hud .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
-#hud .logo{font-family:"Press Start 2P",monospace;font-size:13px;color:var(--gold);margin-right:4px}
+#hud .logo{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:13px;color:var(--gold);margin-right:4px}
 #hud nav{display:flex;gap:6px;flex-wrap:wrap}
 #hud nav button{background:transparent;border:2px solid transparent;color:var(--muted);font-size:21px;padding:6px 10px;min-height:40px}
 #hud nav button.on{color:var(--gold);border-color:var(--line);background:var(--panel)}
@@ -74,7 +74,7 @@ button{font-family:"VT323",monospace;cursor:pointer;min-height:44px}
  58%{transform:translateY(-6px) scale(1.012,1.024) rotate(-.3deg) skewX(.4deg)}
  82%{transform:translateY(-2px) scale(1.004,1.008) rotate(-.55deg) skewX(.8deg)}}
 .hero .nameplate{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:rgba(10,8,32,.88);
-  border:2px solid var(--gold2);padding:4px 16px;font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);white-space:nowrap}
+  border:2px solid var(--gold2);padding:4px 16px;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--gold);white-space:nowrap}
 /* ---------- secoes ---------- */
 section{padding:52px 0}
 .secTitle{font-size:clamp(17px,3vw,24px);color:var(--gold);margin:0 0 8px;text-shadow:3px 3px 0 #0a0820}
@@ -131,19 +131,19 @@ section{padding:52px 0}
 @media(max-width:640px){.pickRow{grid-template-columns:1fr}}
 .pick{background:var(--bg2);border:3px solid var(--line);padding:16px 10px 12px;text-align:center;color:var(--ink);width:100%}
 .pick img{height:270px;max-width:100%}
-.pick .nm{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);display:block;margin-top:10px;line-height:1.7}
+.pick .nm{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--gold);display:block;margin-top:10px;line-height:1.7}
 .pick .ds{color:var(--muted);font-size:20px}
 .pick.on{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 2px var(--gold2),0 0 26px rgba(242,193,78,.25)}
 .optRow{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
 .opt{background:var(--bg2);border:3px solid var(--line);color:var(--muted);padding:8px 16px;font-size:21px}
 .opt.on{border-color:var(--gold);color:var(--gold);background:var(--panel2)}
-label.f{display:block;font-family:"Press Start 2P",monospace;font-size:11px;color:var(--muted);margin:20px 0 8px;letter-spacing:1px}
-input[type=text]{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"VT323",monospace;
+label.f{display:block;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--muted);margin:20px 0 8px;letter-spacing:1px}
+input[type=text]{width:100%;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:"Rajdhani","Noto Sans Symbols 2",system-ui,sans-serif;
   font-size:26px;padding:10px 14px;min-height:52px}
 input[type=text]:focus{outline:2px solid var(--gold)}
 .abilityBox{text-align:center;background:#0a0820;border:3px dashed var(--line);padding:22px;min-height:150px}
-.abilityBox .rar{font-family:"Press Start 2P",monospace;font-size:11px;letter-spacing:2px}
-.abilityBox .an{font-family:"Press Start 2P",monospace;font-size:clamp(15px,3vw,21px);margin:12px 0;line-height:1.6}
+.abilityBox .rar{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;letter-spacing:2px}
+.abilityBox .an{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(15px,3vw,21px);margin:12px 0;line-height:1.6}
 .abilityBox p{color:var(--muted);margin:0 auto;max-width:560px}
 .r-comum{color:#cfd6e4}.r-rara{color:var(--blue)}.r-epica{color:#c07af5}.r-lendaria{color:var(--gold)}.r-unica{color:#ff7a5c}
 .statLine{display:flex;justify-content:space-between;border-bottom:2px dotted var(--line);padding:5px 2px;font-size:23px}
@@ -166,7 +166,7 @@ input[type=text]:focus{outline:2px solid var(--gold)}
 @keyframes hotBob{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
 #worldBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
 #dialogue{background:#0a0820;border:3px solid var(--line);box-shadow:inset 0 0 0 2px #0a0820;padding:16px 20px;min-height:104px;position:relative}
-#dialogue .who{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);margin-bottom:8px}
+#dialogue .who{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--gold);margin-bottom:8px}
 #dialogue .txt{font-size:25px;min-height:38px}
 #dialogue .next{position:absolute;right:14px;bottom:8px;color:var(--gold);animation:hotBob 1s infinite}
 .pad{display:flex;gap:10px;justify-content:space-between;margin-top:12px}
@@ -318,14 +318,14 @@ details.frameData th{color:var(--ink)}
 .vsSide img{max-height:100%;max-width:92%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.75))}
 .vsSide.right img{transform:scaleX(-1)}
 .vsSide.right img.mirrorTint{transform:scaleX(-1);filter:drop-shadow(0 16px 20px rgba(0,0,0,.75)) hue-rotate(-38deg) saturate(1.5)}
-.vsName{font-family:"Press Start 2P",monospace;font-size:clamp(12px,2.6vw,19px);line-height:1.6;margin-top:10px;
+.vsName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(12px,2.6vw,19px);line-height:1.6;margin-top:10px;
   color:#ffd970;text-shadow:3px 3px 0 #000;overflow-wrap:anywhere}
 .vsSide.right .vsName{color:#ff8a7a}
 .vsTitle{color:#cbb8c8;font-size:20px;min-height:27px}
 .vsMoves{color:#a99ac0;font-size:19px;line-height:1.45;margin-top:6px}
 .vsMoves b{color:#f4ecd8;font-weight:400}
 .vsEmblem{position:relative;align-self:center;text-align:center;padding:0 4px;z-index:2}
-.vsEmblem .vsBig{font-family:"Press Start 2P",monospace;font-size:clamp(30px,7vw,64px);color:#ffdf6b;
+.vsEmblem .vsBig{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(30px,7vw,64px);color:#ffdf6b;
   text-shadow:4px 4px 0 #8a1420,8px 8px 0 #000;transform:rotate(-4deg)}
 .vsEmblem .vsMode{color:#e8b8b8;font-size:19px;margin-top:10px;white-space:nowrap}
 .statBars{max-width:270px;margin:10px auto 0;text-align:left}
@@ -336,7 +336,7 @@ details.frameData th{color:var(--ink)}
 .vsSide.left .statBars .fill{background:linear-gradient(90deg,#c98f1b,#ffd970)}
 .pickTabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px}
 .pickTab{background:#16060d;border:3px solid #4a2432;color:#cbb8c8;padding:12px 14px;font-size:22px;text-align:left}
-.pickTab b{font-family:"Press Start 2P",monospace;font-size:12px;display:block;line-height:1.8;color:#a99ac0}
+.pickTab b{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;display:block;line-height:1.8;color:#a99ac0}
 .pickTab.on{border-color:#ffd970;background:#2a0d16;color:#fff;box-shadow:0 0 0 2px #8a1420,0 0 24px rgba(201,59,74,.35)}
 .pickTab.on b{color:#ffd970}
 .rosterGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -348,22 +348,22 @@ img[src*="amaterasu"]{image-rendering:pixelated}
   padding:12px 8px 10px;text-align:center;min-height:44px}
 .rosterCard .rImgBox{height:172px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .rosterCard img{max-height:100%;max-width:94%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.7))}
-.rosterCard .rName{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:#f4ecd8;
+.rosterCard .rName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;line-height:1.7;color:#f4ecd8;
   display:block;margin-top:8px;overflow-wrap:anywhere}
 .rosterCard .rTitle{color:#a99ac0;font-size:18px;display:block}
 .rosterCard.selP{border-color:#ffd970;box-shadow:0 0 0 2px #c98f1b,0 0 26px rgba(242,193,78,.4)}
 .rosterCard.selE{border-color:#ff5c5c;box-shadow:0 0 0 2px #8a1420,0 0 26px rgba(201,59,74,.45)}
-.rosterCard .selTag{position:absolute;top:8px;left:8px;z-index:3;font-family:"Press Start 2P",monospace;
+.rosterCard .selTag{position:absolute;top:8px;left:8px;z-index:3;font-family:"Silkscreen","Rajdhani",sans-serif;
   font-size:9px;padding:4px 6px;background:#ffd970;color:#3a2405;display:none}
 .rosterCard.selP .selTag{display:block}
 .rosterCard .selTag.foe{background:#c93b4a;color:#fff;left:auto;right:52px}
 .rosterCard.selE .selTag.foe{display:block}
 .rosterCard .fichaBtn{position:absolute;top:6px;right:6px;z-index:4;width:44px;height:44px;min-height:44px;
   border-radius:50%;background:#0a0508;border:3px solid #ffd970;color:#ffd970;
-  font-family:"Press Start 2P",monospace;font-size:16px;line-height:1;padding:0}
+  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:16px;line-height:1;padding:0}
 .rosterCard .fichaBtn:hover{background:#ffd970;color:#3a2405}
 .arenaActions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0 6px}
-#fightStartBtn{font-family:"Press Start 2P",monospace;font-size:clamp(15px,3vw,21px);padding:18px 34px;
+#fightStartBtn{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(15px,3vw,21px);padding:18px 34px;
   background:linear-gradient(180deg,#e0556a,#8a1420);color:#fff;border:3px solid #0a0508;
   box-shadow:inset 0 0 0 2px #ffb3bd,0 6px 0 #3a0810}
 #fightStartBtn:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px #ffb3bd,0 2px 0 #3a0810}
@@ -391,12 +391,12 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 .vsFighter img{height:min(58vh,560px);max-width:96%;filter:drop-shadow(0 20px 26px rgba(0,0,0,.85))}
 .vsFighter.right img{transform:scaleX(-1)}
 .vsFighter.right img.mirrorTint{transform:scaleX(-1);filter:drop-shadow(0 20px 26px rgba(0,0,0,.85)) hue-rotate(-38deg) saturate(1.5)}
-.vsFighter .vfName{font-family:"Press Start 2P",monospace;font-size:clamp(13px,3.4vw,26px);line-height:1.6;
+.vsFighter .vfName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(13px,3.4vw,26px);line-height:1.6;
   color:#ffd970;text-shadow:4px 4px 0 #000;overflow-wrap:anywhere}
 .vsFighter.right .vfName{color:#ff8a7a}
 .vsFighter .vfTitle{color:#d8b8b8;font-size:21px;padding-bottom:14px}
 .vsCenter{position:relative;align-self:center;text-align:center;z-index:2}
-.vsCenter .vsBig{font-family:"Press Start 2P",monospace;font-size:clamp(44px,11vw,110px);color:#ffdf6b;
+.vsCenter .vsBig{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(44px,11vw,110px);color:#ffdf6b;
   text-shadow:5px 5px 0 #8a1420,11px 11px 0 #000;transform:rotate(-4deg)}
 @keyframes vsSlam{0%{transform:scale(2.6) rotate(-10deg);opacity:0}55%{transform:scale(.92) rotate(-3deg);opacity:1}
   100%{transform:scale(1) rotate(-4deg);opacity:1}}
@@ -407,7 +407,7 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 #vsOverlay.on .vsFighter.right{animation:vsInR .6s cubic-bezier(.2,.9,.3,1)}
 #vsBar{padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:#0a0508;border-top:3px solid #6a2432;text-align:center}
-#vsBar .stageName{font-family:"Press Start 2P",monospace;font-size:12px;color:#e8b8b8;line-height:1.9}
+#vsBar .stageName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;color:#e8b8b8;line-height:1.9}
 #vsBar .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 @media(prefers-reduced-motion:reduce){
   #vsOverlay.on .vsCenter .vsBig,#vsOverlay.on .vsFighter.left,#vsOverlay.on .vsFighter.right{animation:none}}
@@ -421,7 +421,7 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 .fichaHead .fTitle{color:#ff9a8a;font-size:22px}
 .fichaHead .fQuote{color:#cbb8c8;font-style:italic;margin:8px 0 0;font-size:21px}
 .fichaSec{margin-top:20px;border-top:2px dotted #6a2432;padding-top:14px}
-.fichaSec h4{font-family:"Press Start 2P",monospace;font-size:11px;color:#ffd970;margin:0 0 8px;line-height:1.8}
+.fichaSec h4{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:#ffd970;margin:0 0 8px;line-height:1.8}
 .fichaSec p{color:#e8dcc8;margin:0 0 10px;font-size:22px}
 .fichaSec ul{margin:0;padding-left:22px;color:#e8dcc8;font-size:22px}
 .fichaSec li{margin-bottom:5px}
@@ -450,10 +450,10 @@ img[src*="amaterasu"]{image-rendering:pixelated}
   object-fit:contain;object-position:50% 50%}
 #amaCut .amaCutShade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.55) 100%);pointer-events:none}
 #amaCut .amaCutTitle{position:absolute;left:0;right:0;top:max(18px,env(safe-area-inset-top,0px));text-align:center;pointer-events:none;padding:0 16px}
-#amaCut .amaCutTitle b{display:block;font-family:"Press Start 2P",monospace;font-size:clamp(13px,3.4vw,24px);line-height:1.7;color:#ff5c6c;text-shadow:0 3px 0 #2a0d16,0 0 26px rgba(255,42,60,.8)}
+#amaCut .amaCutTitle b{display:block;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(13px,3.4vw,24px);line-height:1.7;color:#ff5c6c;text-shadow:0 3px 0 #2a0d16,0 0 26px rgba(255,42,60,.8)}
 #amaCut .amaCutTitle span{display:block;font-size:clamp(19px,4vw,27px);font-style:italic;color:#f4d8dc;text-shadow:0 2px 8px #000}
 #amaCutSkip{position:absolute;z-index:20;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  font-family:"Press Start 2P",monospace;font-size:13px;color:#fff;background:rgba(42,13,22,.92);
+  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:13px;color:#fff;background:rgba(42,13,22,.92);
   border:3px solid #ff2a3c;padding:16px 22px;cursor:pointer;min-height:56px;touch-action:none;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #amaCutSkip:active{background:#6a1420}
@@ -533,12 +533,12 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 #supCut.fromRight .supCrown{margin-left:auto}
 @keyframes supCrownIn{from{transform:translateY(-56px) rotate(-9deg);opacity:0}
   to{transform:translateY(0) rotate(0deg);opacity:1}}
-.supWho{font-family:"Press Start 2P",monospace;font-size:clamp(11px,2vw,16px);line-height:1.8;
+.supWho{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(11px,2vw,16px);line-height:1.8;
   color:#f4ecd8;opacity:0;animation:supFadeUp .45s ease .28s both;text-shadow:0 2px 0 #000}
-.supType{font-family:"Press Start 2P",monospace;font-size:clamp(14px,3vw,24px);line-height:1.7;
+.supType{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(14px,3vw,24px);line-height:1.7;
   color:var(--sup);margin-top:8px;opacity:0;animation:supFadeUp .45s ease .42s both;
   text-shadow:0 3px 0 #000,0 0 22px var(--sup)}
-.supName{font-family:"Press Start 2P",monospace;font-size:clamp(27px,6.4vw,74px);line-height:1.38;max-width:100%;
+.supName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(27px,6.4vw,74px);line-height:1.38;max-width:100%;
   color:#fff;margin-top:12px;overflow-wrap:break-word;
   text-shadow:0 5px 0 #000,4px 4px 0 rgba(0,0,0,.85),0 0 38px var(--sup),0 0 90px var(--sup);
   animation:supSlam .52s cubic-bezier(.16,1.45,.3,1) .58s both}
@@ -550,12 +550,12 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 @keyframes supBarIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .supQuote{font-size:clamp(23px,3.6vw,36px);font-style:italic;color:#f4ecd8;margin-top:16px;
   opacity:0;animation:supFadeUp .55s ease 1.08s both;text-shadow:0 2px 10px #000}
-.supNote{font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.8vw,13px);line-height:1.9;
+.supNote{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(10px,1.8vw,13px);line-height:1.9;
   color:var(--sup);margin-top:12px;opacity:0;animation:supFadeUp .5s ease 1.3s both}
 @keyframes supFadeUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
 #supCutSkip{position:absolute;z-index:5;right:16px;
   bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  font-family:"Press Start 2P",monospace;font-size:12px;color:#fff;background:rgba(10,6,18,.88);
+  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;color:#fff;background:rgba(10,6,18,.88);
   border:3px solid var(--sup);padding:14px 18px;cursor:pointer;min-height:48px}
 #supCutSkip:active{background:rgba(60,44,10,.95)}
 @media(max-width:640px){
@@ -578,22 +578,22 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 .paper h3{font-size:15px;text-align:center;margin:0 0 4px;color:#5a3a10;line-height:1.7}
 .paper .date{text-align:center;border-top:2px solid #8a6a35;border-bottom:2px solid #8a6a35;padding:4px 0;margin-bottom:16px;color:#6a4d20}
 .headline{border-bottom:2px dotted #b3925a;padding:12px 0}
-.headline .hl{font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.8;color:#4a2f0d}
+.headline .hl{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;line-height:1.8;color:#4a2f0d}
 .headline p{margin:6px 0 0;font-size:22px;color:#54401e}
 .bookCard{background:var(--bg2);border:3px solid var(--line);padding:18px;text-align:center}
 .bookCard img{max-height:230px;max-width:100%;width:auto;height:auto}
 .bookCard .sil{filter:brightness(0) opacity(.75)}
-.bookCard h4{font-family:"Press Start 2P",monospace;font-size:12px;color:var(--gold);line-height:1.8;margin:12px 0 6px}
+.bookCard h4{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;color:var(--gold);line-height:1.8;margin:12px 0 6px}
 .bookCard p{color:var(--muted);margin:0;font-size:20px}
 .hallRow{display:flex;gap:16px;align-items:center;border-bottom:2px dotted var(--line);padding:14px 4px}
-.hallRow .pos{font-family:"Press Start 2P",monospace;font-size:18px;color:var(--gold);width:52px;text-align:center}
+.hallRow .pos{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:18px;color:var(--gold);width:52px;text-align:center}
 .hallRow img{height:74px}
 .hallRow .who2{font-size:25px}
 .hallRow .feat{color:var(--muted);font-size:20px}
 /* status */
 .attrRow{display:flex;align-items:center;gap:12px;border-bottom:2px dotted var(--line);padding:10px 2px}
 .attrRow .an2{flex:1;font-size:24px}
-.attrRow .av{font-family:"Press Start 2P",monospace;font-size:16px;color:var(--gold);width:56px;text-align:center}
+.attrRow .av{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:16px;color:var(--gold);width:56px;text-align:center}
 .attrRow button{width:48px;height:48px;font-size:26px;background:var(--panel2);color:var(--gold);border:3px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line)}
 .bar{height:16px;background:#0a0820;border:2px solid var(--line);margin:6px 0 14px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#e0a52e,#ffd970);transition:width .4s}
@@ -629,7 +629,7 @@ img[src*="amaterasu"]{image-rendering:pixelated}
   align-items:flex-end;text-align:right;padding:0 6vw 13vh;opacity:0;pointer-events:none;
   transition:opacity .8s ease}
 #cutTitle.show{opacity:1}
-#cutTitle .tKicker{font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.6vw,13px);
+#cutTitle .tKicker{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(10px,1.6vw,13px);
   color:var(--parch);letter-spacing:2px;text-shadow:2px 2px 0 #000}
 #cutTitle h2{font-size:clamp(36px,7.5vw,88px);line-height:1.18;margin:16px 0 12px;color:#fff;
   text-shadow:4px 4px 0 #0a0820,8px 8px 0 rgba(201,59,74,.55),0 0 44px rgba(242,193,78,.35)}
@@ -645,9 +645,9 @@ img[src*="amaterasu"]{image-rendering:pixelated}
   padding:15vh 20px 0}}
 #cutText{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:18px 22px
   calc(clamp(26px,5.5vh,58px) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#cutCap{font-family:"Press Start 2P",monospace;font-size:clamp(10px,1.8vw,13px);color:var(--gold);
+#cutCap{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(10px,1.8vw,13px);color:var(--gold);
   letter-spacing:1px;text-shadow:2px 2px 0 #000;max-width:900px;margin:0 auto 10px}
-#cutText .txt{font-family:"Press Start 2P",monospace;font-size:clamp(12px,2.1vw,16px);line-height:2.05;
+#cutText .txt{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(12px,2.1vw,16px);line-height:2.05;
   color:#fff;text-shadow:2px 2px 0 #000;max-width:900px;margin:0 auto;min-height:calc(2.05em*3);cursor:pointer}
 @media(max-width:640px){#cutText .txt{min-height:calc(2.05em*4)}}
 #cutText .row{max-width:900px;margin:12px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -669,7 +669,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   background:#0a0820;border:3px solid var(--gold2);color:var(--parch);padding:10px 22px;font-size:23px;z-index:120;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 /* ============ ARENA ONLINE (PeerJS / WebRTC P2P, codigo de sala) ============ */
-#onlineBtn{font-family:"Press Start 2P",monospace;font-size:clamp(13px,2.6vw,17px);padding:16px 26px;
+#onlineBtn{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(13px,2.6vw,17px);padding:16px 26px;
   background:linear-gradient(180deg,#2a7ab5,#144a72);color:#fff;border:3px solid #0a0508;
   box-shadow:inset 0 0 0 2px #9fd8ff,0 6px 0 #08283e}
 #onlineBtn:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px #9fd8ff,0 2px 0 #08283e}
@@ -680,7 +680,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   text-shadow:3px 3px 0 #000}
 #onlineModal .onSub{color:#cbb8c8;margin:0 auto 18px;max-width:620px;font-size:22px}
 #onlineModal .onSub b{color:#ffd970}
-.onCode{font-family:"Press Start 2P",monospace;font-size:clamp(26px,7vw,44px);color:#ffd970;
+.onCode{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(26px,7vw,44px);color:#ffd970;
   letter-spacing:3px;background:#0a0508;border:3px dashed #5db9f5;padding:18px 10px;margin:14px auto;
   max-width:460px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .onStatus{color:#9fd8ff;font-size:23px;min-height:34px;margin:12px 0}
@@ -688,19 +688,19 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .onRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
 .onJoinRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:520px}
 .onJoinRow input{flex:1 1 220px;text-transform:uppercase;text-align:center;letter-spacing:3px;
-  font-family:"Press Start 2P",monospace;font-size:20px}
+  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:20px}
 .onVs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0}
 .onCard{background:#16060d;border:3px solid #4a2432;padding:12px 8px 10px;min-width:0}
 .onCard.me{border-color:#ffd970}
 .onCard.ready{box-shadow:0 0 0 2px #2a7a3a,0 0 22px rgba(95,206,122,.35)}
-.onCard .onWho{font-family:"Press Start 2P",monospace;font-size:10px;color:#a99ac0;line-height:1.8}
+.onCard .onWho{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:10px;color:#a99ac0;line-height:1.8}
 .onCard.me .onWho{color:#ffd970}
 .onCard .onImgBox{height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .onCard img{max-height:100%;max-width:94%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.7))}
-.onCard .onName{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.7;color:#f4ecd8;overflow-wrap:anywhere}
+.onCard .onName{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;line-height:1.7;color:#f4ecd8;overflow-wrap:anywhere}
 .onCard .onReady{font-size:20px;color:#a99ac0}
 .onCard.ready .onReady{color:#5fce7a}
-.onVsMid{align-self:center;font-family:"Press Start 2P",monospace;font-size:clamp(20px,5vw,34px);
+.onVsMid{align-self:center;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(20px,5vw,34px);
   color:#ffdf6b;text-shadow:3px 3px 0 #8a1420,6px 6px 0 #000;transform:rotate(-4deg)}
 .onRoster{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 4px}
 @media(max-width:760px){.onRoster{grid-template-columns:repeat(3,1fr)}
@@ -744,7 +744,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .recGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 @media(max-width:700px){.recGrid{grid-template-columns:repeat(2,1fr)}}
 .recCell{background:#0a0820;border:2px solid var(--line);padding:12px;text-align:center}
-.recCell b{display:block;font-family:"Press Start 2P",monospace;font-size:19px;color:var(--gold);margin-bottom:6px}
+.recCell b{display:block;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:19px;color:var(--gold);margin-bottom:6px}
 .recCell span{color:var(--muted);font-size:19px}
 #worldPanel{margin-bottom:22px}
 #worldPanel .wRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -754,13 +754,13 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #worldSqlBox{margin-top:14px}
 #worldSqlBox textarea{width:100%;min-height:180px;background:#0a0820;border:3px solid var(--line);color:var(--ink);font-family:monospace;font-size:14px;padding:10px}
 .rankRow{display:flex;gap:12px;align-items:center;border-bottom:2px dotted var(--line);padding:9px 2px;flex-wrap:wrap}
-.rankRow .pos{font-family:"Press Start 2P",monospace;color:var(--gold);width:46px;text-align:center}
+.rankRow .pos{font-family:"Silkscreen","Rajdhani",sans-serif;color:var(--gold);width:46px;text-align:center}
 .rankRow .rWho{flex:1;min-width:150px;font-size:24px}
 .rankRow .rWho small{color:var(--muted);display:block;font-size:18px}
 .rankRow .rStats{color:var(--muted);font-size:20px}
 .rankRow.me{background:rgba(242,193,78,.1);border:2px solid var(--gold2);padding:9px 10px}
 .sharedHead{border-bottom:2px dotted var(--line);padding:10px 2px}
-.sharedHead .hl{font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.8;color:var(--gold)}
+.sharedHead .hl{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;line-height:1.8;color:var(--gold)}
 .sharedHead p{margin:4px 0 0;color:var(--ink)}
 .sharedHead .when{color:var(--muted);font-size:18px}
 @media(prefers-reduced-motion:reduce){.rewardBox span,#modalImg.winPose{animation:none}}
@@ -780,20 +780,20 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 .missionRow button,.mktRow button,.guildRow button{padding:8px 16px;min-height:48px;font-size:21px}
 .missionRow.done .mName{color:var(--green)}
 .eventRow.active{background:rgba(242,193,78,.1);border:2px solid var(--gold2);padding:10px}
-.eventRow .evHour{font-family:"Press Start 2P",monospace;color:var(--gold);font-size:13px;min-width:74px}
+.eventRow .evHour{font-family:"Silkscreen","Rajdhani",sans-serif;color:var(--gold);font-size:13px;min-width:74px}
 .bossBar{height:26px;background:#0a0820;border:3px solid #6a2432;margin:10px 0 6px;position:relative}
 .bossBar i{display:block;height:100%;background:linear-gradient(90deg,#7a1f3a,#c93b4a,#e08ae0);transition:width .5s}
-.bossHpTxt{font-family:"Press Start 2P",monospace;font-size:12px;color:#ffb3bd;line-height:1.8}
+.bossHpTxt{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;color:#ffb3bd;line-height:1.8}
 .streakDots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .streakDots span{border:2px solid var(--line);background:#0a0820;color:var(--muted);padding:2px 10px;font-size:19px}
 .streakDots span.on{border-color:var(--gold2);color:var(--gold)}
 .reinoForm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .reinoForm input,.reinoForm select{flex:1 1 180px;background:#0a0820;border:3px solid var(--line);color:var(--ink);
-  font-family:"VT323",monospace;font-size:24px;padding:10px 14px;min-height:52px}
+  font-family:"Rajdhani","Noto Sans Symbols 2",system-ui,sans-serif;font-size:24px;padding:10px 14px;min-height:52px}
 .reinoForm input:focus,.reinoForm select:focus{outline:2px solid var(--gold)}
 .reinoNote{color:var(--muted);font-size:20px;margin:10px 0 0}
 .reinoNote b{color:var(--gold)}.reinoNote .err{color:#ff8a7a}.reinoNote .ok{color:var(--green)}
-.eloBig{font-family:"Press Start 2P",monospace;font-size:clamp(20px,4vw,30px);color:var(--gold);line-height:1.5}
+.eloBig{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(20px,4vw,30px);color:var(--gold);line-height:1.5}
 .guildTag{color:#9fd8ff}
 .padroes{max-width:760px;margin:22px auto 0;border-top:2px dotted var(--line);padding-top:16px;
   color:var(--muted);font-size:19px;text-align:left}
@@ -806,13 +806,13 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #dlGate.on{display:flex;padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #dlGate .dlBox{width:min(620px,94vw);margin:auto;text-align:center;padding:30px 26px 26px;
   background:rgba(18,12,46,.92);border:4px solid #0a0820;box-shadow:inset 0 0 0 2px var(--line),0 24px 60px rgba(0,0,0,.7)}
-#dlGate .dlKicker{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--blue);letter-spacing:1px;line-height:1.9}
+#dlGate .dlKicker{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--blue);letter-spacing:1px;line-height:1.9}
 #dlGate h2{font-size:clamp(18px,4.6vw,28px);color:var(--gold);line-height:1.55;margin:10px 0 14px;
   text-shadow:3px 3px 0 #0a0820}
 #dlGate p{color:var(--ink);font-size:23px;margin:0 auto 12px;max-width:520px}
 #dlGate p b{color:var(--gold)}
 #dlGate .dlSize{display:inline-block;background:#0a0820;border:3px solid var(--gold2);color:var(--parch);
-  font-family:"Press Start 2P",monospace;font-size:clamp(15px,4vw,21px);padding:12px 20px;margin:6px 0 16px}
+  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(15px,4vw,21px);padding:12px 20px;margin:6px 0 16px}
 #dlGate .dlList{color:var(--muted);font-size:20px;margin:0 auto 20px;max-width:500px;line-height:1.5}
 #dlGate .dlBtns{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto}
 #dlGate .dlBtns .btn{width:100%;font-size:25px;padding:16px 18px}
@@ -820,19 +820,19 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #dlGate .dlBarWrap{height:30px;background:#0a0820;border:3px solid var(--line);margin:18px auto 10px;max-width:500px;overflow:hidden}
 #dlGate .dlBar{height:100%;width:0%;background:repeating-linear-gradient(45deg,#e0a52e 0 16px,#ffd970 16px 32px);
   transition:width .25s ease}
-#dlGate .dlPct{font-family:"Press Start 2P",monospace;font-size:clamp(20px,5vw,30px);color:var(--gold)}
+#dlGate .dlPct{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(20px,5vw,30px);color:var(--gold)}
 #dlGate .dlFile{color:var(--muted);font-size:20px;min-height:28px;margin-top:6px}
 #dlGate .dlErr{color:#ff8a7a;font-size:22px;margin:10px auto;max-width:500px}
 @media(prefers-reduced-motion:reduce){#dlGate .dlBar{transition:none}}
 /* painel de arquivos no rodape (configuracoes) */
 #dlPanel{max-width:640px;margin:22px auto 0;background:var(--bg2);border:3px solid var(--line);padding:16px 18px}
-#dlPanel .dlPanelTitle{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);line-height:1.9}
+#dlPanel .dlPanelTitle{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--gold);line-height:1.9}
 #dlPanel p{color:var(--muted);margin:8px 0 12px;font-size:20px}
 #dlPanel p b{color:var(--ink)}
 #dlPanel .dlPanelBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #dlPanel .btn{font-size:21px;padding:10px 16px;min-height:50px}
 #sndPanel{max-width:640px;margin:22px auto 0;background:var(--bg2);border:3px solid var(--line);padding:16px 18px;text-align:left}
-#sndPanel .dlPanelTitle{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);line-height:1.9;text-align:center}
+#sndPanel .dlPanelTitle{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:11px;color:var(--gold);line-height:1.9;text-align:center}
 #sndPanel p{color:var(--muted);margin:8px 0 14px;font-size:20px;text-align:center}
 #sndPanel .sndRow{display:flex;align-items:center;gap:14px;margin:10px 0}
 #sndPanel .sndRow label{flex:0 0 86px;font-size:22px;color:var(--ink)}
@@ -877,6 +877,78 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
   .vsCenter .vsBig{font-size:40px}
   .vsSide .reiIdleAnim{width:100%}
   .rosterCard .reiIdleAnim{width:min(118px,100%)}
+}
+
+/* ===== playtest retrato: correcoes ===== */
+body{font-size:22px;font-weight:500}
+h1,h2,h3,.px{font-weight:700}
+button{font-weight:600}
+.hero .shade{background:linear-gradient(90deg,rgba(10,8,26,.94) 0%,rgba(10,8,26,.78) 52%,rgba(10,8,26,.28) 82%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero p.sub{color:#efe8ff;text-shadow:1px 1px 0 #000}
+.hero .cta .btn{min-height:60px;justify-content:center}
+@media(max-width:640px){
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .cta .btn{width:100%;padding:12px 8px;font-size:21px}
+  /* menu em 2 fileiras compactas, sem cortar texto */
+  #hud .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;
+    grid-template-areas:"logo sound" "nav nav"}
+  #hud .logo{display:block;grid-area:logo;font-size:11px}
+  #hud nav{grid-area:nav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  #hud nav button{font-size:13px;letter-spacing:-.3px;padding:3px 1px;white-space:normal;line-height:1.05;overflow-wrap:break-word;min-height:34px}
+  #soundBtn{grid-area:sound;font-size:16px;padding:2px 8px;min-height:34px;white-space:nowrap}
+  #hud .sp,#hudGold,#padStatus{display:none!important}
+  /* arena em retrato: faixa alta (recorte lateral, HUD recuado no canvas) */
+  #arenaWrap{overflow:hidden}
+  #arena{width:146%;max-width:none;margin-left:-23%}
+  #scr-batalha section{padding-top:8px!important}
+  /* selecao */
+  .vsStage{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}
+  .vsSide .vsImgBox{height:168px}
+  .vsSide img{max-height:168px;max-width:100%;object-fit:contain}
+  .vsSide .reiIdleAnim{width:150px}
+  .vsName{font-size:13px;min-height:34px}
+  .vsTitle{min-height:44px}
+  .rosterCard .rImgBox{height:112px}
+  .rosterCard .rName{font-size:11px;overflow-wrap:normal;word-break:normal;hyphens:none;min-height:34px}
+  .rosterCard .fichaBtn{width:34px;height:34px;min-height:34px;font-size:14px;top:4px;right:4px;opacity:.92}
+  .rosterCard .selTag{top:4px;left:4px}
+  .rosterCard .selTag.foe{left:4px;right:auto;top:30px}
+  .pickTab b{font-size:11px}
+}
+/* Amaterasu: arte com fundo preto vira transparente sobre fundo escuro */
+img[src*="amaterasu"]{mix-blend-mode:screen}
+.rosterCard .rImgBox,.vsSide .vsImgBox,.fichaHead .fImgBox{background:radial-gradient(ellipse at 50% 92%,rgba(255,42,60,.18),transparent 65%)}
+.supPortrait img[src*="amaterasu"]{mix-blend-mode:screen}
+/* jornal: selo separado do titulo */
+.headline .mineTag{display:block;width:max-content;margin:6px 0 2px;padding:1px 10px}
+/* cutscene video: tela cheia de verdade em retrato, legenda nao duplica */
+@media(orientation:portrait){
+  #amaCut video:not(.amaCutBg){object-fit:cover;object-position:50% 50%}
+  #amaCut .amaCutBg{display:none}
+}
+#amaCut .amaCutTitle{transition:opacity .6s ease}
+#amaCut.titleOut .amaCutTitle{opacity:0}
+/* pausa + instrucoes antes da luta */
+#arenaWrap{position:relative}
+.fightOverlay{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;
+  background:rgba(5,3,18,.78);padding:14px;text-align:center}
+.fightOverlay.on{display:flex}
+.fightOverlay .box{background:rgba(18,12,46,.96);border:3px solid var(--gold2);padding:18px 20px;max-width:560px;width:100%}
+.fightOverlay h3{color:var(--gold);font-size:18px;margin:0 0 10px;line-height:1.6}
+.fightOverlay p{color:#efe8ff;margin:0 0 8px;font-size:20px;line-height:1.45}
+.fightOverlay p b{color:var(--gold)}
+.fightOverlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media(max-width:640px){.fightOverlay p{font-size:18px}.fightOverlay .box{padding:12px}}
+
+@media(max-width:640px){
+  #vsOverlay .vsArena{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}
+  .vsFighter img{height:min(44vh,420px);max-width:100%;object-fit:contain}
+  .vsFighter .reiIdleAnim{width:min(44vw,300px);margin:0 auto}
+  .vsFighter .vfName{font-size:12px;letter-spacing:0;overflow-wrap:anywhere}.vsFighter .vfTitle{overflow-wrap:anywhere}
+  .vsFighter .vfTitle{font-size:16px;padding:0 4px 10px;overflow-wrap:break-word}
+  .vsCenter .vsBig{font-size:34px}
+  .fightControls .fightBtns button small{font-size:13px;line-height:1.15}
+  .fightControls .fightBtns button{font-size:16px;overflow-wrap:break-word}
 }
 </style>
 </head>
@@ -1143,7 +1215,16 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
       <span><span class="onDot" id="onlineDot"></span><span id="onlineBarText">Online</span></span>
       <span>Ping <b class="onPingVal" id="onlinePing">—</b></span>
     </div>
-    <div id="arenaWrap"><canvas id="arena" width="1280" height="720" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas></div>
+    <div id="arenaWrap"><div class="fightOverlay" id="pauseOverlay" role="dialog" aria-label="Luta pausada"><div class="box">
+      <h3>PAUSA</h3><p>A luta está parada. Respira, reencarnado.</p>
+      <div class="row"><button class="btn gold" id="pauseResumeBtn" type="button">Continuar</button>
+      <button class="btn" id="pauseChangeBtn" type="button">Trocar lutadores</button>
+      <button class="btn" id="pauseHomeBtn" type="button">Início</button></div></div></div>
+    <div class="fightOverlay" id="fightIntro" role="dialog" aria-label="Como lutar"><div class="box">
+      <h3 id="fightIntroTitle">ANTES DE LUTAR</h3>
+      <p id="fightIntroText"></p>
+      <div class="row"><button class="btn gold" id="fightIntroBtn" type="button">LUTAR!</button></div></div></div>
+    <canvas id="arena" width="1280" height="720" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas></div>
     <div class="fightControls" aria-label="Controles da luta">
       <div id="joyZone" role="application" aria-label="Joystick: arrastar para andar ou correr, para cima pula, para baixo defende">
         <div id="joyBase">
@@ -1155,10 +1236,10 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
       </div>
       <div class="fightBtns">
         <button data-k="dash"><span id="btnDashLabel">DASH</span><small id="btnDashHint">esquiva</small></button>
-        <button data-k="light"><span id="btnLightLabel">CORTE</span><small>segurar = combo</small></button>
-        <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pro alto</small></button>
+        <button data-k="light" aria-label="Golpe leve"><span id="btnLightLabel">CORTE</span><small id="btnLightHint">leve · segurar = combo</small></button>
+        <button data-k="heavy"><span id="btnHeavyLabel">LANÇAR</span><small id="btnHeavyHint">pesado · pro alto</small></button>
         <button data-k="block" aria-label="Defender, segurar">DEFESA<small>segurar</small></button>
-        <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">40 de mana</small></button>
+        <button data-k="special"><span id="btnSpecialLabel">ÚNICA</span><small id="btnSpecialHint">especial · 40 de mana</small></button>
         <button data-k="berserk" aria-label="Ativar o Modo Berserk"><span id="btnBerserkLabel">BERSERK</span><small id="btnBerserkHint">mana cheia</small></button>
         <button data-k="sig" aria-label="Assinatura: o golpe único do personagem"><span id="btnSigLabel">ASSINATURA</span><small id="btnSigHint">assinatura · 15 de mana</small></button>
         <button data-k="cancel" aria-label="Quebra de Ritmo: cancelar a recuperação do golpe"><span>ROMPER</span><small id="btnCancelHint">quebra de ritmo · 25</small></button>
@@ -1388,7 +1469,7 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
   <div class="px" style="color:var(--gold);font-size:12px;margin-bottom:10px">ISEKAI VR</div>
   Um mundo só. Uma história só. E você dentro dela.
   <div class="padroes">
-    <b>⚖ Padrões do Isekai VR</b> — pra não ficar bagunçado:
+    <b>Padrões do Isekai VR</b> — pra não ficar bagunçado:
     <ul>
       <li>Personagem só entra com <b>lore, ficha completa, mana, passiva e Berserk próprio</b> — nada de boneco vazio.</li>
       <li>Mínimo de <b>12 animações</b> por personagem: idle, andar, correr, pular, dash, leve, pesado, defesa, dano, morte, vitória e especial.</li>
@@ -1416,7 +1497,7 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
     </div>
   </div>
   <div id="dlPanel">
-    <div class="dlPanelTitle">⚙ ARQUIVOS DO JOGO</div>
+    <div class="dlPanelTitle">ARQUIVOS DO JOGO</div>
     <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 8,0 MB).</p>
     <div class="dlPanelBtns">
       <button class="btn gold" id="dlPanelBtn" type="button">⬇ Baixar arquivos</button>
@@ -1470,7 +1551,7 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
     <div class="stageName">ARENA DA SOMBRA · MELHOR DE 3 · VENÇA 2 ROUNDS</div>
     <div class="row">
       <button class="btn" id="vsBackBtn">Trocar lutadores</button>
-      <button class="btn red" id="vsFightBtn" style="font-family:'Press Start 2P',monospace;font-size:15px;padding:16px 30px">LUTEM!</button>
+      <button class="btn red" id="vsFightBtn" style="font-family:'Silkscreen',sans-serif;font-size:15px;padding:16px 30px">LUTEM!</button>
     </div>
   </div>
 </div>
@@ -1577,7 +1658,7 @@ details.frameData th,details.frameData td{overflow-wrap:break-word}
         <button class="btn" id="dlNoBtn" type="button">Jogar sem baixar</button>
       </div>
       <p class="dlNote">Sem baixar, o jogo carrega cada arquivo na hora — pode dar umas travadinhas.
-        Dá pra baixar depois em <b>⚙ Arquivos do jogo</b>, no fim da página.</p>
+        Dá pra baixar depois em <b>Arquivos do jogo</b>, no fim da página.</p>
     </div>
     <div id="dlProgress" hidden>
       <div class="dlKicker">BAIXANDO O MUNDO…</div>
@@ -1612,7 +1693,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    assume se o video nao comecar). Aceitando, baixa tudo com barra de
    progresso e guarda em Cache Storage; nas proximas entradas detecta
    o cache e entra direto, com as cutscenes tocando do arquivo local.
-   No rodape (⚙ Arquivos do jogo) da pra baixar de novo ou limpar. */
+   No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
   var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v2";
   var FILES=[
@@ -1648,9 +1729,14 @@ var DL=(function(){
   ];
   var TOTAL=FILES.reduce(function(a,f){return a+f[1]},0);
   var flag=null;try{flag=localStorage.getItem(FLAG)}catch(e){}
-  var state=flag==="done"?"done":flag==="declined"?"declined":"ask";
+  var savedDone=[];
+  try{var parsed=JSON.parse(flag||"null");
+    if(parsed&&Array.isArray(parsed.done))savedDone=parsed.done}catch(e){}
+  var state=flag==="done"||savedDone.length?"done":flag==="declined"?"declined":"ask";
   var blobURLs={},downloading=false,aborter=null;
   function setFlag(v){try{if(v)localStorage.setItem(FLAG,v);else localStorage.removeItem(FLAG)}catch(e){}}
+  function persistDone(){ /* guarda o que ja baixou: recarregar nao pede tudo de novo */
+    try{localStorage.setItem(FLAG,JSON.stringify({done:Object.keys(blobURLs)}))}catch(e){}}
   function mb(n){return (n/1000000).toFixed(1).replace(".",",")+" MB"}
   function cacheOK(){return "caches" in window}
   function url(path){return blobURLs[path]||path}
@@ -1692,8 +1778,10 @@ var DL=(function(){
     $("#dlPct").textContent=pct+"%";
     $("#dlFile").textContent=mb(Math.min(doneBytes,TOTAL))+" de "+mb(TOTAL)+(label?" · "+label:"");
   }
-  function fetchFile(f,onBytes,signal){
-    return fetch(f[0],{signal:signal,cache:"reload"}).then(function(res){
+  function fetchOnce(f,onBytes,signal,attempt){
+    var modes=["reload","default","no-cache","default"];
+    var url=f[0]+(attempt>=2?"?dl="+Date.now()+"-"+attempt:"");
+    return fetch(url,{signal:signal,cache:modes[Math.min(attempt,3)]}).then(function(res){
       if(!res.ok)throw new Error("HTTP "+res.status);
       if(res.body&&res.body.getReader){
         var reader=res.body.getReader(),chunks=[],got=0;
@@ -1704,26 +1792,49 @@ var DL=(function(){
         return pump();
       }
       return res.blob().then(function(b){onBytes(b.size);return b});
+    }).then(function(blob){
+      /* arquivo truncado nao conta como baixado */
+      if(blob.size<f[1]*.9)throw new Error("truncado "+blob.size+"/"+f[1]);
+      return blob;
     });
   }
-  function download(){
+  function fetchFile(f,onBytes,signal){
+    var attempt=0;
+    var tryIt=function(){
+      return fetchOnce(f,onBytes,signal,attempt).catch(function(err){
+        if(err&&err.name==="AbortError")throw err;
+        attempt++;
+        if(attempt>=4)throw err;
+        onBytes(0);
+        return new Promise(function(r){setTimeout(r,500*attempt)}).then(tryIt);
+      });
+    };
+    return tryIt();
+  }
+  function download(silent){
     if(downloading)return;downloading=true;
-    $("#dlErr").hidden=true;$("#dlRetryBtn").hidden=true;
-    $("#dlCancelBtn").textContent="Cancelar e jogar";
-    $("#dlProgTitle").textContent="SEGURA AÍ, REENCARNADO";
-    showGate(true);progressUI(0,"preparando…");
+    /* so baixa o que falta: o que ja esta guardado nao desce de novo */
+    var todo=FILES.filter(function(f){return !blobURLs[f[0]]});
+    var todoBytes=todo.reduce(function(a,f){return a+f[1]},0);
+    if(!silent){
+      $("#dlErr").hidden=true;$("#dlRetryBtn").hidden=true;
+      $("#dlCancelBtn").textContent="Cancelar e jogar";
+      $("#dlProgTitle").textContent="SEGURA AÍ, REENCARNADO";
+      showGate(true);progressUI(TOTAL-todoBytes,"preparando…");
+    }
     aborter=("AbortController" in window)?new AbortController():null;
     var signal=aborter?aborter.signal:undefined;
-    var received=0,failed=[],idx=0;
+    var received=TOTAL-todoBytes,failed=[],idx=0;
     var cacheP=cacheOK()?caches.open(CACHE).catch(function(){return null}):Promise.resolve(null);
     function worker(){
-      if(idx>=FILES.length)return Promise.resolve();
-      var f=FILES[idx++],last=0;
+      if(idx>=todo.length)return Promise.resolve();
+      var f=todo[idx++],last=0;
       return fetchFile(f,function(got){
-          received+=got-last;last=got;progressUI(received,f[2]+"…");
+          received+=got-last;last=got;if(!silent)progressUI(received,f[2]+"…");
         },signal).then(function(blob){
-          received+=f[1]-last;progressUI(received,f[2]+" ✓");
+          received+=f[1]-last;if(!silent)progressUI(received,f[2]+" ✓");
           try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
+          persistDone();
           return cacheP.then(function(cache){
             if(cache)return cache.put(f[0],new Response(blob,
               {headers:{"Content-Type":blob.type||"application/octet-stream"}}))
@@ -1731,30 +1842,36 @@ var DL=(function(){
           });
         }).catch(function(err){
           if(err&&err.name==="AbortError")throw err;
-          failed.push(f);received+=f[1]-last;progressUI(received,"");
+          failed.push(f);received+=f[1]-last;if(!silent)progressUI(received,"");
         }).then(worker);
     }
-    Promise.all([worker(),worker(),worker()]).then(function(){
+    /* 2 por vez: 5 em paralelo derrubava os arquivos grandes */
+    Promise.all([worker(),worker()]).then(function(){
       downloading=false;
+      applyVideoBlobs();
+      if(typeof preloadSheets==="function")preloadSheets();
       if(failed.length){
+        /* parcial tambem persiste: entra direto e completa em silencio depois */
+        state="done";persistDone();panel();
+        if(silent)return;
         var err=$("#dlErr");err.hidden=false;
-        err.textContent="⚠ "+failed.length+" arquivo(s) não baixaram (rede?). "+
-          "O resto já está guardado — tenta de novo ou joga assim mesmo.";
+        err.textContent="⚠ "+failed.length+" arquivo(s) não baixaram agora (rede?). "+
+          "O resto já está guardado neste aparelho — pode jogar: eu completo o que falta em silêncio, sem pedir de novo.";
         $("#dlRetryBtn").hidden=false;
         $("#dlCancelBtn").textContent="Jogar assim mesmo";
         $("#dlProgTitle").textContent="QUASE LÁ";
         return;
       }
-      state="done";setFlag("done");panel();
-      applyVideoBlobs();
-      if(typeof preloadSheets==="function")preloadSheets();
+      state="done";persistDone();panel();
+      if(silent)return;
       progressUI(TOTAL,"tudo guardado ✓");
       $("#dlProgTitle").textContent="MUNDO BAIXADO! ⚔";
       setTimeout(function(){hideGate();
         toast("✓ Arquivos guardados — cutscenes sem travar.");},650);
     }).catch(function(err){
       downloading=false;
-      if(err&&err.name==="AbortError")return; /* cancelado: quem clicou ja resolveu */
+      if(err&&err.name==="AbortError")return;
+      if(silent)return;
       var e2=$("#dlErr");e2.hidden=false;
       e2.textContent="⚠ O download falhou. Confere a conexão e tenta de novo, ou joga sem baixar.";
       $("#dlRetryBtn").hidden=false;
@@ -1773,24 +1890,19 @@ var DL=(function(){
     toast("Download limpo. Na próxima entrada eu pergunto de novo.");
   }
   function adoptCache(){
-    /* cache completo de uma visita anterior: entra direto, sem perguntar */
-    if(!cacheOK())return Promise.resolve(false);
+    /* cache de uma visita anterior (mesmo parcial): entra direto, sem
+       perguntar; o que faltar completa em silencio depois */
+    if(!cacheOK())return Promise.resolve(savedDone.length>0);
     return caches.open(CACHE).then(function(cache){
-      return cache.keys().then(function(keys){
-        var have={};keys.forEach(function(r){
-          try{have[new URL(r.url).pathname.split("/").pop()]=r.url}catch(e){}
-        });
-        var missing=FILES.filter(function(f){return !have[f[0].split("/").pop()]});
-        if(missing.length)return false;
-        return Promise.all(FILES.map(function(f){
-          return cache.match(f[0]).then(function(res){
-            return res?res.blob():null;
-          }).then(function(blob){
-            if(blob)try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
-          }).catch(function(){});
-        })).then(function(){return true});
-      });
-    }).catch(function(){return false});
+      return Promise.all(FILES.map(function(f){
+        return cache.match(f[0]).then(function(res){
+          return res?res.blob():null;
+        }).then(function(blob){
+          if(blob&&blob.size>=f[1]*.9)
+            try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
+        }).catch(function(){});
+      })).then(function(){return Object.keys(blobURLs).length>0});
+    }).catch(function(){return savedDone.length>0});
   }
   function init(){
     panel();
@@ -1806,13 +1918,16 @@ var DL=(function(){
     if(state==="ask")gateTimer=setTimeout(function(){showGate(false)},450);
     adoptCache().then(function(ok){
       if(gateTimer)clearTimeout(gateTimer);
-      if(!ok){if(state==="ask")showGate(false);
-        else if(state==="done"&&cacheOK())download(); /* cache velho/incompleto: renova uma vez */
-        return}
+      if(!ok){
+        if(state==="ask")showGate(false);
+        else if(state==="done")download(true); /* completa em silencio, sem modal */
+        return;
+      }
       var wasAsk=state==="ask";
-      state="done";setFlag("done");panel();applyVideoBlobs();
+      state="done";persistDone();panel();applyVideoBlobs();
       if(typeof preloadSheets==="function")preloadSheets();
-      if(wasAsk)hideGate(); /* ja tinha tudo guardado: entra direto */
+      if(wasAsk)hideGate(); /* ja tinha guardado: entra direto */
+      if(Object.keys(blobURLs).length<FILES.length)download(true);
     });
   }
   return{init:init,url:url,download:download,
@@ -2603,7 +2718,7 @@ function typewrite(el,text,done){
     if(i%2===0)blip(500+Math.random()*260,.04,"square",.022);
     if(i>=words.length)finish();
   },62);
-  el.onclick=function(){finish()};
+  el.onclick=null; /* clique e tratado uma vez so, no overlay */
 }
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");
@@ -2611,6 +2726,9 @@ function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");
 
 /* ================= navegacao ================= */
 function go(name){
+  if(name!=="batalha"&&typeof F!=="undefined"&&F&&!F.over&&!F.online&&
+     document.querySelector("#scr-batalha").classList.contains("on")&&typeof setPaused==="function")
+    setPaused(true,false);
   if(NET.state!=="idle"&&!NET.leaving&&name!=="batalha"&&name!=="luta")
     leaveOnline("Você saiu da sala online.");
   if((name==="mundo"||name==="status")&&!G.created){toast("Primeiro reencarne: monte seu herói e gire a habilidade.");name="criar"}
@@ -2860,7 +2978,7 @@ function showCut(){
   void next.offsetWidth; /* reinicia o zoom lento a cada cena */
   if(!reduced)next.classList.add(s.kb||"kbIn");
   next.classList.add("on");prev.classList.remove("on");
-  $$("#cutDots i").forEach(function(d,i){d.classList.toggle("on",i<=cutIdx)});
+  $$("#cutDots i").forEach(function(d,i){d.classList.toggle("on",i===cutIdx)});
   var isTitle=!!s.title;
   $("#cutTitle").classList.toggle("show",isTitle);
   $("#cutTitle").setAttribute("aria-hidden",isTitle?"false":"true");
@@ -2872,17 +2990,24 @@ function showCut(){
   if(isTitle){clearInterval(typeTimer);typeState.typing=false;
     $("#cutTxt").textContent="";sLevel();return}
   $("#cutCap").textContent=s.cap||"";
+  var sceneIdx=cutIdx;
   typewrite($("#cutTxt"),s.t,function(){
     var wait=Math.min(5200,2400+s.t.split(" ").length*75);
     cutLater(function(){
-      if(cutIdx<cutScenes.length-1){cutIdx++;showCut()}},wait);
+      /* so avanca sozinho se ninguem mexeu nesta cena */
+      if(cutIdx===sceneIdx&&cutIdx<cutScenes.length-1){cutIdx++;showCut()}},wait);
   });
 }
 function endCut(){cutClearTimers();clearInterval(typeTimer);typeState.typing=false;
   $("#cutTitle").classList.remove("show");
   $("#cutOverlay").classList.remove("on");
   if(cutDone){var d=cutDone;cutDone=null;d()}}
+var cutLastAdvance=0;
 function cutAdvance(){
+  var now=Date.now();
+  if(now-cutLastAdvance<400)return; /* toque duplo nao pula capitulo */
+  cutLastAdvance=now;
+  cutClearTimers(); /* clique cancela o avanco automatico desta cena */
   if(typeState.typing&&typeState.finish){typeState.finish();return} /* 1o clique completa a frase */
   blip(760,.05);
   if(cutIdx>=cutScenes.length-1)endCut();else{cutIdx++;showCut()}
@@ -3120,8 +3245,11 @@ function renderArenaSelect(){
   $("#rosterGrid").innerHTML=rosterAll().map(function(r){
     var d=fighterDef(r.id);
     var cls="rosterCard"+(arenaPick.player===r.id?" selP":"")+(arenaPick.enemy===r.id?" selE":"");
-    return '<div class="'+cls+'">'+
-      '<span class="selTag">VOCÊ</span><span class="selTag foe">OPONENTE</span>'+
+    var tag=arenaPick.player===r.id&&arenaPick.enemy===r.id?
+      '<span class="selTag" style="display:block">VOCÊ × OPONENTE</span>':
+      arenaPick.player===r.id?'<span class="selTag">VOCÊ</span>':
+      arenaPick.enemy===r.id?'<span class="selTag foe" style="display:block;top:4px">OPONENTE</span>':"";
+    return '<div class="'+cls+'">'+tag+
       '<button class="fichaBtn" data-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
       '<button class="pickMain" data-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
       '<span class="rImgBox">'+fighterImgHtml(r.id,d.img,d.name)+'</span>'+
@@ -3409,7 +3537,25 @@ var W=1280,H=720,GROUND=612,STAGE_L=110,STAGE_R=1570,WORLD_W=1680;
 var bgImg=new Image();bgImg.src="assets/img-01-1c2ac62ab9f5.webp";
 var imgCache={};
 function lazyImg(src){if(!imgCache[src])imgCache[src]=new Image();return imgCache[src]}
-function loadImg(src){var i=lazyImg(src);if(!i.src)i.src=DL.url(src);return i}
+function loadImg(src){
+  var i=lazyImg(src);
+  if(i.complete&&i.naturalWidth)return i;
+  if(i._loading)return i;
+  i._loading=true;i._tries=i._tries||0;
+  i.onload=function(){i._loading=false;i._tint=null;i._flash=null};
+  i.onerror=function(){
+    i._loading=false;i._tries++;
+    if(i._tries>6)return;
+    setTimeout(function(){
+      i.removeAttribute("src");
+      i._loading=true;
+      i.src=src+"?r="+i._tries+"-"+Date.now();
+    },600*i._tries);
+  };
+  if(!i.src||(i.complete&&!i.naturalWidth))i.src=DL.url(src);
+  return i;
+}
+function sheetReady(img){return !!(img&&img.complete&&img.naturalWidth)}
 var SHEET_PATHS=["assets/asset-276b795144ec.webp","assets/asset-07644d2104a3.webp","assets/asset-e5003802f7ac.webp",
   "assets/asset-fca5572880b8.webp","assets/asset-1cd363324773.webp",
   "assets/asset-792f90260a9a.webp"];
@@ -3715,6 +3861,7 @@ function newFight(player,enemy,opts){
   /* botoes com os golpes do lutador escolhido */
   var mv=player.moves||{light:"CORTE",heavy:"LANÇAR",special:"ÚNICA"};
   $("#btnLightLabel").textContent=mv.light;
+  var lh=$("#btnLightHint");if(lh)lh.textContent="leve · segurar = combo";
   $("#btnHeavyLabel").textContent=mv.heavy;
   $("#btnSpecialLabel").textContent=mv.special.length>14?"ESPECIAL":mv.special;
   var btnFont=function(label){var w=0;label.split(" ").forEach(function(s){w=Math.max(w,s.length)});
@@ -3731,7 +3878,7 @@ function newFight(player,enemy,opts){
   $("#btnBerserkHint").textContent="mana cheia";
   var bb=document.querySelector('.fightBtns button[data-k="berserk"]');
   if(bb){bb.classList.remove("ready","active");bb.dataset.state=""}
-  $("#btnHeavyHint").textContent=player.charId==="amaterasu"?"envenena":"pro alto";
+  $("#btnHeavyHint").textContent=player.charId==="amaterasu"?"pesado · envenena":"pesado · pro alto";
   var sigDef=signatureOf(player);
   $("#btnSigLabel").textContent=sigDef.name;
   $("#btnSigLabel").parentElement.style.fontSize=btnFont(sigDef.name);
@@ -3825,6 +3972,19 @@ function newFight(player,enemy,opts){
   inputBuffer=[];prevPress={};NET.latchedInput={};
   announce("ROUND 1","#ffd970",58,80);
   go("batalha");
+  ["pauseOverlay","fightIntro"].forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==document.body)document.body.appendChild(el);});
+  var intro=$("#fightIntro");
+  if(intro&&!opts.online){
+    F.hold=true;
+    $("#fightIntroTitle").textContent=player.name+" × "+enemy.name;
+    $("#fightIntroText").innerHTML=
+      "<b>"+esc(mv.light)+"</b> é o golpe <b>leve</b> (segurar encadeia o combo) · "+
+      "<b>"+esc(mv.heavy)+"</b> é o <b>pesado</b> (10 de mana, joga pro alto) · "+
+      "<b>"+esc(mv.special)+"</b> é o <b>especial</b> (40 de mana).<br>"+
+      "Joystick anda e pula, pra baixo defende. <b>BERSERK</b> com mana cheia ou vida ≤30%. "+
+      "Vença 2 rounds — a luta só começa quando você tocar em LUTAR.";
+    intro.classList.add("on");
+  } else if(intro)intro.classList.remove("on");
   if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
 }
 /* ---------- CUTSCENE EM VIDEO: Modo Berserk do Amaterasu e do Rei Victor ----------
@@ -3888,7 +4048,9 @@ function playAmaCutscene(f){
   amaCutState.retried=false;
   amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
+  box.classList.remove("titleOut");
   box.classList.add("on");
+  setTimeout(function(){box.classList.add("titleOut")},2600);
   var fail=function(){if(amaCutState.active)endAmaCutscene(false)};
   var seq=0;
   var attempt=function(){
@@ -4232,20 +4394,27 @@ var joy={id:null,mag:1,jumpLatched:false};
 /* tela cheia + girar pra horizontal, quando o navegador permite */
 $("#fsBtn").addEventListener("click",function(){
   audio();
-  var el=document.documentElement;
+  var el=$("#arenaWrap")||document.documentElement;
   var done=function(){
     if(screen.orientation&&screen.orientation.lock)
       screen.orientation.lock("landscape").catch(function(){});
-    toast("Modo horizontal: arena larga, joystick de um lado e ataques do outro.");
+    toast("Tela cheia: arena larga, joystick de um lado e ataques do outro.");
   };
-  if(document.fullscreenElement){
+  var fail=function(){
+    toast("Este aparelho não deixou tela cheia aqui — a arena em retrato já está grande; girar o celular também funciona.");
+  };
+  if(document.fullscreenElement||document.webkitFullscreenElement){
     if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-    document.exitFullscreen().catch(function(){});
+    if(document.exitFullscreen)document.exitFullscreen().catch(function(){});
+    else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
     return;
   }
-  if(el.requestFullscreen)el.requestFullscreen().then(done).catch(function(){
-    toast("Este navegador não deixou tela cheia aqui — gira o celular que a arena se adapta sozinha.")});
-  else toast("Gira o celular: deitado, a arena fica larga com controles nas laterais.");
+  try{
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req){fail();return}
+    var pr=req.call(el);
+    if(pr&&pr.then)pr.then(done).catch(fail);else done();
+  }catch(e){fail()}
 });
 /* estado do controle (Xbox / PS2 via adaptador USB); o modulo gamepad
    no fim desta secao preenche e pressed() mistura com teclado/toque */
@@ -4279,13 +4448,51 @@ function latchAction(action){
   prevPress[action]=true; /* playerControl nao duplica o mesmo toque */
   NET.latchedInput[action]=true; /* convidado: nao some entre amostras de input */
 }
+function setPaused(v,overlay){
+  if(!F||F.over||F.online)return;
+  F.paused=!!v;
+  if(!F.paused)F.autoPaused=false;
+  $("#pauseBtn").textContent=F.paused?"Continuar":"Pausar";
+  var ov=$("#pauseOverlay");if(ov)ov.classList.toggle("on",F.paused&&overlay!==false);
+  if(F.paused)render();
+}
 function togglePause(){
   if(!F||F.over)return;
   if(F.online){toast("Online não pausa: o oponente continua lutando!");return}
-  F.paused=!F.paused;
-  $("#pauseBtn").textContent=F.paused?"Continuar":"Pausar";
+  setPaused(!F.paused);
 }
+(function(){
+  var r=$("#pauseResumeBtn"),c=$("#pauseChangeBtn"),h=$("#pauseHomeBtn");
+  if(r)r.addEventListener("click",function(){audio();setPaused(false)});
+  if(c)c.addEventListener("click",function(){setPaused(false);if(F)F.over=true;go("luta")});
+  if(h)h.addEventListener("click",function(){setPaused(false);if(F)F.over=true;go("home")});
+  /* saiu da tela / trocou de app / rolou pra longe: pausa sozinho */
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden&&F&&!F.over&&!F.online&&$("#scr-batalha").classList.contains("on"))setPaused(true);
+  });
+  window.addEventListener("blur",function(){
+    if(F&&!F.over&&!F.online&&$("#scr-batalha").classList.contains("on"))setPaused(true);
+  });
+  if(window.IntersectionObserver){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting&&F&&!F.over&&!F.online&&!F.paused&&
+           $("#scr-batalha").classList.contains("on")&&F.phase==="fight"){F.autoPaused=true;setPaused(true,false)}
+        else if(en.isIntersecting&&F&&F.autoPaused&&F.paused)setPaused(false);
+      });
+    },{threshold:.25});
+    var aw=$("#arenaWrap");if(aw)io.observe(aw);
+  }
+})();
 $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
+(function(){
+  var b=$("#fightIntroBtn");
+  if(b)b.addEventListener("click",function(){
+    audio();
+    var intro=$("#fightIntro");if(intro)intro.classList.remove("on");
+    if(F){F.hold=false;F.acc=0;F.lastTs=0;announce("LUTEM!","#ffdf6b",72,56)}
+  });
+})();
 
 /* ================= GAMEPAD: Xbox e PS2 (adaptador USB) =================
    Xbox/XInput e controles "standard": indices padrao da Gamepad API.
@@ -5420,7 +5627,7 @@ function endRound(winner){
   if(winner===F.player)F.wins[0]++;else F.wins[1]++;
   F.slowmo=reduced?0:42;F.flash=reduced?.2:.6;F.shake=19;F.shakeX=winner.face;
   F.camPulse=reduced?0:.12;F.camFocusX=(winner===F.player?F.enemy:F.player).x;
-  announce("K.O.!","#ff5c5c",96,110);
+  announce("K.O.!","#ff5c5c",120,120);
   var loser=winner===F.player?F.enemy:F.player;
   burst(loser.x,loser.y-loser.h*.6,"#ffd970",58,9);
   burst(loser.x,loser.y-loser.h*.6,winner.aura||"#ffffff",30,6.5);
@@ -7107,7 +7314,8 @@ function drawFighter(f){
   var strips=16,imgW=img.naturalWidth,imgH=img.naturalHeight;
   var sheetKind=f.kind==="rei"||f.kind==="mahoraga"||f.kind==="amaterasu";
   var flash=f.flashT>0?flashVersion(img):(f.tint?tintVersion(img,f.tint):null);
-  var baseImg=sheetKind?tintVersion(img,f.aura||"#8a7aff"):img; /* folha carregando: sombra, nao retrato retangular */
+  var baseImg=img; /* folha carregando: arte detalhada do lutador, nunca silhueta */
+  if(sheetKind)preloadSheets(); /* e tenta a folha de novo em segundo plano */
   var velSway=Math.max(-15,Math.min(15,-f.moveAmt*2.2));
   for(var i=0;i<strips;i++){
     var t=1-(i+.5)/strips;
@@ -7233,14 +7441,14 @@ function drawArenaStage(){
   /* lua de sangue */
   var moonX=WORLD_W*.5-(cam-WORLD_W/2)*.05;
   ctx.save();
-  var mg=ctx.createRadialGradient(moonX,120,10,moonX,120,190);
+  var mg=ctx.createRadialGradient(moonX,86,10,moonX,86,170);
   mg.addColorStop(0,"rgba(255,92,92,.5)");mg.addColorStop(1,"rgba(255,42,60,0)");
-  ctx.fillStyle=mg;ctx.beginPath();ctx.arc(moonX,120,190,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=mg;ctx.beginPath();ctx.arc(moonX,86,170,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="#d8342c";ctx.shadowColor="#ff2a3c";ctx.shadowBlur=44;
-  ctx.beginPath();ctx.arc(moonX,120,74,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(moonX,86,58,0,Math.PI*2);ctx.fill();
   ctx.shadowBlur=0;ctx.fillStyle="rgba(90,10,18,.55)";
   [[-24,-16,15],[20,8,11],[2,34,9],[-38,22,8]].forEach(function(c){
-    ctx.beginPath();ctx.arc(moonX+c[0],120+c[1],c[2],0,Math.PI*2);ctx.fill()});
+    ctx.beginPath();ctx.arc(moonX+c[0],86+c[1],c[2],0,Math.PI*2);ctx.fill()});
   ctx.restore();
   /* montanhas e ruinas ao fundo */
   ctx.save();ctx.fillStyle="rgba(10,4,14,.85)";
@@ -7579,9 +7787,10 @@ function drawMeter(x,y,w,f,flip){
   ctx.fillStyle="#0a0820";
   var tickX=flip?x+w-w*SUPER_COST/f.manaMax:x+w*SUPER_COST/f.manaMax;
   ctx.fillRect(tickX-2,y,4,18);
-  ctx.font="20px VT323, monospace";
+  ctx.font="20px Rajdhani, sans-serif";
   ctx.textAlign=flip?"right":"left";
   var blink=reduced||Math.floor(F.clock/16)%2===0;
+  f.mana=Math.max(0,Math.min(f.manaMax,f.mana));
   var label="MANA "+Math.floor(f.mana)+"/"+f.manaMax;
   if(active)label+=" · "+f.berserk.type.toUpperCase()+" ATIVO";
   else if(full&&blink)label+=" ★ MODO PRONTO ★";
@@ -7603,19 +7812,22 @@ function drawMeter(x,y,w,f,flip){
   ctx.fillStyle="#0a0820";
   var flowTick=flip?x+w-w*FLOW_ON/FLOW_MAX:x+w*FLOW_ON/FLOW_MAX;
   ctx.fillRect(flowTick-2,fy,4,7);
-  ctx.font="19px VT323, monospace";
+  ctx.font="19px Rajdhani, sans-serif";
   ctx.textAlign=flip?"left":"right";
-  var flowLabel=f.flowOn?"★ FLUXO VIVO ★ +dano +mana":"FLUXO "+Math.floor(f.flow||0)+"%";
-  ctx.fillStyle=f.flowOn?"#ffb03c":"rgba(185,174,222,.85)";
+  var flowLabel=f.flowOn?"★ FLUXO VIVO ★":"FLUXO "+Math.min(100,Math.floor(f.flow||0))+"%";
+  ctx.fillStyle=f.flowOn?"#ffb03c":"#d8ccff";
   ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
-  ctx.strokeText(flowLabel,flip?x:x+w,fy+8);
-  ctx.fillText(flowLabel,flip?x:x+w,fy+8);
+  var flowX=flip?x+8:x+w-8;
+  ctx.strokeText(flowLabel,flowX,fy+8);
+  ctx.fillText(flowLabel,flowX,fy+8);
   ctx.restore();
 }
 function drawPortraitChip(f,x,flip){
   if(!f.img.complete||!f.img.naturalWidth)return;
   ctx.save();
-  ctx.fillStyle="rgba(7,3,10,.88)";ctx.fillRect(x,14,62,72);
+  var chipG=ctx.createLinearGradient(0,14,0,86);
+  chipG.addColorStop(0,"#3a2a5e");chipG.addColorStop(1,"#160a2e");
+  ctx.fillStyle=chipG;ctx.fillRect(x,14,62,72);
   ctx.strokeStyle=flip?"#c93b4a":"#f2c14e";ctx.lineWidth=3;ctx.strokeRect(x,14,62,72);
   ctx.beginPath();ctx.rect(x+3,17,56,66);ctx.clip();
   var iw=f.img.naturalWidth,ih=f.img.naturalHeight;
@@ -7625,12 +7837,17 @@ function drawPortraitChip(f,x,flip){
   if(f.tint){ctx.globalAlpha=.34;ctx.drawImage(tintVersion(f.img,f.tint),x+31-dw/2,86-dh,dw,dh)}
   ctx.restore();
 }
+function hudInset(){ /* retrato: canvas recortado nas laterais, HUD recua pra dentro */
+  return (window.innerWidth<640&&window.innerHeight>window.innerWidth)?205:0;
+}
 function drawHud(){
   var p=F.player,e=F.enemy;
   var arena=F.mode==="arena";
-  var nameL=arena?104:30,nameR=arena?W-104:W-30,barW=arena?418:492;
-  if(arena){drawPortraitChip(p,26,false);drawPortraitChip(e,W-88,true)}
-  ctx.font="16px 'Press Start 2P', monospace";
+  var ins=hudInset();
+  var nameL=(arena?104:30)+ins,nameR=(arena?W-104:W-30)-ins,barW=arena?418:492;
+  if(ins)barW=Math.min(barW,(nameR-nameL)/2-46);
+  if(arena){drawPortraitChip(p,26+ins,false);drawPortraitChip(e,W-88-ins,true)}
+  ctx.font="16px 'Silkscreen', sans-serif";
   ctx.textAlign="left";ctx.fillStyle=p.berserkT>0?"#ffe27a":"#f2c14e";
   ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
   var pName=p.kind==="mahoraga"&&p.awakened&&p.charId!=="mahoraga2"?"MAHORAGA DESPERTO":p.name;
@@ -7644,7 +7861,7 @@ function drawHud(){
   [[p,false],[e,true]].forEach(function(pair){
     var f=pair[0];if(f.poisonT<=0||f.dead)return;
     var secs=(f.poisonT/60).toFixed(1).replace(".",",");
-    ctx.font="21px VT323, monospace";
+    ctx.font="21px Rajdhani, sans-serif";
     ctx.textAlign=pair[1]?"left":"right";
     ctx.fillStyle="#ff7a9a";ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
     var vx=pair[1]?nameR-barW:nameL+barW;
@@ -7653,7 +7870,7 @@ function drawHud(){
   });
   /* vitorias de round */
   for(var i=0;i<F.roundsToWin;i++){
-    [[(arena?118:44)+i*30,F.wins[0]>i],[(arena?W-118:W-44)-i*30,F.wins[1]>i]].forEach(function(pr){
+    [[(arena?118:44)+ins+i*30,F.wins[0]>i],[(arena?W-118:W-44)-ins-i*30,F.wins[1]>i]].forEach(function(pr){
       ctx.save();ctx.translate(pr[0],96);ctx.rotate(Math.PI/4);
       ctx.fillStyle=pr[1]?"#ffd970":"rgba(10,8,32,.8)";
       ctx.fillRect(-8,-8,16,16);
@@ -7662,48 +7879,54 @@ function drawHud(){
     });
   }
   /* timer */
-  ctx.save();ctx.translate(W/2,60);ctx.rotate(Math.PI/4);
-  ctx.fillStyle="#0a0820";ctx.fillRect(-30,-30,60,60);
-  ctx.strokeStyle="#f2c14e";ctx.lineWidth=3;ctx.strokeRect(-30,-30,60,60);ctx.restore();
-  ctx.textAlign="center";ctx.font="28px 'Press Start 2P', monospace";
+  ctx.save();ctx.translate(W/2,62);ctx.rotate(Math.PI/4);
+  ctx.fillStyle="rgba(5,3,18,.96)";ctx.fillRect(-38,-38,76,76);
+  ctx.strokeStyle="#f2c14e";ctx.lineWidth=4;ctx.strokeRect(-38,-38,76,76);ctx.restore();
+  ctx.textAlign="center";ctx.font="700 30px Rajdhani, sans-serif";
+  ctx.lineWidth=6;ctx.strokeStyle="#050312";
+  var timerTxt=String(Math.ceil(F.timer/60));
+  ctx.strokeText(timerTxt,W/2,73);
   ctx.fillStyle=F.timer<600?"#ff5c5c":"#fff";
-  ctx.fillText(String(Math.ceil(F.timer/60)),W/2,71);
-  ctx.font="20px VT323, monospace";ctx.fillStyle="#b9aede";
+  ctx.fillText(timerTxt,W/2,73);
+  ctx.font="20px Rajdhani, sans-serif";ctx.fillStyle="#b9aede";
   ctx.fillText(arena?"ARENA DA SOMBRA · MELHOR DE 3":
     F.opts.place+" · poções: "+G.potions+" (P)",W/2,H-24);
   /* adaptacao do Mahoraga, legivel dos dois lados */
   [[p,false],[e,true]].forEach(function(pair){
     var f=pair[0],right=pair[1];
     if(f.kind!=="mahoraga")return;
-    ctx.font="21px VT323, monospace";
-    var x=right?W-30:30;
+    ctx.font="700 24px Rajdhani, sans-serif";
+    var x=right?W-30-ins:30+ins;
     ctx.textAlign=right?"right":"left";
     var cats=right?ADAPT_CATS.slice().reverse():ADAPT_CATS;
     cats.forEach(function(c){
       var stacks=f.adapt[c[0]];
       var txt=c[1]+" "+"●".repeat(Math.min(2,stacks))+"○".repeat(Math.max(0,2-stacks));
-      ctx.fillStyle=stacks>=2?"#ff5c8a":(stacks===1?"#e08ae0":"rgba(185,174,222,.55)");
+      var tw=ctx.measureText(txt).width;
+      ctx.fillStyle="rgba(5,3,18,.78)";
+      ctx.fillRect(right?x-tw-8:x-8,104,tw+16,32);
+      ctx.fillStyle=stacks>=2?"#ff8ab0":(stacks===1?"#f0b8ff":"#cfc4f5");
       ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
       ctx.strokeText(txt,x,128);ctx.fillText(txt,x,128);
       x+=(right?-1:1)*(ctx.measureText(txt).width+22);
     });
-    if(f.regenT>0){ctx.fillStyle="#e08ae0";ctx.font="23px VT323, monospace";
+    if(f.regenT>0){ctx.fillStyle="#e08ae0";ctx.font="23px Rajdhani, sans-serif";
       var rt=right?"REGENERANDO — interrompa com LANÇAR!":"REGENERANDO…";
-      ctx.strokeText(rt,right?W-30:30,154);ctx.fillText(rt,right?W-30:30,154)}
+      ctx.strokeText(rt,right?W-30-ins:30+ins,160);ctx.fillText(rt,right?W-30-ins:30+ins,160)}
   });
   if(p.kind==="amaterasu"){
-    ctx.textAlign="left";ctx.font="21px VT323, monospace";
+    ctx.textAlign="left";ctx.font="21px Rajdhani, sans-serif";
     ctx.fillStyle=p.dashCd>0?"rgba(255,138,122,.75)":"#ff8a7a";
     ctx.strokeStyle="#0a0820";ctx.lineWidth=4;
     var tt=p.dashCd>0?"TELEPORTE DE SOMBRA: "+Math.ceil(p.dashCd/60)+"s":"TELEPORTE DE SOMBRA: PRONTO (dash)";
-    ctx.strokeText(tt,30,128);ctx.fillText(tt,30,128);
+    ctx.strokeText(tt,30+ins,128);ctx.fillText(tt,30+ins,128);
   }
   /* botao do especial acende com 40 de mana; o do modo, com mana cheia ou vida baixa */
   if(specialBtnEl){
     var ready=p.mana>=SUPER_COST&&F.phase==="fight";
     if(specialBtnEl.classList.contains("ready")!==ready){
       specialBtnEl.classList.toggle("ready",ready);
-      $("#btnSpecialHint").textContent=ready?"★ PRONTO ★":"40 de mana";
+      $("#btnSpecialHint").textContent=ready?"especial ★ PRONTO ★":"especial · 40 de mana";
     }
   }
   var berserkBtnEl=document.querySelector('.fightBtns button[data-k="berserk"]');
@@ -7722,7 +7945,7 @@ function drawHud(){
     }
   }
   if(specialBtnEl&&finReady&&$("#btnSpecialHint").textContent!=="★ SENTENÇA FINAL ★")
-    $("#btnSpecialHint").textContent="★ SENTENÇA FINAL ★";
+    $("#btnSpecialHint").textContent="especial ★ SENTENÇA ★";
   /* botao da Assinatura acende quando da pra usar; mostra a recarga */
   var sigBtnEl=document.querySelector('.fightBtns button[data-k="sig"]');
   if(sigBtnEl){
@@ -7748,21 +7971,22 @@ function drawHud(){
       $("#btnCancelHint").textContent=canState==="ready"?"★ ROMPE AGORA ★":"quebra de ritmo · 25";
     }
   }
-  drawMeter(30,H-40,400,p,false);
-  drawMeter(W-430,H-40,400,e,true);
+  var meterW=ins?330:400;
+  drawMeter(30+ins,H-40,meterW,p,false);
+  drawMeter(W-30-ins-meterW,H-40,meterW,e,true);
   /* combo gigante */
   [[p,"left"],[e,"right"]].forEach(function(pair){
     var f=pair[0];if(f.combo<2)return;
-    var x=pair[1]==="left"?40:W-40;
+    var x=pair[1]==="left"?40+ins:W-40-ins;
     var pop=f.comboPopT>0?1+f.comboPopT*.035:1;
     ctx.save();ctx.textAlign=pair[1];
-    ctx.font=Math.round(50*pop)+"px 'Press Start 2P', monospace";
+    ctx.font=Math.round(50*pop)+"px 'Silkscreen', sans-serif";
     ctx.lineWidth=9;ctx.strokeStyle="#0a0820";
     ctx.strokeText(f.combo+"",x,196);
     ctx.fillStyle="#ffd970";ctx.fillText(f.combo+"",x,196);
-    ctx.font="24px 'Press Start 2P', monospace";
+    ctx.font="24px 'Silkscreen', sans-serif";
     ctx.strokeText("HITS!",x,230);ctx.fillStyle="#fff";ctx.fillText("HITS!",x,230);
-    ctx.font="26px VT323, monospace";ctx.fillStyle="#ffe9a8";
+    ctx.font="26px Rajdhani, sans-serif";ctx.fillStyle="#ffe9a8";
     ctx.fillText(Math.round(f.comboDmg)+" de dano",x,260);
     ctx.restore();
   });
@@ -7772,7 +7996,7 @@ function drawHud(){
     var alpha=an.t>an.dur-14?Math.max(0,1-(an.t-(an.dur-14))/14):1;
     ctx.save();ctx.globalAlpha=alpha;ctx.textAlign="center";
     ctx.translate(W/2,H/2-70);ctx.scale(sc,sc);
-    ctx.font=an.size+"px 'Press Start 2P', monospace";
+    ctx.font=an.size+"px 'Silkscreen', sans-serif";
     ctx.lineWidth=13;ctx.strokeStyle="#0a0820";ctx.strokeText(an.text,0,0);
     ctx.fillStyle=an.color;ctx.fillText(an.text,0,0);
     ctx.restore();
@@ -7802,37 +8026,37 @@ function drawCutInPanel(att,q,title,sub,phrase,color,alpha){
     }
     ctx.restore();
   }
-  var panelW=580,panelX=fromLeft?(-panelW+slide*(panelW+70)):(W+panelW-slide*(panelW+70)-panelW);
+  var panelW=470,panelX=fromLeft?(-panelW+slide*(panelW+70)):(W+panelW-slide*(panelW+70)-panelW);
   ctx.beginPath();
   ctx.moveTo(panelX,84);ctx.lineTo(panelX+panelW,84);
   ctx.lineTo(panelX+panelW-96,H-84);ctx.lineTo(panelX-96,H-84);
   ctx.closePath();ctx.clip();
   var g=ctx.createLinearGradient(panelX,0,panelX+panelW,H);
-  g.addColorStop(0,"#0a0820");g.addColorStop(.62,"#160a2e");g.addColorStop(1,col);
+  g.addColorStop(0,"rgba(10,8,32,.92)");g.addColorStop(.75,"rgba(22,10,46,.88)");g.addColorStop(1,"rgba(22,10,46,.55)");
   ctx.fillStyle=g;ctx.globalAlpha=.94*(alpha==null?1:alpha);
   ctx.fillRect(panelX-110,74,panelW+220,H-148);
   ctx.globalAlpha=alpha==null?1:alpha;
   /* brilho radial atras da pose */
   var rg=ctx.createRadialGradient(panelX+panelW/2,H*.52,30,panelX+panelW/2,H*.52,340);
-  rg.addColorStop(0,"rgba(255,255,255,.34)");rg.addColorStop(1,"rgba(255,255,255,0)");
+  rg.addColorStop(0,"rgba(255,255,255,.16)");rg.addColorStop(1,"rgba(255,255,255,0)");
   ctx.fillStyle=rg;ctx.fillRect(panelX-110,74,panelW+220,H-148);
   ctx.save();
   ctx.translate(panelX+panelW/2,H-30);
   var pop=reduced?1:(0.86+easeOut(Math.min(1,q*1.35))*.24); /* pose exagerada, estoura a escala */
   ctx.rotate(reduced?0:(fromLeft?-1:1)*.035*(1-slide));
-  if(att.kind==="mahoraga"&&(att.awakened?maho2SheetImg:mahoSheetImg).complete){
+  if(att.kind==="mahoraga"&&sheetReady(att.awakened?maho2SheetImg:mahoSheetImg)){
     var msh=mahoSheet(att.awakened);
     var mfr=att.awakened?msh.frames.portrait[0]:msh.frames.especial[4];
     var msc=(H-84)/mfr[3]*pop;
     ctx.scale(att.face*msc,msc);ctx.imageSmoothingEnabled=true;
     var mimg=att.awakened?maho2SheetImg:mahoSheetImg;
     ctx.drawImage(mimg,mfr[0],mfr[1],mfr[2],mfr[3],-mfr[4],-mfr[3],mfr[2],mfr[3]);
-  }else if(att.kind==="amaterasu"&&amaSheetOf(att).img.complete&&amaSheetOf(att).img.naturalWidth){
+  }else if(att.kind==="amaterasu"&&sheetReady(amaSheetOf(att).img)){
     var aSheet=amaSheetOf(att),afr=aSheet.frames.suprema[att.berserkT>0?0:1];
     var asc=Math.min((H-84)/afr[3],660/afr[2])*pop;
     ctx.scale(att.face*asc,asc);ctx.imageSmoothingEnabled=false;
     ctx.drawImage(aSheet.img,afr[0],afr[1],afr[2],afr[3],-afr[4],-afr[3],afr[2],afr[3]);
-  }else if(att.kind==="rei"&&reiSheetImg.complete&&reiSheetImg.naturalWidth){
+  }else if(att.kind==="rei"&&sheetReady(reiSheetImg)){
     var sfr=REI_FRAMES.especial[2],ssc=(H-84)/sfr[3]*pop;
     ctx.scale(att.face*ssc,ssc);ctx.imageSmoothingEnabled=false;
     ctx.drawImage(reiSheetImg,sfr[0],sfr[1],sfr[2],sfr[3],-sfr[4],-sfr[3],sfr[2],sfr[3]);
@@ -7850,17 +8074,17 @@ function drawCutInPanel(att,q,title,sub,phrase,color,alpha){
   ctx.textAlign=fromLeft?"right":"left";
   ctx.strokeStyle="#0a0820";
   if(sub){
-    ctx.font="17px 'Press Start 2P', monospace";ctx.lineWidth=7;
+    ctx.font="17px 'Silkscreen', sans-serif";ctx.lineWidth=7;
     ctx.strokeText(sub,tx,H-196);ctx.fillStyle="#f4ecd8";ctx.fillText(sub,tx,H-196);
   }
-  ctx.font=(title&&title.length>24?24:30)+"px 'Press Start 2P', monospace";ctx.lineWidth=9;
+  ctx.font=(title&&title.length>24?24:30)+"px 'Silkscreen', sans-serif";ctx.lineWidth=9;
   ctx.strokeText(title||att.name,tx,H-158);
   ctx.fillStyle=col;ctx.fillText(title||att.name,tx,H-158);
-  ctx.font="21px 'Press Start 2P', monospace";ctx.lineWidth=7;
+  ctx.font="21px 'Silkscreen', sans-serif";ctx.lineWidth=7;
   ctx.strokeText(att.name,tx,H-122);
   ctx.fillStyle="#ffffff";ctx.fillText(att.name,tx,H-122);
   if(phrase){
-    ctx.font="italic 30px VT323, monospace";ctx.lineWidth=6;
+    ctx.font="italic 30px Rajdhani, sans-serif";ctx.lineWidth=6;
     ctx.strokeText(phrase,tx,H-84);
     ctx.fillStyle="#f0dfb2";ctx.fillText(phrase,tx,H-84);
   }
@@ -7944,9 +8168,9 @@ function render(){
   F.floaters.forEach(function(fl){
     var pop=fl.t<8?0.6+(fl.t/8)*.55:1.15-Math.min(.15,(fl.t-8)*.01);
     ctx.save();ctx.globalAlpha=Math.min(1,fl.life/28);
-    ctx.font=Math.round((fl.big?42:28)*pop)+"px VT323, monospace";ctx.textAlign="center";
-    ctx.lineWidth=5;ctx.strokeStyle="#0a0820";ctx.strokeText(fl.text,fl.x,Math.max(148,fl.y));
-    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,Math.max(148,fl.y));ctx.restore();
+    ctx.font="700 "+Math.round((fl.big?52:38)*pop)+"px Rajdhani, sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=8;ctx.strokeStyle="#050312";ctx.strokeText(fl.text,fl.x,Math.max(158,fl.y));
+    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,Math.max(158,fl.y));ctx.restore();
   });
   drawForeground();
   ctx.restore();
@@ -7971,9 +8195,9 @@ function render(){
   drawHud();
   if(F.paused){
     ctx.fillStyle="rgba(5,3,18,.72)";ctx.fillRect(0,0,W,H);
-    ctx.textAlign="center";ctx.font="44px 'Press Start 2P', monospace";
+    ctx.textAlign="center";ctx.font="44px 'Silkscreen', sans-serif";
     ctx.fillStyle="#ffd970";ctx.fillText("PAUSA",W/2,H/2-10);
-    ctx.font="26px VT323, monospace";ctx.fillStyle="#f4ecd8";
+    ctx.font="26px Rajdhani, sans-serif";ctx.fillStyle="#f4ecd8";
     ctx.fillText("Esc ou Continuar pra voltar pra luta",W/2,H/2+36);
   }
 }
@@ -7993,7 +8217,7 @@ function fightLoop(ts){
     /* convidado nao simula: manda inputs, interpola o estado do anfitriao */
     try{guestTick(dt)}catch(err){if(!F._errLogged){F._errLogged=true;
       if(window.console)console.error("guestTick",err)}}
-  }else if(!F.paused&&!F.cutscene){
+  }else if(!F.paused&&!F.cutscene&&!F.hold){
     F.acc+=dt;
     var step=1000/60,guard=0;
     while(F.acc>=step&&guard<4){
@@ -9058,7 +9282,15 @@ function loadSharedJournal(){
     });
 }
 function renderRankingRows(rows){
-  $("#globalRanking").innerHTML=rows&&rows.length?rows.map(function(r,i){
+  rows=(rows||[]).slice();
+  var mineIn=rows.some(function(r){return WORLD.user&&r.username===WORLD.user});
+  if(!mineIn&&(G.records.arenaWins||G.records.arenaLosses||G.level>1)){
+    rows.push({username:WORLD.user||"voce",display_name:G.name+" (você, neste aparelho)",
+      level:G.level,wins:(G.records.arenaWins||0)+(G.records.heroWins||0),
+      losses:G.records.arenaLosses||0,reputation:(G.reputation||0),gold:G.gold,guild:G.guild||null});
+    rows.sort(function(a,b){return b.level-a.level||b.wins-a.wins});
+  }
+  $("#globalRanking").innerHTML=rows.length?rows.map(function(r,i){
     return '<div class="rankRow'+(WORLD.user===r.username?" me":"")+'"><span class="pos">'+(i+1)+'º</span>'+
       '<div class="rWho">'+esc(r.display_name||r.username)+
       (r.guild?' <span class="guildTag">['+esc(r.guild)+']</span>':"")+
@@ -9074,10 +9306,7 @@ function loadRanking(){
     .catch(function(){
       return sbFetch(base+tail)
         .then(function(rows){renderRankingRows(rows);return true})
-        .catch(function(){
-          $("#globalRanking").innerHTML='<p style="color:var(--muted)">Ranking global indisponível agora (offline ou tabelas ainda não criadas).</p>';
-          return false;
-        });
+        .catch(function(){renderRankingRows([]);return false});
     });
 }
 function loadSharedHall(){
@@ -9295,7 +9524,14 @@ function reinoFightHooks(o){
 var BOSS={mode:"loading",row:null,note:"Carregando o chefe mundial…"};
 function bossMe(){return WORLD.user||("local:"+G.name)}
 function loadBoss(){
-  return sbFetch("isekai_boss?select=*&id=eq.1").then(function(rows){
+  var settled=false;
+  setTimeout(function(){ /* servidor demorou: chefe local assume, sem travar em Carregando */
+    if(!settled&&BOSS.mode==="loading"){
+      BOSS.mode="local";BOSS.note="Servidor demorou pra responder.";
+      renderChefe();
+    }
+  },4000);
+  return sbFetch("isekai_boss?select=*&id=eq.1").then(function(rows){settled=true;
     if(rows&&rows[0]){BOSS.mode="online";BOSS.row=rows[0];BOSS.note="";}
     else return sbFetch("isekai_boss",{method:"POST",
       headers:{"Prefer":"return=representation"},
@@ -9311,9 +9547,13 @@ function loadBoss(){
 function bossView(){
   ensureReino();
   if(BOSS.mode==="online"&&BOSS.row){
-    var r=BOSS.row,contrib=r.contributions||{},me=contrib[bossMe()]||{};
+    var r=BOSS.row,contrib=Object.assign({},r.contributions||{}),me=contrib[bossMe()]||{};
+    /* dano feito neste aparelho conta mesmo sem login no mundo */
+    var localDmg=G.bossLocal?G.bossLocal.myDmg||0:0;
+    var myDmg=Math.max(me.dmg||0,localDmg);
+    if(myDmg>0)contrib[bossMe()]={dmg:myDmg,claimed:!!me.claimed};
     return {online:true,name:r.name||"Mahoraga",cycle:r.cycle,hp:Math.max(0,r.hp_current),
-      hpMax:r.hp_max,status:r.status,myDmg:me.dmg||0,claimed:!!me.claimed,contrib:contrib};
+      hpMax:r.hp_max,status:r.status,myDmg:myDmg,claimed:!!me.claimed,contrib:contrib};
   }
   var l=G.bossLocal,localContrib={};
   localContrib[bossMe()]={dmg:l.myDmg,claimed:l.claimed};
@@ -9471,8 +9711,7 @@ function sellItem(itemId,price){
     delete G.owned[itemId];
     if(G.equip[e.slot]===itemId)G.equip[e.slot]=null;
   };
-  if(MKT.mode==="online"){
-    if(!WORLD.user){toast("Entre no mundo compartilhado (aba Jornal) pra vender pra outros jogadores.");return}
+  if(MKT.mode==="online"&&WORLD.user){
     sbFetch("isekai_market",{method:"POST",headers:{"Prefer":"return=representation"},
       body:{seller:WORLD.user,item_id:itemId,item_name:e.n,price:price}})
       .then(function(){removeOwned();saveGame();renderStatus();loadMarket();
@@ -9771,17 +10010,23 @@ function renderMercado(){
           :'<button class="btn gold" data-reino="buy" data-id="'+r.id+'">Comprar</button>')+"</div>";
     }).join(""):'<p class="reinoNote">Nenhum anúncio agora. O primeiro pode ser seu.</p>';
     if(!WORLD.user)body+='<p class="reinoNote">Pra comprar e vender entre jogadores, entre no mundo compartilhado na aba Jornal.</p>';
-  }else if(MKT.mode==="local"){
-    body+='<p class="reinoNote"><span class="err">Mercado entre jogadores indisponível.</span> '+
-      esc(MKT.note)+" Enquanto isso, sua lojinha local vende pro mercador viajante "+
-      "(paga até o preço de loja, menos a taxa de 5%).</p>";
+  }else{
+    body+='<p class="reinoNote">Mercado entre jogadores indisponível agora'+
+      (MKT.note?" ("+esc(MKT.note)+")":"")+". Sua lojinha local funciona: o mercador viajante "+
+      "compra de você (até o preço de loja, menos 5%) e vende equipamento aqui mesmo.</p>"+
+      EQUIP.filter(function(e){return !G.owned[e.id]}).slice(0,3).map(function(e){
+        return '<div class="mktRow"><div class="mInfo"><span class="mName">'+esc(e.n)+'</span>'+
+          '<div class="mDesc">mercador viajante · '+esc(e.desc)+'</div></div>'+
+          '<b style="color:var(--gold)">'+e.cost+' ouro</b>'+
+          '<button class="btn gold" data-reino="npc-sell" data-id="'+e.id+'">Comprar</button></div>';
+      }).join("");
     body+=G.marketLocal.length?G.marketLocal.map(function(r){
       return '<div class="mktRow"><div class="mInfo"><span class="mName">'+esc(r.item_name)+"</span>"+
         '<div class="mDesc">sua lojinha local</div></div>'+
         "<b style=\"color:var(--gold)\">"+r.price+" ouro</b>"+
         '<button class="btn gold" data-reino="npc-buy" data-id="'+esc(r.id)+'">Vender pro viajante</button></div>';
     }).join(""):'<p class="reinoNote">Sua lojinha está vazia.</p>';
-  }else body='<p class="reinoNote">'+esc(MKT.note)+"</p>";
+  }
   el.innerHTML='<h3>🏪 MERCADO DOS REENCARNADOS</h3>'+
     '<p class="sub">Lojinha assíncrona entre jogadores: anuncia, sai pra lutar, o ouro espera. '+
     "Taxa de <b>5%</b> na venda (ralo de ouro do reino)"+
@@ -9879,6 +10124,17 @@ $("#scr-reino").addEventListener("click",function(ev){
   else if(act==="cancel-listing")cancelListing(b.dataset.id);
   else if(act==="claim-sales")claimMarketSales();
   else if(act==="npc-buy")npcBuyLocal(b.dataset.id);
+  else if(act==="npc-sell"){
+    var eq=equipById(b.dataset.id);
+    if(eq&&!G.owned[eq.id]){
+      if(G.gold<eq.cost)toast("Ouro insuficiente: custa "+eq.cost+", você tem "+G.gold+".");
+      else{G.gold-=eq.cost;G.owned[eq.id]=true;trackMission("market",1);
+        sCoin();saveGame();syncWorld();renderMercado();renderHoje();
+        toast("🛒 "+eq.n+" é seu por "+eq.cost+" de ouro. Equipe na aba Status!");
+        addNews(G.name.toUpperCase()+" COMPRA "+eq.n.toUpperCase()+" DO MERCADOR VIAJANTE",
+          "Pagou "+eq.cost+" de ouro na lojinha do Reino. O mercado gira, o reino enriquece.");}
+    }
+  }
   else if(act==="refresh-market")loadMarket();
   else if(act==="create-guild"){var gn=$("#guildName");createGuild(gn?gn.value:"")}
   else if(act==="join-guild")joinGuild(b.dataset.name);
