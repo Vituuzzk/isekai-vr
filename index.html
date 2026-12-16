@@ -417,8 +417,16 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 /* cutscene de transformacao do Amaterasu */
 #amaCut{position:fixed;inset:0;z-index:108;background:#000;display:none;overflow:hidden}
 #amaCut.on{display:block}
-#amaCut video{width:100%;height:100%;object-fit:cover;display:block}
-#amaCut .amaCutShade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.72) 100%);pointer-events:none}
+/* video inteiro, sem crop: contain em retrato e paisagem; as laterais
+   (ou topo/base) sao preenchidas pela copia desfocada e escurecida do
+   proprio video atras, entao nada do personagem e cortado */
+#amaCut video{display:block}
+#amaCut .amaCutBg{position:absolute;left:37.5%;top:37.5%;width:25%;height:25%;
+  object-fit:cover;transform:scale(4.6);transform-origin:50% 50%;
+  filter:blur(7px) brightness(.42) saturate(1.25);pointer-events:none}
+#amaCut video:not(.amaCutBg){position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:50% 50%}
+#amaCut .amaCutShade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.55) 100%);pointer-events:none}
 #amaCut .amaCutTitle{position:absolute;left:0;right:0;top:max(18px,env(safe-area-inset-top,0px));text-align:center;pointer-events:none;padding:0 16px}
 #amaCut .amaCutTitle b{display:block;font-family:"Press Start 2P",monospace;font-size:clamp(13px,3.4vw,24px);line-height:1.7;color:#ff5c6c;text-shadow:0 3px 0 #2a0d16,0 0 26px rgba(255,42,60,.8)}
 #amaCut .amaCutTitle span{display:block;font-size:clamp(19px,4vw,27px);font-style:italic;color:#f4d8dc;text-shadow:0 2px 8px #000}
@@ -1409,6 +1417,8 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 </div>
 
 <div id="amaCut" role="dialog" aria-label="Cutscene do Modo Berserk">
+  <video id="amaCutBg" class="amaCutBg" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <video id="reiCutBg" class="amaCutBg" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
   <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture></video>
   <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
@@ -1585,8 +1595,9 @@ var DL=(function(){
   function cacheOK(){return "caches" in window}
   function url(path){return blobURLs[path]||path}
   function applyVideoBlobs(){
-    [["#reiCutVideo","assets/rei-berserk.mp4"],
-     ["#amaCutVideo","assets/amaterasu-transformacao.mp4"]].forEach(function(pair){
+    [["#reiCutVideo","assets/rei-berserk.mp4"],["#reiCutBg","assets/rei-berserk.mp4"],
+     ["#amaCutVideo","assets/amaterasu-transformacao.mp4"],
+     ["#amaCutBg","assets/amaterasu-transformacao.mp4"]].forEach(function(pair){
       var vid=$(pair[0]);if(!vid||!blobURLs[pair[1]])return;
       if(typeof amaCutState!=="undefined"&&amaCutState.active)return;
       if(vid.src!==blobURLs[pair[1]]){vid.src=blobURLs[pair[1]];vid.preload="auto";
@@ -3724,6 +3735,8 @@ function preloadAmaCut(){
   if(amaCutState.preloaded&&!vid.error)return;
   amaCutState.preloaded=true;
   try{vid.preload="auto";vid.muted=true;vid.load()}catch(err){}
+  var bg=$("#amaCutBg");
+  if(bg)try{bg.preload="auto";bg.muted=true;bg.load()}catch(err){}
 }
 function preloadReiCut(){
   if(!DL.allowed)return;
@@ -3731,7 +3744,10 @@ function preloadReiCut(){
   if(amaCutState.reiPreloaded&&!vid.error)return;
   amaCutState.reiPreloaded=true;
   try{vid.preload="auto";vid.muted=true;vid.load()}catch(err){}
+  var bg=$("#reiCutBg");
+  if(bg)try{bg.preload="auto";bg.muted=true;bg.load()}catch(err){}
 }
+function cutBgOf(f){return $(f&&f.kind==="rei"?"#reiCutBg":"#amaCutBg")}
 function cutVideoOf(f){return $(f&&f.kind==="rei"?"#reiCutVideo":"#amaCutVideo")}
 function playAmaCutscene(f){
   var box=$("#amaCut"),vid=cutVideoOf(f);
@@ -3744,6 +3760,12 @@ function playAmaCutscene(f){
   amaCutState.active=true;amaCutState.fighter=f;amaCutState.kind=rei?"rei":"ama";
   var other=$(rei?"#amaCutVideo":"#reiCutVideo");
   vid.hidden=false;if(other){other.hidden=true;try{other.pause()}catch(err){}}
+  /* fundo desfocado: mesma fonte do video principal (inclusive blob
+     local), sempre mudo; se falhar, so fica o poster desfocado */
+  var bg=cutBgOf(f),otherBg=$(rei?"#amaCutBg":"#reiCutBg");
+  if(otherBg){otherBg.hidden=true;try{otherBg.pause()}catch(err){}}
+  if(bg){bg.hidden=false;bg.muted=true;
+    if(bg.src!==vid.src){bg.src=vid.src;try{bg.load()}catch(err){}}}
   box.classList.toggle("rei",rei);
   box.setAttribute("aria-label",rei?
     "Cutscene: Rei Victor ativa o Modo Berserk — Reino Que Não Cai":
@@ -3764,6 +3786,7 @@ function playAmaCutscene(f){
     if(!amaCutState.active)return;
     var my=++seq;
     vid.muted=true; /* muted primeiro: play nao fica pendurado esperando permissao */
+    if(bg){bg.muted=true;try{var bp=bg.play();if(bp&&bp.catch)bp.catch(function(){})}catch(err){}}
     var p=null;
     try{p=vid.play()}catch(err){if(my===seq)retryOrFail();return}
     /* rejeicao de uma tentativa antiga (o load da nova a interrompeu)
@@ -3786,6 +3809,8 @@ function playAmaCutscene(f){
   vid.onplaying=function(){
     amaCutState.started=true;amaCutState.lastAdvanceAt=Date.now();
     if(soundOn)vid.muted=false; /* som so depois que ja esta tocando */
+    if(bg){try{if(Math.abs(bg.currentTime-vid.currentTime)>.35)bg.currentTime=vid.currentTime;
+      var bp2=bg.play();if(bp2&&bp2.catch)bp2.catch(function(){})}catch(err){}}
   };
   if(vid.readyState>=1&&vid.currentTime>.08){try{vid.currentTime=0}catch(err){}}
   attempt();
@@ -3799,6 +3824,9 @@ function playAmaCutscene(f){
       amaCutState.lastTime=vid.currentTime;amaCutState.lastAdvanceAt=now;
       amaCutState.started=true;
     }
+    if(bg&&!vid.paused&&Math.abs(bg.currentTime-vid.currentTime)>.6){
+      try{bg.currentTime=vid.currentTime;
+        var bp3=bg.play();if(bp3&&bp3.catch)bp3.catch(function(){})}catch(err){}}
     if(!amaCutState.started&&now-amaCutState.startedAt>4000)fail();
     else if(amaCutState.started&&now-amaCutState.lastAdvanceAt>2500)
       endAmaCutscene(true);
@@ -3817,6 +3845,8 @@ function endAmaCutscene(success){
   if(box)box.classList.remove("on");
   if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;vid.onwaiting=null;vid.onplaying=null;
     try{vid.pause();vid.muted=true;vid.load()}catch(err){} /* recarrega e bufferiza pro proximo round */}
+  var bgEnd=cutBgOf(f);
+  if(bgEnd)try{bgEnd.pause();bgEnd.muted=true;bgEnd.load()}catch(err){}
   if(F){
     F.cutscene=false;F.acc=0;F.lastTs=0; /* retoma limpa: sem salto de tempo */
     inputBuffer=[];prevPress={};NET.latchedInput={};
