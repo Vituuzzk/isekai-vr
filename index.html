@@ -98,8 +98,8 @@ section{padding:52px 0}
 .mahoForms{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-width:0}
 .mahoForms figure{margin:0;text-align:center;flex:1 1 0;min-width:0}
 .mahoForms figcaption{font-size:18px;color:#e8b8e8;margin-top:2px}
-.mahoSprite{position:relative;margin:0 auto;background-image:url(assets/img-15-d0e5d2825a5f.webp);background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 0 22px rgba(150,60,200,.45))}
-.mahoSprite.desperta{background-image:url(assets/img-16-b9630fcfb088.webp)}
+.mahoSprite{position:relative;margin:0 auto;background-image:url(assets/asset-e5003802f7ac.webp);background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 0 22px rgba(150,60,200,.45))}
+.mahoSprite.desperta{background-image:url(assets/asset-fca5572880b8.webp)}
 .mahoBox{position:relative;height:292px;overflow:hidden}
 .mahoBox .mahoSprite{position:absolute;left:50%;bottom:0}
 .mahoBox.small{height:238px}
@@ -308,7 +308,8 @@ details.frameData th{color:var(--ink)}
   text-shadow:4px 4px 0 #8a1420,8px 8px 0 #000;transform:rotate(-4deg)}
 .vsEmblem .vsMode{color:#e8b8b8;font-size:19px;margin-top:10px;white-space:nowrap}
 .statBars{max-width:270px;margin:10px auto 0;text-align:left}
-.statBars .sb{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:center;font-size:18px;color:#cbb8c8}
+.statBars .sb{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:18px;color:#cbb8c8}
+.statBars .sb span{white-space:nowrap}
 .statBars .track{height:10px;background:#0a0508;border:2px solid #4a2432}
 .statBars .fill{height:100%;background:linear-gradient(90deg,#8a1420,#e0556a)}
 .vsSide.left .statBars .fill{background:linear-gradient(90deg,#c98f1b,#ffd970)}
@@ -507,11 +508,11 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 .supType{font-family:"Press Start 2P",monospace;font-size:clamp(14px,3vw,24px);line-height:1.7;
   color:var(--sup);margin-top:8px;opacity:0;animation:supFadeUp .45s ease .42s both;
   text-shadow:0 3px 0 #000,0 0 22px var(--sup)}
-.supName{font-family:"Press Start 2P",monospace;font-size:clamp(27px,6.4vw,74px);line-height:1.38;
+.supName{font-family:"Press Start 2P",monospace;font-size:clamp(27px,6.4vw,74px);line-height:1.38;max-width:100%;
   color:#fff;margin-top:12px;overflow-wrap:break-word;
   text-shadow:0 5px 0 #000,4px 4px 0 rgba(0,0,0,.85),0 0 38px var(--sup),0 0 90px var(--sup);
   animation:supSlam .52s cubic-bezier(.16,1.45,.3,1) .58s both}
-@keyframes supSlam{0%{transform:scale(2.35);opacity:0;letter-spacing:.34em}
+@keyframes supSlam{0%{transform:scale(1.55);opacity:0;letter-spacing:.12em}
  60%{opacity:1}100%{transform:scale(1);opacity:1;letter-spacing:0}}
 .supBar{height:6px;margin-top:16px;background:linear-gradient(90deg,var(--sup),transparent);
   transform-origin:0 50%;animation:supBarIn .5s ease .95s both}
@@ -1141,7 +1142,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <b style="color:#ff5c8a">Sentença Final</b>: com a <b style="color:var(--ink)">mana cheia</b>, no <b style="color:var(--ink)">round decisivo</b>
       e o oponente abaixo de <b style="color:var(--ink)">35% de vida</b>, aperte <b style="color:var(--ink)">ESPECIAL + BERSERK</b> juntos
       (ou <b style="color:var(--ink)">O</b>): cut-in dentro da arena, frase dele e a luta acaba ali.<br>
-      <b style="color:#e08ae0">A roda negra:</b> o Mahoraga se adapta por tipo de golpe. Acertou o mesmo tipo 2 vezes,
+      <b style="color:#e08ae0">A roda negra:</b> o Mahoraga se adapta por tipo de golpe — o tempo para, a roda gira e ele fica maior a cada adaptação. Acertou o mesmo tipo 2 vezes,
       a roda gira e aquele golpe passa a causar só 35% — e ele aprende a defender. Varie: corte, lançar, aéreo, especial.
       A adaptação enfraquece se você parar de repetir.<br>
       <b style="color:#c460ff">FASE 2 — FORMA DESPERTA:</b> aos <b style="color:var(--ink)">50% de vida</b> a batalha para,
@@ -1206,7 +1207,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
         </div>
         <div class="panel" style="margin-bottom:22px">
           <h3 class="px" style="font-size:13px;color:var(--gold);margin:0 0 6px">EQUIPAMENTOS</h3>
-          <p style="color:var(--muted);margin:0 0 8px">Compre com o ouro das vitórias e equipe: o bônus entra de verdade na luta e no mundo. Seu ouro: <b style="color:var(--gold)" id="equipGold">0</b></p>
+          <p style="color:var(--muted);margin:0 0 8px">Compre com o ouro do mundo (masmorras, mercado, missões, chefe) e equipe: o bônus entra de verdade na luta e no mundo. Seu ouro: <b style="color:var(--gold)" id="equipGold">0</b></p>
           <div id="equipList"></div>
           <p style="color:var(--muted);margin:10px 0 0" id="equipSummary"></p>
         </div>
@@ -1349,7 +1350,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   </div>
   <div id="dlPanel">
     <div class="dlPanelTitle">⚙ ARQUIVOS DO JOGO</div>
-    <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 7,5 MB).</p>
+    <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 7,6 MB).</p>
     <div class="dlPanelBtns">
       <button class="btn gold" id="dlPanelBtn" type="button">⬇ Baixar arquivos</button>
       <button class="btn" id="dlClearBtn" type="button" hidden>Limpar download</button>
@@ -1499,7 +1500,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <h2>ANTES DE REENCARNAR…</h2>
       <p>Posso baixar os arquivos do jogo agora, de uma vez? Assim as <b>cutscenes do Modo
         Berserk</b> e as animações já ficam no aparelho e <b>nada trava no meio da luta</b>.</p>
-      <div class="dlSize">≈ 7,5 MB</div>
+      <div class="dlSize">≈ 7,6 MB</div>
       <p class="dlList">2 cutscenes em vídeo · folhas de animação dos lutadores · artes e cenários.
         Baixa uma vez só e fica guardado neste aparelho.</p>
       <div class="dlBtns">
@@ -1548,11 +1549,11 @@ var DL=(function(){
   var FILES=[
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
-    ["assets/img-13-f89be083ee78.webp",1162406,"Folha de animação do Rei"],
-    ["assets/img-25-dadf4d0ec257.webp",668074,"Folha de animação do Amaterasu"],
-    ["assets/img-26-1cd2f5aaaff2.webp",818316,"Folha do Demônio das Sombras"],
-    ["assets/img-15-d0e5d2825a5f.webp",315750,"Folha de animação do Mahoraga"],
-    ["assets/img-16-b9630fcfb088.webp",235774,"Folha do Mahoraga desperto"],
+    ["assets/asset-276b795144ec.webp",1162402,"Folha de animação do Rei"],
+    ["assets/asset-1cd363324773.webp",700960,"Folha de animação do Amaterasu"],
+    ["assets/asset-792f90260a9a.webp",847904,"Folha do Demônio das Sombras"],
+    ["assets/asset-e5003802f7ac.webp",298260,"Folha de animação do Mahoraga"],
+    ["assets/asset-fca5572880b8.webp",226262,"Folha do Mahoraga desperto"],
     ["assets/img-01-1c2ac62ab9f5.webp",406330,"Cenário da vila"],
     ["assets/asset-52c7a90246ea.webp",282766,"Abertura: as masmorras"],
     ["assets/asset-4dfd21b8bf7b.webp",335424,"Abertura: acordar na vila"],
@@ -1764,7 +1765,7 @@ function isHumanFighter(f){return f===F.player||!!(F&&F.online&&NET.role==="host
    Cada frame: [x,y,largura,altura,ancoraX] no atlas assets/rei-sheet.webp.
    Ancoras no centro do corpo; base do frame = linha do chao da folha. */
 var REI_ATLAS_W=1440,REI_ATLAS_H=2188;
-var REI_FRAMES={"portrait":[[2,2,278,368,139.0]],"parado":[[2,374,96,164,49.0],[102,374,88,164,49.0],[202,374,88,164,44.0],[302,374,92,164,49.0],[402,374,96,164,45.0],[502,374,92,164,45.0],[602,374,90,164,44.0],[702,374,96,164,48.0]],"andar":[[2,542,120,160,62.0],[126,542,100,160,49.0],[250,542,100,160,48.0],[374,542,118,160,59.0]],"correr":[[2,706,98,118,52.0],[104,706,96,118,46.0],[206,706,96,118,46.0],[308,706,96,118,45.0]],"pular":[[2,848,102,120,53.0],[108,828,98,140,43.0],[214,848,84,120,42.0],[320,860,92,108,47.0]],"dash":[[2,984,102,104,48.0],[122,1024,116,64,55.0],[242,984,114,104,58.0],[362,972,102,116,48.0]],"leve":[[2,1116,134,126,67.0],[242,1104,92,138,51.0],[482,1092,102,150,50.0],[722,1108,236,134,62.0],[962,1108,114,134,54.0],[1202,1120,156,122,68.0]],"pesado":[[2,1302,136,116,75.0],[200,1278,126,140,73.0],[398,1272,118,146,61.0],[596,1246,148,172,85.0],[794,1246,194,172,112.0]],"defesa":[[2,1422,116,136,54.0],[122,1422,104,136,51.0],[242,1422,114,136,53.0],[362,1422,106,136,50.0]],"hit":[[2,1562,110,130,55.0],[130,1562,104,130,49.0],[258,1566,116,126,49.0],[386,1562,124,130,50.0]],"morte":[[2,1696,114,134,58.0],[140,1722,118,108,56.0],[278,1744,100,86,49.0],[416,1776,114,54,62.0],[554,1776,134,54,59.0]],"especial":[[2,1870,134,162,66.0],[256,1872,180,160,74.0],[510,1834,250,198,121.0],[764,1846,160,186,93.0],[1018,1836,196,196,98.0]],"efeito":[[2,2036,152,150,46.0],[158,2036,148,150,78.0],[314,2036,148,150,75.0],[470,2040,148,146,73.0]]};
+var REI_FRAMES={"portrait":[[2,2,278,368,139.0]],"parado":[[2,374,96,164,49.0],[102,374,88,164,48.0],[202,374,88,164,44.0],[302,374,92,164,44.0],[402,374,96,164,47.0],[502,374,92,164,46.0],[602,374,90,164,46.0],[702,374,96,164,47.0]],"andar":[[2,542,120,160,61.0],[126,542,100,160,49.0],[250,542,100,160,48.0],[374,542,118,160,59.0]],"correr":[[2,706,98,118,47.0],[104,706,96,118,46.0],[206,706,96,118,46.0],[308,706,96,118,45.0]],"pular":[[2,848,102,120,53.0],[108,828,98,140,48.0],[214,848,84,120,42.0],[320,860,92,108,45.0]],"dash":[[2,984,102,104,50.0],[122,1024,116,64,56.0],[242,984,114,104,56.0],[362,972,102,116,47.0]],"leve":[[2,1116,134,126,67.0],[242,1104,92,138,51.0],[482,1092,102,150,50.0],[722,1108,236,134,62.0],[962,1108,114,134,54.0],[1202,1120,156,122,68.0]],"pesado":[[2,1302,136,116,75.0],[200,1278,126,140,73.0],[398,1272,118,146,61.0],[596,1246,148,172,85.0],[794,1246,194,172,112.0]],"defesa":[[2,1422,116,136,54.0],[122,1422,104,136,50.0],[242,1422,114,136,53.0],[362,1422,106,136,51.0]],"hit":[[2,1562,110,130,51.0],[130,1562,104,130,46.0],[258,1566,116,126,52.0],[386,1562,124,130,58.0]],"morte":[[2,1696,114,134,58.0],[140,1722,118,108,56.0],[278,1744,100,86,49.0],[416,1776,114,54,62.0],[554,1776,134,54,59.0]],"especial":[[2,1870,134,162,66.0],[256,1872,180,160,74.0],[510,1834,250,198,121.0],[764,1846,160,186,93.0],[1018,1836,196,196,98.0]],"efeito":[[2,2036,152,150,46.0],[158,2036,148,150,78.0],[314,2036,148,150,75.0],[470,2040,148,146,73.0]]};
 /* a folha tem escalas levemente diferentes por fileira: normaliza o corpo */
 var REI_ANIM_SCALE={portrait:.42,parado:.88,andar:.9,correr:1.14,pular:1.1,dash:1.12,
   leve:1.02,pesado:1.02,defesa:1.06,hit:1.08,morte:1.04,especial:.94,efeito:1};
@@ -1817,9 +1818,9 @@ requestAnimationFrame(reiDomLoop);
    Cada frame: [x,y,largura,altura,ancoraX,escala] no atlas da forma.
    Sprites olham pra direita; a folha desperta traz a transformacao em chamas roxas. */
 var MAHO_ATLAS={w:898,h:2275};
-var MAHO_FRAMES={"portrait":[[4,4,196,349,101.9,1]],"idle":[[4,358,113,179,56.5,1],[121,357,106,180,53.0,1],[231,359,101,178,50.5,1],[336,359,91,178,45.5,1]],"vista":[[4,541,114,180,57.0,1],[122,548,108,173,54.0,1],[234,541,102,180,51.0,1],[340,543,114,178,57.0,1]],"andar":[[4,731,88,129,44.0,1],[96,727,85,133,42.5,1],[185,730,86,130,43.0,1],[275,725,84,135,42.0,1],[363,725,95,135,47.5,1]],"correr":[[4,865,105,133,52.5,1],[113,866,108,132,54.0,1],[225,868,117,130,58.5,1],[346,867,101,131,50.5,1],[451,864,127,134,63.5,1]],"pular":[[4,1024,88,122,44.0,1],[96,1002,102,144,51.0,1],[202,1019,107,127,53.5,1],[313,1015,99,131,49.5,1],[416,1028,87,118,43.5,1]],"leve":[[4,1159,129,128,51.6,1],[137,1152,123,135,49.2,1],[264,1150,152,137,60.8,1],[420,1154,111,133,44.4,1]],"pesado":[[4,1296,134,135,50.9,1],[142,1291,192,140,73.0,1]],"defesa":[[4,1435,89,127,44.5,1],[97,1445,87,117,43.5,1],[188,1451,91,111,45.5,1]],"esquiva":[[4,1566,90,122,45.0,1],[98,1566,115,122,57.5,1],[217,1591,92,97,46.0,1]],"hit":[[4,1692,92,125,46.0,1],[100,1701,98,116,49.0,1],[202,1697,96,120,48.0,1]],"morte":[[4,1821,82,127,41.0,1],[90,1846,83,102,41.5,1],[177,1875,87,73,43.5,1],[268,1900,104,48,52.0,1]],"especial":[[4,1959,100,165,50.0,1],[108,1964,126,160,63.0,1],[238,1952,178,172,89.0,0.92],[420,1956,226,168,113.0,0.9],[650,1953,244,171,122.0,0.88]],"efeito":[[4,2142,123,129,61.5,1],[131,2139,150,132,75.0,1],[285,2128,108,143,54.0,1],[397,2172,62,99,31.0,1],[463,2132,107,139,53.5,1]]};
+var MAHO_FRAMES={"portrait":[[4,4,196,349,101.9,1]],"idle":[[4,358,113,179,56.5,1],[121,357,106,180,52.0,1],[231,359,101,178,50.5,1],[336,359,91,178,46.5,1]],"vista":[[4,541,114,180,57.0,1],[122,548,108,173,54.0,1],[234,541,102,180,51.0,1],[340,543,114,178,57.0,1]],"andar":[[4,731,88,129,45.0,1],[96,727,85,133,42.5,1],[185,730,86,130,43.0,1],[275,725,84,135,42.0,1],[363,725,95,135,47.5,1]],"correr":[[4,865,105,133,52.5,1],[113,866,108,132,54.0,1],[225,868,117,130,58.5,1],[346,867,101,131,50.5,1],[451,864,127,134,63.5,1]],"pular":[[4,1024,88,122,44.0,1],[96,1002,102,144,51.0,1],[202,1019,107,127,53.5,1],[313,1015,99,131,49.5,1],[416,1028,87,118,43.5,1]],"leve":[[4,1159,129,128,51.6,1],[137,1152,123,135,49.2,1],[264,1150,152,137,60.8,1],[420,1154,111,133,44.4,1]],"pesado":[[4,1296,134,135,50.9,1],[142,1291,192,140,73.0,1]],"defesa":[[4,1435,89,127,44.5,1],[97,1445,87,117,43.5,1],[188,1451,91,111,45.5,1]],"esquiva":[[4,1566,90,122,45.0,1],[98,1566,115,122,58.5,1],[217,1591,92,97,46.0,1]],"hit":[[4,1692,92,125,46.0,1],[100,1701,98,116,49.0,1],[202,1697,96,120,48.0,1]],"morte":[[4,1821,82,127,41.0,1],[90,1846,83,102,41.5,1],[177,1875,87,73,43.5,1],[268,1900,104,48,52.0,1]],"especial":[[4,1959,100,165,50.0,1],[108,1964,126,160,63.0,1],[238,1952,178,172,89.0,0.92],[420,1956,226,168,113.0,0.9],[650,1953,244,171,122.0,0.88]],"efeito":[[4,2142,123,129,61.5,1],[131,2139,150,132,75.0,1],[285,2128,108,143,54.0,1],[397,2172,62,99,31.0,1],[463,2132,107,139,53.5,1]]};
 var MAHO2_ATLAS={w:793,h:1653};
-var MAHO2_FRAMES={"transform":[[4,100,124,172,62.0,1.08],[132,71,152,201,76.0,0.95],[288,40,143,232,71.5,0.86],[435,33,156,239,78.0,0.86],[595,4,194,268,97.0,0.8]],"portrait":[[4,276,222,243,111.0,1]],"idle":[[4,526,95,119,47.5,1],[103,525,91,120,45.5,1],[198,523,104,122,52.0,1],[306,526,95,119,47.5,1]],"andar":[[4,651,84,87,42.0,1],[92,652,90,86,45.0,1],[186,649,109,89,54.5,1],[299,649,120,89,60.0,1]],"pular":[[4,746,68,94,34.0,1],[76,755,63,85,31.5,1],[143,742,68,98,34.0,1]],"leve":[[4,852,98,94,43.1,1],[106,844,69,102,30.4,1],[179,846,82,100,36.1,1]],"pesado":[[4,962,123,94,51.7,1],[131,957,85,99,35.7,1],[220,950,120,106,50.4,1]],"especial":[[4,1082,171,94,85.5,1],[179,1060,174,116,87.0,1],[357,1067,174,109,87.0,0.95],[535,1066,152,110,76.0,0.95]],"defesa":[[4,1182,66,98,33.0,1],[74,1180,69,100,34.5,1],[147,1192,74,88,37.0,1]],"esquiva":[[4,1295,95,95,47.5,1],[103,1284,109,106,54.5,1],[216,1285,105,105,52.5,1]],"hit":[[4,1394,77,106,38.5,1],[85,1399,75,101,37.5,1],[164,1416,81,84,40.5,1]],"morte":[[4,1505,67,29,33.5,1],[75,1504,60,30,30.0,1]],"efeito":[[4,1542,123,107,61.5,1],[131,1545,50,104,25.0,1],[185,1549,60,100,30.0,1],[249,1547,92,102,46.0,1],[345,1538,132,111,66.0,1]]};
+var MAHO2_FRAMES={"transform":[[4,100,124,172,62.0,1.08],[132,71,152,201,76.0,0.95],[288,40,143,232,71.5,0.86],[435,33,156,239,78.0,0.86],[595,4,194,268,97.0,0.8]],"portrait":[[4,276,222,243,111.0,1]],"idle":[[4,526,95,119,47.5,1],[103,525,91,120,45.5,1],[198,523,104,122,53.0,1],[306,526,95,119,46.5,1]],"andar":[[4,651,84,87,42.0,1],[92,652,90,86,45.0,1],[186,649,109,89,55.5,1],[299,649,120,89,60.0,1]],"pular":[[4,746,68,94,35.0,1],[76,755,63,85,31.5,1],[143,742,68,98,33.0,1]],"leve":[[4,852,98,94,43.1,1],[106,844,69,102,30.4,1],[179,846,82,100,36.1,1]],"pesado":[[4,962,123,94,51.7,1],[131,957,85,99,35.7,1],[220,950,120,106,50.4,1]],"especial":[[4,1082,171,94,85.5,1],[179,1060,174,116,87.0,1],[357,1067,174,109,87.0,0.95],[535,1066,152,110,76.0,0.95]],"defesa":[[4,1182,66,98,33.0,1],[74,1180,69,100,34.5,1],[147,1192,74,88,37.0,1]],"esquiva":[[4,1295,95,95,47.5,1],[103,1284,109,106,54.5,1],[216,1285,105,105,52.5,1]],"hit":[[4,1394,77,106,38.5,1],[85,1399,75,101,37.5,1],[164,1416,81,84,40.5,1]],"morte":[[4,1505,67,29,33.5,1],[75,1504,60,30,30.0,1]],"efeito":[[4,1542,123,107,61.5,1],[131,1545,50,104,25.0,1],[185,1549,60,100,30.0,1],[249,1547,92,102,46.0,1],[345,1538,132,111,66.0,1]]};
 var MAHO_ANIM_SCALE={portrait:.50,idle:.96,vista:.96,andar:1.28,correr:1.28,pular:1.22,
   leve:1.28,pesado:1.28,defesa:1.38,esquiva:1.38,hit:1.38,morte:1.38,especial:1.02,efeito:1.15};
 var MAHO2_ANIM_SCALE={transform:.92,portrait:.71,idle:1.44,andar:1.82,pular:1.68,
@@ -1974,9 +1975,9 @@ loadGame();
    chama negra/teleporte) + transformacao e dominio da folha 2.
    Modo Berserk Demonio das Sombras: folha 3 completa (nova aparencia lutando,
    sequencia de transformacao, aura completa, dominio e morte berserk). */
-var AMA_FRAMES={"parado": [[0, 0, 164, 220, 73.0], [168, 18, 160, 202, 83.0], [332, 0, 160, 220, 79.0], [496, 0, 162, 220, 87.0], [662, 0, 142, 220, 64.0], [808, 0, 150, 220, 81.0]], "andar": [[0, 250, 170, 194, 53.0], [174, 248, 168, 196, 83.0], [346, 234, 162, 210, 83.0], [512, 226, 146, 218, 75.0], [662, 224, 160, 220, 122.0]], "correr": [[0, 448, 250, 220, 126.0], [254, 462, 200, 206, 99.0], [458, 462, 186, 206, 93.0], [648, 460, 190, 208, 95.0], [842, 462, 150, 206, 91.0]], "pulo": [[0, 706, 156, 166, 75.0], [160, 688, 146, 184, 75.0], [310, 712, 156, 160, 73.0], [470, 730, 148, 142, 71.0], [622, 712, 146, 160, 75.0], [772, 672, 126, 200, 72.0]], "esquiva": [[0, 902, 206, 146, 104.0], [210, 876, 242, 172, 126.0]], "defesa": [[0, 1082, 178, 170, 95.0], [182, 1052, 242, 200, 127.0]], "ataque": [[0, 1284, 218, 194, 83.8], [222, 1256, 224, 222, 93.8], [450, 1256, 232, 222, 97.1], [686, 1256, 284, 222, 124.0]], "pesado": [[0, 1482, 354, 222, 110.5], [358, 1482, 442, 222, 149.6]], "hit": [[0, 1708, 148, 222, 68.0], [152, 1738, 136, 192, 70.0], [292, 1708, 140, 222, 75.0]], "morte": [[0, 1934, 164, 198, 76.0], [168, 1952, 296, 180, 148.0], [468, 2048, 132, 84, 72.0]], "chama": [[0, 2136, 290, 246, 139.0], [294, 2136, 326, 246, 163.0], [624, 2136, 636, 246, 341.0]], "teleporte": [[0, 2408, 252, 222, 126.0], [256, 2386, 276, 244, 138.0], [536, 2426, 242, 204, 128.0]], "transform": [[0, 2644, 240, 318, 116.0], [244, 2672, 252, 290, 126.0], [500, 2634, 252, 328, 126.0], [756, 2634, 248, 328, 124.0]], "suprema": [[0, 2966, 432, 246, 211.0], [436, 2966, 464, 246, 232.0]], "dominio": [[0, 3216, 1012, 460, 506.0], [1016, 3216, 1018, 460, 509.0], [0, 3680, 1010, 460, 505.0]], "efeito": [[0, 4242, 240, 126, 120.0], [244, 4144, 256, 224, 128.0], [504, 4228, 270, 140, 135.0], [778, 4222, 208, 146, 108.0], [990, 4222, 208, 146, 108.0], [1202, 4218, 260, 150, 130.0], [1466, 4218, 296, 150, 148.0], [1766, 4252, 220, 116, 110.0], [0, 4530, 342, 150, 174.0], [346, 4528, 248, 152, 135.0], [598, 4440, 540, 240, 270.0], [1142, 4372, 70, 308, 35.0]]};
+var AMA_FRAMES={"parado":[[0,0,164,220,83.0],[168,18,160,202,81.0],[332,0,160,220,81.0],[496,0,162,220,82.0],[662,0,142,220,72.0],[808,0,150,220,76.0]],"andar":[[0,250,170,194,87.0],[174,248,168,196,86.0],[346,234,162,210,83.0],[512,226,146,218,75.0],[662,224,160,220,82.0]],"correr":[[0,448,250,220,125.0],[254,462,200,206,100.0],[458,462,186,206,93.0],[648,460,190,208,95.0],[842,462,150,206,75.0]],"pulo":[[0,706,156,166,77.0],[160,688,146,184,73.0],[310,712,156,160,77.0],[470,730,148,142,73.0],[622,712,146,160,73.0],[772,672,126,200,62.0]],"esquiva":[[0,902,206,146,106.0],[210,876,242,172,124.0]],"defesa":[[0,1082,178,170,95.0],[182,1052,242,200,127.0]],"ataque":[[0,1284,218,194,83.8],[222,1256,224,222,93.8],[450,1256,232,222,97.1],[686,1256,284,222,124.0]],"pesado":[[0,1482,354,222,110.5],[358,1482,442,222,149.6]],"hit":[[0,1708,148,222,76.0],[152,1738,136,192,70.0],[292,1708,140,222,72.0]],"morte":[[0,1934,164,198,76.0],[168,1952,296,180,148.0],[468,2048,132,84,72.0]],"chama":[[0,2136,290,246,139.0],[294,2136,326,246,163.0],[624,2136,636,246,341.0]],"teleporte":[[0,2408,252,222,126.0],[256,2386,276,244,138.0],[536,2426,242,204,121.0]],"transform":[[0,2644,240,318,116.0],[244,2672,252,290,126.0],[500,2634,252,328,126.0],[756,2634,248,328,124.0]],"suprema":[[0,2966,432,246,211.0],[436,2966,464,246,232.0]],"dominio":[[0,3216,1012,460,506.0],[1016,3216,1018,460,509.0],[0,3680,1010,460,505.0]],"efeito":[[0,4242,240,126,120.0],[244,4144,256,224,128.0],[504,4228,270,140,135.0],[778,4222,208,146,108.0],[990,4222,208,146,108.0],[1202,4218,260,150,130.0],[1466,4218,296,150,148.0],[1766,4252,220,116,110.0],[0,4530,342,150,174.0],[346,4528,248,152,135.0],[598,4440,540,240,270.0],[1142,4372,70,308,35.0]]};
 var AMA_ANIM_SCALE={"parado": 0.582, "andar": 0.588, "correr": 0.578, "pulo": 0.703, "esquiva": 0.683, "defesa": 0.676, "ataque": 0.55, "pesado": 0.57, "hit": 0.556, "morte": 0.529, "chama": 0.538, "teleporte": 0.577, "transform": 0.429, "suprema": 0.581, "dominio": 0.278, "efeito": 0.853};
-var AMA_B_FRAMES={"parado": [[0, 0, 210, 260, 111.0], [214, 0, 226, 260, 113.0], [444, 0, 216, 260, 108.0], [664, 0, 212, 260, 106.0]], "andar": [[0, 264, 202, 260, 98.0], [206, 264, 192, 260, 96.0], [402, 264, 166, 260, 83.0], [572, 264, 154, 260, 77.0], [730, 264, 182, 260, 93.0]], "correr": [[0, 528, 214, 246, 111.0], [218, 528, 226, 246, 113.0], [448, 528, 216, 246, 108.0], [668, 528, 210, 246, 104.0]], "pulo": [[0, 778, 188, 252, 94.0], [192, 798, 148, 232, 75.0], [344, 830, 154, 200, 74.0], [502, 794, 156, 236, 78.0], [662, 778, 182, 252, 93.0]], "esquiva": [[0, 1046, 212, 178, 106.0], [216, 1052, 216, 172, 108.0], [436, 1034, 202, 190, 101.0]], "ataque": [[0, 1228, 220, 226, 92.1], [224, 1236, 202, 218, 84.5], [430, 1228, 362, 226, 151.7], [796, 1228, 372, 226, 157.6]], "pesado": [[0, 1472, 312, 244, 105.4], [316, 1458, 396, 258, 134.0], [716, 1458, 412, 258, 139.4]], "defesa": [[0, 1726, 342, 252, 171.0], [346, 1720, 332, 258, 168.0]], "hit": [[0, 1982, 210, 260, 111.0], [214, 1982, 226, 260, 113.0], [444, 1982, 216, 260, 108.0], [664, 1982, 212, 260, 106.0]], "morte": [[0, 2246, 216, 358, 103.0], [220, 2298, 260, 306, 127.0], [484, 2338, 244, 266, 128.0], [732, 2300, 240, 304, 123.0]], "chama": [[0, 2608, 780, 468, 384.0]], "teleporte": [[0, 3092, 212, 178, 106.0], [216, 3098, 216, 172, 108.0], [436, 3080, 202, 190, 101.0]], "transform": [[0, 3274, 260, 378, 128.0], [264, 3302, 222, 350, 111.0], [490, 3274, 256, 378, 128.0], [750, 3274, 242, 378, 121.0], [996, 3274, 282, 378, 141.0], [1282, 3274, 272, 378, 136.0]], "suprema": [[0, 3732, 642, 392, 321.0], [646, 3656, 780, 468, 384.0]], "dominio": [[0, 4128, 1032, 502, 516.0], [0, 4634, 1010, 460, 505.0]], "efeito": [[0, 5312, 414, 132, 210.0], [418, 5098, 370, 346, 185.0], [792, 5300, 340, 144, 170.0], [1136, 5314, 170, 130, 85.0], [1310, 5298, 310, 146, 155.0], [1624, 5312, 310, 132, 155.0], [0, 5592, 310, 132, 155.0], [314, 5592, 310, 132, 155.0], [628, 5592, 414, 132, 210.0], [1046, 5578, 310, 146, 155.0], [1360, 5574, 390, 150, 195.0], [1754, 5448, 130, 276, 65.0]]};
+var AMA_B_FRAMES={"parado":[[0,0,210,260,113.0],[214,0,226,260,111.0],[444,0,216,260,104.0],[664,0,212,260,114.0]],"andar":[[0,264,202,260,101.0],[206,264,192,260,96.0],[402,264,166,260,83.0],[572,264,154,260,77.0],[730,264,182,260,91.0]],"correr":[[0,528,214,246,107.0],[218,528,226,246,113.0],[448,528,216,246,108.0],[668,528,210,246,105.0]],"pulo":[[0,778,188,252,94.0],[192,798,148,232,74.0],[344,830,154,200,77.0],[502,794,156,236,78.0],[662,778,182,252,91.0]],"esquiva":[[0,1046,212,178,106.0],[216,1052,216,172,108.0],[436,1034,202,190,101.0]],"ataque":[[0,1228,220,226,92.1],[224,1236,202,218,84.5],[430,1228,362,226,151.7],[796,1228,372,226,157.6]],"pesado":[[0,1472,312,244,105.4],[316,1458,396,258,134.0],[716,1458,412,258,139.4]],"defesa":[[0,1726,342,252,172.0],[346,1720,332,258,167.0]],"hit":[[0,1982,210,260,113.0],[214,1982,226,260,111.0],[444,1982,216,260,104.0],[664,1982,212,260,114.0]],"morte":[[0,2246,216,358,103.0],[220,2298,260,306,127.0],[484,2338,244,266,128.0],[732,2300,240,304,123.0]],"chama":[[0,2608,780,468,384.0]],"teleporte":[[0,3092,212,178,106.0],[216,3098,216,172,108.0],[436,3080,202,190,101.0]],"transform":[[0,3274,260,378,128.0],[264,3302,222,350,111.0],[490,3274,256,378,128.0],[750,3274,242,378,121.0],[996,3274,282,378,141.0],[1282,3274,272,378,136.0]],"suprema":[[0,3732,642,392,321.0],[646,3656,780,468,384.0]],"dominio":[[0,4128,1032,502,516.0],[0,4634,1010,460,505.0]],"efeito":[[0,5312,414,132,210.0],[418,5098,370,346,185.0],[792,5300,340,144,170.0],[1136,5314,170,130,85.0],[1310,5298,310,146,155.0],[1624,5312,310,132,155.0],[0,5592,310,132,155.0],[314,5592,310,132,155.0],[628,5592,414,132,210.0],[1046,5578,310,146,155.0],[1360,5574,390,150,195.0],[1754,5448,130,276,65.0]]};
 var AMA_B_ANIM_SCALE={"parado": 0.492, "andar": 0.475, "correr": 0.484, "pulo": 0.486, "esquiva": 0.61, "ataque": 0.54, "pesado": 0.49, "defesa": 0.49, "hit": 0.475, "morte": 0.312, "chama": 0.283, "teleporte": 0.719, "transform": 0.366, "suprema": 0.332, "dominio": 0.266, "efeito": 0.928};
 
 /* ================= ARENA DE LUTA: elenco completo =================
@@ -2007,7 +2008,7 @@ var ROSTER=[
   lore:"Ele também veio de outro mundo. Quando chegou, o Rei ainda era fraco — e quase não sobreviveu. Hoje o Mahoraga não anda pelo mapa: ele é uma sombra, esperando alguém com a habilidade certa para invocá-lo. Mas quem invoca, não controla.",
   history:"O Mahoraga se adapta a tudo: apanhou do mesmo golpe duas vezes, na terceira ele nem sente — a roda negra sobre a cabeça gira e aquele golpe passa a causar só 35%. Ele ataca todo mundo, inclusive quem o chamou. E quando a vida dele chega na metade, a batalha para: a roda gira rápido, chamas roxas engolem o corpo e ele volta na forma desperta.",
   book:"mahoraga",
-  abilities:["<b>Adaptação</b> — o mesmo tipo de golpe acertado 2 vezes passa a causar só 35% de dano, e ele aprende a defender. Varie os golpes: a adaptação enfraquece se você parar de repetir.",
+  abilities:["<b>Adaptação</b> — o mesmo tipo de golpe acertado 2 vezes passa a causar só 35% de dano, e ele aprende a defender. <b>Quando ele se adapta, o tempo para, a roda gira e ele fica maior</b> — crescimento permanente no round, com a aura aumentando. Varie os golpes: a adaptação enfraquece se você parar de repetir.",
     "<b>Expansão de Domínio</b> (especial) — cristais explodem do chão em erupções seguidas, perseguindo onde você estiver.",
     "<b>Forma Desperta</b> — aos 50% de vida a luta para e ele se transforma: maior, mais rápido, mais forte.",
     "<b>Regeneração</b> — na forma desperta, perto dos 30% de vida, a roda gira e ele se cura. Interrompa com Lançar ou especial."],
@@ -2518,7 +2519,7 @@ function go(name){
   if(name==="jornal")renderNews();if(name==="livro")renderBook();
   if(name==="hall")renderHall();if(name==="status")renderStatus();
   if(name==="mundo")syncWorld();
-  if(name==="luta")renderArenaSelect();
+  if(name==="luta"){arenaPick.side="player";preloadSheets();renderArenaSelect()}
 }
 $("#mainNav").addEventListener("click",function(e){var b=e.target.closest("button[data-go]");if(b)go(b.dataset.go)});
 $("#ctaReencarnar").addEventListener("click",function(){go("criar")});
@@ -2670,14 +2671,14 @@ function renderEquip(){
   if(b.spd)parts.push("+velocidade");
   $("#equipSummary").textContent=parts.length?
     "Equipado agora: "+parts.join(" · ")+". Vale na aventura e com seu herói na Arena.":
-    "Nada equipado ainda. Vença lutas, junte ouro e volte aqui — o bônus é de verdade.";
+    "Nada equipado ainda. Junte ouro no mundo (masmorras, missões, mercado, chefe) e volte aqui — o bônus é de verdade.";
 }
 $("#equipList").addEventListener("click",function(ev){
   var buyBtn=ev.target.closest("[data-buy-equip]");
   var eqBtn=ev.target.closest("[data-equip]");
   if(buyBtn){
     var e=equipById(buyBtn.dataset.buyEquip);if(!e)return;
-    if(G.gold<e.cost){toast("Ouro insuficiente. Vença na Arena ou feche uma masmorra.");blip(220,.12,"sawtooth",.06);return}
+    if(G.gold<e.cost){toast("Ouro insuficiente. A Arena dá Elo e reputação — ouro vem de masmorra, mercado, missões e chefe.");blip(220,.12,"sawtooth",.06);return}
     G.gold-=e.cost;G.owned[e.id]=true;G.equip[e.slot]=e.id;sCoin();
     toast(e.n+" comprado e equipado! "+e.desc+".");
     addNews(G.name.toUpperCase()+" SE EQUIPA: "+e.n.toUpperCase(),
@@ -2978,6 +2979,7 @@ function movesHtml(d){
     ((d.berserksList&&d.berserksList.length>1)||d.id==="mahoraga"||d.id==="mahoraga2"?" (+ outro por revelar)":"");
 }
 function renderArenaSelect(){
+  preloadSheets();
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
   if(arenaPick.player==="amaterasu"||arenaPick.enemy==="amaterasu")preloadAmaCut();
   if(arenaPick.player==="rei"||arenaPick.enemy==="rei")preloadReiCut();
@@ -3289,20 +3291,20 @@ var bgImg=new Image();bgImg.src="assets/img-01-1c2ac62ab9f5.webp";
 var imgCache={};
 function lazyImg(src){if(!imgCache[src])imgCache[src]=new Image();return imgCache[src]}
 function loadImg(src){var i=lazyImg(src);if(!i.src)i.src=DL.url(src);return i}
-var SHEET_PATHS=["assets/img-13-f89be083ee78.webp","assets/img-15-d0e5d2825a5f.webp",
-  "assets/img-16-b9630fcfb088.webp","assets/img-25-dadf4d0ec257.webp",
-  "assets/img-26-1cd2f5aaaff2.webp"];
+var SHEET_PATHS=["assets/asset-276b795144ec.webp","assets/asset-e5003802f7ac.webp",
+  "assets/asset-fca5572880b8.webp","assets/asset-1cd363324773.webp",
+  "assets/asset-792f90260a9a.webp"];
 function preloadSheets(){
   SHEET_PATHS.forEach(loadImg);
   ["assets/img-14-3322e3a1f54d.webp","assets/img-17-1862e78afc1b.webp","assets/img-18-11854a7bbb8f.webp","assets/img-11-c79d7680718f.webp"].forEach(loadImg);
   rosterAll().forEach(function(r){loadImg(r.img)});
 }
 /* folhas pesadas: so descem com a permissao de download (ou na luta) */
-var reiSheetImg=lazyImg("assets/img-13-f89be083ee78.webp"); /* folha oficial do Rei, frame a frame */
-var mahoSheetImg=lazyImg("assets/img-15-d0e5d2825a5f.webp"); /* Mahoraga forma inicial */
-var maho2SheetImg=lazyImg("assets/img-16-b9630fcfb088.webp"); /* Mahoraga forma desperta + transformacao */
-var amaSheetImg=lazyImg("assets/img-25-dadf4d0ec257.webp"); /* Amaterasu modo normal, folhas novas */
-var amaBerserkSheetImg=lazyImg("assets/img-26-1cd2f5aaaff2.webp"); /* Modo Berserk Demonio das Sombras */
+var reiSheetImg=lazyImg("assets/asset-276b795144ec.webp"); /* folha oficial do Rei, frame a frame */
+var mahoSheetImg=lazyImg("assets/asset-e5003802f7ac.webp"); /* Mahoraga forma inicial */
+var maho2SheetImg=lazyImg("assets/asset-fca5572880b8.webp"); /* Mahoraga forma desperta + transformacao */
+var amaSheetImg=lazyImg("assets/asset-1cd363324773.webp"); /* Amaterasu modo normal, folhas novas */
+var amaBerserkSheetImg=lazyImg("assets/asset-792f90260a9a.webp"); /* Modo Berserk Demonio das Sombras */
 if(DL.allowed)preloadSheets();
 function flashVersion(img){
   if(img._flash)return img._flash;
@@ -3374,6 +3376,15 @@ function sDash(){
   cueSound("dash");
   noise({dur:.19,vol:.13,type:"bandpass",f:680,f2:1900,q:1.1,attack:.05});
   noise({dur:.12,vol:.06,type:"highpass",f:4200,delay:.04});
+}
+function sGear(){ /* engrenagem da roda: cliques de metal desacelerando, um por raio */
+  cueSound("adapt");
+  for(var i=0;i<9;i++){
+    var d=i*.055+i*i*.004;
+    noise({dur:.025,vol:.16,type:"highpass",f:5200,delay:d});
+    metal(1400-i*90,.05,.16,null,d);
+  }
+  tone({f:196,f2:98,dur:.5,type:"sine",vol:.14,lp:900});
 }
 function sAdapt(){ /* a roda negra gira: catraca de metal + brilho subindo */
   cueSound("adapt");
@@ -3493,7 +3504,7 @@ function mkFighter(o){
     combo:0,comboT:0,comboDmg:0,comboPopT:0,juggle:0,airAtks:0,airDashUsed:false,launched:false,tumble:0,bounced:false,
     dead:false,deadT:0,deadDust:false,deadGroundT:0,hurtMax:1,squash:0,squashV:0,walkPhase:Math.random()*6,prevX:o.x,moveAmt:0,
     homeX:o.x,spawnX:o.x,phase:Math.random()*6.28,stepIdx:0,rise:1,ghostHp:o.hp,
-    ghosts:[],adapt:{corte:0,forte:0,aereo:0,especial:0},adaptDecay:{},adaptFlash:0,
+    ghosts:[],adapt:{corte:0,forte:0,aereo:0,especial:0},adaptDecay:{},adaptFlash:0,adaptCount:0,growFrom:0,growTo:0,
     poisonT:0,poisonTickT:0,poisonDmg:0,poisonBy:null,poisonFlash:0,transformT:0,rootT:0,
     manaMax:o.manaMax||100,mana:0,manaRegen:o.manaRegen||5,
     berserk:o.berserk||berserkFor(o.kind,o.charId),berserkT:0,berserkUsed:false,
@@ -3654,7 +3665,7 @@ function newFight(player,enemy,opts){
       "tirando vida aos poucos — a parte roxa na barra dele é o dano que ainda vem. "+
       "Não acumula: acertar de novo só renova o tempo. Se ele defender, não envenena.";
   if(enemy.kind==="mahoraga"||player.kind==="mahoraga")
-    helpExtra+="<br><b style='color:#e08ae0'>A roda negra:</b> o Mahoraga se adapta por tipo de golpe. "+
+    helpExtra+="<br><b style='color:#e08ae0'>A roda negra:</b> o Mahoraga se adapta por tipo de golpe — <b>o tempo para, a roda gira e ele cresce</b> a cada adaptação. "+
       "Acertou o mesmo tipo 2 vezes, a roda gira e aquele golpe passa a causar só 35% — e ele aprende a defender. "+
       "Varie: leve, pesado, aéreo, especial. A adaptação enfraquece se você parar de repetir.";
   if((enemy.charId==="mahoraga")||(player.charId==="mahoraga"))
@@ -3890,7 +3901,8 @@ function playSupCutscene(f){
   var img=$("#supCutImg");img.src=supPortraitOf(f);img.alt=f.name||d.name;
   $("#supCutWho").textContent=(f.name||d.name)+(d.title?" · "+d.title.toUpperCase():"");
   $("#supCutType").textContent="MODO BERSERK";
-  $("#supCutName").textContent=b.name||"???";
+  var supNm=$("#supCutName");supNm.textContent=b.name||"???";
+  supNm.style.fontSize=(b.name&&b.name.length>20)?"clamp(20px,4.6vw,52px)":"";
   $("#supCutQuote").textContent=d.quote||"";
   var note=$("#supCutNote");
   note.hidden=!b.reserved;
@@ -3957,7 +3969,7 @@ function resetRound(){
     f.hp=f.max;f.ghostHp=f.max;f.y=GROUND;f.vx=0;f.vy=0;f.atk=null;f.hurtT=0;f.blockStunT=0;
     f.dashT=0;f.invulnT=0;f.chargeT=0;f.superRecT=0;f.combo=0;f.comboT=0;f.comboDmg=0;
     f.dead=false;f.deadT=0;f.deadDust=false;f.deadGroundT=0;f.launched=false;f.tumble=0;f.juggle=0;
-    f.adapt={corte:0,forte:0,aereo:0,especial:0};f.adaptDecay={};f.adaptFlash=0;
+    f.adapt={corte:0,forte:0,aereo:0,especial:0};f.adaptDecay={};f.adaptFlash=0;f.adaptCount=0;f.growFrom=0;f.growTo=0;
     f.poisonT=0;f.poisonTickT=0;f.poisonDmg=0;f.poisonBy=null;f.poisonFlash=0;
     f.regenT=0;f.regenUsed=false;f.enraged=false;f.ghosts=[];f.ai.queue=[];f.ai.t=64;
     f.berserkT=0;f.berserkUsed=false;f.transformT=0;f.rootT=0;f.mana=Math.min(f.manaMax,f.mana+20);
@@ -3970,7 +3982,7 @@ function resetRound(){
   });
   p.face=1;e.face=-1;p._facePrev=1;e._facePrev=-1;
   F.entities=[];F.events=[];F.floaters=[];F.sparks=[];F.rings=[];
-  F.timer=150*60;F.phase="intro";F.phaseT=0;F.roundWinner=null;F.slowmo=0;F.hitstop=0;
+  F.timer=150*60;F.phase="intro";F.phaseT=0;F.roundWinner=null;F.slowmo=0;F.hitstop=0;F.adaptFreeze=0;F.adaptBy=null;
   F.finalBy=null;F.finalT=0;F.cutin=null;
   inputBuffer=[];prevPress={};NET.latchedInput={};
   if(NET.remoteBuf)NET.remoteBuf.buffer=[];
@@ -4608,15 +4620,17 @@ function startSignature(f,foe){
   gainFlow(f,5);
   if(key==="mahoraga"||key==="mahoraga2"){
     /* GIRAR A RODA: adapta a tudo na hora, sem apanhar antes */
-    ADAPT_CATS.forEach(function(c){f.adapt[c[0]]=Math.max(f.adapt[c[0]],2);
-      f.adaptDecay[c[0]]=720});
-    f.adaptFlash=90;f.wheelSpeed=.95;
+    var novas=0;
+    ADAPT_CATS.forEach(function(c){if(f.adapt[c[0]]<2)novas++;
+      f.adapt[c[0]]=Math.max(f.adapt[c[0]],2);f.adaptDecay[c[0]]=720});
     f.invulnT=Math.max(f.invulnT,20);f.atk=null;
     burst(f.x,f.y-f.h*.7,"#c460ff",38,6.5);
     ring(f.x,GROUND-40,"#c460ff",true);dustCloud(f.x,GROUND+6,12,260);
-    F.shake=Math.max(F.shake,9);F.flash=reduced?.15:.35;
-    floater(f.x,f.y-f.h-84,"ADAPTOU-SE A TUDO!","#e08ae0",true);
-    sAdapt();sBoom();
+    F.shake=Math.max(F.shake,9);
+    if(novas>0)mahoragaAdapted(f,novas,"ADAPTOU-SE A TUDO!");
+    else{f.adaptFlash=90;f.wheelSpeed=.95;F.flash=reduced?.15:.35;
+      floater(f.x,f.y-f.h-84,"ADAPTOU-SE A TUDO!","#e08ae0",true);sGear();sAdapt()}
+    sBoom();
     return true;
   }
   if(key==="amaterasu"||key==="sombra"){
@@ -5085,11 +5099,7 @@ function hurt(att,def,move,opts){
       def.adapt[move.cat]=Math.min(3,def.adapt[move.cat]+1);
     def.adaptDecay[move.cat]=780; /* ~13s sem repetir e ele esquece */
     def.adaptFlash=Math.max(def.adaptFlash,26);def.wheelSpeed=Math.max(def.wheelSpeed,.34);
-    if(def.adapt[move.cat]===2){
-      floater(def.x,def.y-def.h-58,"ADAPTOU-SE!","#e08ae0",true);
-      def.adaptFlash=56;def.wheelSpeed=.62;
-      ring(def.x,def.y-def.h*.55,"#e08ae0",true);sAdapt();
-    }
+    if(def.adapt[move.cat]===2)mahoragaAdapted(def,1,"ADAPTOU-SE!");
   }
   /* scaling de combo */
   if(att.comboT<=0){att.combo=0;att.comboDmg=0}
@@ -5208,6 +5218,23 @@ function hurt(att,def,move,opts){
   return true;
 }
 /* ---------- FASE 2: transformacao pra forma desperta ---------- */
+/* ADAPTACAO (ideia do Victor): o tempo PARA, a roda gira com som de
+   engrenagem e ele fica MAIOR a cada adaptacao — permanente no round,
+   aura maior junto. Vale Arena, aventura e online (host sincroniza). */
+function mahoragaAdapted(f,n,label){
+  f.adaptCount=Math.min(8,(f.adaptCount||0)+n);
+  f.growFrom=f.h;
+  f.growTo=Math.min(Math.round(f.baseH*1.38),Math.round(f.h*Math.pow(1.07,n)));
+  f.adaptFlash=90;f.wheelSpeed=1.15;
+  F.adaptFreeze=reduced?10:42;F.adaptBy=f;F.hitstop=0;
+  floater(f.x,f.y-f.h-58,label||"ADAPTOU-SE!","#e08ae0",true);
+  floater(f.x,f.y-f.h-24,"MAIOR. MAIS FORTE.","#c460ff");
+  ring(f.x,f.y-f.h*.55,"#e08ae0",true);
+  burst(f.x,f.y-f.h*.7,"#c460ff",26,5.5);
+  dustCloud(f.x,GROUND+6,10,240);
+  F.shake=Math.max(F.shake,7);F.flash=reduced?.12:.3;
+  sGear();sAdapt();
+}
 function startTransform(f,foe){
   f.awakened=true; /* a folha desperta assume: sequencia de chamas roxas */
   f.poisonT=0;f.poisonBy=null; /* a chama roxa queima o veneno sombrio junto */
@@ -5222,7 +5249,7 @@ function startTransform(f,foe){
   ring(f.x,GROUND-60,"#c460ff",true);dustCloud(f.x,GROUND+6,16,320);
 }
 function finishTransform(f){
-  f.h=Math.round(f.baseH*1.124); /* maior */
+  f.h=Math.round(f.baseH*1.124*Math.pow(1.07,f.adaptCount||0)); /* maior, sem perder o crescimento */
   f.baseDmg=f.baseDmg0*1.28;     /* mais forte */
   applyBerserkStats(f);          /* mais rapido, ataques mais rapidos (e o Modo Berserk soma) */
   f.weight=1.25;f.aura="#c460ff";f.invulnT=0;f.adaptFlash=70;f.wheelSpeed=.7;
@@ -5536,8 +5563,9 @@ function aiControl(me,foe){
   if(me.atk||me.dashT>0||me.jumpStartT>0)return;
   ai.t--;
   /* especial: de longe, ou pra fechar combo no cancel */
-  if(meterOf(me)>=SUPER_COST&&adx>(me.awakened?300:430)&&Math.random()<.009*phaseBoost){
-    if(tryAction(me,foe,"special")){ai.t=70;return}
+  if(ai.specialCd>0)ai.specialCd--;
+  if(meterOf(me)>=SUPER_COST&&!(ai.specialCd>0)&&adx>(me.awakened?300:430)&&Math.random()<.0026*phaseBoost){
+    if(tryAction(me,foe,"special")){ai.t=70;ai.specialCd=540;return}
   }
   if(ai.t>0){
     /* espacamento enquanto pensa */
@@ -5560,7 +5588,7 @@ function aiControl(me,foe){
     if(r2<.3*prof.aggro){tryAction(me,foe,"dash",dirTo);
       ai.queue=prof.combo>=3?[{a:"light"},{a:"light"},{a:"heavy"}]:[{a:"light"},{a:"light"}]}
     else if(r2<.58){tryAction(me,foe,"jump");ai.queue=[{a:"light",wait:15}];me.moveDir=dirTo}
-    else if(r2<.68&&meterOf(me)>=SUPER_COST)tryAction(me,foe,"special");
+    else if(r2<.68&&meterOf(me)>=SUPER_COST&&!(ai.specialCd>0)){if(tryAction(me,foe,"special"))ai.specialCd=540}
     else me.moveDir=dirTo;
     return;
   }
@@ -5933,6 +5961,22 @@ function stepFight(){
   p._rx=p.x;p._ry=p.y;e._rx=e.x;e._ry=e.y;
   F._rcamX=F.camX;F._rcamY=F.camY;F._rzoom=F.zoom;
   F.frame++;
+  if(F.adaptFreeze>0){ /* o tempo para: so a roda do Mahoraga gira e ele cresce */
+    F.adaptFreeze--;
+    var af=F.adaptBy;
+    if(af){
+      af.wheelAngle+=af.wheelSpeed;af.wheelSpeed*=.94;
+      if(af.growTo>af.h)af.h=Math.min(af.growTo,af.h+(af.growTo-af.growFrom)/26+1);
+      if(F.frame%3===0)F.parts.push({x:af.x+(Math.random()-.5)*af.h*.7,y:GROUND+6,
+        vx:(Math.random()-.5)*1.4,vy:-2.6-Math.random()*3.4,life:30,
+        color:Math.random()<.7?"#a04ad0":"#e08ae0",r:3+Math.random()*4});
+      if(F.adaptFreeze===0){af.h=Math.max(af.h,af.growTo);af.growTo=0;
+        ring(af.x,GROUND-30,"#c460ff",true);dustCloud(af.x,GROUND+6,12,300);
+        F.shake=Math.max(F.shake,6)}
+    }
+    updateFx();
+    return;
+  }
   if(F.hitstop>0){F.hitstop--;return} /* o mundo congela: e o peso do golpe */
   if(F.slowmo>0){F.slowmo--;if(F.frame%2===0)return}
   F.clock++;F.phaseT++;
@@ -6150,7 +6194,7 @@ function rewardHtml(xp,gold,extra){
     (xp?'<span>⭐ <b>+'+xp+" XP</b></span>":"")+
     (gold?'<span>🪙 <b>+'+gold+" de ouro</b></span>":"")+
     (extra?'<span>'+extra+"</span>":"")+"</div>"+
-    (G.created?"":'<p style="color:var(--muted);margin:8px 0 0">Reencarne pra gastar o ouro em equipamentos e distribuir os pontos de nível.</p>');
+    (G.created?"":'<p style="color:var(--muted);margin:8px 0 0">Reencarne pra gastar o ouro do mundo em equipamentos e distribuir os pontos de nível.</p>');
 }
 function noteBestCombo(){
   if(F.maxCombo>(G.records.bestCombo||0)){
@@ -6173,7 +6217,7 @@ function resolveFight(winner){
     else if(o.playerId==="amaterasu"&&won)
       special=" A chama negra apaga outra chama. Nem anjo, nem demônio — hoje foi só o "+eDef.name.toLowerCase()+".";
     var xp=won?Math.round(24+eDef.hp/18+F.maxCombo*2):10;
-    var gold=won?Math.round((14+eDef.hp/30)*(1+G.attrs.sor*.04)):5;
+    var gold=0; /* Arena e separada do mundo: vitoria da Elo, reputacao e XP de lutador, nao ouro */
     var extraBits=won?["🗞 Saiu no Jornal"]:[];
     if(typeof reinoFightHooks==="function"){
       var hk=reinoFightHooks({won:won,enemyId:o.enemyId,oppRating:Math.min(1600,Math.round(850+eDef.hp/2)),
@@ -6182,7 +6226,7 @@ function resolveFight(winner){
           Math.max(0,Math.round((F.enemy.max-Math.max(0,F.enemy.hp))/10)):0});
       xp=hk.xp;gold=hk.gold;extraBits=extraBits.concat(hk.bits);
     }
-    G.gold+=gold;noteBestCombo();
+    noteBestCombo();
     if(won){
       G.records.arenaWins=(G.records.arenaWins||0)+1;
       if(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2"){
@@ -6194,12 +6238,12 @@ function resolveFight(winner){
       }else{
         addNews(F.player.name+" VENCE "+eDef.name+" NA ARENA",
           "Placar de "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra, combo máximo de "+
-          F.maxCombo+" hits. Recompensa: "+gold+" de ouro. O Arauto registra o feito neste aparelho.");
+          F.maxCombo+" hits. Elo e reputação em jogo — ouro, só no mundo. O Arauto registra o feito neste aparelho.");
       }
       if(G.records.arenaWins===1)addFeat("Primeira vitória na Arena da Sombra.");
       if(G.records.arenaWins===5)addFeat("5 vitórias na Arena da Sombra.");
       if(G.records.arenaWins===10)addFeat("10 vitórias na Arena — nome conhecido nos reinos.");
-      sCoin();
+      sCheer(true);
     }else{
       G.records.arenaLosses=(G.records.arenaLosses||0)+1;
       if(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2")
@@ -6586,7 +6630,7 @@ function mahoFrameOf(f){
   }
   if(f.superRecT>0){ /* soltou: cristais explodindo */
     var se=MOVES.special.recovery-f.superRecT;
-    return aw?["especial",se<14?1:(se<24?2:3)]:["especial",se<12?2:(se<23?3:4)];
+    return aw?["especial",se<14?1:1]:["especial",se<12?1:(se<23?2:4)]; /* especial2/3 desperto e cristal sem corpo */
   }
   if(f.atk){
     var m=MOVES[f.atk.kind],fr=f.atk.frame,k=f.atk.kind;
@@ -6703,9 +6747,9 @@ function amaFrameOf(f){
     return ["transform",Math.min(tf.length-1,Math.floor(prog*tf.length))]}
   if(F.phase==="ko")return ["suprema",Math.floor(clock/26)%2]; /* comemorando, asas abertas */
   if(f.chargeT>0){var cq=1-f.chargeT/46;
-    return bers?["chama",0]:(cq<.5?["chama",1]:["chama",2])}
+    return bers?["chama",0]:["chama",1] /* chama2 e so fogo no chao, sem corpo */}
   if(f.superRecT>0){var se=MOVES.special.recovery-f.superRecT;
-    return bers?["suprema",se<16?0:1]:["chama",se<16?2:1]}
+    return bers?["suprema",se<16?0:1]:["chama",1]}
   if(f.atk){
     var m=MOVES[f.atk.kind],fr=f.atk.frame,k=f.atk.kind;
     var phase=fr<m.startup?0:(fr<m.startup+m.active?1:2);
@@ -6716,7 +6760,7 @@ function amaFrameOf(f){
     if(k==="air")return ["ataque",[0,3,2][phase]];
     if(k==="airHeavy"||k==="airDive")return phase===0?["esquiva",1]:(phase===1?["ataque",3]:["esquiva",0]);
     if(k==="sig")return ["suprema",bers?0:1];
-    if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["chama",bers?0:[1,0,2][phase]];
+    if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["chama",bers?0:[1,0,1][phase]];
     if(k==="dp")return phase===0?["pesado",0]:["pesado",1];
     if(k==="charge")return phase===0?["correr",1]:["ataque",3];
   }
@@ -6804,8 +6848,9 @@ function drawFighter(f){
   else if(f.flowOn)auraPower=1.05;
   else if(f.enraged)auraPower=1.15;
   else if(f.regenT>0)auraPower=.9;
-  else if(f.kind==="mahoraga"&&f.awakened)auraPower=.78;
-  else if(f.kind==="mahoraga"||f.kind==="rei"||f.kind==="amaterasu")auraPower=.46;
+  else if(f.kind==="mahoraga"&&f.awakened)auraPower=.78+(f.adaptCount||0)*.17;
+  else if(f.kind==="mahoraga")auraPower=.46+(f.adaptCount||0)*.17;
+  else if(f.kind==="rei"||f.kind==="amaterasu")auraPower=.46;
   else if(f===F.player&&f.mana>=SUPER_COST)auraPower=.5;
   else if(F.phase==="ko"&&!f.dead)auraPower=.85;
   if(auraPower>0)drawAura(f,auraPower);
@@ -6911,14 +6956,16 @@ function drawFighter(f){
   ctx.scale((f.face===f.native?1:-1)*pose.sx,pose.sy);
   /* rig fatiado: pes plantados, capa/cabelo/pontas atrasam */
   var strips=16,imgW=img.naturalWidth,imgH=img.naturalHeight;
+  var sheetKind=f.kind==="rei"||f.kind==="mahoraga"||f.kind==="amaterasu";
   var flash=f.flashT>0?flashVersion(img):(f.tint?tintVersion(img,f.tint):null);
+  var baseImg=sheetKind?tintVersion(img,f.aura||"#8a7aff"):img; /* folha carregando: sombra, nao retrato retangular */
   var velSway=Math.max(-15,Math.min(15,-f.moveAmt*2.2));
   for(var i=0;i<strips;i++){
     var t=1-(i+.5)/strips;
     var sway=reduced?0:(Math.sin(now/380+t*2.6+f.phase)*3.8+velSway)*Math.pow(t,1.7);
     var srcY=i*imgH/strips,srcH=imgH/strips+2;
     var dstY=-h+i*h/strips,dstH=h/strips+1.6;
-    ctx.drawImage(img,0,srcY,imgW,srcH,-w/2+sway,dstY,w,dstH);
+    ctx.drawImage(baseImg,0,srcY,imgW,srcH,-w/2+sway,dstY,w,dstH);
     if(flash){ctx.globalAlpha=f.flashT>0?.85:.34;
       ctx.drawImage(flash,0,srcY,imgW,srcH,-w/2+sway,dstY,w,dstH);ctx.globalAlpha=1}
   }
@@ -7749,8 +7796,8 @@ function render(){
     var pop=fl.t<8?0.6+(fl.t/8)*.55:1.15-Math.min(.15,(fl.t-8)*.01);
     ctx.save();ctx.globalAlpha=Math.min(1,fl.life/28);
     ctx.font=Math.round((fl.big?42:28)*pop)+"px VT323, monospace";ctx.textAlign="center";
-    ctx.lineWidth=5;ctx.strokeStyle="#0a0820";ctx.strokeText(fl.text,fl.x,fl.y);
-    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,fl.y);ctx.restore();
+    ctx.lineWidth=5;ctx.strokeStyle="#0a0820";ctx.strokeText(fl.text,fl.x,Math.max(148,fl.y));
+    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,Math.max(148,fl.y));ctx.restore();
   });
   drawForeground();
   ctx.restore();
@@ -8363,7 +8410,7 @@ function snapFighter(f){
     launched:!!f.launched,tumble:r2(f.tumble),poisonT:f.poisonT,poisonDmg:f.poisonDmg,
     poisonFlash:f.poisonFlash,transformT:f.transformT,rootT:f.rootT,
     berserkT:f.berserkT,berserkUsed:!!f.berserkUsed,awakened:!!f.awakened,
-    regenT:f.regenT,enraged:!!f.enraged,adapt:f.adapt,adaptFlash:f.adaptFlash,
+    regenT:f.regenT,enraged:!!f.enraged,adapt:f.adapt,adaptFlash:f.adaptFlash,adaptCount:f.adaptCount||0,
     wheelAngle:r2(f.wheelAngle),wheelSpeed:r2(f.wheelSpeed),rise:r2(f.rise),
     moveAmt:r2(f.moveAmt),walkPhase:r2(f.walkPhase),squash:r2(f.squash),
     turnT:f.turnT||0,getupT:f.getupT||0,tauntT:f.tauntT||0,tiredT:f.tiredT||0,
@@ -8386,7 +8433,7 @@ function netSendSnapshot(force){
   if(!force&&now-NET.lastSnapAt<33)return;
   NET.lastSnapAt=now;
   var snap={phase:F.phase,phaseT:F.phaseT,timer:F.timer,round:F.round,wins:F.wins,
-    clock:F.clock,frame:F.frame,hitstop:F.hitstop,slowmo:F.slowmo,
+    clock:F.clock,frame:F.frame,hitstop:F.hitstop,slowmo:F.slowmo,adaptFreeze:F.adaptFreeze||0,
     shake:r2(F.shake),shakeX:F.shakeX,flash:r2(F.flash),
     announce:F.announce?{text:F.announce.text,color:F.announce.color,
       size:F.announce.size,t:F.announce.t,dur:F.announce.dur}:null,
@@ -8418,7 +8465,7 @@ function applySnapFighter(f,s){
     "invulnT","jumpStartT","landT","chargeT","superRecT","combo","comboT","comboDmg",
     "comboPopT","dead","deadT","deadGroundT","launched","tumble","poisonT","poisonDmg",
     "poisonFlash","transformT","rootT","berserkT","berserkUsed","awakened","regenT",
-    "enraged","adaptFlash","wheelAngle","wheelSpeed","rise","moveAmt","walkPhase",
+    "enraged","adaptFlash","adaptCount","wheelAngle","wheelSpeed","rise","moveAmt","walkPhase",
     "squash","aura","baseDmg","speed","weight","turnT","getupT","tauntT","tiredT",
     "sigCd","flow","flowOn","barrierHeld","markT","shieldT","shieldHp","sigBuffT"];
   fields.forEach(function(k){if(s[k]!=null)f[k]=s[k]});
@@ -8435,7 +8482,7 @@ function applySnapshot(snap){
   F.round=snap.round;F.wins=snap.wins;F.frame=snap.frame;
   if(Math.abs(snap.clock-F.clock)>90)F.clock=snap.clock;
   else F.clock=Math.max(F.clock,snap.clock);
-  F.hitstop=snap.hitstop;F.slowmo=snap.slowmo;F.shake=snap.shake;
+  F.hitstop=snap.hitstop;F.slowmo=snap.slowmo;F.adaptFreeze=snap.adaptFreeze||0;F.shake=snap.shake;
   F.shakeX=snap.shakeX;F.flash=snap.flash;F.announce=snap.announce;
   F.superBy=snap.superIdx===0?F.enemy:(snap.superIdx===1?F.player:null);
   F.superT=snap.superT;
@@ -8525,14 +8572,13 @@ function onlineShowResult(won){
   var xp=0,gold=0;
   if(!NET._rewarded){
     NET._rewarded=true;noteBestCombo();
-    xp=won?46:14;gold=won?34:8;
+    xp=won?46:14;gold=0; /* online tambem e Arena: sem ouro do mundo */
     var foe0=NET.role==="host"?NET.guestCard:NET.hostCard;
     if(typeof reinoFightHooks==="function"){
       var hk3=reinoFightHooks({won:won,enemyId:foe0?foe0.id:null,
         oppRating:foe0&&foe0.elo?foe0.elo:1000,xp:xp,gold:gold,combo:F.maxCombo,arena:true});
       xp=hk3.xp;gold=hk3.gold;NET._eloBits=hk3.bits;
     }
-    G.gold+=gold;
     if(won){G.records.arenaWins=(G.records.arenaWins||0)+1;
       var foeCard=NET.role==="host"?NET.guestCard:NET.hostCard;
       addNews(G.name.toUpperCase()+" VENCE NA ARENA ONLINE",
@@ -8540,7 +8586,7 @@ function onlineShowResult(won){
         ", combo máximo de "+F.maxCombo+" hits. Registrado neste aparelho até o servidor compartilhado.");
       if(G.records.arenaWins===1)addFeat("Primeira vitória na Arena da Sombra.");
     }else G.records.arenaLosses=(G.records.arenaLosses||0)+1;
-    gainXp(xp);saveGame();syncWorld();if(won)sCoin();
+    gainXp(xp);saveGame();syncWorld();if(won)sCheer(true);
   }
   var localCard=NET.role==="host"?NET.hostCard:NET.guestCard;
   var remoteCard=NET.role==="host"?NET.guestCard:NET.hostCard;
@@ -8809,7 +8855,7 @@ function playerPayload(){
   var wins=(G.records.arenaWins||0)+(G.records.heroWins||0);
   return {username:WORLD.user,display_name:G.name,level:G.level,xp:G.xp,gold:G.gold,
     wins:wins,losses:G.records.arenaLosses||0,
-    reputation:wins*2+G.level+(G.records.monsters||0)*3+(G.records.mahoragaWins||0)*5+G.feats.length,
+    reputation:wins*2+G.level+(G.records.monsters||0)*3+(G.records.mahoragaWins||0)*5+G.feats.length+(G.reputation||0),
     updated_at:new Date().toISOString()};
 }
 function scheduleWorldSync(){
@@ -9071,15 +9117,18 @@ function reinoFightHooks(o){
   ensureReino();
   var bits=[],xp=o.xp,gold=o.gold;
   if(o.arena){trackMission("arenaPlay",1);if(o.won)trackMission("arenaWin",1);
+    gold=0; /* Arena separada: nada de ouro do mundo */
+    G.reputation=(G.reputation||0)+(o.won?3:1);
+    bits.push("⭐ Reputação +"+(o.won?3:1));
     var delta=applyElo(o.won,o.oppRating||1000);
     bits.push("🏆 Elo "+(delta>=0?"+":"")+delta+" → "+G.elo.rating+" ("+eloTier(G.elo.rating)+")"+
       (G.elo.placement<10?" · placement "+G.elo.placement+"/10":""));}
   if(o.monster)trackMission("monster",1);
   if(o.combo)trackMission("combo",o.combo);
   if(o.won&&o.enemyId&&G.prey.kind===o.enemyId){
-    var bx=Math.round(xp*.5),bg=Math.round(gold*.5);
+    var bx=Math.round(xp*.5),bg=o.arena?0:Math.round(gold*.5);
     xp+=bx;gold+=bg;trackMission("prey",1);
-    bits.push("🎯 Presa do dia ("+preyName(o.enemyId)+"): +"+bx+" XP · +"+bg+" ouro");
+    bits.push("🎯 Presa do dia ("+preyName(o.enemyId)+"): +"+bx+" XP"+(bg?" · +"+bg+" ouro":""));
   }
   if(o.won&&o.monster&&eventActive("gold")){
     var eg=Math.round(gold*.5);gold+=eg;
@@ -9468,7 +9517,7 @@ function renderHoje(){
     missions+
     '<div class="missionRow"><div class="mInfo"><span class="mName">🎯 Presa do dia: '+
     esc(preyName(G.prey.kind))+"</span>"+
-    '<div class="mDesc">Derrote '+esc(preyName(G.prey.kind))+' hoje (mundo ou Arena) e ganhe +50% de XP e ouro.</div></div>'+
+    '<div class="mDesc">Derrote '+esc(preyName(G.prey.kind))+' hoje: no mundo rende +50% de XP e ouro; na Arena, só o XP (Arena não paga ouro).</div></div>'+
     '<button class="btn" data-reino="reroll-prey" '+(G.prey.rerollUsed?"disabled":"")+">🎲 Outra presa · 30 ouro</button></div>"+
     '<p class="reinoNote">Seu ouro: <b>'+G.gold+"</b> · Poções: <b>"+G.potions+"</b>"+
     (G.guild?' · Guilda: <span class="guildTag">['+esc(G.guild)+"]</span>":"")+"</p>";
@@ -9551,7 +9600,7 @@ function renderMercado(){
     owned.map(function(e){return '<option value="'+e.id+'">'+esc(e.n)+" (loja: "+e.cost+" ouro)</option>"}).join("")+
     '</select><input type="number" id="mktPrice" min="1" max="100000" placeholder="Preço em ouro" aria-label="Preço em ouro">'+
     '<button class="btn gold" data-reino="sell">Anunciar</button></div>'
-    :'<p class="reinoNote">Você não tem equipamento sobrando pra vender. Compre na aba Status ou vença lutas e volte.</p>';
+    :'<p class="reinoNote">Você não tem equipamento sobrando pra vender. Compre na aba Status com o ouro do mundo e volte.</p>';
   var body="";
   if(MKT.mode==="online"){
     if(MKT.mineSold.length){
