@@ -103,6 +103,27 @@ section{padding:52px 0}
 .mahoBox{position:relative;height:292px;overflow:hidden}
 .mahoBox .mahoSprite{position:absolute;left:50%;bottom:0}
 .mahoBox.small{height:238px}
+/* idle do Rei Victor: folha propria de 54 frames de respiracao (9x6),
+   12 fps = ciclo calmo de 4,5s; X anda as colunas, Y anda as fileiras */
+.reiIdleAnim{display:block;background-image:url(assets/asset-07644d2104a3.webp);background-repeat:no-repeat;
+  background-size:900% 600%;background-position:0% 0%;aspect-ratio:180/158;image-rendering:pixelated;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.7));
+  animation:reiIdleX .75s steps(9,end) infinite,reiIdleY 4.5s steps(6,end) infinite}
+@keyframes reiIdleX{from{background-position-x:0%}to{background-position-x:112.5%}}
+@keyframes reiIdleY{from{background-position-y:0%}to{background-position-y:120%}}
+.rosterCard .reiIdleAnim{width:min(196px,100%)}
+.vsSide .reiIdleAnim{width:min(376px,130%);flex:none}
+.vsSide.right .reiIdleAnim{transform:scaleX(-1)}
+.vsSide.right .reiIdleAnim.mirrorTint{transform:scaleX(-1);
+  filter:drop-shadow(0 16px 20px rgba(0,0,0,.75)) hue-rotate(-38deg) saturate(1.5)}
+.vsFighter .reiIdleAnim{width:min(62vh,185%);margin-left:50%;transform:translateX(-50%)}
+.vsFighter.right .reiIdleAnim{transform:translateX(-50%) scaleX(-1)}
+.vsFighter.right .reiIdleAnim.mirrorTint{transform:translateX(-50%) scaleX(-1);
+  filter:drop-shadow(0 20px 26px rgba(0,0,0,.85)) hue-rotate(-38deg) saturate(1.5)}
+.fichaHead .reiIdleAnim{width:100%}
+.onCard .reiIdleAnim{width:min(171px,100%)}
+.reiSprite{background-repeat:no-repeat;pointer-events:none;image-rendering:pixelated;
+  filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
 .bookCard .mahoBox{height:238px}
 .mahoCard h3{color:#e08ae0;font-size:16px;line-height:1.6;margin:0 0 10px}
 /* criacao */
@@ -393,7 +414,7 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 /* ficha do lutador (?) */
 #fichaModal .box{max-width:760px;max-height:88vh;overflow-y:auto;text-align:left;
   background:linear-gradient(180deg,#24101e,#12060f);border-color:#ffd970}
-.fichaHead{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:end}
+.fichaHead{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:end}
 .fichaHead .fImgBox{text-align:center;background:radial-gradient(ellipse at 50% 92%,rgba(242,193,78,.25),transparent 64%)}
 .fichaHead img{height:250px;max-width:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}
 .fichaHead h3{font-size:clamp(15px,3vw,21px);color:#ffd970;line-height:1.7;margin:0;text-shadow:3px 3px 0 #000}
@@ -410,7 +431,8 @@ img[src*="amaterasu"]{image-rendering:pixelated}
 .fichaBook p,.fichaBook li{color:#54401e}
 .fichaBook b{color:#4a2f0d}
 @media(max-width:640px){.fichaHead{grid-template-columns:1fr;text-align:center}
-  .fichaHead img{height:210px}}
+  .fichaHead img{height:210px}
+  .fichaHead .reiIdleAnim{width:min(260px,78vw);margin:0 auto}}
 /* batalha: arena sombria */
 #scr-batalha{background:radial-gradient(ellipse at 50% -8%,#2a0d16 0%,#0d0510 55%,#07030a 100%)}
 #scr-batalha #arenaWrap{border-color:#0a0508;box-shadow:inset 0 0 0 2px #6a2432,0 18px 44px rgba(0,0,0,.75)}
@@ -818,7 +840,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 #sndPanel .dlPanelBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #sndPanel .btn{font-size:21px;padding:10px 16px;min-height:50px}
 
-@media(prefers-reduced-motion:reduce){.rig-idle,.rig-breathe,.hot,#cutStage.shake{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rig-idle,.rig-breathe,.hot,#cutStage.shake,.reiIdleAnim{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1036,7 +1058,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 
     <div class="vsStage" aria-live="polite">
       <div class="vsSide left">
-        <div class="vsImgBox"><img id="selPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt=""></div>
+        <div class="vsImgBox"><img id="selPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt=""><span class="reiIdleAnim" id="selPlayerIdle" role="img" aria-label="Rei Victor respirando, espada apoiada no chão e capa escura" hidden></span></div>
         <div class="vsName" id="selPlayerName">REI VICTOR</div>
         <div class="vsTitle" id="selPlayerTitle"></div>
         <div class="statBars" id="selPlayerStats"></div>
@@ -1047,7 +1069,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
         <div class="vsMode">MELHOR DE 3</div>
       </div>
       <div class="vsSide right">
-        <div class="vsImgBox"><img id="selEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt=""></div>
+        <div class="vsImgBox"><img id="selEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt=""><span class="reiIdleAnim" id="selEnemyIdle" role="img" aria-label="Rei Victor respirando, espada apoiada no chão e capa escura" hidden></span></div>
         <div class="vsName" id="selEnemyName">MAHORAGA</div>
         <div class="vsTitle" id="selEnemyTitle"></div>
         <div class="statBars" id="selEnemyStats"></div>
@@ -1358,7 +1380,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
   </div>
   <div id="dlPanel">
     <div class="dlPanelTitle">⚙ ARQUIVOS DO JOGO</div>
-    <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 7,6 MB).</p>
+    <p id="dlPanelStatus">Cutscenes, folhas de animação e artes (≈ 8,0 MB).</p>
     <div class="dlPanelBtns">
       <button class="btn gold" id="dlPanelBtn" type="button">⬇ Baixar arquivos</button>
       <button class="btn" id="dlClearBtn" type="button" hidden>Limpar download</button>
@@ -1396,13 +1418,13 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 <div id="vsOverlay" role="dialog" aria-label="Confronto da arena">
   <div class="vsArena">
     <div class="vsFighter left">
-      <img loading="lazy" id="vsPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt="">
+      <img loading="lazy" id="vsPlayerImg" src="assets/img-14-3322e3a1f54d.webp" alt=""><span class="reiIdleAnim" id="vsPlayerIdle" role="img" aria-label="Rei Victor respirando, espada apoiada no chão e capa escura" hidden></span>
       <div class="vfName" id="vsPlayerName">REI VICTOR</div>
       <div class="vfTitle" id="vsPlayerTitle"></div>
     </div>
     <div class="vsCenter"><div class="vsBig">VS</div></div>
     <div class="vsFighter right">
-      <img loading="lazy" id="vsEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt="">
+      <img loading="lazy" id="vsEnemyImg" src="assets/img-17-1862e78afc1b.webp" alt=""><span class="reiIdleAnim" id="vsEnemyIdle" role="img" aria-label="Rei Victor respirando, espada apoiada no chão e capa escura" hidden></span>
       <div class="vfName" id="vsEnemyName">MAHORAGA</div>
       <div class="vfTitle" id="vsEnemyTitle"></div>
     </div>
@@ -1510,7 +1532,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <h2>ANTES DE REENCARNAR…</h2>
       <p>Posso baixar os arquivos do jogo agora, de uma vez? Assim as <b>cutscenes do Modo
         Berserk</b> e as animações já ficam no aparelho e <b>nada trava no meio da luta</b>.</p>
-      <div class="dlSize">≈ 7,6 MB</div>
+      <div class="dlSize">≈ 8,0 MB</div>
       <p class="dlList">2 cutscenes em vídeo · folhas de animação dos lutadores · artes e cenários.
         Baixa uma vez só e fica guardado neste aparelho.</p>
       <div class="dlBtns">
@@ -1560,6 +1582,7 @@ var DL=(function(){
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
     ["assets/asset-276b795144ec.webp",1162402,"Folha de animação do Rei"],
+    ["assets/asset-07644d2104a3.webp",400422,"Idle do Rei Victor (54 frames)"],
     ["assets/asset-1cd363324773.webp",700960,"Folha de animação do Amaterasu"],
     ["assets/asset-792f90260a9a.webp",847904,"Folha do Demônio das Sombras"],
     ["assets/asset-e5003802f7ac.webp",298260,"Folha de animação do Mahoraga"],
@@ -1779,7 +1802,17 @@ var REI_ATLAS_W=1440,REI_ATLAS_H=2188;
 var REI_FRAMES={"portrait":[[2,2,278,368,139.0]],"parado":[[2,374,96,164,49.0],[102,374,88,164,48.0],[202,374,88,164,44.0],[302,374,92,164,44.0],[402,374,96,164,47.0],[502,374,92,164,46.0],[602,374,90,164,46.0],[702,374,96,164,47.0]],"andar":[[2,542,120,160,61.0],[126,542,100,160,49.0],[250,542,100,160,48.0],[374,542,118,160,59.0]],"correr":[[2,706,98,118,47.0],[104,706,96,118,46.0],[206,706,96,118,46.0],[308,706,96,118,45.0]],"pular":[[2,848,102,120,53.0],[108,828,98,140,48.0],[214,848,84,120,42.0],[320,860,92,108,45.0]],"dash":[[2,984,102,104,50.0],[122,1024,116,64,56.0],[242,984,114,104,56.0],[362,972,102,116,47.0]],"leve":[[2,1116,134,126,67.0],[242,1104,92,138,51.0],[482,1092,102,150,50.0],[722,1108,236,134,62.0],[962,1108,114,134,54.0],[1202,1120,156,122,68.0]],"pesado":[[2,1302,136,116,75.0],[200,1278,126,140,73.0],[398,1272,118,146,61.0],[596,1246,148,172,85.0],[794,1246,194,172,112.0]],"defesa":[[2,1422,116,136,54.0],[122,1422,104,136,50.0],[242,1422,114,136,53.0],[362,1422,106,136,51.0]],"hit":[[2,1562,110,130,51.0],[130,1562,104,130,46.0],[258,1566,116,126,52.0],[386,1562,124,130,58.0]],"morte":[[2,1696,114,134,58.0],[140,1722,118,108,56.0],[278,1744,100,86,49.0],[416,1776,114,54,62.0],[554,1776,134,54,59.0]],"especial":[[2,1870,134,162,66.0],[256,1872,180,160,74.0],[510,1834,250,198,121.0],[764,1846,160,186,93.0],[1018,1836,196,196,98.0]],"efeito":[[2,2036,152,150,46.0],[158,2036,148,150,78.0],[314,2036,148,150,75.0],[470,2040,148,146,73.0]]};
 /* a folha tem escalas levemente diferentes por fileira: normaliza o corpo */
 var REI_ANIM_SCALE={portrait:.42,parado:.88,andar:.9,correr:1.14,pular:1.1,dash:1.12,
-  leve:1.02,pesado:1.02,defesa:1.06,hit:1.08,morte:1.04,especial:.94,efeito:1};
+  leve:1.02,pesado:1.02,defesa:1.06,hit:1.08,morte:1.04,especial:.94,efeito:1,idle:.97};
+/* idle novo do Rei: folha propria assets/asset-07644d2104a3.webp, 54 frames de
+   respiracao em grade 9x6, cada frame 180x158 alinhado pela base e pela
+   espada; ancora no centro do corpo (x=58). 12 fps = ciclo calmo de 4,5s. */
+var REI_IDLE={cols:9,rows:6,fw:180,fh:158,anchor:58,frames:54};
+function reiIdleFrameRect(idx){
+  idx=((idx%REI_IDLE.frames)+REI_IDLE.frames)%REI_IDLE.frames;
+  return [(idx%REI_IDLE.cols)*REI_IDLE.fw,Math.floor(idx/REI_IDLE.cols)*REI_IDLE.fh,
+    REI_IDLE.fw,REI_IDLE.fh,REI_IDLE.anchor];
+}
+function reiIdleIdx(now){return reduced?0:Math.floor(now/83.333)%REI_IDLE.frames}
 function setDomRei(el,anim,idx,scale,flip){
   if(!el)return;
   var fr=REI_FRAMES[anim][idx];if(!fr)return;
@@ -1787,6 +1820,7 @@ function setDomRei(el,anim,idx,scale,flip){
   var key=anim+idx+"|"+sc.toFixed(3)+"|"+flip;
   if(el._reiKey===key)return;el._reiKey=key;
   el.style.width=(fr[2]*sc)+"px";el.style.height=(fr[3]*sc)+"px";
+  el.style.backgroundImage="url(assets/asset-276b795144ec.webp)";
   el.style.backgroundSize=(REI_ATLAS_W*sc)+"px "+(REI_ATLAS_H*sc)+"px";
   el.style.backgroundPosition=(-fr[0]*sc)+"px "+(-fr[1]*sc)+"px";
   el.style.marginLeft=(-fr[4]*sc)+"px";
@@ -1813,12 +1847,29 @@ function domReiFrame(which,now){
   var cyc=[["parado",2],["defesa",1],["parado",2],["defesa",0]];
   return cyc[Math.floor(now/820)%cyc.length];
 }
+function setDomReiIdle(el,idx,scale,flip){
+  if(!el)return;
+  var fr=reiIdleFrameRect(idx),sc=scale;
+  var key="idle"+idx+"|"+sc.toFixed(3)+"|"+flip;
+  if(el._reiKey===key)return;el._reiKey=key;
+  el.style.width=(fr[2]*sc)+"px";el.style.height=(fr[3]*sc)+"px";
+  el.style.backgroundImage="url(assets/asset-07644d2104a3.webp)";
+  el.style.backgroundSize=(REI_IDLE.cols*REI_IDLE.fw*sc)+"px "+(REI_IDLE.rows*REI_IDLE.fh*sc)+"px";
+  el.style.backgroundPosition=(-fr[0]*sc)+"px "+(-fr[1]*sc)+"px";
+  el.style.marginLeft=(-fr[4]*sc)+"px";
+  el.style.transformOrigin=(fr[4]*sc)+"px 100%";
+  el.style.transform="scaleX("+(flip||1)+")";
+}
 function reiDomLoop(now){
   requestAnimationFrame(reiDomLoop);
   if($("#scr-mundo").classList.contains("on")){
-    var wf=domReiFrame("world",now);
     var flip=(typeof px!=="undefined"&&px>1240)?1:-1; /* encara o jogador */
-    setDomRei($("#reiWorldSprite"),wf[0],wf[1],2.02,flip);
+    if(reiDom.world.anim){ /* falando: golpe/especial da folha oficial */
+      var wf=domReiFrame("world",now);
+      setDomRei($("#reiWorldSprite"),wf[0],wf[1],2.02,flip);
+    }else{ /* parado na praca: respiracao do idle novo */
+      setDomReiIdle($("#reiWorldSprite"),reiIdleIdx(now),1.8,flip);
+    }
   }
 }
 requestAnimationFrame(reiDomLoop);
@@ -2989,6 +3040,17 @@ function movesHtml(d){
     "Berserk: <b>"+esc(d.berserk.name)+"</b>"+
     ((d.berserksList&&d.berserksList.length>1)||d.id==="mahoraga"||d.id==="mahoraga2"?" (+ outro por revelar)":"");
 }
+/* o Rei aparece respirando (idle de 54 frames) onde os outros usam retrato */
+function fighterImgHtml(id,img,name){
+  if(id==="rei")return '<span class="reiIdleAnim" role="img" aria-label="'+
+    esc(name)+' respirando, espada apoiada no chão e capa escura"></span>';
+  return '<img src="'+img+'" alt="'+esc(name)+'">';
+}
+function syncVsIdle(imgEl,idleEl,isRei,mirror){
+  if(!imgEl||!idleEl)return;
+  imgEl.hidden=isRei;idleEl.hidden=!isRei;
+  idleEl.classList.toggle("mirrorTint",!!mirror);
+}
 function renderArenaSelect(){
   preloadSheets();
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
@@ -2998,6 +3060,8 @@ function renderArenaSelect(){
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
   $("#selEnemyImg").classList.toggle("mirrorTint",mirror);
+  syncVsIdle($("#selPlayerImg"),$("#selPlayerIdle"),arenaPick.player==="rei",false);
+  syncVsIdle($("#selEnemyImg"),$("#selEnemyIdle"),arenaPick.enemy==="rei",mirror);
   $("#selPlayerName").textContent=p.name;
   $("#selEnemyName").textContent=e.name;
   $("#selPlayerTitle").textContent=p.title;
@@ -3019,7 +3083,7 @@ function renderArenaSelect(){
       '<span class="selTag">VOCÊ</span><span class="selTag foe">OPONENTE</span>'+
       '<button class="fichaBtn" data-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
       '<button class="pickMain" data-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
-      '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"'+'></span>'+
+      '<span class="rImgBox">'+fighterImgHtml(r.id,d.img,d.name)+'</span>'+
       '<span class="rName">'+esc(d.name)+'</span>'+
       '<span class="rTitle">'+esc(d.title)+'</span></button></div>';
   }).join("");
@@ -3174,7 +3238,7 @@ function fichaHtml(id){
   if(id==="heroi"&&G.ability)
     abilities.push("<b>"+esc(G.ability.n)+"</b> ("+G.ability.r+") — "+esc(G.ability.d));
   return '<div class="fichaHead">'+
-    '<div class="fImgBox"><img src="'+(d.fichaImg||d.img)+'" alt="'+esc(d.name)+'"></div>'+
+    '<div class="fImgBox">'+fighterImgHtml(id,d.fichaImg||d.img,d.name)+'</div>'+
     "<div><h3>"+esc(d.name)+"</h3>"+
     '<div class="fTitle">'+esc(d.title)+"</div>"+
     '<p class="fQuote">'+esc(d.quote)+"</p>"+
@@ -3245,6 +3309,9 @@ function showVs(){
   $("#vsPlayerImg").src=p.img;$("#vsPlayerImg").alt=p.name;
   $("#vsEnemyImg").src=e.img;$("#vsEnemyImg").alt=e.name;
   $("#vsEnemyImg").classList.toggle("mirrorTint",arenaPick.player===arenaPick.enemy);
+  syncVsIdle($("#vsPlayerImg"),$("#vsPlayerIdle"),arenaPick.player==="rei",false);
+  syncVsIdle($("#vsEnemyImg"),$("#vsEnemyIdle"),arenaPick.enemy==="rei",
+    arenaPick.player===arenaPick.enemy);
   $("#vsPlayerName").textContent=p.name;
   $("#vsEnemyName").textContent=e.name;
   $("#vsPlayerTitle").textContent=p.title;
@@ -3302,7 +3369,7 @@ var bgImg=new Image();bgImg.src="assets/img-01-1c2ac62ab9f5.webp";
 var imgCache={};
 function lazyImg(src){if(!imgCache[src])imgCache[src]=new Image();return imgCache[src]}
 function loadImg(src){var i=lazyImg(src);if(!i.src)i.src=DL.url(src);return i}
-var SHEET_PATHS=["assets/asset-276b795144ec.webp","assets/asset-e5003802f7ac.webp",
+var SHEET_PATHS=["assets/asset-276b795144ec.webp","assets/asset-07644d2104a3.webp","assets/asset-e5003802f7ac.webp",
   "assets/asset-fca5572880b8.webp","assets/asset-1cd363324773.webp",
   "assets/asset-792f90260a9a.webp"];
 function preloadSheets(){
@@ -3312,6 +3379,7 @@ function preloadSheets(){
 }
 /* folhas pesadas: so descem com a permissao de download (ou na luta) */
 var reiSheetImg=lazyImg("assets/asset-276b795144ec.webp"); /* folha oficial do Rei, frame a frame */
+var reiIdleImg=lazyImg("assets/asset-07644d2104a3.webp"); /* idle do Rei: 54 frames de respiracao */
 var mahoSheetImg=lazyImg("assets/asset-e5003802f7ac.webp"); /* Mahoraga forma inicial */
 var maho2SheetImg=lazyImg("assets/asset-fca5572880b8.webp"); /* Mahoraga forma desperta + transformacao */
 var amaSheetImg=lazyImg("assets/asset-1cd363324773.webp"); /* Amaterasu modo normal, folhas novas */
@@ -6605,7 +6673,7 @@ function reiFrameOf(f){
   if(f.blockStunT>0)return ["defesa",2+(Math.floor(clock/5)%2)];
   if(f.blockHeld||f.blockPose>0)return ["defesa",Math.floor(clock/9)%4];
   if(f.tauntT>0)return ["especial",f.tauntT>38?0:1]; /* provocacao */
-  if(f.getupT>0)return f.getupT>18?["pular",3]:(f.getupT>8?["defesa",0]:["parado",2]);
+  if(f.getupT>0)return f.getupT>18?["pular",3]:(f.getupT>8?["defesa",0]:reiIdleSel(clock,f));
   if(f.turnT>0)return ["defesa",1]; /* virando de lado */
   if(F.phase==="intro")return F.phaseT>48?["defesa",1]:["correr",Math.floor(clock/5)%4];
   if(Math.abs(f.moveAmt)>1.1){
@@ -6613,16 +6681,25 @@ function reiFrameOf(f){
     if(f.moveAmt*f.face<0)wi=3-wi; /* recuando de guarda */
     return [Math.abs(f.vx)>4.25?"correr":"andar",wi];
   }
-  /* idle de guarda: perfil parado <-> defesa, respirando frame a frame */
+  /* idle novo: respiracao frame a frame da folha propria (54 frames) */
+  return reiIdleSel(clock,f);
+}
+function reiIdleSel(clock,f){
+  if(reiIdleImg.complete&&reiIdleImg.naturalWidth)
+    /* fase propria por lutador: Rei x Rei nao respira em sincronia */
+    return ["idle",reduced?0:Math.floor(clock/5+(f?f.phase*8.6:0))%REI_IDLE.frames];
+  /* folha do idle ainda carregando: guarda antiga da folha oficial */
   var idle=[["parado",2],["defesa",1],["parado",2],["defesa",0]];
   return idle[Math.floor(clock/23)%idle.length];
 }
 function drawReiFrame(f,pose,tintColor,alpha,extraScale){
   var sel=reiFrameOf(f);
   var drawSel=function(s2,face,alpha2,pose2){
-    var anim=s2[0],fr=REI_FRAMES[anim][s2[1]];if(!fr)return;
+    var anim=s2[0],isIdle=anim==="idle";
+    var fr=isIdle?reiIdleFrameRect(s2[1]):REI_FRAMES[anim][s2[1]];if(!fr)return;
     var sc=(f.h/145)*(REI_ANIM_SCALE[anim]||1)*(extraScale||1);
-    var img=tintColor?tintVersion(reiSheetImg,tintColor):reiSheetImg;
+    var sheet=isIdle?reiIdleImg:reiSheetImg;
+    var img=tintColor?tintVersion(sheet,tintColor):sheet;
     ctx.save();
     if(alpha2!=null)ctx.globalAlpha=alpha2;
     ctx.translate(f.x+pose2.dx,f.y+pose2.dy);
@@ -6630,11 +6707,12 @@ function drawReiFrame(f,pose,tintColor,alpha,extraScale){
     ctx.scale(face*pose2.sx,pose2.sy);
     ctx.imageSmoothingEnabled=false; /* pixel art crocante, sem borrar */
     ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
-      -fr[4]*sc,-fr[3]*sc+5*sc,fr[2]*sc,fr[3]*sc);
+      -fr[4]*sc,-fr[3]*sc+(isIdle?8:5)*sc,fr[2]*sc,fr[3]*sc);
     ctx.restore();
   };
   var baseA=alpha==null?1:alpha,bl=tintColor?null:
     animBlend(f,"rei",sel,!!(f.atk||f.hurtT>0||f.dead));
+  if(bl&&sel[0]==="idle"&&bl.prev.sel[0]==="idle")bl=null; /* 54 frames ja sao fluidos */
   if(bl)drawSel(bl.prev.sel,bl.prev.face,baseA*(1-bl.q*.85),
     blendPose(pose,bl.prev.face,bl.q));
   drawSel(sel,f.face,bl?baseA*(.45+.55*bl.q):alpha,pose);
@@ -6915,7 +6993,7 @@ function drawFighter(f){
         superRecT:f.superRecT,dead:f.dead,deadGroundT:f.deadGroundT,
         jumpStartT:f.jumpStartT,landT:f.landT,vy:f.vy,blockHeld:f.blockHeld,
         blockPose:f.blockPose,blockStunT:f.blockStunT,moveAmt:f.moveAmt,
-        vx:f.vx,walkPhase:f.walkPhase};
+        vx:f.vx,walkPhase:f.walkPhase,phase:f.phase};
       drawReiFrame(gf,{dx:0,dy:0,rot:0,sx:1.1,sy:.95},g.color,g.life/16*.42);
       return;
     }
@@ -8065,7 +8143,7 @@ function renderOnline(msg,err){
         '<div class="onReady">conectando</div></div>';
       return '<div class="onCard'+(isMe?" me":"")+(ready?" ready":"")+'">'+
         '<div class="onWho">'+who+'</div>'+
-        '<div class="onImgBox"><img src="'+esc(c.img)+'" alt="'+esc(c.name)+'"></div>'+
+        '<div class="onImgBox">'+fighterImgHtml(c.id,c.img,c.name)+'</div>'+
         '<div class="onName">'+esc(c.name)+'</div>'+
         '<div class="onReady">'+(ready?"✓ PRONTO":"escolhendo…")+"</div></div>";
     };
@@ -8084,7 +8162,7 @@ function renderOnline(msg,err){
           '<span class="selTag">VOCÊ</span>'+
           '<button class="fichaBtn" data-on-ficha="'+esc(r.id)+'" aria-label="Abrir a ficha de '+esc(d.name)+'">?</button>'+
           '<button class="pickMain" data-on-pick="'+esc(r.id)+'" aria-label="Escolher '+esc(d.name)+'">'+
-          '<span class="rImgBox"><img src="'+d.img+'" alt="'+esc(d.name)+'"></span>'+
+          '<span class="rImgBox">'+fighterImgHtml(r.id,d.img,d.name)+'</span>'+
           '<span class="rName">'+esc(d.name)+'</span>'+
           '<span class="rTitle">'+esc(d.title)+"</span></button></div>";
       }).join("")+"</div>"+
@@ -8301,6 +8379,9 @@ function beginOnlineVs(hostCard,guestCard){
   $("#vsPlayerImg").src=hostCard.img;$("#vsPlayerImg").alt=hostCard.name;
   $("#vsEnemyImg").src=guestCard.img;$("#vsEnemyImg").alt=guestCard.name;
   $("#vsEnemyImg").classList.toggle("mirrorTint",hostCard.id===guestCard.id);
+  syncVsIdle($("#vsPlayerImg"),$("#vsPlayerIdle"),hostCard.id==="rei",false);
+  syncVsIdle($("#vsEnemyImg"),$("#vsEnemyIdle"),guestCard.id==="rei",
+    hostCard.id===guestCard.id);
   $("#vsPlayerName").textContent=hostCard.name;
   $("#vsEnemyName").textContent=guestCard.name;
   $("#vsPlayerTitle").textContent=hostCard.title+(NET.role==="host"?" · VOCÊ":" · ANFITRIÃO");
