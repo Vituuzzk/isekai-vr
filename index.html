@@ -98,16 +98,29 @@ section{padding:52px 0}
 .mahoForms{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-width:0}
 .mahoForms figure{margin:0;text-align:center;flex:1 1 0;min-width:0}
 .mahoForms figcaption{font-size:18px;color:#e8b8e8;margin-top:2px}
-.mahoSprite{position:relative;margin:0 auto;background-image:url(assets/asset-e5003802f7ac.webp);background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 0 22px rgba(150,60,200,.45))}
-.mahoSprite.desperta{background-image:url(assets/asset-fca5572880b8.webp)}
+/* tamanho/posicao padrao = frame idle 0 da folha: visivel mesmo antes do JS pintar */
+.mahoSprite{position:relative;margin:0 auto;width:113px;height:179px;margin-left:-56px;
+  background-image:url(assets/asset-e5003802f7ac.webp);background-repeat:no-repeat;
+  background-size:898px 2275px;background-position:-4px -358px;
+  pointer-events:none;filter:drop-shadow(0 0 22px rgba(150,60,200,.45))}
+.mahoSprite.desperta{width:135px;height:169px;margin-left:-67px;
+  background-image:url(assets/asset-fca5572880b8.webp);
+  background-size:1126px 2347px;background-position:-6px -747px}
+html.mahoSheetFail .mahoSprite{background-image:url(assets/img-17-1862e78afc1b.webp);
+  background-size:contain;background-position:center bottom}
+html.mahoSheetFail .mahoSprite.desperta{background-image:url(assets/img-18-11854a7bbb8f.webp)}
 .mahoBox{position:relative;height:292px;overflow:hidden}
 .mahoBox .mahoSprite{position:absolute;left:50%;bottom:0}
 .mahoBox.small{height:238px}
 /* idle do Rei Victor: guarda da folha oficial (frames "defesa"), animada
    frame a frame pelo reiDomLoop com balanco de postura — sem folha extra */
+/* posicao padrao = frame "defesa" 0 da folha: Rei visivel mesmo sem o JS pintar */
 .reiIdleAnim{display:block;background-image:url(assets/asset-276b795144ec.webp);background-repeat:no-repeat;
+  background-size:1241.4% auto;background-position:-0.15% 69.28%;
   aspect-ratio:116/136;image-rendering:pixelated;
   filter:drop-shadow(0 14px 18px rgba(0,0,0,.7))}
+html.reiSheetFail .reiIdleAnim{background-image:url(assets/img-14-3322e3a1f54d.webp);
+  background-size:contain;background-position:center bottom}
 .rosterCard .reiIdleAnim{width:min(150px,88%)}
 .vsSide .reiIdleAnim{width:min(300px,104%);flex:none}
 .vsSide.right .reiIdleAnim{transform:scaleX(-1)}
@@ -1778,7 +1791,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    o cache e entra direto, com as cutscenes tocando do arquivo local.
    No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
-  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v2";
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v3";
   var FILES=[
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
@@ -1981,7 +1994,8 @@ var DL=(function(){
         return cache.match(f[0]).then(function(res){
           return res?res.blob():null;
         }).then(function(blob){
-          if(blob&&blob.size>=f[1]*.9)
+          /* tamanho exato: folha antiga guardada nao entra no lugar da nova */
+          if(blob&&blob.size===f[1])
             try{blobURLs[f[0]]=URL.createObjectURL(blob)}catch(e){}
         }).catch(function(){});
       })).then(function(){return Object.keys(blobURLs).length>0});
@@ -2035,7 +2049,7 @@ function isHumanFighter(f){return f===F.player||!!(F&&F.online&&NET.role==="host
   });
 });
 /* ===== sprite sheet oficial do Rei Victor (recortada frame a frame) =====
-   Cada frame: [x,y,largura,altura,ancoraX] no atlas assets/rei-sheet.webp.
+   Cada frame: [x,y,largura,altura,ancoraX] no atlas assets/rei-sheet-v2.webp
    Ancoras no centro do corpo; base do frame = linha do chao da folha. */
 var REI_ATLAS_W=1440,REI_ATLAS_H=2188;
 var REI_FRAMES={"portrait":[[2,2,278,368,139.0]],"parado":[[2,374,96,164,49.0],[102,374,88,164,48.0],[202,374,88,164,44.0],[302,374,92,164,44.0],[402,374,96,164,47.0],[502,374,92,164,46.0],[602,374,90,164,46.0],[702,374,96,164,47.0]],"andar":[[2,542,120,160,61.0],[126,542,100,160,49.0],[250,542,100,160,48.0],[374,542,118,160,59.0]],"correr":[[2,706,98,118,47.0],[104,706,96,118,46.0],[206,706,96,118,46.0],[308,706,96,118,45.0]],"pular":[[2,848,102,120,53.0],[108,828,98,140,48.0],[214,848,84,120,42.0],[320,860,92,108,45.0]],"dash":[[2,984,102,104,50.0],[122,1024,116,64,56.0],[242,984,114,104,56.0],[362,972,102,116,47.0]],"leve":[[2,1116,134,126,67.0],[242,1104,92,138,51.0],[482,1092,102,150,50.0],[722,1108,236,134,62.0],[962,1108,114,134,54.0],[1202,1120,156,122,68.0]],"pesado":[[2,1302,136,116,75.0],[200,1278,126,140,73.0],[398,1272,118,146,61.0],[596,1246,148,172,85.0],[794,1246,194,172,112.0]],"defesa":[[2,1422,116,136,54.0],[122,1422,104,136,50.0],[242,1422,114,136,53.0],[362,1422,106,136,51.0]],"hit":[[2,1562,110,130,51.0],[130,1562,104,130,46.0],[258,1566,116,126,52.0],[386,1562,124,130,58.0]],"morte":[[2,1696,114,134,58.0],[140,1722,118,108,56.0],[278,1744,100,86,49.0],[416,1776,114,54,62.0],[554,1776,134,54,59.0]],"especial":[[2,1870,134,162,66.0],[256,1872,180,160,74.0],[510,1834,250,198,121.0],[764,1846,160,186,93.0],[1018,1836,196,196,98.0]],"efeito":[[2,2036,152,150,46.0],[158,2036,148,150,78.0],[314,2036,148,150,75.0],[470,2040,148,146,73.0]]};
@@ -2124,6 +2138,14 @@ function reiDomLoop(now){
   }
 }
 requestAnimationFrame(reiDomLoop);
+/* se a folha nao carregar, o retrato assume: ninguem fica invisivel */
+[["assets/asset-276b795144ec.webp","reiSheetFail"],
+ ["assets/asset-e5003802f7ac.webp","mahoSheetFail"],
+ ["assets/asset-fca5572880b8.webp","mahoSheetFail"]].forEach(function(pair){
+  var im=new Image();
+  im.onerror=function(){document.documentElement.classList.add(pair[1])};
+  im.src=pair[0];
+});
 
 
 
