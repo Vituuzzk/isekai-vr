@@ -1212,8 +1212,8 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
 </div>
 
 <div id="amaCut" role="dialog" aria-label="Cutscene do Modo Berserk">
-  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline muted disablepictureinpicture></video>
-  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline muted disablepictureinpicture hidden></video>
+  <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture></video>
+  <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
   <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
   <button id="amaCutSkip" type="button">PULAR ▸▸</button>
@@ -2650,6 +2650,8 @@ function mkFighter(o){
     baseDmg:o.baseDmg||10,speed:o.speed||4.2,reach:o.reach||0,weight:o.weight||1,
     atk:null,hurtT:0,blockStunT:0,blockHeld:false,blockPose:0,flashT:0,
     dashT:0,dashDir:1,dashCd:0,invulnT:0,jumpStartT:0,landT:0,chargeT:0,superRecT:0,
+    turnT:0,getupT:0,tauntT:0,tiredT:0,idleT:0,_facePrev:o.face,_rx:o.x,_ry:GROUND,
+    _animKey:null,_animPrev:null,_animAt:0,
     combo:0,comboT:0,comboDmg:0,comboPopT:0,juggle:0,airAtks:0,airDashUsed:false,launched:false,tumble:0,bounced:false,
     dead:false,deadT:0,deadDust:false,deadGroundT:0,hurtMax:1,squash:0,squashV:0,walkPhase:Math.random()*6,prevX:o.x,moveAmt:0,
     homeX:o.x,spawnX:o.x,phase:Math.random()*6.28,stepIdx:0,rise:1,ghostHp:o.hp,
@@ -2736,10 +2738,8 @@ function newFight(player,enemy,opts){
   $("#restartBtn").hidden=!!opts.online;
   $("#onlineBar").hidden=!opts.online;
   if(opts.online)updateOnlineBar();
-  if(!weakDeviceForVideo()){
-    if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
-    if(player.kind==="rei"||enemy.kind==="rei")preloadReiCut();
-  }
+  if(player.kind==="amaterasu"||enemy.kind==="amaterasu")preloadAmaCut();
+  if(player.kind==="rei"||enemy.kind==="rei")preloadReiCut();
   $("#fleeBtn").textContent=opts.online?"Sair da luta online":(arenaMode?"Sair da luta":"Fugir da luta");
   $("#pauseBtn").textContent="Pausar";
   /* botoes com os golpes do lutador escolhido */
@@ -2838,46 +2838,37 @@ function newFight(player,enemy,opts){
   if(!F.loopOn){F.loopOn=true;requestAnimationFrame(fightLoop)}
 }
 /* ---------- CUTSCENE EM VIDEO: Modo Berserk do Amaterasu e do Rei Victor ----------
-   O video toma a tela e a luta pausa; ao terminar ou pular, volta ja
-   transformado. Se o video nao carregar/tocar, a tela animada do Modo
-   Berserk assume (e os sprites, no caso do Amaterasu) sem travar a luta. */
+   Padrao dos dois, sempre: o video (leve, ~800KB) e pre-carregado na
+   selecao e no inicio da luta, toma a tela inteira e a luta pausa; ao
+   terminar ou pular (PULAR), volta ja transformado. Nenhum gate de
+   aparelho/rede/buffer decide antes: tenta tocar de verdade e so cai
+   pra tela animada de sprites se o video realmente falhar (erro, play
+   recusado apos nova tentativa, ou watchdog sem comecar). Uma falha
+   nao desliga o video: a proxima ativacao tenta de novo. */
 var amaCutState={active:false,fighter:null,kind:null,timer:null,cap:null,watch:null,
   startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false,
-  videoBroken:false,started:false};
-/* aparelho fraco/rede fraca/movimento reduzido: nem tenta video,
-   vai direto pra tela animada de sprites — nunca trava */
-function weakDeviceForVideo(){
-  if(reduced||amaCutState.videoBroken)return true;
-  var nav=navigator||{};
-  if(nav.hardwareConcurrency&&nav.hardwareConcurrency<=4)return true;
-  if(nav.deviceMemory&&nav.deviceMemory<=2)return true;
-  var conn=nav.connection;
-  if(conn&&(conn.saveData||/^(slow-)?2g$|^3g$/.test(conn.effectiveType||"")))return true;
-  return false;
-}
+  started:false,retried:false};
 function preloadAmaCut(){
-  var vid=$("#amaCutVideo");if(!vid||amaCutState.preloaded)return;
+  var vid=$("#amaCutVideo");if(!vid)return;
+  if(amaCutState.preloaded&&!vid.error)return;
   amaCutState.preloaded=true;
-  try{vid.preload="auto";vid.load()}catch(err){}
+  try{vid.preload="auto";vid.muted=true;vid.load()}catch(err){}
 }
 function preloadReiCut(){
-  var vid=$("#reiCutVideo");if(!vid||amaCutState.reiPreloaded)return;
+  var vid=$("#reiCutVideo");if(!vid)return;
+  if(amaCutState.reiPreloaded&&!vid.error)return;
   amaCutState.reiPreloaded=true;
-  try{vid.preload="auto";vid.load()}catch(err){}
+  try{vid.preload="auto";vid.muted=true;vid.load()}catch(err){}
 }
 function cutVideoOf(f){return $(f&&f.kind==="rei"?"#reiCutVideo":"#amaCutVideo")}
 function playAmaCutscene(f){
   var box=$("#amaCut"),vid=cutVideoOf(f);
-  if(!box||!vid||amaCutState.active)return;
+  if(!box||!vid||amaCutState.active)return false;
   var rei=f.kind==="rei";
   if(rei)preloadReiCut();else preloadAmaCut();
-  /* sem dados suficientes, nao congela a luta esperando buffer:
-     a tela animada do Modo Berserk assume na hora */
-  if(weakDeviceForVideo()||vid.readyState<3||vid.error){
-    if(rei){amaCutState.reiPreloaded=false;preloadReiCut()}
-    else{amaCutState.preloaded=false;preloadAmaCut()}
-    return;
-  }
+  /* tenta sempre, mesmo com o buffer ainda enchendo: a tela cheia abre
+     com o poster, o PULAR fica disponivel e o watchdog abaixo so chama
+     a tela animada se o video de fato nao comecar */
   amaCutState.active=true;amaCutState.fighter=f;amaCutState.kind=rei?"rei":"ama";
   var other=$(rei?"#amaCutVideo":"#reiCutVideo");
   vid.hidden=false;if(other){other.hidden=true;try{other.pause()}catch(err){}}
@@ -2891,24 +2882,44 @@ function playAmaCutscene(f){
     "“Você vai perder... Agora”":
     "“Agora... eu sou o demônio.”";
   amaCutState.startedAt=Date.now();amaCutState.lastTime=-1;amaCutState.started=false;
+  amaCutState.retried=false;
   amaCutState.lastAdvanceAt=Date.now();amaCutState.waitingPeer=false;
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
   box.classList.add("on");
-  var fail=function(){amaCutState.videoBroken=true;endAmaCutscene(false)};
-  vid.onerror=fail;
+  var fail=function(){if(amaCutState.active)endAmaCutscene(false)};
+  var seq=0;
+  var attempt=function(){
+    if(!amaCutState.active)return;
+    var my=++seq;
+    vid.muted=true; /* muted primeiro: play nao fica pendurado esperando permissao */
+    var p=null;
+    try{p=vid.play()}catch(err){if(my===seq)retryOrFail();return}
+    /* rejeicao de uma tentativa antiga (o load da nova a interrompeu)
+       nao derruba a tentativa atual */
+    if(p&&p.catch)p.catch(function(){if(my===seq)retryOrFail()});
+  };
+  var retryOrFail=function(){
+    if(!amaCutState.active||amaCutState.started)return;
+    if(amaCutState.retried){fail();return}
+    /* uma nova tentativa de verdade: recarrega o arquivo e toca de novo */
+    amaCutState.retried=true;
+    try{vid.load()}catch(err){}
+    attempt();
+  };
+  vid.onerror=function(){if(!amaCutState.started)retryOrFail();else fail()};
   vid.onended=function(){endAmaCutscene(true)};
-  vid.onstalled=function(){if(!amaCutState.started)fail()};
+  /* stalled/waiting e so buffer enchendo: nao desiste por isso,
+     quem decide e o watchdog */
+  vid.onstalled=null;vid.onwaiting=null;
   vid.onplaying=function(){
     amaCutState.started=true;amaCutState.lastAdvanceAt=Date.now();
     if(soundOn)vid.muted=false; /* som so depois que ja esta tocando */
   };
-  if(vid.currentTime>.08){try{vid.currentTime=0}catch(err){}}
-  vid.muted=true; /* muted primeiro: play nao fica pendurado esperando permissao */
-  var p=null;
-  try{p=vid.play()}catch(err){fail();return}
-  if(p&&p.catch)p.catch(fail);
-  /* watchdog agressivo: nao comecou em 1,2s -> tela animada assume;
-     travou 900ms no meio -> volta pra luta na hora. Teto total 7s. */
+  if(vid.readyState>=1&&vid.currentTime>.08){try{vid.currentTime=0}catch(err){}}
+  attempt();
+  /* watchdog anti-travamento, sem desistir cedo: deu 4s e o video nao
+     comecou -> tela animada assume; comecou e ficou 2,5s sem avancar
+     -> volta pra luta; teto total 11,5s, sempre com saida. */
   amaCutState.watch=setInterval(function(){
     if(!amaCutState.active)return;
     var now=Date.now();
@@ -2916,12 +2927,13 @@ function playAmaCutscene(f){
       amaCutState.lastTime=vid.currentTime;amaCutState.lastAdvanceAt=now;
       amaCutState.started=true;
     }
-    if(!amaCutState.started&&now-amaCutState.startedAt>1200)fail();
-    else if(amaCutState.started&&now-amaCutState.lastAdvanceAt>900)
+    if(!amaCutState.started&&now-amaCutState.startedAt>4000)fail();
+    else if(amaCutState.started&&now-amaCutState.lastAdvanceAt>2500)
       endAmaCutscene(true);
-    else if(now-amaCutState.startedAt>7000)endAmaCutscene(true);
+    else if(now-amaCutState.startedAt>11500)endAmaCutscene(true);
   },200);
-  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},7200);
+  amaCutState.cap=setTimeout(function(){endAmaCutscene(true)},11800);
+  return true;
 }
 function endAmaCutscene(success){
   if(!amaCutState.active)return;
@@ -2931,7 +2943,7 @@ function endAmaCutscene(success){
   clearTimeout(amaCutState.timer);clearTimeout(amaCutState.cap);
   clearInterval(amaCutState.watch);amaCutState.watch=null;
   if(box)box.classList.remove("on");
-  if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;vid.onplaying=null;
+  if(vid){vid.onerror=null;vid.onended=null;vid.onstalled=null;vid.onwaiting=null;vid.onplaying=null;
     try{vid.pause();vid.muted=true;vid.load()}catch(err){} /* recarrega e bufferiza pro proximo round */}
   if(F){
     F.cutscene=false;F.acc=0;F.lastTs=0; /* retoma limpa: sem salto de tempo */
@@ -2971,8 +2983,9 @@ function endAmaCutscene(success){
    entra o retrato grande, "MODO BERSERK" + o subtitulo dele em letras
    enormes, a frase dele e os efeitos da cor dele (Rei: dourado, coroa,
    espada e o reino atras; Mahoraga: roda negra girando e chamas roxas).
-   Rei Victor e Amaterasu tem cutscene em video; se o video nao estiver
-   pronto, esta tela assume (coroa/castelo dourados, Demônio das Sombras).
+   Rei Victor e Amaterasu tem cutscene em video como padrao; esta tela
+   so assume se o video realmente falhar (coroa/castelo dourados,
+   Demônio das Sombras) ou pros demais personagens.
    Botao pra pular,
    teto de tempo e watchdog: nunca congela a luta. No online os dois
    assistem juntos e a luta so volta pros dois ao mesmo tempo. */
@@ -2994,11 +3007,10 @@ function supPortraitOf(f){
 function preloadSupCut(f){
   if(!f)return;var im=new Image();im.src=supPortraitOf(f);
 }
-function cutVideoReady(f){
-  if(weakDeviceForVideo())return false;
-  var vid=cutVideoOf(f);
-  /* so entra em video com dados futuros bufferizados (readyState>=3) */
-  return !!(vid&&vid.readyState>=3&&!vid.error);
+function hasCutVideo(f){
+  /* Rei e Amaterasu: video sempre que ativar, sem pre-julgamento de
+     aparelho, rede ou buffer — a falha real e quem chama o fallback */
+  return !!(f&&(f.kind==="rei"||f.kind==="amaterasu")&&cutVideoOf(f));
 }
 function playSupCutscene(f){
   var box=$("#supCut");if(!box||supCutState.active||amaCutState.active)return false;
@@ -3088,10 +3100,11 @@ function resetRound(){
     f.berserkT=0;f.berserkUsed=false;f.transformT=0;f.rootT=0;f.mana=Math.min(f.manaMax,f.mana+20);
     f.awakened=!!f.startAwakened;f.h=f.baseH;f.baseDmg=f.baseDmg0;f.speed=f.speed0;
     f.atkSpeed=f.atkSpeed0;f.waveCd=0;f.dashCd=0;f.aura=f.aura0;f.weight=f.weight0;
-    f.x=f.homeX;f.prevX=f.x;f.rise=1;
+    f.x=f.homeX;f.prevX=f.x;f.rise=1;f._rx=f.x;f._ry=f.y;
+    f.turnT=0;f.getupT=0;f.tauntT=0;f.tiredT=0;f.idleT=0;f._animKey=null;f._animPrev=null;f._posePrev=null;
     applyBerserkStats(f);
   });
-  p.face=1;e.face=-1;
+  p.face=1;e.face=-1;p._facePrev=1;e._facePrev=-1;
   F.entities=[];F.events=[];F.floaters=[];F.sparks=[];F.rings=[];
   F.timer=99*60;F.phase="intro";F.phaseT=0;F.roundWinner=null;F.slowmo=0;F.hitstop=0;
   inputBuffer=[];prevPress={};NET.latchedInput={};
@@ -3316,8 +3329,8 @@ function startBerserk(f,foe){
     foe.vx=(foe.x>=f.x?1:-1)*8.5; /* a aura empurra quem esta colado */
   sCharge();sBoom();
   /* TELA DO MODO BERSERK: a luta pausa e entra a tela dele.
-     Rei Victor e Amaterasu: cutscene em video (se o video nao estiver
-     pronto, a tela animada assume). Demais: retrato grande, nome
+     Rei Victor e Amaterasu: cutscene em video sempre (a tela animada
+     so assume se o video falhar de verdade). Demais: retrato grande, nome
      gigante, frase e cor dele. */
   if(isHumanFighter(f)&&!F.berserkNews){
     F.berserkNews=true;G.records.berserk=(G.records.berserk||0)+1;
@@ -3328,7 +3341,7 @@ function startBerserk(f,foe){
     saveGame();
   }
   F.camPulse=reduced?0:.07;F.camFocusX=f.x;
-  var useVideo=(f.kind==="amaterasu"||f.kind==="rei")&&cutVideoReady(f);
+  var useVideo=hasCutVideo(f);
   if(f.kind==="amaterasu"){
     f.transformT=78;f.invulnT=Math.max(f.invulnT,84);f.vx=0;
     F.entities.push({type:"amafx",frame:9,x:f.x,y:f.y-f.h*1.12,vx:0,vy:0,dir:f.face,
@@ -3338,7 +3351,7 @@ function startBerserk(f,foe){
   }
   if(F.online&&NET.role==="host")
     netCutStarted(f,useVideo?(f.kind==="rei"?"rei":"ama"):"sup");
-  var shown=useVideo?(playAmaCutscene(f),amaCutState.active):playSupCutscene(f);
+  var shown=useVideo?playAmaCutscene(f):playSupCutscene(f);
   if(!shown)shown=playSupCutscene(f);
   if(!shown)announce(f.berserk.name,col,f.berserk.name.length>20?36:46,84);
   if(F.online&&NET.role==="host"&&!amaCutState.active&&!supCutState.active)
@@ -4017,6 +4030,29 @@ function aiControl(me,foe){
 
 /* ---------- atualizacao por frame ---------- */
 function updateFighter(f,foe){
+  /* estados animados de transicao (so visual, nao travam o lutador):
+     virar de lado, levantar da queda, provocacao no tedio, cansaco */
+  if(f.face!==f._facePrev){
+    if(grounded(f)&&!f.dead&&!f.atk&&f.dashT<=0&&f.hurtT<=0&&
+       (F.phase==="fight"||F.phase==="intro"))f.turnT=9;
+    f._facePrev=f.face;
+  }
+  if(f.turnT>0)f.turnT--;
+  if(f.getupT>0)f.getupT--;
+  if(f.tauntT>0)f.tauntT--;
+  if(f.tiredT>0)f.tiredT--;
+  if(f.atk||f.dead||f.dashT>0)f.getupT=0; /* levantar sobrevive ao hurtT da queda */
+  if(f.atk||f.hurtT>0||f.dead||f.dashT>0){f.tauntT=0;f.idleT=0}
+  if(F.phase==="fight"&&!f.dead&&grounded(f)&&!f.atk&&f.hurtT<=0&&
+     f.dashT<=0&&!f.blockHeld&&Math.abs(f.moveAmt)<=1.1&&foe&&!foe.dead&&
+     Math.abs(foe.x-f.x)>380){
+    f.idleT++;
+    if(f.idleT>150&&f.tauntT<=0){ /* tedio longe do oponente: provoca */
+      f.tauntT=72;f.idleT=0;
+      burst(f.x,f.y-f.h*.72,f.aura||"#ffd970",10,3);
+      ring(f.x,GROUND-24,f.aura||"#ffd970");
+    }
+  }else if(Math.abs(f.moveAmt)>1.1||f.atk)f.idleT=0;
   /* ataque: frame data andando */
   if(f.atk){
     f.atk.frame+=f.atkSpeed||1;
@@ -4078,7 +4114,7 @@ function updateFighter(f,foe){
         vx:(Math.random()-.5)*1.6,vy:-3.6-Math.random()*4.6,life:30,
         color:(f.berserk&&f.berserk.color)||f.aura||"#ffd970",r:3+Math.random()*4});
       if(f.mana<=0){
-        f.mana=0;f.berserkT=0;applyBerserkStats(f);
+        f.mana=0;f.berserkT=0;applyBerserkStats(f);f.tiredT=110;
         floater(f.x,f.y-f.h-30,"MODO BERSERK ACABOU","#b9aede");
         burst(f.x,f.y-f.h*.55,"#b9aede",14,3.5);
       }
@@ -4141,6 +4177,7 @@ function updateFighter(f,foe){
         f.y=GROUND;
         var hard=f.launched||f.vy>14;
         f.landT=f.atk&&!grounded(f)?8:(hard?10:4);
+        if(hard&&!f.dead)f.getupT=32; /* levanta devagar depois do tombo */
         if(f.atk&&f.atk.kind.indexOf("air")===0)f.atk=null;
         f.squash=-.13;f.squashV-=.03;
         dustCloud(f.x,GROUND+6,hard?15:7,hard?190:95);
@@ -4267,6 +4304,10 @@ function updateFx(){
 }
 function stepFight(){
   var p=F.player,e=F.enemy;
+  /* posicao anterior ao passo: o render interpola entre ela e a atual,
+     entao o movimento fica liso em tela de 60, 90 ou 120Hz */
+  p._rx=p.x;p._ry=p.y;e._rx=e.x;e._ry=e.y;
+  F._rcamX=F.camX;F._rcamY=F.camY;F._rzoom=F.zoom;
   F.frame++;
   if(F.hitstop>0){F.hitstop--;return} /* o mundo congela: e o peso do golpe */
   if(F.slowmo>0){F.slowmo--;if(F.frame%2===0)return}
@@ -4581,10 +4622,16 @@ function poseOf(f){
   var isGrounded=grounded(f);
   var moving=isGrounded&&Math.abs(f.moveAmt)>1.1&&!f.dead&&!f.atk;
   var p={dx:0,dy:0,rot:0,sx:1,sy:1,smear:0,skew:0};
-  if(F.phase==="ko"&&!f.dead&&isGrounded){ /* pose de vitoria: pula e balanca */
-    var wb=reduced?0:Math.abs(Math.sin(now/190+f.phase));
-    p.dy=-wb*20;p.sy=1+wb*.045;p.sx=1-wb*.03;
-    p.rot=f.face*Math.sin(now/240+f.phase)*.07;p.skew=Math.sin(now/300+f.phase)*.05;
+  if(F.phase==="ko"&&!f.dead&&isGrounded){ /* comemoracao: agacha, salta, pousa */
+    if(reduced)return p;
+    var cyc=(now/620+f.phase)%1;               /* ciclo do salto */
+    var air=Math.sin(Math.min(1,cyc/.72)*Math.PI); /* sobe e desce */
+    var crouch=cyc>.82?Math.sin((cyc-.82)/.18*Math.PI):0; /* antecipacao */
+    p.dy=-air*34+crouch*9;
+    p.sy=1+air*.07-crouch*.13;p.sx=1-air*.045+crouch*.11;
+    p.rot=f.face*Math.sin(now/240+f.phase)*.07;
+    p.skew=Math.sin(now/300+f.phase)*.06;      /* capa/cabelo atrasando */
+    p.dx=f.face*Math.sin(now/310+f.phase)*6;
     return p;
   }
   if(f.dead){
@@ -4634,9 +4681,11 @@ function poseOf(f){
       if(k==="heavy"){p.dy-=16;p.rot=f.face*-.34} /* corte de baixo pra cima */
       if(k==="airHeavy"){p.rot=f.face*.62;p.dy+=14}
       if(k==="light3")p.rot=f.face*.44;
-    }else{ /* recuperacao: volta devagar, vulneravel */
+    }else{ /* recuperacao: volta devagar, passa do ponto e assenta */
       var q3=(fr-m.startup-m.active)/m.recovery,e3=(1-q3)*(1-q3);
-      p.dx=f.face*52*e3*amp;p.rot=f.face*.3*e3*dir*amp;p.sx*=1+.05*e3;
+      var over=Math.sin(Math.max(0,q3-.55)/.45*Math.PI)*.16; /* follow-through */
+      p.dx=f.face*(52*e3-30*over)*amp;p.rot=f.face*(.3*e3-.2*over)*dir*amp;
+      p.sx*=1+.05*e3;p.sy*=1-.03*over;p.dy+=4*over;
       if(k==="heavy")p.rot=f.face*-.34*e3;
       if(k==="airHeavy")p.rot=f.face*.62*e3;
     }
@@ -4649,6 +4698,43 @@ function poseOf(f){
     p.sx=1+(p.sx-1)*.3;p.sy=1+(p.sy-1)*.3;p.smear=0;
     if(f.dead)p.rot=0;
   }
+  if(reduced||f.dead)return p;
+  /* entrada: corre inclinado pra frente e freia assentando no lugar */
+  if(F.phase==="intro"&&isGrounded&&f.rise>=1){
+    var ip2=Math.min(1,F.phaseT/54);
+    if(ip2<.9){p.rot+=f.face*.1;p.sx*=1.04;p.sy*=.98}
+    else{var sk=Math.sin((ip2-.9)/.1*Math.PI);
+      p.rot-=f.face*.09*sk;p.sy*=1-.07*sk;p.sx*=1+.08*sk;p.dy+=5*sk}
+  }
+  /* virar de lado: o corpo passa de perfil (estreita) e volta */
+  if(f.turnT>0&&isGrounded){
+    var tq=1-f.turnT/9,ts=Math.sin(tq*Math.PI);
+    p.sx*=1-.38*ts;p.sy*=1+.03*ts;p.dy-=3*ts;p.skew+=f.face*.1*ts;
+  }
+  /* levantar da queda: agachado, empurra o chao e endireita com easing */
+  if(f.getupT>0&&isGrounded&&!f.atk&&f.hurtT<=0){
+    var gq=easeOut(1-f.getupT/32),gc=1-gq;
+    p.sy*=1-.17*gc;p.sx*=1+.13*gc;p.dy+=11*gc;
+    p.rot-=f.face*.14*gc;p.dx-=f.face*7*gc;
+  }
+  /* provocacao: peito estufado, balanca de um pe pro outro */
+  if(f.tauntT>0&&isGrounded&&!f.atk){
+    var aq=1-f.tauntT/72,ae=Math.sin(Math.min(1,aq*3)*Math.PI/2)*
+      Math.sin(Math.min(1,(1-aq)*3)*Math.PI/2);
+    p.sy*=1+.05*ae;p.sx*=1-.02*ae;
+    p.dy-=Math.abs(Math.sin(now/150+f.phase))*7*ae;
+    p.rot-=f.face*.1*ae;p.skew+=Math.sin(now/210+f.phase)*.05*ae;
+  }
+  /* cansaco: vida baixa ou pos-Berserk — respiracao pesada, ombro caido */
+  var tired=(f.tiredT>0?1:0)+(f.hp<=f.max*.3&&F.phase==="fight"?.7:0);
+  if(tired>0&&isGrounded&&!f.atk&&f.hurtT<=0&&Math.abs(f.moveAmt)<=1.6){
+    var tb=Math.sin(now/145+f.phase);
+    p.dy+=(3.5+tb*2.6)*tired;p.sy*=1-(.028+tb*.016)*tired;
+    p.sx*=1+.02*tired;p.rot+=f.face*.045*tired;
+    p.skew+=Math.sin(now/260+f.phase)*.03*tired;
+  }
+  /* topo do pulo: um respiro de stretch antes de cair */
+  if(!isGrounded&&!f.launched&&Math.abs(f.vy)<2.2){p.sy*=1.045;p.sx*=.97}
   return p;
 }
 function drawAura(f,power){
@@ -4679,6 +4765,43 @@ function drawAura(f,power){
   ctx.restore();
 }
 
+/* ---------- fluidez: frames intermediarios procedurais ----------
+   Crossfade curto entre frames da folha (o frame anterior some
+   enquanto o novo entra, com leve deslocamento) e suavizacao de pose
+   pros lutadores de imagem unica. E o que tira o "pop" entre frames
+   sem precisar de 60 folhas: a ligacao entre poses vira animacao. */
+function animBlend(f,sheetTag,sel,fast){
+  if(reduced||!f||f._animKey===undefined)return null;
+  var key=sheetTag+"|"+sel[0]+"|"+sel[1]+"|"+f.face;
+  var now=performance.now();
+  if(f._animKey!==key){
+    f._animPrev=f._animKey?{sel:f._animSel,face:f._animFace,sheet:f._animSheet}:null;
+    f._animKey=key;f._animAt=now;
+  }
+  f._animSel=sel;f._animFace=f.face;f._animSheet=sheetTag;
+  if(!f._animPrev)return null;
+  var q=(now-f._animAt)/(fast?55:95);
+  if(q>=1){f._animPrev=null;return null}
+  return {prev:f._animPrev,q:q};
+}
+function blendPose(pose,face,q){
+  return {dx:pose.dx-face*9*(1-q),dy:pose.dy+3*(1-q),rot:pose.rot,
+    sx:pose.sx*(1+.025*(1-q)),sy:pose.sy*(1-.02*(1-q)),skew:pose.skew||0,smear:0};
+}
+function smoothPose(f,pose){
+  if(reduced||f.dead||F.phase==="ko")return pose;
+  var now=performance.now(),prev=f._posePrev;
+  var dt=prev?Math.min(50,now-prev.at):16;
+  var k=1-Math.exp(-dt/26);
+  if(f.atk){var m=MOVES[f.atk.kind];
+    if(f.atk.frame>=m.startup&&f.atk.frame<m.startup+m.active)k=Math.max(k,.88)}
+  if(prev)["dx","dy","rot","sx","sy","skew"].forEach(function(key){
+    pose[key]=prev[key]+(pose[key]-prev[key])*k});
+  f._posePrev={dx:pose.dx,dy:pose.dy,rot:pose.rot,sx:pose.sx,sy:pose.sy,
+    skew:pose.skew||0,at:now};
+  return pose;
+}
+
 /* ---------- Rei Victor: frame da folha oficial por estado da luta ---------- */
 function reiFrameOf(f){
   var clock=F.clock;
@@ -4686,7 +4809,7 @@ function reiFrameOf(f){
     if(!grounded(f))return ["hit",2];
     return ["morte",Math.min(4,Math.floor(f.deadGroundT/15))];
   }
-  if(F.phase==="ko")return ["especial",4]; /* vencedor em aura dourada */
+  if(F.phase==="ko")return ["especial",Math.floor(clock/24)%2?3:4]; /* comemorando */
   if(f.chargeT>0){ /* carregando o Corte Divino */
     var cq=1-f.chargeT/46;
     return ["especial",cq<.55?0:1];
@@ -4722,29 +4845,40 @@ function reiFrameOf(f){
   if(!grounded(f))return ["pular",f.vy<-2.5?1:2];
   if(f.blockStunT>0)return ["defesa",2+(Math.floor(clock/5)%2)];
   if(f.blockHeld||f.blockPose>0)return ["defesa",Math.floor(clock/9)%4];
-  if(F.phase==="intro")return ["correr",Math.floor(clock/6)%4];
+  if(f.tauntT>0)return ["especial",f.tauntT>38?0:1]; /* provocacao */
+  if(f.getupT>0)return f.getupT>18?["pular",3]:(f.getupT>8?["defesa",0]:["parado",2]);
+  if(f.turnT>0)return ["defesa",1]; /* virando de lado */
+  if(F.phase==="intro")return F.phaseT>48?["defesa",1]:["correr",Math.floor(clock/5)%4];
   if(Math.abs(f.moveAmt)>1.1){
-    var wi=Math.floor(f.walkPhase/(Math.PI/2))%4;
+    var wi=Math.floor(f.walkPhase/(Math.PI/2.55))%4;
     if(f.moveAmt*f.face<0)wi=3-wi; /* recuando de guarda */
     return [Math.abs(f.vx)>4.25?"correr":"andar",wi];
   }
   /* idle de guarda: perfil parado <-> defesa, respirando frame a frame */
   var idle=[["parado",2],["defesa",1],["parado",2],["defesa",0]];
-  return idle[Math.floor(clock/30)%idle.length];
+  return idle[Math.floor(clock/23)%idle.length];
 }
 function drawReiFrame(f,pose,tintColor,alpha,extraScale){
-  var sel=reiFrameOf(f),anim=sel[0],fr=REI_FRAMES[anim][sel[1]];
-  var sc=(f.h/145)*(REI_ANIM_SCALE[anim]||1)*(extraScale||1);
-  var img=tintColor?tintVersion(reiSheetImg,tintColor):reiSheetImg;
-  ctx.save();
-  if(alpha!=null)ctx.globalAlpha=alpha;
-  ctx.translate(f.x+pose.dx,f.y+pose.dy);
-  ctx.rotate(pose.rot);
-  ctx.scale(f.face*pose.sx,pose.sy);
-  ctx.imageSmoothingEnabled=false; /* pixel art crocante, sem borrar */
-  ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
-    -fr[4]*sc,-fr[3]*sc+5*sc,fr[2]*sc,fr[3]*sc);
-  ctx.restore();
+  var sel=reiFrameOf(f);
+  var drawSel=function(s2,face,alpha2,pose2){
+    var anim=s2[0],fr=REI_FRAMES[anim][s2[1]];if(!fr)return;
+    var sc=(f.h/145)*(REI_ANIM_SCALE[anim]||1)*(extraScale||1);
+    var img=tintColor?tintVersion(reiSheetImg,tintColor):reiSheetImg;
+    ctx.save();
+    if(alpha2!=null)ctx.globalAlpha=alpha2;
+    ctx.translate(f.x+pose2.dx,f.y+pose2.dy);
+    ctx.rotate(pose2.rot);
+    ctx.scale(face*pose2.sx,pose2.sy);
+    ctx.imageSmoothingEnabled=false; /* pixel art crocante, sem borrar */
+    ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
+      -fr[4]*sc,-fr[3]*sc+5*sc,fr[2]*sc,fr[3]*sc);
+    ctx.restore();
+  };
+  var baseA=alpha==null?1:alpha,bl=tintColor?null:
+    animBlend(f,"rei",sel,!!(f.atk||f.hurtT>0||f.dead));
+  if(bl)drawSel(bl.prev.sel,bl.prev.face,baseA*(1-bl.q*.85),
+    blendPose(pose,bl.prev.face,bl.q));
+  drawSel(sel,f.face,bl?baseA*(.45+.55*bl.q):alpha,pose);
   return sel;
 }
 
@@ -4760,7 +4894,7 @@ function mahoFrameOf(f){
     if(aw)return f.deadGroundT<20?["hit",2]:(f.deadGroundT<52?["morte",0]:["morte",1]);
     return ["morte",Math.min(3,Math.floor(f.deadGroundT/16))];
   }
-  if(F.phase==="ko")return aw?["portrait",0]:["especial",4]; /* vencedor no dominio */
+  if(F.phase==="ko")return aw?(Math.floor(clock/26)%2?["especial",3]:["portrait",0]):["especial",Math.floor(clock/24)%2?3:4];
   if(f.chargeT>0){ /* carregando a Expansao de Dominio */
     var cq=1-f.chargeT/46;
     return aw?["especial",cq<.6?0:1]:["especial",cq<.55?0:1];
@@ -4804,36 +4938,49 @@ function mahoFrameOf(f){
   }
   if(f.blockStunT>0)return ["defesa",1+(Math.floor(clock/5)%2)];
   if(f.blockHeld||f.blockPose>0)return ["defesa",Math.floor(clock/10)%3];
-  if(F.phase==="intro"&&f.rise>=1)
-    return aw?["andar",Math.floor(clock/6)%4]:["correr",Math.floor(clock/6)%5];
+  if(f.tauntT>0)return aw?["especial",0]:["vista",Math.floor(clock/11)%4];
+  if(f.getupT>0)return f.getupT>16?["pular",aw?2:4]:["idle",0];
+  if(f.turnT>0)return ["defesa",0];
+  if(F.phase==="intro"&&f.rise>=1){
+    if(F.phaseT>48&&!F.summonIntro)return ["idle",Math.floor(clock/14)%4];
+    return aw?["andar",Math.floor(clock/5)%4]:["correr",Math.floor(clock/5)%5];
+  }
   if(Math.abs(f.moveAmt)>1.1){
-    if(aw)return ["andar",Math.floor(f.walkPhase/(Math.PI/2.4))%4];
-    var wi=Math.floor(f.walkPhase/(Math.PI/2.6))%5;
+    if(aw)return ["andar",Math.floor(f.walkPhase/(Math.PI/2.7))%4];
+    var wi=Math.floor(f.walkPhase/(Math.PI/2.9))%5;
     return [Math.abs(f.vx)>4.1?"correr":"andar",wi];
   }
   /* idle/respiracao da folha, frame a frame */
-  return ["idle",Math.floor(clock/26)%4];
+  return ["idle",Math.floor(clock/19)%4];
 }
 function drawMahoFrame(f,pose,tintColor,alpha,extraScale){
   var sel=mahoFrameOf(f),anim=sel[0];
-  var sh=mahoSheet(f.awakened),fr=sh.frames[anim][sel[1]];
-  var img=f.awakened?maho2SheetImg:mahoSheetImg;
-  if(tintColor)img=tintVersion(img,tintColor);
-  var sc=(f.h/172)*(sh.scale[anim]||1)*(fr[5]||1)*(extraScale||1);
-  ctx.save();
-  if(alpha!=null)ctx.globalAlpha=alpha;
-  if(f.rise<1){
-    ctx.beginPath();ctx.rect(f.x-f.h*1.3,-320,f.h*2.6,GROUND+18+320);ctx.clip();
-    ctx.globalAlpha=(alpha==null?1:alpha)*(0.3+0.7*f.rise);
-  }
-  ctx.translate(f.x+pose.dx,f.y+pose.dy+(f.rise<1?(1-f.rise)*f.h*.58:0));
-  ctx.rotate(pose.rot);
-  ctx.scale(f.face*pose.sx,pose.sy);
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
-    -fr[4]*sc,-fr[3]*sc+4*sc,fr[2]*sc,fr[3]*sc);
-  ctx.restore();
-  return {anim:anim,drawnH:fr[3]*sc,drawnW:fr[2]*sc};
+  var drawSel=function(s2,face,alpha2,pose2,sheetTag){
+    var aw2=sheetTag==="m2",sh=mahoSheet(aw2),fr=sh.frames[s2[0]][s2[1]];
+    if(!fr)return null;
+    var img=aw2?maho2SheetImg:mahoSheetImg;
+    if(tintColor)img=tintVersion(img,tintColor);
+    var sc=(f.h/172)*(sh.scale[s2[0]]||1)*(fr[5]||1)*(extraScale||1);
+    ctx.save();
+    if(alpha2!=null)ctx.globalAlpha=alpha2;
+    if(f.rise<1){
+      ctx.beginPath();ctx.rect(f.x-f.h*1.3,-320,f.h*2.6,GROUND+18+320);ctx.clip();
+      ctx.globalAlpha=(alpha2==null?1:alpha2)*(0.3+0.7*f.rise);
+    }
+    ctx.translate(f.x+pose2.dx,f.y+pose2.dy+(f.rise<1?(1-f.rise)*f.h*.58:0));
+    ctx.rotate(pose2.rot);
+    ctx.scale(face*pose2.sx,pose2.sy);
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
+      -fr[4]*sc,-fr[3]*sc+4*sc,fr[2]*sc,fr[3]*sc);
+    ctx.restore();
+    return {anim:s2[0],drawnH:fr[3]*sc,drawnW:fr[2]*sc};
+  };
+  var tag=f.awakened?"m2":"m1",baseA=alpha==null?1:alpha;
+  var bl=tintColor?null:animBlend(f,tag,sel,!!(f.atk||f.hurtT>0||f.dead));
+  if(bl)drawSel(bl.prev.sel,bl.prev.face,baseA*(1-bl.q*.85),
+    blendPose(pose,bl.prev.face,bl.q),bl.prev.sheet);
+  return drawSel(sel,f.face,bl?baseA*(.45+.55*bl.q):alpha,pose,tag);
 }
 /* frame solto da folha do Mahoraga (cristais do dominio, onda de energia) */
 function drawMahoEntity(anim,idx,awakened,x,yBottom,scale,flip,alpha){
@@ -4863,7 +5010,7 @@ function amaFrameOf(f){
     return ["morte",Math.min(dm.length-1,Math.floor((f.deadGroundT||0)/26))]}
   if(f.transformT>0){var tf=AMA_B_FRAMES.transform,prog=1-f.transformT/78;
     return ["transform",Math.min(tf.length-1,Math.floor(prog*tf.length))]}
-  if(F.phase==="ko")return ["suprema",1]; /* vencedor em aura completa / asas abertas */
+  if(F.phase==="ko")return ["suprema",Math.floor(clock/26)%2]; /* comemorando, asas abertas */
   if(f.chargeT>0){var cq=1-f.chargeT/46;
     return bers?["chama",0]:(cq<.5?["chama",1]:["chama",2])}
   if(f.superRecT>0){var se=MOVES.special.recovery-f.superRecT;
@@ -4888,30 +5035,45 @@ function amaFrameOf(f){
   if(!grounded(f)){var pf=sheet.frames.pulo;
     return ["pulo",f.vy<-6?1:(f.vy<2?Math.min(2,pf.length-1):pf.length-2)]}
   if(f.blockStunT>0||f.blockHeld||f.blockPose>0)return ["defesa",f.blockStunT>0?1:0];
-  if(F.phase==="intro")return ["correr",Math.floor(clock/6)%sheet.frames.correr.length];
+  if(f.tauntT>0)return bers?["suprema",0]:["chama",f.tauntT>38?1:2];
+  if(f.getupT>0)return f.getupT>16?["andar",0]:["parado",0];
+  if(f.turnT>0)return ["defesa",0];
+  if(F.phase==="intro")return F.phaseT>48?["parado",0]:
+    ["correr",Math.floor(clock/5)%sheet.frames.correr.length];
   if(Math.abs(f.moveAmt)>1.1){
     var mv=Math.abs(f.vx)>4.6?"correr":"andar";
-    return [mv,Math.floor(f.walkPhase/(Math.PI/2))%sheet.frames[mv].length];
+    return [mv,Math.floor(f.walkPhase/(Math.PI/2.55))%sheet.frames[mv].length];
   }
-  var idleN=sheet.frames.parado.length,ii=Math.floor(clock/22)%(idleN*2-2);
+  var idleN=sheet.frames.parado.length,ii=Math.floor(clock/17)%(idleN*2-2);
   return ["parado",ii<idleN?ii:(idleN*2-2-ii)];
 }
 function drawAmaFrame(f,pose,tintColor,alpha,extraScale){
   var sheet=amaSheetOf(f),img0=sheet.img;
   if(!img0.complete||!img0.naturalWidth)return;
-  var sel=amaFrameOf(f),anim=sel[0],fr=sheet.frames[anim][sel[1]];
-  if(!fr)return;
-  var sc=(f.h/128)*(sheet.scale[anim]||1)*(f.berserkT>0?1.05:1)*(extraScale||1);
-  var img=tintColor?tintVersion(img0,tintColor):img0;
-  ctx.save();
-  if(alpha!=null)ctx.globalAlpha=alpha;
-  ctx.translate(f.x+pose.dx,f.y+pose.dy);
-  ctx.rotate(pose.rot);
-  ctx.scale(f.face*pose.sx,pose.sy);
-  ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
-    -fr[4]*sc,-fr[3]*sc+4*sc,fr[2]*sc,fr[3]*sc);
-  ctx.restore();
+  var sel=amaFrameOf(f);
+  var drawSel=function(s2,face,alpha2,pose2,sheetTag){
+    var sh2=sheetTag==="ab"?
+      {img:amaBerserkSheetImg,frames:AMA_B_FRAMES,scale:AMA_B_ANIM_SCALE}:
+      {img:amaSheetImg,frames:AMA_FRAMES,scale:AMA_ANIM_SCALE};
+    if(!sh2.img.complete||!sh2.img.naturalWidth)return;
+    var fr=sh2.frames[s2[0]][s2[1]];if(!fr)return;
+    var sc=(f.h/128)*(sh2.scale[s2[0]]||1)*(sheetTag==="ab"?1.05:1)*(extraScale||1);
+    var img=tintColor?tintVersion(sh2.img,tintColor):sh2.img;
+    ctx.save();
+    if(alpha2!=null)ctx.globalAlpha=alpha2;
+    ctx.translate(f.x+pose2.dx,f.y+pose2.dy);
+    ctx.rotate(pose2.rot);
+    ctx.scale(face*pose2.sx,pose2.sy);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(img,fr[0],fr[1],fr[2],fr[3],
+      -fr[4]*sc,-fr[3]*sc+4*sc,fr[2]*sc,fr[3]*sc);
+    ctx.restore();
+  };
+  var tag=(f.berserkT>0||f.transformT>0)?"ab":"a",baseA=alpha==null?1:alpha;
+  var bl=tintColor?null:animBlend(f,tag,sel,!!(f.atk||f.hurtT>0||f.dead));
+  if(bl)drawSel(bl.prev.sel,bl.prev.face,baseA*(1-bl.q*.85),
+    blendPose(pose,bl.prev.face,bl.q),bl.prev.sheet);
+  drawSel(sel,f.face,bl?baseA*(.45+.55*bl.q):alpha,pose,tag);
 }
 /* frame solto das folhas do Amaterasu (chama, fumaca, anel, olho, corrente, explosao) */
 function drawAmaEntity(idx,x,yBottom,scale,flip,alpha,bers){
@@ -4932,6 +5094,8 @@ function drawFighter(f){
   var now=F.clock*16.7;
   var ratio=img.naturalWidth/img.naturalHeight,h=f.h,w=h*ratio;
   var pose=poseOf(f);
+  if(f.kind!=="rei"&&f.kind!=="mahoraga"&&f.kind!=="amaterasu")
+    pose=smoothPose(f,pose);
   var airH=Math.max(0,GROUND-f.y);
   ctx.save();ctx.fillStyle="rgba(0,0,0,.45)";
   ctx.beginPath();ctx.ellipse(f.x+pose.dx*.6,GROUND+20,
@@ -5769,7 +5933,7 @@ function fightLoop(ts){
      video preso alem do teto encerram e a luta volta, sempre */
   if(F.cutscene&&!amaCutState.active&&!supCutState.active&&!(F.online&&NET.cutActive))F.cutscene=false;
   if(supCutState.active&&Date.now()-supCutState.startedAt>8000)endSupCutscene(true,true);
-  if(amaCutState.active&&Date.now()-amaCutState.startedAt>8000)
+  if(amaCutState.active&&Date.now()-amaCutState.startedAt>12000)
     endAmaCutscene(true);
   if(F.online&&NET.role==="guest"){
     /* convidado nao simula: manda inputs, interpola o estado do anfitriao */
@@ -5786,8 +5950,32 @@ function fightLoop(ts){
     if(guard===4)F.acc=0;
   }
   if(F.online&&NET.role==="host")netSendSnapshot(false);
+  /* interpolacao entre passos da simulacao (60Hz fixo): sem ela, tela
+     de 90/120Hz repete o mesmo frame e o movimento treme; com ela,
+     cada refresh mostra uma posicao intermediaria de verdade */
+  var alpha=1;
+  if(!F.paused&&!F.cutscene&&!(F.online&&NET.role==="guest"))
+    alpha=Math.max(0,Math.min(1,F.acc/(1000/60)));
+  var saved=null;
+  if(alpha<1){
+    saved=[F.player.x,F.player.y,F.enemy.x,F.enemy.y,F.camX,F.camY,F.zoom];
+    [F.player,F.enemy].forEach(function(f){
+      if(f._rx!=null&&Math.abs(f.x-f._rx)<110)f.x=f._rx+(f.x-f._rx)*alpha;
+      if(f._ry!=null&&Math.abs(f.y-f._ry)<110)f.y=f._ry+(f.y-f._ry)*alpha;
+    });
+    if(F._rcamX!=null){
+      F.camX=F._rcamX+(F.camX-F._rcamX)*alpha;
+      F.camY=F._rcamY+(F.camY-F._rcamY)*alpha;
+      F.zoom=F._rzoom+(F.zoom-F._rzoom)*alpha;
+    }
+  }
   try{render()}catch(err){if(!F._errLogged){F._errLogged=true;
     if(window.console)console.error("render",err)}}
+  if(saved){
+    F.player.x=saved[0];F.player.y=saved[1];
+    F.enemy.x=saved[2];F.enemy.y=saved[3];
+    F.camX=saved[4];F.camY=saved[5];F.zoom=saved[6];
+  }
 }
 
 
@@ -6315,6 +6503,7 @@ function snapFighter(f){
     regenT:f.regenT,enraged:!!f.enraged,adapt:f.adapt,adaptFlash:f.adaptFlash,
     wheelAngle:r2(f.wheelAngle),wheelSpeed:r2(f.wheelSpeed),rise:r2(f.rise),
     moveAmt:r2(f.moveAmt),walkPhase:r2(f.walkPhase),squash:r2(f.squash),
+    turnT:f.turnT||0,getupT:f.getupT||0,tauntT:f.tauntT||0,tiredT:f.tiredT||0,
     aura:f.aura,baseDmg:r2(f.baseDmg),speed:r2(f.speed),weight:f.weight,
     ghosts:f.ghosts.map(function(g){return{x:r2(g.x),y:r2(g.y),face:g.face,life:g.life,color:g.color}})};
 }
@@ -6364,7 +6553,7 @@ function applySnapFighter(f,s){
     "comboPopT","dead","deadT","deadGroundT","launched","tumble","poisonT","poisonDmg",
     "poisonFlash","transformT","rootT","berserkT","berserkUsed","awakened","regenT",
     "enraged","adaptFlash","wheelAngle","wheelSpeed","rise","moveAmt","walkPhase",
-    "squash","aura","baseDmg","speed","weight"];
+    "squash","aura","baseDmg","speed","weight","turnT","getupT","tauntT","tiredT"];
   fields.forEach(function(k){if(s[k]!=null)f[k]=s[k]});
   if(s.adapt)f.adapt=s.adapt;
   f.atk=s.atkKind?{kind:s.atkKind,frame:s.atkFrame,connected:true,hitDone:true,id:1}:null;
@@ -6435,7 +6624,7 @@ function netCutStarted(f,kind){
   NET.cutSide=f===F.player?0:1;NET.cutKind=kind||"sup";
   if(F){F.cutscene=true;F.acc=0;F.lastTs=0}
   clearTimeout(NET.cutCap);
-  NET.cutCap=setTimeout(hostCutResume,kind==="sup"?8000:11500);
+  NET.cutCap=setTimeout(hostCutResume,kind==="sup"?8000:14500);
   netSendSnapshot(true);
 }
 function netCutEnded(success){
