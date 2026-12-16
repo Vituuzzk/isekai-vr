@@ -48,6 +48,8 @@ button{font-family:"VT323",monospace;cursor:pointer;min-height:44px}
 #hud nav button.on{color:var(--gold);border-color:var(--line);background:var(--panel)}
 #hud .sp{flex:1}
 #soundBtn{background:transparent;border:2px solid var(--line);color:var(--muted);padding:4px 12px;font-size:20px;min-height:40px}
+#padStatus{color:var(--green);border-color:#2a6a3a;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-focus{outline:3px solid var(--gold)!important;outline-offset:2px;filter:brightness(1.22)}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:4px solid #0a0820}
 .hero .bg{position:absolute;inset:0;background:url(assets/img-01-1c2ac62ab9f5.webp) center 62%/cover;transform:scale(1.06)}
@@ -790,6 +792,7 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
     </nav>
     <span class="sp"></span>
     <span class="chip" id="hudGold" hidden>Ouro <b>0</b></span>
+    <span class="chip" id="padStatus" hidden title="Controle conectado">🎮 controle</span>
     <button id="soundBtn" aria-label="Ligar ou desligar som">Som: ligado</button>
   </div>
 </header>
@@ -1059,6 +1062,21 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <b style="color:var(--ink)">Shift</b> ou toque duplo dash · <b style="color:var(--ink)">J</b> corte ·
       <b style="color:var(--ink)">K</b> lançar · <b style="color:var(--ink)">L</b> Corte Divino (40 de mana) · <b style="color:var(--ink)">U</b> Modo Berserk (mana cheia ou vida ≤30%) ·
       <b style="color:var(--ink)">P</b> poção · <b style="color:var(--ink)">Esc</b> pausa<br>
+      <b style="color:var(--green)">🎮 Controle Xbox / PS2 (adaptador USB):</b> analógico esquerdo ou D-pad move
+      (↑ pula · ↓ defende) · <b style="color:var(--ink)">X/□</b> leve · <b style="color:var(--ink)">Y/△</b> pesado ·
+      <b style="color:var(--ink)">A/✕</b> pular · <b style="color:var(--ink)">B/○</b> dash ·
+      <b style="color:var(--ink)">LB/L1</b> defesa · <b style="color:var(--ink)">RB/R1</b> especial ·
+      <b style="color:var(--ink)">RT/R2</b> ou <b style="color:var(--ink)">LT/L2</b> Berserk ·
+      <b style="color:var(--ink)">Start</b> pausa. Nos menus: D-pad/analógico navega, <b style="color:var(--ink)">A/✕</b> confirma,
+      <b style="color:var(--ink)">B/○</b> volta.<br>
+      <b style="color:var(--gold)">Poderes por comando</b> (teclado, joystick virtual e controle — sem botão novo,
+      → é sempre em direção ao oponente): <b style="color:var(--ink)">↓→ + leve</b> projétil/onda ·
+      <b style="color:var(--ink)">↓→ + pesado</b> versão forte (10 de mana) ·
+      <b style="color:var(--ink)">→↓→ + leve</b> anti-aéreo que sobe junto ·
+      <b style="color:var(--ink)">↓← + leve</b> recua soltando projétil ·
+      <b style="color:var(--ink)">←→ + pesado</b> investida (10 de mana) ·
+      <b style="color:var(--ink)">no ar ↓ + pesado</b> ataque descendente.
+      Cada lutador tem os nomes dos seus na ficha (?) da Arena.<br>
       <b style="color:var(--gold)">Combo de verdade:</b> CORTE, CORTE, CORTE encadeia no cancel — aperte o próximo durante o golpe.
       CORTE, CORTE, <b style="color:var(--gold)">LANÇAR</b> joga o Mahoraga pro alto: pule atrás e continue batendo no ar (juggle);
       no ar, LANÇAR vira mergulho que quica ele no chão. Dash tem invencibilidade no meio e atravessa o golpe.
@@ -1244,6 +1262,9 @@ footer{border-top:3px solid var(--line);padding:30px 0 44px;color:var(--muted);t
       <li>Mínimo de <b>12 animações</b> por personagem: idle, andar, correr, pular, dash, leve, pesado, defesa, dano, morte, vitória e especial.</li>
       <li><b>Berserk é o tipo de despertar</b> do jogo: cada personagem tem o seu, com nome, cor, frase e tela de ativação próprios — alguns têm mais de um.</li>
       <li><b>Arena × Mundo</b> separados: a Arena é dos personagens de lore; o mundo é dos reencarnados, que começam do zero.</li>
+      <li>Animação é <b>pixel art HD</b> e acontece <b>dentro da tela da luta</b>: entrada, Berserk e especial na própria arena, com a câmera focando em quem ativa.</li>
+      <li><b>Controle de Xbox e de PS2</b> (adaptador USB) funciona na luta e nos menus, e os <b>poderes por comando</b> (↓→, →↓→…) valem no teclado, no joystick virtual e no controle.</li>
+      <li>Modos futuros anotados, pra depois do núcleo ficar redondo: <b>estilo Brawlhalla, kart e MOBA estilo LoL</b>.</li>
     </ul>
   </div>
   <div id="dlPanel">
@@ -2734,6 +2755,38 @@ function berserksHtml(d){
     return "<p><b>Berserk"+(list.length>1?" "+(i+1)+" de "+list.length:"")+" — "+esc(b.name)+"</b>"+
       (b.desc?": "+esc(b.desc):"")+"</p>"}).join("");
 }
+/* poderes por comando: cada lutador tem os nomes dos seus */
+var MOTION_NAMES={
+ rei:{qcfL:"LUA CRESCENTE",qcfH:"LUA CRESCENTE MAIOR",dp:"CORTE ASCENDENTE",qcb:"PASSO DO REINO",charge:"AVANÇO REAL",airDive:"MERGULHO REAL"},
+ mahoraga:{qcfL:"ONDA DA RODA",qcfH:"ONDA DA RODA MAIOR",dp:"LÂMINA ASCENDENTE",qcb:"RECUO DA SOMBRA",charge:"INVESTIDA DA RODA",airDive:"QUEDA DA RODA"},
+ mahoraga2:{qcfL:"ONDA DESPERTA",qcfH:"ONDA DESPERTA MAIOR",dp:"LÂMINA ASCENDENTE",qcb:"RECUO DA SOMBRA",charge:"INVESTIDA DESPERTA",airDive:"QUEDA DA RODA"},
+ amaterasu:{qcfL:"ESFERA DE CHAMA NEGRA",qcfH:"ESFERA DE CHAMA NEGRA MAIOR",dp:"GARRA ASCENDENTE",qcb:"PASSO DE CINZAS",charge:"INVESTIDA SOMBRIA",airDive:"MERGULHO DE CINZAS"},
+ heroi:{qcfL:"ONDA DE AURA",qcfH:"ONDA DE AURA MAIOR",dp:"CORTE ASCENDENTE",qcb:"PASSO RECUADO",charge:"INVESTIDA",airDive:"MERGULHO"},
+ cacadora:{qcfL:"FLECHA DE AURA",qcfH:"FLECHA DE AURA MAIOR",dp:"FLECHA ASCENDENTE",qcb:"SALTO RECUADO",charge:"DISPARO EM INVESTIDA",airDive:"FLECHA DESCENDENTE"},
+ sombra:{qcfL:"LÂMINA DE ENERGIA",qcfH:"LÂMINA DE ENERGIA MAIOR",dp:"ADAGA ASCENDENTE",qcb:"PASSO SEM LUZ",charge:"INVESTIDA VELADA",airDive:"QUEDA SILENCIOSA"},
+ goblin:{qcfL:"BOMBINHA",qcfH:"BOMBINHA MAIOR",dp:"CLAVADA ASCENDENTE",qcb:"FUGA ARMADA",charge:"CABEÇADA COVARDE",airDive:"BOMBA HUMANA"},
+ lobo:{qcfL:"ONDA DO UIVO",qcfH:"ONDA DO UIVO MAIOR",dp:"MORDIDA ASCENDENTE",qcb:"RECUO DA FOME",charge:"INVESTIDA DA FENDA",airDive:"MERGULHO DA PRESA"},
+ golem:{qcfL:"ESFERA DE MAGMA",qcfH:"ESFERA DE MAGMA MAIOR",dp:"PUNHO ASCENDENTE",qcb:"PASSO SÍSMICO",charge:"MONTANHA EM MOVIMENTO",airDive:"QUEDA DA MASMORRA"}
+};
+function motionNamesOf(idOrFighter){
+  var key=null;
+  if(typeof idOrFighter==="string")key=idOrFighter;
+  else if(idOrFighter)key=idOrFighter.charId||idOrFighter.kind||"heroi";
+  return MOTION_NAMES[key]||MOTION_NAMES.heroi;
+}
+function commandsHtml(id){
+  var n=motionNamesOf(id);
+  return '<div class="fichaSec"><h4>PODERES POR COMANDO</h4>'+
+    "<p>Sem botão novo: a sequência de direções + golpe, no teclado, no joystick virtual ou no controle "+
+    "(Xbox/PS2). <b>→</b> é sempre em direção ao oponente. Janela de tempo generosa.</p><ul>"+
+    "<li><b>↓→ + leve</b> — "+esc(n.qcfL)+": projétil/onda que atravessa a arena.</li>"+
+    "<li><b>↓→ + pesado</b> — "+esc(n.qcfH)+": versão forte, derruba (10 de mana).</li>"+
+    "<li><b>→↓→ + leve</b> — "+esc(n.dp)+": anti-aéreo, sobe junto e lança o oponente.</li>"+
+    "<li><b>↓← + leve</b> — "+esc(n.qcb)+": recua soltando projétil, pra respirar.</li>"+
+    "<li><b>←→ + pesado</b> — "+esc(n.charge)+": investida que derruba (10 de mana).</li>"+
+    "<li><b>no ar ↓ + pesado</b> — "+esc(n.airDive)+": ataque descendente que quica o oponente no chão.</li>"+
+    "</ul></div>";
+}
 function fichaHtml(id){
   var d=fighterDef(id);
   var bookHtml="";
@@ -2767,6 +2820,7 @@ function fichaHtml(id){
     bookHtml+
     '<div class="fichaSec"><h4>HABILIDADES</h4><ul>'+
       abilities.map(function(a){return "<li>"+a+"</li>"}).join("")+"</ul></div>"+
+    commandsHtml(id)+
     '<div class="fichaSec"><h4>MANA E BERSERK</h4>'+
       "<p><b>Berserk</b> é o tipo de despertar deste jogo: cada personagem tem o seu, "+
       "diferente dos outros — e alguns têm mais de um.</p>"+
@@ -2973,21 +3027,40 @@ function sBeam(){cueSound("beam");noiseHit(700,.55,.4,"bandpass");blip(66,.55,"s
 var MOVES={
  light:  {label:"Corte I",   cat:"corte",   startup:6, active:4,recovery:11,range:232,dmg:1.00,
           hitstun:17,blockstun:9, hitstop:4,push:6.4, blockPush:5.6,step:4.4,
-          cancelFrom:10,cancelTo:18,cancels:["light","heavy","dash","special"]},
+          cancelFrom:10,cancelTo:18,cancels:["light","heavy","dash","special","qcfL","qcfH","dp","qcb","charge"]},
  light2: {label:"Corte II",  cat:"corte",   startup:7, active:4,recovery:12,range:236,dmg:1.07,
           hitstun:19,blockstun:10,hitstop:4,push:6.8, blockPush:6.0,step:4.6,
-          cancelFrom:11,cancelTo:19,cancels:["light","heavy","dash","special"]},
+          cancelFrom:11,cancelTo:19,cancels:["light","heavy","dash","special","qcfL","qcfH","dp","qcb","charge"]},
  light3: {label:"Corte III", cat:"corte",   startup:9, active:5,recovery:18,range:248,dmg:1.45,
           hitstun:27,blockstun:13,hitstop:7,push:13.5,blockPush:9.5,step:5.2,knockdown:true,
-          cancelFrom:14,cancelTo:26,cancels:["dash","special"]},
+          cancelFrom:14,cancelTo:26,cancels:["dash","special","qcfL","qcfH","dp"]},
  heavy:  {label:"Lançar",    cat:"forte",   startup:12,active:5,recovery:22,range:242,dmg:1.74,
           hitstun:30,blockstun:16,hitstop:8,push:10.5,blockPush:11, step:3.4,launcher:true,
-          cancelFrom:17,cancelTo:32,cancels:["jump","dash","special"]},
+          cancelFrom:17,cancelTo:32,cancels:["jump","dash","special","qcfL","dp"]},
  air:    {label:"Corte aéreo",cat:"aereo",  startup:7, active:6,recovery:10,range:252,dmg:1.00,
           hitstun:18,blockstun:9, hitstop:4,push:5.4, blockPush:5,  step:1.2,
-          cancelFrom:11,cancelTo:20,cancels:["light","heavy","dash","special"]},
+          cancelFrom:11,cancelTo:20,cancels:["light","heavy","dash","special","airDive"]},
  airHeavy:{label:"Mergulho", cat:"aereo",   startup:10,active:8,recovery:14,range:238,dmg:1.55,
           hitstun:26,blockstun:14,hitstop:8,push:8,   blockPush:9,  step:2.2,slam:true,
+          cancelFrom:99,cancelTo:99,cancels:[]},
+ /* poderes por comando (motion inputs): sem botao novo, so a sequencia */
+ qcfL:   {label:"Projétil",  cat:"especial",startup:14,active:2,recovery:24,range:0,dmg:0.95,proj:true,
+          hitstun:20,blockstun:11,hitstop:5,push:7,   blockPush:6,  step:0,
+          cancelFrom:99,cancelTo:99,cancels:[]},
+ qcfH:   {label:"Projétil forte",cat:"especial",startup:16,active:2,recovery:30,range:0,dmg:1.55,proj:true,knockdown:true,
+          hitstun:28,blockstun:15,hitstop:8,push:12,  blockPush:10, step:0,
+          cancelFrom:99,cancelTo:99,cancels:[]},
+ dp:     {label:"Anti-aéreo",cat:"forte",   startup:8, active:9,recovery:24,range:218,dmg:1.38,
+          hitstun:30,blockstun:15,hitstop:8,push:9,   blockPush:10, step:2.6,launcher:true,
+          cancelFrom:20,cancelTo:34,cancels:["dash","special"]},
+ qcb:    {label:"Recuo",     cat:"especial",startup:12,active:2,recovery:22,range:0,dmg:0.82,proj:true,
+          hitstun:18,blockstun:10,hitstop:5,push:6.5, blockPush:6,  step:0,
+          cancelFrom:99,cancelTo:99,cancels:[]},
+ charge: {label:"Investida", cat:"forte",   startup:10,active:13,recovery:22,range:206,dmg:1.62,
+          hitstun:30,blockstun:16,hitstop:8,push:13,  blockPush:11, step:6,knockdown:true,
+          cancelFrom:24,cancelTo:38,cancels:["dash","special"]},
+ airDive:{label:"Descendente",cat:"aereo",  startup:7, active:12,recovery:12,range:242,dmg:1.72,
+          hitstun:28,blockstun:14,hitstop:8,push:8.5, blockPush:9,  step:2.2,slam:true,
           cancelFrom:99,cancelTo:99,cancels:[]},
  special:{label:"Especial",  cat:"especial",startup:46,active:1,recovery:34,range:9999,dmg:1.18,
           hitstun:24,blockstun:15,hitstop:9,push:11,  blockPush:10, step:0,
@@ -3467,7 +3540,7 @@ function resetRound(){
     f.awakened=!!f.startAwakened;f.h=f.baseH;f.baseDmg=f.baseDmg0;f.speed=f.speed0;
     f.atkSpeed=f.atkSpeed0;f.waveCd=0;f.dashCd=0;f.aura=f.aura0;f.weight=f.weight0;
     f.x=f.homeX;f.prevX=f.x;f.rise=1;f._rx=f.x;f._ry=f.y;
-    f.turnT=0;f.getupT=0;f.tauntT=0;f.tiredT=0;f.idleT=0;f._animKey=null;f._animPrev=null;f._posePrev=null;
+    f.turnT=0;f.getupT=0;f.tauntT=0;f.tiredT=0;f.idleT=0;f._animKey=null;f._animPrev=null;f._posePrev=null;f._motion=null;
     applyBerserkStats(f);
   });
   p.face=1;e.face=-1;p._facePrev=1;e._facePrev=-1;
@@ -3542,6 +3615,7 @@ var joy={id:null,mag:1,jumpLatched:false};
   function reset(){
     joy.id=null;joy.mag=1;joy.jumpLatched=false;
     keys.left=false;keys.right=false;keys.jump=false;keys.block=false;
+    keys.up=false;keys.down=false;
     zone.classList.remove("active");setKnob(0,0);
   }
   function move(e){
@@ -3553,6 +3627,7 @@ var joy={id:null,mag:1,jumpLatched:false};
     var nx=dx/max,ny=dy/max;
     keys.left=nx<-.26;keys.right=nx>.26;
     joy.mag=Math.abs(nx)<.26?1:(Math.abs(nx)>.88?1.24:.55+Math.abs(nx)*.62);
+    keys.up=ny<-.55;keys.down=ny>.5; /* direcao pros poderes por comando */
     if(ny<-.55){
       keys.jump=true;
       if(!joy.jumpLatched){joy.jumpLatched=true;latchAction("jump")}
@@ -3595,22 +3670,31 @@ $("#fsBtn").addEventListener("click",function(){
     toast("Este navegador não deixou tela cheia aqui — gira o celular que a arena se adapta sozinha.")});
   else toast("Gira o celular: deitado, a arena fica larga com controles nas laterais.");
 });
+/* estado do controle (Xbox / PS2 via adaptador USB); o modulo gamepad
+   no fim desta secao preenche e pressed() mistura com teclado/toque */
+var GP={connected:false,index:-1,name:"",layout:"standard",
+  left:false,right:false,up:false,down:false,jump:false,block:false,
+  dash:false,light:false,heavy:false,special:false,berserk:false,mag:1};
 function pressed(){
-  return {left:!!(keys["a"]||keys["arrowleft"]||keys["left"]),
-    right:!!(keys["d"]||keys["arrowright"]||keys["right"]),
-    jump:!!(keys["w"]||keys["arrowup"]||keys["jump"]),
-    block:!!(keys["s"]||keys["arrowdown"]||keys["block"]),
-    dash:!!(keys["shift"]||keys["dash"]),
-    light:!!(keys["j"]||keys["light"]),heavy:!!(keys["k"]||keys["heavy"]),
-    special:!!(keys["l"]||keys["special"]),
-    berserk:!!(keys["u"]||keys["berserk"]),mag:joy.mag||1};
+  var down=!!(keys["s"]||keys["arrowdown"]||keys["down"]||GP.down);
+  var up=!!(keys["w"]||keys["arrowup"]||keys["up"]||GP.up);
+  return {left:!!(keys["a"]||keys["arrowleft"]||keys["left"]||GP.left),
+    right:!!(keys["d"]||keys["arrowright"]||keys["right"]||GP.right),
+    up:up,down:down,
+    jump:!!(up||keys["jump"]||GP.jump),
+    block:!!(down||keys["block"]||GP.block),
+    dash:!!(keys["shift"]||keys["dash"]||GP.dash),
+    light:!!(keys["j"]||keys["light"]||GP.light),heavy:!!(keys["k"]||keys["heavy"]||GP.heavy),
+    special:!!(keys["l"]||keys["special"]||GP.special),
+    berserk:!!(keys["u"]||keys["berserk"]||GP.berserk),
+    mag:(GP.left||GP.right)?(GP.mag||1):(joy.mag||1)};
 }
 function justPressed(name,now){var v=now&&!prevPress[name];prevPress[name]=now;return v}
 function latchAction(action){
   if(["light","heavy","special","jump","dash","berserk"].indexOf(action)<0)return;
   if(!F||F.over||F.paused||F.cutscene)return;
   if(F.phase!=="fight"&&F.phase!=="super")return;
-  inputBuffer.push({action:action,t:9});
+  inputBuffer.push({action:action,t:9,down:pressed().down});
   prevPress[action]=true; /* playerControl nao duplica o mesmo toque */
   NET.latchedInput[action]=true; /* convidado: nao some entre amostras de input */
 }
@@ -3621,6 +3705,299 @@ function togglePause(){
   $("#pauseBtn").textContent=F.paused?"Continuar":"Pausar";
 }
 $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
+
+/* ================= GAMEPAD: Xbox e PS2 (adaptador USB) =================
+   Xbox/XInput e controles "standard": indices padrao da Gamepad API.
+   PS2 em adaptador USB generico (DirectInput, sem mapping standard,
+   12 botoes): △○✕□ = 0,1,2,3 · L2/R2 = 4,5 · L1/R1 = 6,7 ·
+   Select/Start = 8,9 · D-pad espelha o analogico esquerdo (ou botoes
+   12-15 / eixos 4-5 em alguns adaptadores).
+   Luta: analogico/D-pad move (cima pula, baixo defende), X/□ leve,
+   Y/△ pesado, A/✕ pular, B/○ dash, LB/L1 defesa, RB/R1 especial,
+   RT/R2 ou LT/L2 Berserk, Start pausa.
+   Menus: D-pad/analogico navega, A/✕ confirma, B/○ volta,
+   LB/RB troca de aba (na Arena, troca o lado da escolha). */
+(function(){
+  if(!navigator.getGamepads)return;
+  var prev={},gpFocusEl=null,gpAnnounced=-1,gpWasWalking=false;
+  var navDir="",navSince=0,navLast=0;
+  function cleanName(id){
+    var n=String(id||"Controle").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim();
+    if(!n)n="Controle";
+    return n.length>36?n.slice(0,35)+"…":n;
+  }
+  function detectLayout(pad){
+    if(pad.mapping==="standard")return "standard";
+    if(pad.buttons.length>=16)return "standard"; /* clone Xbox sem mapping */
+    if(pad.buttons.length<=13)return "ps2";      /* adaptador PS2 generico */
+    return "standard";
+  }
+  function announce(pad,connected){
+    var chip=$("#padStatus");
+    if(connected){
+      GP.connected=true;GP.index=pad.index;GP.name=cleanName(pad.id);
+      GP.layout=detectLayout(pad);
+      if(chip){chip.hidden=false;chip.textContent="🎮 "+GP.name;
+        chip.title="Controle conectado ("+(GP.layout==="ps2"?"layout PS2":"layout Xbox/standard")+")"}
+      if(gpAnnounced!==pad.index){gpAnnounced=pad.index;
+        toast("🎮 Controle conectado: "+GP.name+" — luta e menus no controle!");blip(880,.09,"square",.05)}
+    }else{
+      if(chip)chip.hidden=true;
+      if(gpAnnounced===pad.index)gpAnnounced=-1;
+      toast("🎮 Controle desconectado: "+cleanName(pad.id));
+      GP.connected=false;GP.index=-1;clearFight();
+      if(gpWasWalking){walkDir=0;gpWasWalking=false}
+    }
+  }
+  window.addEventListener("gamepadconnected",function(e){announce(e.gamepad,true)});
+  window.addEventListener("gamepaddisconnected",function(e){
+    if(e.gamepad.index===GP.index)announce(e.gamepad,false)});
+  function clearFight(){
+    ["left","right","up","down","jump","block","dash","light","heavy","special","berserk"]
+      .forEach(function(k){GP[k]=false});
+    GP.mag=1;
+    $$(".fightBtns button.pressed").forEach(function(b){b.classList.remove("pressed")});
+    var zone=$("#joyZone"),knob=$("#joyKnob");
+    if(zone&&joy.id===null){zone.classList.remove("active");
+      if(knob)knob.style.transform="translate(-50%,-50%)"}
+  }
+  function read(pad){
+    var b=function(i){var btn=pad.buttons[i];return !!btn&&(btn.pressed||btn.value>.35)};
+    var ax=pad.axes[0]||0,ay=pad.axes[1]||0;
+    var s={ax:ax,ay:ay,left:ax<-.3,right:ax>.3,up:ay<-.5,down:ay>.5,
+      dLeft:false,dRight:false,dUp:false,dDown:false,ry:0,
+      jump:false,confirm:false,dash:false,back:false,light:false,heavy:false,
+      block:false,special:false,berserk:false,select:false,start:false,lb:false,rb:false};
+    if(GP.layout==="ps2"){
+      s.heavy=b(0);s.dash=b(1);s.back=b(1);s.jump=b(2);s.confirm=b(2);s.light=b(3);
+      s.berserk=b(4)||b(5);s.block=b(6);s.lb=b(6);s.special=b(7);s.rb=b(7);
+      s.select=b(8);s.start=b(9);s.ry=pad.axes[2]||0;
+      if(pad.buttons.length>15){s.dUp=b(12);s.dDown=b(13);s.dLeft=b(14);s.dRight=b(15)}
+      var hx=pad.axes[4],hy=pad.axes[5]; /* alguns adaptadores: D-pad aqui */
+      if(typeof hx==="number"&&Math.abs(hx)>.5&&Math.abs(hx)<=1.01)
+        {if(hx<0)s.dLeft=true;else s.dRight=true}
+      if(typeof hy==="number"&&Math.abs(hy)>.5&&Math.abs(hy)<=1.01)
+        {if(hy<0)s.dUp=true;else s.dDown=true}
+    }else{
+      s.jump=b(0);s.confirm=b(0);s.dash=b(1);s.back=b(1);s.light=b(2);s.heavy=b(3);
+      s.block=b(4);s.lb=b(4);s.special=b(5);s.rb=b(5);
+      s.berserk=b(6)||b(7);s.select=b(8);s.start=b(9);s.ry=pad.axes[3]||0;
+      s.dUp=b(12);s.dDown=b(13);s.dLeft=b(14);s.dRight=b(15);
+    }
+    s.left=s.left||s.dLeft;s.right=s.right||s.dRight;
+    s.up=s.up||s.dUp;s.down=s.down||s.dDown;
+    var mag=Math.abs(ax);
+    s.mag=(s.dLeft||s.dRight)?1.15:(mag<.3?1:(mag>.88?1.24:.55+mag*.62));
+    return s;
+  }
+  function screenName(){
+    var el=document.querySelector(".screen.on");
+    return el?el.id.replace("scr-",""):"";
+  }
+  function overlayEl(){
+    var ids=["amaCut","supCut","vsOverlay","cutOverlay","dlGate","fichaModal","modal","onlineModal"];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+      if(el&&el.classList.contains("on"))return el}
+    return null;
+  }
+  function visible(el){
+    if(!el||el.disabled||el.hidden)return false;
+    var r=el.getBoundingClientRect();
+    if(r.width<2||r.height<2)return false;
+    var cs=getComputedStyle(el);
+    return cs.display!=="none"&&cs.visibility!=="hidden";
+  }
+  function focusables(){
+    var ov=overlayEl(),root=ov||document;
+    return [].slice.call(root.querySelectorAll("button")).filter(function(el){
+      if(!visible(el))return false;
+      if(el.closest(".fightBtns")||el.closest("#joyZone"))return false;
+      if(!ov&&screenName()==="mundo"&&el.classList.contains("hot"))return false;
+      return true;
+    });
+  }
+  function setFocus(el){
+    if(gpFocusEl)gpFocusEl.classList.remove("gp-focus");
+    gpFocusEl=el||null;
+    if(!el)return;
+    el.classList.add("gp-focus");
+    try{el.focus({preventScroll:true})}catch(e){}
+    if(!el.closest("#hud")&&el.scrollIntoView)
+      el.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+  function defaultFocus(list){
+    var ov=overlayEl(),scr=screenName(),el=null;
+    if(ov&&ov.id==="fichaModal")el=$("#fichaCloseBtn");
+    else if(ov&&ov.id==="dlGate")el=visible($("#dlYesBtn"))?$("#dlYesBtn"):$("#dlCancelBtn");
+    else if(!ov&&scr==="luta")el=document.querySelector("#rosterGrid .rosterCard.selP .pickMain")||$("#fightStartBtn");
+    else if(!ov&&scr==="home")el=$("#ctaReiLuta");
+    else if(!ov&&scr==="criar")el=visible($("#enterBtn"))?$("#enterBtn"):$("#rollBtn");
+    if(el&&list.indexOf(el)>=0)return el;
+    var inScreen=list.filter(function(x){return !x.closest("#hud")&&!x.closest("footer")});
+    return inScreen[0]||list[0]||null;
+  }
+  function moveFocus(dx,dy){
+    var list=focusables();if(!list.length)return;
+    var cur=(gpFocusEl&&list.indexOf(gpFocusEl)>=0)?gpFocusEl:
+      (document.activeElement&&list.indexOf(document.activeElement)>=0?document.activeElement:null);
+    if(!cur){setFocus(defaultFocus(list));blip(660,.04);return}
+    var r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var best=null,bestScore=1e12;
+    list.forEach(function(el){
+      if(el===cur)return;
+      var q=el.getBoundingClientRect(),qx=q.left+q.width/2,qy=q.top+q.height/2;
+      var px=(qx-cx)*dx,py=(qy-cy)*dy;
+      var primary=dx!==0?px:py,perp=dx!==0?Math.abs(qy-cy):Math.abs(qx-cx);
+      if(primary<10)return;
+      var score=primary+perp*2.4;
+      if(score<bestScore){bestScore=score;best=el}
+    });
+    if(best){setFocus(best);blip(660,.035)}
+  }
+  function clickEl(el){if(el&&visible(el)){audio();el.click();return true}return false}
+  function goBack(){
+    var ov=overlayEl(),scr=screenName();
+    if(ov){
+      if(ov.id==="fichaModal"){closeFicha();return}
+      if(ov.id==="vsOverlay"){if(NET.state!=="vs"){hideVs();go("luta")}return}
+      if(ov.id==="cutOverlay"){clickEl($("#cutSkip"));return}
+      if(ov.id==="dlGate"){if(!clickEl($("#dlNoBtn")))clickEl($("#dlCancelBtn"));return}
+      if(ov.id==="onlineModal"){
+        if(clickEl(ov.querySelector('[data-on="close"]')))return;
+        if(clickEl(ov.querySelector('[data-on="leave"]')))return;
+        closeOnlineModal();return}
+      if(ov.id==="modal"){
+        var btns=$$("#modalBtns button").filter(visible);
+        if(btns.length)btns[btns.length-1].click();return}
+      return;
+    }
+    if(scr==="batalha"){if(F&&F.paused)togglePause();return}
+    if(scr&&scr!=="home")go("home");
+  }
+  function gpConfirm(){
+    var ov=overlayEl(),scr=screenName();
+    if(ov&&ov.id==="vsOverlay"){if(NET.state!=="vs")startArenaFromVs();return}
+    if(ov&&ov.id==="cutOverlay"){clickEl($("#cutNext"));return}
+    if(!ov&&scr==="mundo"){clickEl($("#padA"));return}
+    var list=focusables();
+    var cur=(gpFocusEl&&list.indexOf(gpFocusEl)>=0)?gpFocusEl:null;
+    if(!cur){setFocus(defaultFocus(list));return} /* 1o toque so mostra o foco */
+    clickEl(cur);
+    /* a lista pode ter mudado (ex.: escolheu lutador): mantem foco valido */
+    var list2=focusables();
+    if(gpFocusEl&&list2.indexOf(gpFocusEl)<0)setFocus(defaultFocus(list2));
+  }
+  function startBtn(){
+    var ov=overlayEl(),scr=screenName();
+    if(ov&&(ov.id==="supCut"||ov.id==="amaCut")){skipCut();return}
+    if(ov&&ov.id==="vsOverlay"){if(NET.state!=="vs")startArenaFromVs();return}
+    if(ov&&ov.id==="cutOverlay"){clickEl($("#cutSkip"));return}
+    if(!ov&&scr==="luta"){audio();showVs();return}
+    if(!ov&&scr==="mundo"){clickEl($("#padA"));return}
+    if(!ov&&scr==="batalha"){if(F&&F.paused)togglePause();return}
+    gpConfirm();
+  }
+  function skipCut(){
+    if(typeof supCutState!=="undefined"&&supCutState.active)endSupCutscene(true);
+    else if(typeof amaCutState!=="undefined"&&amaCutState.active)endAmaCutscene(true);
+  }
+  function shoulder(dir){
+    var scr=screenName();
+    if(!overlayEl()&&scr==="luta"){
+      arenaPick.side=arenaPick.side==="player"?"enemy":"player";
+      renderArenaSelect();blip(700,.05);return;
+    }
+    if(overlayEl()||scr==="batalha"||scr==="mundo")return;
+    var tabs=$$("#mainNav button[data-go]"),i=0;
+    tabs.forEach(function(t,j){if(t.dataset.go===scr)i=j});
+    var next=tabs[(i+dir+tabs.length)%tabs.length];
+    if(next){go(next.dataset.go);setFocus(null)}
+  }
+  function triangle(){
+    var ov=overlayEl(),scr=screenName();
+    if(ov||scr!=="luta")return;
+    var card=gpFocusEl&&gpFocusEl.closest?gpFocusEl.closest(".rosterCard"):null;
+    var btn=card?card.querySelector("[data-ficha]"):null;
+    if(btn){fichaContext="arena";openFicha(btn.dataset.ficha,btn)}
+    else{fichaContext="arena";openFicha(arenaPick[arenaPick.side],null)}
+  }
+  function applyFight(s,edge){
+    GP.left=s.left;GP.right=s.right;GP.up=s.up;GP.down=s.down;
+    GP.jump=s.jump;GP.block=s.block;GP.dash=s.dash;GP.light=s.light;
+    GP.heavy=s.heavy;GP.special=s.special;GP.berserk=s.berserk;GP.mag=s.mag;
+    ["light","heavy","special","jump","dash","berserk"].forEach(function(a){
+      if(edge(a))latchAction(a)});
+    if(edge("start"))togglePause();
+    /* espelha nos botoes da tela e no joystick virtual */
+    $$(".fightBtns button").forEach(function(btn){
+      var k=btn.dataset.k;
+      btn.classList.toggle("pressed",!!GP[k])});
+    var zone=$("#joyZone"),knob=$("#joyKnob");
+    if(zone&&knob&&joy.id===null){
+      var dx=(s.right?1:0)-(s.left?1:0),dy=(s.down?1:0)-(s.up?1:0);
+      zone.classList.toggle("active",dx!==0||dy!==0);
+      knob.style.transform="translate(calc(-50% + "+(dx*36)+"px),calc(-50% + "+(dy*36)+"px))";
+    }
+  }
+  function poll(){
+    requestAnimationFrame(poll);
+    var pads=navigator.getGamepads?navigator.getGamepads():[];
+    var pad=null;
+    for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected){
+      if(pads[i].index===GP.index){pad=pads[i];break}
+      if(!pad)pad=pads[i];
+    }
+    if(!pad){if(GP.connected){GP.connected=false;GP.index=-1;clearFight();
+      var chip=$("#padStatus");if(chip)chip.hidden=true}prev={};return}
+    if(!GP.connected||GP.index!==pad.index)announce(pad,true);
+    var s=read(pad);
+    var edge=function(name){return !!s[name]&&!prev[name]};
+    var ov=overlayEl(),scr=screenName();
+    var inCut=ov&&(ov.id==="supCut"||ov.id==="amaCut");
+    var inFight=!ov&&scr==="batalha"&&!(F&&F.paused);
+    var inWorld=!ov&&scr==="mundo";
+    if(inCut){
+      clearFight();
+      if(edge("confirm")||edge("back")||edge("start")||edge("light")||edge("heavy"))skipCut();
+    }else if(inFight){
+      applyFight(s,edge);
+    }else{
+      clearFight();
+      if(inWorld){
+        var wd=s.right?1:(s.left?-1:0);
+        if(wd!==0){walkDir=wd;gpWasWalking=true;audio()}
+        else if(gpWasWalking){walkDir=0;gpWasWalking=false}
+        var pl=$("#padL"),pr=$("#padR");
+        if(pl)pl.classList.toggle("pressed",wd<0);
+        if(pr)pr.classList.toggle("pressed",wd>0);
+        if(edge("confirm"))clickEl($("#padA"));
+        if(edge("back"))goBack();
+        if(edge("start"))startBtn();
+      }else{
+        /* navegacao de menu: D-pad ou analogico, com repeticao ao segurar */
+        var dx=(s.dRight||s.ax>.55)?1:((s.dLeft||s.ax<-.55)?-1:0);
+        var dy=(s.dDown||s.ay>.55)?1:((s.dUp||s.ay<-.55)?-1:0);
+        if(dx!==0&&dy!==0){if(Math.abs(s.ax)>=Math.abs(s.ay))dy=0;else dx=0}
+        var dir=dx+","+dy,now=performance.now();
+        if(dx===0&&dy===0){navDir="";navSince=0}
+        else if(dir!==navDir){navDir=dir;navSince=now;navLast=now;moveFocus(dx,dy)}
+        else if(now-navSince>400&&now-navLast>150){navLast=now;moveFocus(dx,dy)}
+        if(edge("confirm"))gpConfirm();
+        if(edge("back"))goBack();
+        if(edge("start"))startBtn();
+        if(edge("heavy"))triangle();
+        if(edge("lb"))shoulder(-1);
+        if(edge("rb"))shoulder(1);
+        if(Math.abs(s.ry)>.28){ /* analogico direito rola a pagina/ficha */
+          var box=ov?ov.querySelector(".box"):null;
+          if(box)box.scrollTop+=s.ry*16;else window.scrollBy(0,s.ry*16);
+        }
+      }
+    }
+    prev=s;
+  }
+  requestAnimationFrame(poll);
+})();
 $("#restartBtn").addEventListener("click",function(){
   if(!F||F.online)return;audio();
   if(F.mode==="arena")startArenaFight(F.opts.playerId,F.opts.enemyId);else startFight(F.opts);
@@ -3743,8 +4120,8 @@ function startAttack(att,kind){
   att.dashT=0;
   if(grounded(att))att.vx=att.face*m.step;
   else att.vx=att.face*Math.max(att.vx*att.face,4.6); /* persegue no juggle */
-  att.squashV+=kind==="heavy"||kind==="airHeavy"?.045:.028;
-  if(kind==="heavy")blip(150,.13,"triangle",.06);
+  att.squashV+=kind==="heavy"||kind==="airHeavy"||kind==="dp"||kind==="charge"||kind==="airDive"?.045:.028;
+  if(kind==="heavy"||kind==="charge")blip(150,.13,"triangle",.06);
 }
 function startDash(f,dir){
   if(f.dashCd>0&&!f.atk){
@@ -3800,6 +4177,27 @@ function tryAction(f,foe,action,dir){
     return true;
   }
   if(action==="special")return startSpecial(f,foe);
+  if(["qcfL","qcfH","dp","qcb","charge","airDive"].indexOf(action)>=0){
+    /* poder por comando: pesado do comando custa igual ao pesado normal */
+    if(action==="airDive"&&!air)return false;
+    if(action!=="airDive"&&air)return false;
+    if(action==="qcfH"||action==="charge"){
+      if(f.mana<HEAVY_COST){
+        if(isHumanFighter(f)&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+          floater(f.x,f.y-f.h-24,"SEM MANA ("+HEAVY_COST+")","#5db9f5")}
+        return false;
+      }
+      f.mana-=HEAVY_COST;
+    }
+    if(grounded(f))f.face=foe.x>=f.x?1:-1;
+    if(action==="dp")f.invulnT=Math.max(f.invulnT,16); /* anti-aereo intocavel na subida */
+    if(action==="airDive")f.airAtks++;
+    startAttack(f,action);
+    var mName=motionNamesOf(f)[action];
+    if(mName)floater(f.x,f.y-f.h-34,mName+"!",f.aura||"#ffd970",true);
+    blip(action==="dp"?980:760,.1,"square",.05);
+    return true;
+  }
   if(action==="light"||action==="heavy"){
     if(action==="heavy"){ /* habilidade consome mana */
       if(f.mana<HEAVY_COST){
@@ -4198,6 +4596,7 @@ function endRound(winner){
 }
 function resolveHit(att,def){
   var m=MOVES[att.atk.kind];
+  if(m.proj)return; /* projétil acerta pela entidade, não pelo corpo */
   var dx=(def.x-att.x)*att.face;
   var range=m.range+att.reach;
   var dy=Math.abs((def.y-def.h/2)-(att.y-att.h/2));
@@ -4211,6 +4610,73 @@ function resolveHit(att,def){
   }
 }
 
+/* ---------- poderes por comando (motion inputs) ----------
+   Direcoes em notacao de numpad relativas ao oponente (6=frente,
+   4=tras, 2=baixo, 3=baixo-frente, 1=baixo-tras). Janela generosa:
+   sequencia inteira em ate 48 frames (0,8s) e a ultima direcao a no
+   maximo 22 frames do botao. Vale teclado, joystick virtual,
+   gamepad e online (o anfitriao reconhece pelo input do convidado). */
+function recordMotionDir(p,e,k){
+  var mh=p._motion||(p._motion={hist:[],last:5});
+  if(mh.hist.length&&mh.hist[mh.hist.length-1].t>F.frame)mh.hist=[]; /* luta nova */
+  var fwd=e.x>=p.x?1:-1;
+  var hx=((k.right?1:0)-(k.left?1:0))*fwd;
+  var hy=k.down?-1:(k.up?1:0);
+  var d=hy<0?(hx>0?3:(hx<0?1:2)):(hy>0?(hx>0?9:(hx<0?7:8)):(hx>0?6:(hx<0?4:5)));
+  if(d!==mh.last){
+    mh.hist.push({d:d,t:F.frame});mh.last=d;
+    if(mh.hist.length>28)mh.hist.shift();
+  }
+  mh.hist=mh.hist.filter(function(h){return F.frame-h.t<=130});
+}
+function detectMotion(p,action,downHeld){
+  if(!grounded(p))return (action==="heavy"&&downHeld)?"airDive":null;
+  var mh=p._motion;if(!mh||!mh.hist.length)return null;
+  var seq=mh.hist.filter(function(h){return h.d!==5&&F.frame-h.t<=90});
+  if(!seq.length)return null;
+  var last=seq[seq.length-1];
+  /* ultima direcao fresca — ou ainda segurada (terminar em ↘/↙ segurando vale) */
+  if(F.frame-last.t>22&&mh.last!==last.d)return null;
+  var isF=function(d){return d===6||d===3||d===9};
+  var isB=function(d){return d===4||d===1||d===7};
+  var isD=function(d){return d===2||d===1||d===3};
+  var i,j,l;
+  if(action==="light"){
+    /* →↓→ anti-aereo (antes do ↓→, que esta contido nele) */
+    for(i=0;i<seq.length;i++)if(isF(seq[i].d)&&seq[i].d!==3)
+      for(j=i+1;j<seq.length;j++)if(isD(seq[j].d))
+        for(l=j+1;l<seq.length;l++)
+          if((seq[l].d===3||seq[l].d===6)&&seq[l].t-seq[i].t<=48)return "dp";
+  }
+  if(action==="heavy"){
+    /* ←→ + pesado: investida, sem tempo minimo de carga.
+       (↓←→ continua sendo o projétil forte, nao a investida.) */
+    for(i=seq.length-1;i>=1;i--){
+      if(!isF(seq[i].d)||seq[i].d===9)continue;
+      if(!isB(seq[i-1].d))break;
+      if(i>=2&&isD(seq[i-2].d)&&seq[i-2].d!==1)break;
+      if(seq[i].t-seq[i-1].t<=54)return "charge";
+      break;
+    }
+  }
+  /* ↓→ projétil (leve ou forte) · ↓← recuo (leve).
+     Terminar segurando a diagonal ↘/↙ conclui o comando — inclusive
+     se o analogico foi direto pra diagonal. Bloquear em ↓← e avancar
+     batendo, sem passar pelo ↓, nao vira projétil sem querer. */
+  if(last.d===3&&mh.last===3)return action==="heavy"?"qcfH":"qcfL";
+  if(action==="light"&&last.d===1&&mh.last===1)return "qcb";
+  for(i=0;i<seq.length;i++){
+    if(seq[i].d!==2&&seq[i].d!==3&&seq[i].d!==1)continue;
+    for(j=i+1;j<seq.length;j++){
+      if(seq[j].t-seq[i].t>75)break;
+      if(seq[j].d===3||(seq[j].d===6&&(seq[i].d===2||seq[i].d===3)))
+        return action==="heavy"?"qcfH":"qcfL";
+      if(action==="light"&&(seq[j].d===1||(seq[j].d===4&&(seq[i].d===2||seq[i].d===1))))
+        return "qcb";
+    }
+  }
+  return null;
+}
 /* ---------- controle do jogador ---------- */
 function playerControl(p,e,k,buf){
   k=k||pressed();
@@ -4224,9 +4690,10 @@ function playerControl(p,e,k,buf){
   }
   if(p.dead||F.phase!=="fight")return;
   var dir=(k.right?1:0)-(k.left?1:0);
+  recordMotionDir(p,e,k);
   /* buffer de entrada: apertou um pouco antes, o golpe sai na janela */
   ["light","heavy","special","jump","dash","berserk"].forEach(function(a){
-    if(jp(a,k[a]))buffer.push({action:a,t:9});
+    if(jp(a,k[a]))buffer.push({action:a,t:9,down:!!k.down});
   });
   /* segurar o botao continua batendo: combo sem ficar tocando */
   if(k.light&&F.frame%7===0)buffer.push({action:"light",t:9});
@@ -4244,7 +4711,14 @@ function playerControl(p,e,k,buf){
   for(var i=0;i<buffer.length;i++){
     var b=buffer[i];
     var dashDir=b.dir||(dir!==0?dir:p.face);
-    if(tryAction(p,e,b.action,dashDir)){buffer.splice(i,1);break}
+    var act=b.action;
+    if(act==="light"||act==="heavy"){
+      var mo=detectMotion(p,act,!!(b.down||k.down));
+      if(mo)act=mo; /* sequencia reconhecida: vira poder por comando */
+    }
+    if(tryAction(p,e,act,dashDir)){
+      if(act!==b.action&&p._motion)p._motion.hist=[]; /* consome a sequencia */
+      buffer.splice(i,1);break}
   }
   /* defesa: segurar DEF ou segurar pra tras com golpe vindo */
   var away=dir!==0&&dir===(e.x>p.x?-1:1);
@@ -4441,6 +4915,45 @@ function updateFighter(f,foe){
           vx:f.face*11.5,dmg:f.baseDmg*.55,color:"#ff2a3c",r:38});
         ring(f.x+f.face*110,f.y-f.h*.55,"#ff2a3c");
       }
+      /* poderes por comando: o projétil/onda sai no frame ativo */
+      if(f.atk.kind==="qcfL"||f.atk.kind==="qcfH"||f.atk.kind==="qcb"){
+        var strong=f.atk.kind==="qcfH",back=f.atk.kind==="qcb";
+        var col=f.aura||"#ffd970";
+        if(f.kind==="mahoraga"){
+          F.entities.push({type:"wave",from:f,x:f.x+f.face*140,y:f.y-130,
+            vx:f.face*(strong?13.5:11.5),t:0,color:"#c460ff",move:m,
+            dmg:f.baseDmg*m.dmg});
+        }else{
+          F.entities.push({type:"proj",from:f,ama:f.kind==="amaterasu",
+            berserk:f.berserkT>0,x:f.x+f.face*110,y:f.y-f.h*.56,
+            vx:f.face*(strong?13.5:(back?10.5:11.5)),
+            vy:f.charId==="goblin"&&!strong?-4.5:0,grav:f.charId==="goblin"&&!strong?.32:0,
+            dmg:f.baseDmg*m.dmg,color:col,r:strong?44:30,move:m});
+          if(f.kind==="rei")F.entities.push({type:"fx",frame:0,
+            x:f.x+f.face*140,y:f.y-f.h*.55,vx:f.face*(strong?20:16),vy:0,
+            dir:f.face,t:0,life:26,scale:strong?2.3:1.8});
+        }
+        ring(f.x+f.face*110,f.y-f.h*.55,col,strong);
+        burst(f.x+f.face*110,f.y-f.h*.55,col,strong?26:16,strong?6.5:5);
+        if(strong){F.shake=Math.max(F.shake,7);F.shakeX=f.face}
+        sWhoosh(strong);
+      }
+      if(f.atk.kind==="dp"){f.vy=-12.6;f.launched=false; /* sobe junto */
+        dustCloud(f.x,GROUND+6,10,130);ring(f.x,GROUND-30,f.aura||"#ffd970")}
+      if(f.atk.kind==="airDive"){f.vy=Math.max(f.vy,13.5);f.vx=f.face*7}
+    }
+    /* movimento dos comandos durante o golpe */
+    if(f.atk.kind==="charge"&&f.atk.frame>=m.startup&&
+       f.atk.frame<m.startup+m.active&&grounded(f)){
+      f.vx=f.face*12.8;
+      if(F.frame%2===0)ghost(f);
+      if(F.frame%3===0)dustCloud(f.x-f.face*40,GROUND+6,3,60);
+    }
+    if(f.atk.kind==="qcb"&&f.atk.frame<m.startup+m.active&&grounded(f))
+      f.vx=-f.face*8.6; /* recua enquanto solta */
+    if(f.atk.kind==="airDive"&&f.atk.frame>=m.startup&&!grounded(f)){
+      f.vy=Math.max(f.vy,14);f.vx=f.face*7;
+      if(F.frame%2===0)ghost(f);
     }
     if(!f.atk.hitDone&&f.atk.frame>=m.startup&&f.atk.frame<m.startup+m.active)
       resolveHit(f,foe);
@@ -4529,7 +5042,8 @@ function updateFighter(f,foe){
   else if(!grounded(f))f.vx*=.985;
   var wasAir=!grounded(f);
   var grav=f.launched?.72+Math.min(.5,f.juggle*.09):.84;
-  if(f.atk&&f.atk.kind==="airHeavy"&&f.atk.frame<MOVES.airHeavy.startup)grav=.3; /* flutua antes do mergulho */
+  if(f.atk&&(f.atk.kind==="airHeavy"||f.atk.kind==="airDive")&&
+     f.atk.frame<MOVES[f.atk.kind].startup)grav=.3; /* flutua antes do mergulho */
   f.vy+=grav;f.y+=f.vy;
   if(f.launched&&!grounded(f))f.tumble+=.04;
   if(f.y>=GROUND){
@@ -4586,13 +5100,13 @@ function updateEntities(){
           ring(en.x,GROUND-30,en.color,true);dustCloud(en.x,GROUND+4,12,150);
           burst(en.x,GROUND-60,en.color,24,6);sImpact(true);
           if(Math.abs(target.x-en.x)<105&&target.y>GROUND-190)
-            hurt(en.from,target,MOVES.special,{dmg:en.dmg});
+            hurt(en.from,target,en.move||MOVES.special,{dmg:en.dmg});
           return false;
         }}
       F.parts.push({x:en.x,y:en.y+(Math.random()-.5)*34,vx:-en.vx*.14,
         vy:(Math.random()-.5)*2.4,life:20,color:en.color,r:5});
       if(Math.abs(en.x-target.x)<72&&Math.abs(en.y-(target.y-target.h/2))<target.h/2+18){
-        hurt(en.from,target,MOVES.special,{dmg:en.dmg});
+        hurt(en.from,target,en.move||MOVES.special,{dmg:en.dmg});
         ring(target.x,target.y-target.h*.55,en.color,true);
         dustCloud(target.x,GROUND+6,10,150);
         return false;
@@ -4634,13 +5148,14 @@ function updateEntities(){
       }
       return en.t<44;
     }
-    if(en.type==="wave"){ /* onda de energia roxa da forma desperta */
+    if(en.type==="wave"){ /* onda de energia (Mahoraga: forma desperta e comando) */
       en.t++;en.x+=en.vx;
       if(F.frame%2===0)F.parts.push({x:en.x,y:en.y+(Math.random()-.5)*90,
-        vx:-en.vx*.12,vy:(Math.random()-.5)*2,life:18,color:"#c460ff",r:5});
+        vx:-en.vx*.12,vy:(Math.random()-.5)*2,life:18,color:en.color||"#c460ff",r:5});
       if(Math.abs(en.x-target.x)<76&&Math.abs(en.y-(target.y-target.h/2))<target.h/2+24){
-        hurt(en.from,target,MOVES.light,{dmg:en.dmg,countAdapt:false});
-        ring(target.x,target.y-target.h*.55,"#c460ff",true);
+        hurt(en.from,target,en.move||MOVES.light,
+          {dmg:en.dmg,countAdapt:en.move?true:false});
+        ring(target.x,target.y-target.h*.55,en.color||"#c460ff",true);
         return false;
       }
       return en.t<70&&en.x>STAGE_L-160&&en.x<STAGE_R+160;
@@ -5210,7 +5725,10 @@ function reiFrameOf(f){
     if(k==="heavy")return phase===0?["pesado",Math.min(2,Math.floor(sp*3))]:
       (phase===1?["pesado",3]:["pesado",4]);
     if(k==="air")return ["leve",[2,3,4][phase]];
-    if(k==="airHeavy")return phase===0?["dash",1]:(phase===1?["pesado",4]:["dash",2]);
+    if(k==="airHeavy"||k==="airDive")return phase===0?["dash",1]:(phase===1?["pesado",4]:["dash",2]);
+    if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["especial",[0,2,3][phase]];
+    if(k==="dp")return phase===0?["pesado",1]:["pesado",3];
+    if(k==="charge")return phase===0?["dash",0]:(phase===1?["pesado",3]:["dash",2]);
   }
   if(f.hurtT>0){
     if(!grounded(f))return ["hit",2];
@@ -5292,14 +5810,20 @@ function mahoFrameOf(f){
     if(aw){
       if(k==="light"||k==="light2"||k==="light3"||k==="air")return ["leve",phase];
       if(k==="heavy")return ["pesado",phase===0?(sp<.55?0:1):2];
-      if(k==="airHeavy")return phase===0?["esquiva",2]:["pesado",2];
+      if(k==="airHeavy"||k==="airDive")return phase===0?["esquiva",2]:["pesado",2];
+      if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["especial",phase];
+      if(k==="dp")return ["pesado",phase===0?1:2];
+      if(k==="charge")return phase===0?["andar",1]:["pesado",2];
     }else{
       if(k==="light")return ["leve",[0,2,3][phase]];
       if(k==="light2")return ["leve",[1,2,3][phase]];
       if(k==="light3")return ["leve",[0,2,3][phase]];
       if(k==="air")return ["leve",[1,2,3][phase]];
       if(k==="heavy")return ["pesado",phase===0?0:1];
-      if(k==="airHeavy")return phase===0?["esquiva",2]:["pesado",1];
+      if(k==="airHeavy"||k==="airDive")return phase===0?["esquiva",2]:["pesado",1];
+      if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["especial",[0,2,3][phase]];
+      if(k==="dp")return ["pesado",1];
+      if(k==="charge")return phase===0?["correr",1]:["pesado",1];
     }
   }
   if(f.hurtT>0){
@@ -5405,7 +5929,10 @@ function amaFrameOf(f){
     if(k==="light3")return phase===0?["ataque",2]:(phase===1?["ataque",3]:["chama",bers?0:1]);
     if(k==="heavy")return phase===0?["pesado",0]:(phase===1?["pesado",1]:["chama",bers?0:1]);
     if(k==="air")return ["ataque",[0,3,2][phase]];
-    if(k==="airHeavy")return phase===0?["esquiva",1]:(phase===1?["ataque",3]:["esquiva",0]);
+    if(k==="airHeavy"||k==="airDive")return phase===0?["esquiva",1]:(phase===1?["ataque",3]:["esquiva",0]);
+    if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["chama",bers?0:[1,0,2][phase]];
+    if(k==="dp")return phase===0?["pesado",0]:["pesado",1];
+    if(k==="charge")return phase===0?["correr",1]:["ataque",3];
   }
   if(f.hurtT>0)return ["hit",bers?Math.floor(clock/8)%4:1];
   if(f.dashT>0){ /* teleporte de sombra / esquiva sombria no berserk */
@@ -6847,8 +7374,10 @@ function onNetMessage(m){
     return;
   }
   if(m.t==="input"&&NET.role==="host"&&m.k&&typeof m.k==="object"){
-    var k={},names=["left","right","jump","block","dash","light","heavy","special","berserk"];
+    var k={},names=["left","right","up","down","jump","block","dash","light","heavy","special","berserk"];
     names.forEach(function(n){k[n]=!!m.k[n]});
+    k.mag=(typeof m.k.mag==="number"&&isFinite(m.k.mag))?
+      Math.max(.4,Math.min(1.3,m.k.mag)):1;
     NET.remoteInput=k;return;
   }
   if(m.t==="snap"&&NET.role==="guest"){applySnapshot(m.s);return}

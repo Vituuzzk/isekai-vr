@@ -1,0 +1,34 @@
+# Padrões do ISEKAI VR
+
+Pra não ficar bagunçado. Cada personagem mora na sua pasta:
+
+```
+assets/personagens/<nome>/
+  sprites/     folhas de animação (sheet.webp)
+  voz/         pacote de voz (entrada.mp3, berserk.mp3, vitoria.mp3, dano.mp3)
+  cutscenes/   entrada.mp4, berserk.mp4
+```
+
+## Personagem
+- Só entra com lore, ficha completa, mana, passiva e Berserk próprio.
+- Nada de boneco vazio: Arena é dos personagens de lore (Victor e amigos);
+  o mundo é dos reencarnados começando do zero.
+
+## Animações (mínimo 12 por personagem)
+idle, andar, correr, pular, dash/esquiva, ataque leve, ataque pesado,
+defesa, dano, morte, vitória, especial. Berserk e entrada por cima disso.
+
+## Berserk
+É o tipo de despertar do jogo. Cada personagem tem o seu, com nome, cor,
+frase e tela de ativação próprios. Alguns têm mais de um.
+Bankai/Expansão de Domínio não são nome de sistema — só técnica especial
+de quem tiver.
+
+## Voz
+Pacote por personagem: frase de entrada, frase do Berserk, vitória e
+gritos de dano/esforço. Arquivos curtos em `voz/`, tocados nos momentos
+certos, com opção de desligar nas configurações.
+
+## Cutscenes
+Entrada de cada personagem na Arena e ativação do Berserk, em vídeo leve
+(~800 KB, tela cheia, botão PULAR, saída garantida se travar).
