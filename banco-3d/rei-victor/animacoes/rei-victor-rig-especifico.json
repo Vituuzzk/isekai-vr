@@ -1,0 +1,442 @@
+{
+  "app": "gravebound-rig-lab",
+  "version": 2,
+  "name": "rei-victor-rig-especifico",
+  "model": "rei-escuro-otimizado.glb",
+  "measuredFrom": "malha do GLB otimizado (50984 vertices, pose T); posicoes em fracoes da altura, y=0 nos pes, y=1 no topo do elmo, x=0 no eixo do corpo, z positivo pra frente; direita do personagem = x negativo (mao da espada)",
+  "smoothness": 40,
+  "joints": [
+    {
+      "id": "root",
+      "label": "root (não deforma)",
+      "parent": null,
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "tail": [
+        0,
+        0.12,
+        0
+      ],
+      "deform": false
+    },
+    {
+      "id": "pelvis",
+      "label": "pelvis (quadril)",
+      "parent": "root",
+      "position": [
+        0,
+        0.5,
+        -0.01
+      ],
+      "tail": [
+        0,
+        0.6,
+        -0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "spine",
+      "label": "spine (coluna)",
+      "parent": "pelvis",
+      "position": [
+        0,
+        0.6,
+        -0.005
+      ],
+      "tail": [
+        0,
+        0.71,
+        0
+      ],
+      "deform": true
+    },
+    {
+      "id": "chest",
+      "label": "chest (peito)",
+      "parent": "spine",
+      "position": [
+        0,
+        0.71,
+        0
+      ],
+      "tail": [
+        0,
+        0.825,
+        0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "neck",
+      "label": "neck (pescoço)",
+      "parent": "chest",
+      "position": [
+        0,
+        0.825,
+        0.005
+      ],
+      "tail": [
+        0,
+        0.895,
+        0.015
+      ],
+      "deform": true
+    },
+    {
+      "id": "head",
+      "label": "head (cabeça/elmo)",
+      "parent": "neck",
+      "position": [
+        0,
+        0.895,
+        0.015
+      ],
+      "tail": [
+        0,
+        0.99,
+        0.02
+      ],
+      "deform": true
+    },
+    {
+      "id": "upper_arm.R",
+      "label": "upper_arm.R (ombro dir. — espada)",
+      "parent": "chest",
+      "position": [
+        -0.115,
+        0.8,
+        -0.01
+      ],
+      "tail": [
+        -0.265,
+        0.795,
+        0
+      ],
+      "deform": true
+    },
+    {
+      "id": "forearm.R",
+      "label": "forearm.R (cotovelo dir.)",
+      "parent": "upper_arm.R",
+      "position": [
+        -0.265,
+        0.795,
+        0
+      ],
+      "tail": [
+        -0.385,
+        0.79,
+        0.012
+      ],
+      "deform": true
+    },
+    {
+      "id": "hand.R",
+      "label": "hand.R (pulso/mão dir.)",
+      "parent": "forearm.R",
+      "position": [
+        -0.385,
+        0.79,
+        0.012
+      ],
+      "tail": [
+        -0.495,
+        0.79,
+        0.015
+      ],
+      "deform": true
+    },
+    {
+      "id": "sword",
+      "label": "sword (espada, mão direita)",
+      "parent": "hand.R",
+      "position": [
+        -0.44,
+        0.79,
+        0.015
+      ],
+      "tail": [
+        -1.03,
+        0.79,
+        0.017
+      ],
+      "deform": true
+    },
+    {
+      "id": "upper_arm.L",
+      "label": "upper_arm.L (ombro esq.)",
+      "parent": "chest",
+      "position": [
+        0.115,
+        0.8,
+        -0.01
+      ],
+      "tail": [
+        0.265,
+        0.795,
+        0
+      ],
+      "deform": true
+    },
+    {
+      "id": "forearm.L",
+      "label": "forearm.L (cotovelo esq.)",
+      "parent": "upper_arm.L",
+      "position": [
+        0.265,
+        0.795,
+        0
+      ],
+      "tail": [
+        0.385,
+        0.79,
+        0.012
+      ],
+      "deform": true
+    },
+    {
+      "id": "hand.L",
+      "label": "hand.L (pulso/mão esq.)",
+      "parent": "forearm.L",
+      "position": [
+        0.385,
+        0.79,
+        0.012
+      ],
+      "tail": [
+        0.454,
+        0.785,
+        0.015
+      ],
+      "deform": true
+    },
+    {
+      "id": "thigh.R",
+      "label": "thigh.R (quadril/coxa dir.)",
+      "parent": "pelvis",
+      "position": [
+        -0.082,
+        0.485,
+        0
+      ],
+      "tail": [
+        -0.088,
+        0.265,
+        0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "shin.R",
+      "label": "shin.R (joelho/canela dir.)",
+      "parent": "thigh.R",
+      "position": [
+        -0.088,
+        0.265,
+        0.005
+      ],
+      "tail": [
+        -0.1,
+        0.07,
+        0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "foot.R",
+      "label": "foot.R (tornozelo/pé dir.)",
+      "parent": "shin.R",
+      "position": [
+        -0.1,
+        0.07,
+        0.005
+      ],
+      "tail": [
+        -0.104,
+        0.025,
+        0.095
+      ],
+      "deform": true
+    },
+    {
+      "id": "thigh.L",
+      "label": "thigh.L (quadril/coxa esq.)",
+      "parent": "pelvis",
+      "position": [
+        0.082,
+        0.485,
+        0
+      ],
+      "tail": [
+        0.088,
+        0.265,
+        0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "shin.L",
+      "label": "shin.L (joelho/canela esq.)",
+      "parent": "thigh.L",
+      "position": [
+        0.088,
+        0.265,
+        0.005
+      ],
+      "tail": [
+        0.1,
+        0.07,
+        0.005
+      ],
+      "deform": true
+    },
+    {
+      "id": "foot.L",
+      "label": "foot.L (tornozelo/pé esq.)",
+      "parent": "shin.L",
+      "position": [
+        0.1,
+        0.07,
+        0.005
+      ],
+      "tail": [
+        0.104,
+        0.025,
+        0.095
+      ],
+      "deform": true
+    },
+    {
+      "id": "cape.1",
+      "label": "cape.1 (capa — ombros)",
+      "parent": "chest",
+      "position": [
+        -0.01,
+        0.79,
+        -0.085
+      ],
+      "tail": [
+        0,
+        0.63,
+        -0.115
+      ],
+      "deform": true
+    },
+    {
+      "id": "cape.2",
+      "label": "cape.2 (capa — costas)",
+      "parent": "cape.1",
+      "position": [
+        0,
+        0.63,
+        -0.115
+      ],
+      "tail": [
+        0.025,
+        0.46,
+        -0.125
+      ],
+      "deform": true
+    },
+    {
+      "id": "cape.3",
+      "label": "cape.3 (capa — meio)",
+      "parent": "cape.2",
+      "position": [
+        0.025,
+        0.46,
+        -0.125
+      ],
+      "tail": [
+        0.05,
+        0.29,
+        -0.145
+      ],
+      "deform": true
+    },
+    {
+      "id": "cape.4",
+      "label": "cape.4 (capa — baixo)",
+      "parent": "cape.3",
+      "position": [
+        0.05,
+        0.29,
+        -0.145
+      ],
+      "tail": [
+        0.065,
+        0.13,
+        -0.17
+      ],
+      "deform": true
+    },
+    {
+      "id": "cape.5",
+      "label": "cape.5 (capa — ponta)",
+      "parent": "cape.4",
+      "position": [
+        0.065,
+        0.13,
+        -0.17
+      ],
+      "tail": [
+        0.07,
+        0.045,
+        -0.185
+      ],
+      "deform": true
+    },
+    {
+      "id": "tabard.1",
+      "label": "tabard.1 (tabardo — cintura)",
+      "parent": "pelvis",
+      "position": [
+        0,
+        0.54,
+        0.065
+      ],
+      "tail": [
+        0,
+        0.4,
+        0.082
+      ],
+      "deform": true
+    },
+    {
+      "id": "tabard.2",
+      "label": "tabard.2 (tabardo — meio)",
+      "parent": "tabard.1",
+      "position": [
+        0,
+        0.4,
+        0.082
+      ],
+      "tail": [
+        0,
+        0.28,
+        0.09
+      ],
+      "deform": true
+    },
+    {
+      "id": "tabard.3",
+      "label": "tabard.3 (tabardo — ponta)",
+      "parent": "tabard.2",
+      "position": [
+        0,
+        0.28,
+        0.09
+      ],
+      "tail": [
+        0,
+        0.205,
+        0.092
+      ],
+      "deform": true
+    }
+  ]
+}
