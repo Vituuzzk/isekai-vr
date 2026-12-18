@@ -1873,13 +1873,12 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    o cache e entra direto, com as cutscenes tocando do arquivo local.
    No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
-  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v5";
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v6";
   var FILES=[
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/dominio-rei-loop.mp4",908715,"Cenário animado do Domínio do Rei"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
     ["assets/asset-276b795144ec.webp",1162402,"Folha de animação do Rei"],
-    ["assets/rei-berserk-sheet.webp",388620,"Folha Berserk do Rei"],
     ["assets/asset-1cd363324773.webp",700960,"Folha de animação do Amaterasu"],
     ["assets/asset-792f90260a9a.webp",847904,"Folha do Demônio das Sombras"],
     ["assets/asset-e5003802f7ac.webp",298260,"Folha de animação do Mahoraga"],
@@ -2144,8 +2143,6 @@ var REI_ANIM_SCALE={portrait:.42,parado:.88,andar:.9,correr:1.14,pular:1.1,dash:
 /* idle do Rei: a guarda da folha oficial ("defesa", 4 frames) em vai-e-volta
    com balanco de postura — postura de luta viva, sem folha separada. */
 /* folha Berserk do Rei (GPT/Victor): coroa girando, espada flamejante */
-var REI_B_FRAMES={"parado":[[2,2,68,115,34.0],[74,2,86,115,43.0],[164,2,79,115,39.5],[247,2,79,115,39.5],[330,2,86,115,43.0],[420,2,85,115,42.5]],"andar":[[2,121,88,115,44.0],[94,121,90,115,45.0],[188,121,84,115,42.0],[276,121,84,115,42.0],[364,121,91,115,45.5],[459,121,80,115,40.0]],"correr":[[2,240,90,108,45.0],[96,240,97,108,48.5],[197,240,87,108,43.5],[288,240,87,108,43.5],[379,240,97,108,48.5],[480,240,61,108,30.5]],"pular":[[2,352,82,108,41.0],[88,352,94,108,47.0],[186,352,122,108,61.0],[312,352,96,108,48.0],[412,352,87,108,43.5],[503,352,72,108,36.0]],"dash":[[2,464,131,108,59.0],[137,464,157,108,70.7],[298,464,155,108,69.8]],"leve":[[2,576,133,115,50.5],[139,576,125,115,47.5],[268,576,125,115,47.5]],"pesado":[[2,695,222,122,79.9],[228,695,236,122,85.0]],"defesa":[[2,821,117,115,58.5],[123,821,104,115,52.0],[231,821,104,115,52.0],[339,821,135,115,67.5],[478,821,127,115,63.5]],"hit":[[2,940,107,115,53.5],[113,940,153,115,76.5],[270,940,139,115,69.5],[413,940,98,115,49.0],[515,940,102,115,51.0]],"especial":[[2,1059,198,130,83.2],[204,1059,203,130,85.3],[411,1059,194,130,81.5]],"berserk":[[2,1193,105,122,52.5],[111,1193,115,122,57.5],[230,1193,109,122,54.5],[343,1193,110,122,55.0],[457,1193,108,122,54.0],[569,1193,107,122,53.5],[680,1193,107,122,53.5],[791,1193,109,122,54.5],[904,1193,338,122,169.0],[2,1319,302,122,151.0]],"entrada":[[2,1445,110,137,55.0],[116,1445,110,137,55.0],[230,1445,109,137,54.5],[343,1445,101,137,50.5]],"espada":[[2,1586,69,115,34.5],[75,1586,76,115,38.0],[155,1586,78,115,39.0],[237,1586,67,115,33.5],[308,1586,75,115,37.5],[387,1586,77,115,38.5]],"dominio":[[2,1705,316,137,158.0]],"efeito":[[2,1846,95,94,47.5],[101,1846,97,94,48.5],[202,1846,96,94,48.0],[302,1846,97,94,48.5],[403,1846,106,94,53.0],[513,1846,97,94,48.5],[614,1846,97,94,48.5],[715,1846,92,94,46.0],[811,1846,91,94,45.5],[906,1846,87,94,43.5]]};
-var REI_B_ANIM_SCALE={parado:1.24,andar:1.24,correr:1.3,pular:1.3,dash:1.3,leve:1.24,pesado:1.2,defesa:1.24,hit:1.24,especial:1.12,berserk:1.18,entrada:1.06,espada:1.24,dominio:1.12,efeito:1.35};
 var REI_GUARD_SEQ=[0,1,2,3,2,1];
 function reiGuardIdx(tick,phase){
   if(reduced)return 1;
@@ -4044,11 +4041,11 @@ function loadImg(src){
 function sheetReady(img){return !!(img&&img.complete&&img.naturalWidth)}
 var SHEET_PATHS=["assets/asset-276b795144ec.webp","assets/asset-e5003802f7ac.webp",
   "assets/asset-fca5572880b8.webp","assets/asset-1cd363324773.webp",
-  "assets/asset-792f90260a9a.webp","assets/rei-berserk-sheet.webp"];
+  "assets/asset-792f90260a9a.webp"];
 function preloadFor(id){
   var d=rosterById(id);if(!d)return;
   loadImg(d.img);if(d.battleImg)loadImg(d.battleImg);
-  if(d.kind==="rei"){loadImg("assets/asset-276b795144ec.webp");loadImg("assets/rei-berserk-sheet.webp")} /* folha Berserk so com o Rei na luta */
+  if(d.kind==="rei"){loadImg("assets/asset-276b795144ec.webp")} /* Rei: folha normal sempre; Berserk = aura */
   else if(d.kind==="mahoraga"){loadImg("assets/asset-e5003802f7ac.webp");
     loadImg("assets/asset-fca5572880b8.webp")}
   else if(d.kind==="amaterasu"){loadImg("assets/asset-1cd363324773.webp");
@@ -4064,7 +4061,6 @@ function preloadSheets(){
 }
 /* folhas pesadas: so descem com a permissao de download (ou na luta) */
 var reiSheetImg=lazyImg("assets/asset-276b795144ec.webp"); /* folha oficial do Rei, frame a frame */
-var reiBerserkSheetImg=lazyImg("assets/rei-berserk-sheet.webp"); /* folha Berserk: coroa girando + espada flamejante */
 var mahoSheetImg=lazyImg("assets/asset-e5003802f7ac.webp"); /* Mahoraga forma inicial */
 var maho2SheetImg=lazyImg("assets/asset-fca5572880b8.webp"); /* Mahoraga forma desperta + transformacao */
 var amaSheetImg=lazyImg("assets/asset-1cd363324773.webp"); /* Amaterasu modo normal, folhas novas */
@@ -7916,46 +7912,14 @@ function reiIdleSel(clock,f){
   /* guarda da folha oficial; fase propria por lutador (Rei x Rei fora de sincronia) */
   return ["defesa",reiGuardIdx(clock/22,f?f.phase*1.4:0)]; /* guarda troca devagar */
 }
-function reiBerserkFrameOf(f){
-  var clock=F.clock;
-  if(f.dead)return grounded(f)?["hit",1]:["hit",2];
-  if(F.phase==="ko")return ["berserk",Math.floor(clock/10)%8];
-  if(f.transformT>0){var tp=1-f.transformT/78;
-    return tp<.72?["entrada",Math.min(3,Math.floor(tp/.72*4))]:["berserk",tp<.88?8:9]}
-  if(f.chargeT>0)return ["especial",1-f.chargeT/(f.chargeDur||46)<.55?0:1];
-  if(f.superRecT>0)return ["especial",2];
-  if(f.atk){var m=MOVES[f.atk.kind],fr=f.atk.frame,k=f.atk.kind;
-    var phase=fr<m.startup?0:(fr<m.startup+m.active?1:2);
-    if(k==="light"||k==="light2"||k==="light3"||k==="air")
-      return phase===0?["dash",0]:(phase===1?["leve",1]:["parado",0]);
-    if(k==="heavy"||k==="airHeavy"||k==="airDive"||k==="dp")
-      return ["pesado",phase===0?0:1];
-    if(k==="sig")return phase===0?["especial",0]:["espada",Math.min(5,phase+2)];
-    if(k==="qcfL"||k==="qcfH"||k==="qcb")return ["espada",phase===0?0:(phase===1?3:5)];
-    if(k==="charge")return phase===0?["dash",1]:["pesado",1];
-  }
-  if(f.hurtT>0)return ["hit",grounded(f)?Math.min(4,Math.floor((1-f.hurtT/Math.max(1,f.hurtMax))*5)):2];
-  if(f.dashT>0)return ["dash",Math.min(2,Math.floor((1-f.dashT/16)*3))];
-  if(f.jumpStartT>0)return ["pular",0];
-  if(f.landT>0)return ["pular",5];
-  if(!grounded(f))return ["pular",f.vy<-2.5?2:4];
-  if(f.blockStunT>0||f.blockHeld||f.blockPose>0)return ["defesa",Math.floor(clock/9)%5];
-  if(F.phase==="intro")return F.phaseT>48?["entrada",3]:["correr",Math.floor(clock/5)%6];
-  if(Math.abs(f.moveAmt)>1.1){
-    var wi=Math.floor(f.walkPhase/(Math.PI/2.55))%6;
-    if(f.moveAmt*f.face<0)wi=5-wi;
-    return [Math.abs(f.vx)>4.25?"correr":"andar",wi];
-  }
-  return ["berserk",Math.floor(clock/9+(f.phase||0))%8]; /* idle Berserk: coroa girando */
-}
 function drawReiFrame(f,pose,tintColor,alpha,extraScale){
-  var berserkSheet=(f.berserkT>0||f.transformT>0)&&sheetReady(reiBerserkSheetImg);
-  var sel=berserkSheet?reiBerserkFrameOf(f):reiFrameOf(f);
+  /* Berserk/domínio: folha normal do Rei + aura (folha vermelha removida a pedido) */
+  var sel=reiFrameOf(f);
   var drawSel=function(s2,face,alpha2,pose2){
     var anim=s2[0];
-    var fr=(berserkSheet?REI_B_FRAMES:REI_FRAMES)[anim][s2[1]];if(!fr)return;
-    var sc=(f.h/145)*((berserkSheet?REI_B_ANIM_SCALE:REI_ANIM_SCALE)[anim]||1)*(extraScale||1);
-    var sheetImg=berserkSheet?reiBerserkSheetImg:reiSheetImg;
+    var fr=REI_FRAMES[anim][s2[1]];if(!fr)return;
+    var sc=(f.h/145)*(REI_ANIM_SCALE[anim]||1)*(extraScale||1);
+    var sheetImg=reiSheetImg;
     var img=tintColor?tintVersion(sheetImg,tintColor):sheetImg;
     ctx.save();
     if(alpha2!=null)ctx.globalAlpha=alpha2;
@@ -7968,7 +7932,7 @@ function drawReiFrame(f,pose,tintColor,alpha,extraScale){
     ctx.restore();
   };
   var baseA=alpha==null?1:alpha,bl=tintColor?null:
-    animBlend(f,berserkSheet?"reiB":"rei",sel,!!(f.atk||f.hurtT>0||f.dead));
+    animBlend(f,"rei",sel,!!(f.atk||f.hurtT>0||f.dead));
   if(bl)drawSel(bl.prev.sel,bl.prev.face,baseA*(1-bl.q*.85),
     blendPose(pose,bl.prev.face,bl.q));
   drawSel(sel,f.face,bl?baseA*(.45+.55*bl.q):alpha,pose);
@@ -8221,16 +8185,6 @@ function drawFighter(f){
   if(f.kind==="rei"&&(f.berserkT>0||inOwnDomain(f))&&!f.dead){
     var afr="aura"+(Math.floor(F.clock/6)%7);
     drawReiFx(afr,f.x,f.y+14,f.h*.98,f.h*1.42,.82);
-    if(sheetReady(reiBerserkSheetImg)){
-      /* dominio da folha nos pes + chamas do efeito lambendo o corpo */
-      var dfr=REI_B_FRAMES.dominio[0],efr=REI_B_FRAMES.efeito[2+(Math.floor(F.clock/6)%6)];
-      ctx.save();ctx.globalCompositeOperation="lighter";
-      ctx.globalAlpha=.5;ctx.drawImage(reiBerserkSheetImg,dfr[0],dfr[1],dfr[2],dfr[3],
-        f.x-f.h*.85,f.y-f.h*.34,f.h*1.7,f.h*.42);
-      ctx.globalAlpha=.55;ctx.drawImage(reiBerserkSheetImg,efr[0],efr[1],efr[2],efr[3],
-        f.x-f.h*.42,f.y-f.h*.92,f.h*.84,f.h*.98);
-      ctx.restore();
-    }
   }
   /* VENENO SOMBRIO no alvo: chamas escuras lambendo o corpo */
   if(f.poisonT>0&&!f.dead){
