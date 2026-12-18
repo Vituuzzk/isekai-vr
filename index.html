@@ -1728,6 +1728,7 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
   <video id="reiCutBg" class="amaCutBg" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
   <video id="amaCutVideo" src="assets/amaterasu-transformacao.mp4" poster="assets/img-22-d95d22930d79.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture></video>
   <video id="reiDomainBg" src="assets/dominio-rei-loop.mp4" preload="none" playsinline webkit-playsinline muted loop disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
+  <video id="reiBeamBg" src="assets/rajada-rei.mp4" preload="none" playsinline webkit-playsinline muted disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
   <video id="reiCutVideo" src="assets/rei-berserk.mp4" poster="assets/img-12-e73c0485a01d.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
   <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
@@ -1877,6 +1878,7 @@ var DL=(function(){
   var FILES=[
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/dominio-rei-loop.mp4",908715,"Cenário animado do Domínio do Rei"],
+    ["assets/rajada-rei.mp4",471104,"Vídeo da rajada do Corte Divino"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
     ["assets/asset-276b795144ec.webp",1162402,"Folha de animação do Rei"],
     ["assets/asset-1cd363324773.webp",700960,"Folha de animação do Amaterasu"],
@@ -1920,11 +1922,12 @@ var DL=(function(){
   function url(path){return blobURLs[path]||path}
   function applyVideoBlobs(){
     [["#reiCutVideo","assets/rei-berserk.mp4"],["#reiCutBg","assets/rei-berserk.mp4"],
-     ["#reiDomainBg","assets/dominio-rei-loop.mp4"],
+     ["#reiDomainBg","assets/dominio-rei-loop.mp4"],["#reiBeamBg","assets/rajada-rei.mp4"],
      ["#amaCutVideo","assets/amaterasu-transformacao.mp4"],
      ["#amaCutBg","assets/amaterasu-transformacao.mp4"]].forEach(function(pair){
       var vid=$(pair[0]);if(!vid||!blobURLs[pair[1]])return;
       if(typeof amaCutState!=="undefined"&&amaCutState.active)return;
+      if(pair[0]==="#reiBeamBg"&&typeof reiBeamActive!=="undefined"&&reiBeamActive)return;
       if(vid.src!==blobURLs[pair[1]]){vid.src=blobURLs[pair[1]];vid.preload="auto";
         try{vid.load()}catch(e){}}
     });
@@ -3560,7 +3563,7 @@ function renderArenaSelect(){
   preloadFor(arenaPick.player);preloadFor(arenaPick.enemy);
   var p=fighterDef(arenaPick.player),e=fighterDef(arenaPick.enemy);
   if(arenaPick.player==="amaterasu"||arenaPick.enemy==="amaterasu")preloadAmaCut();
-  if(arenaPick.player==="rei"||arenaPick.enemy==="rei")preloadReiCut();
+  if(arenaPick.player==="rei"||arenaPick.enemy==="rei"){preloadReiCut();preloadReiBeam()}
   var mirror=arenaPick.player===arenaPick.enemy;
   $("#selPlayerImg").src=p.img;$("#selPlayerImg").alt=p.name;
   $("#selEnemyImg").src=e.img;$("#selEnemyImg").alt=e.name;
@@ -4005,6 +4008,52 @@ function syncReiDomainVideo(active){
   }catch(e){}
   return vid.readyState>=2&&!!vid.videoWidth&&!vid.error;
 }
+/* video da rajada do Corte Divino (Victor): portal + feixe em fundo
+   preto, desenhado com blend "lighter" — o preto some e so a luz fica
+   (o arquivo ja vem com os pretos esmagados). Comeca a tocar na carga
+   do especial, acelerado, pra o portal abrir junto e o feixe estar no
+   pico quando a mecanica solta. Se nao carregar / tier economico /
+   movimento reduzido, a rajada da folha (sprite) assume: fallback. */
+var reiBeamVideo=document.getElementById("reiBeamBg");
+var reiBeamVideoFailed=false,reiBeamActive=false;
+if(reiBeamVideo)reiBeamVideo.addEventListener("error",function(){
+  reiBeamVideoFailed=true;reiBeamActive=false;},true);
+function preloadReiBeam(){
+  var vid=reiBeamVideo;if(!vid||reduced||reiBeamActive)return;
+  var src=DL.url("assets/rajada-rei.mp4");
+  try{
+    vid.muted=true;vid.loop=false;vid.playsInline=true;
+    if(vid.getAttribute("src")!==src||vid.error){
+      reiBeamVideoFailed=false;vid.src=src;vid.preload="auto";vid.load();
+    }else if(vid.preload!=="auto"){vid.preload="auto";vid.load()}
+  }catch(e){}
+}
+function reiBeamVideoReady(){
+  var vid=reiBeamVideo;
+  return !!(reiBeamActive&&vid&&!reduced&&qualityTier<2&&
+    !reiBeamVideoFailed&&vid.readyState>=2&&vid.videoWidth&&!vid.error&&
+    vid.currentTime>0.03);
+}
+function startReiBeamVideo(att){
+  if(reduced||qualityTier>=2||reiBeamVideoFailed)return null;
+  preloadReiBeam();
+  var vid=reiBeamVideo;if(!vid)return null;
+  try{
+    vid.playbackRate=2.6;
+    if(vid.readyState>=1)vid.currentTime=0;
+    var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});
+  }catch(e){return null}
+  reiBeamActive=true;
+  var en={type:"beamVideo",from:att,dir:att.face,
+    x:att.x+att.face*86,y:att.y-att.h*.62,t:0,life:220,beam:null,fadeT:0};
+  att._beamVideoEnt=en;
+  return en;
+}
+function stopReiBeamVideo(){
+  reiBeamActive=false;
+  if(reiBeamVideo&&!reiBeamVideo.paused)
+    try{reiBeamVideo.pause()}catch(e){}
+}
 /* folha de efeitos do dominio do Rei (Victor): fundo branco recortado,
    atlas otimizado embutido — espada, feixes, rajada, circulo, aura
    vermelha, explosao do chao e pilar final */
@@ -4331,6 +4380,7 @@ function newFight(player,enemy,opts){
   document.body.classList.add("fighting");applyFightOrient();
   if(player.charId)preloadFor(player.charId);
   if(enemy.charId)preloadFor(enemy.charId);
+  if(player.kind==="rei"||enemy.kind==="rei")preloadReiBeam();
   requestWakeLock();
   if(amaCutState.active)endAmaCutscene(true);
   if(supCutState.active)endSupCutscene(true,true);
@@ -5937,6 +5987,10 @@ function startSpecial(att,def){
     F.entities.push({type:"amafx",frame:5,x:att.x,y:GROUND+8,vx:0,vy:0,dir:att.face,
       t:0,life:46,scale:1.6,ground:true,berserk:amaSup});
   }
+  if(att.kind==="rei"&&!inOwnDomain(att)){ /* video da rajada abre o portal na carga */
+    var beamVid=startReiBeamVideo(att);
+    if(beamVid)F.entities.push(beamVid);
+  }
   if(att.kind==="rei"){ /* circulo + simbolo da folha enquanto carrega */
     F.entities.push({type:"reifx",name:"circle",x:att.x,y:GROUND+18,w:520,h:188,t:0,life:(att.chargeDur||46)+8});
     F.entities.push({type:"reifx",name:"symbol0",x:att.x,y:att.y-att.h*.18,w:330,h:232,t:0,life:(att.chargeDur||46)+8});
@@ -5960,9 +6014,15 @@ function releaseSpecial(att,def){
     sCharge();schedule(24,function(){sBeam()});
   }else if(att.kind==="rei"){
     /* feixe de luz gigante: pule por cima ou defenda */
-    F.entities.push({type:"beam",from:att,x:att.x+att.face*70,head:att.x+att.face*70,
+    var beamEnt={type:"beam",from:att,x:att.x+att.face*70,head:att.x+att.face*70,
       dir:att.face,y:att.y-att.h*.62,t:0,dur:34,tickT:0,color:color,state:"travel",hits:0,
-      power:att.baseDmg*4.4});
+      power:att.baseDmg*4.4};
+    F.entities.push(beamEnt);
+    if(att._beamVideoEnt&&F.entities.indexOf(att._beamVideoEnt)>=0){
+      att._beamVideoEnt.beam=beamEnt;
+      att._beamVideoEnt.x=beamEnt.x;att._beamVideoEnt.y=beamEnt.y;
+      att._beamVideoEnt.dir=beamEnt.dir;
+    }
     /* a lua crescente dourada da folha viaja junto com o feixe */
     F.entities.push({type:"fx",frame:0,x:att.x+att.face*150,y:att.y-att.h*.55,
       vx:att.face*46,vy:0,dir:att.face,t:0,life:22,scale:2.9});
@@ -7236,6 +7296,15 @@ function updateEntities(){
           hurt(en.from,target,MOVES.sig,{dmg:en.from.baseDmg*1.15,countAdapt:false});
       }
       return en.t<34;
+    }
+    if(en.type==="beamVideo"){
+      en.t++;
+      var beamAlive=en.beam&&!en.beam.dead&&F.entities.indexOf(en.beam)>=0;
+      if(en.beam&&!beamAlive)en.fadeT++;
+      else if(!en.beam&&en.t>34&&!(en.from.chargeT>0))en.fadeT++;
+      if(reiBeamVideo&&reiBeamVideo.currentTime>=6.55)en.fadeT=Math.max(en.fadeT,18);
+      if(en.fadeT>=30||en.t>=en.life){stopReiBeamVideo();return false}
+      return true;
     }
     if(en.type==="reifx"){en.t++;return en.t<en.life}
     if(en.type==="domain"){en.t++;return en.t<en.life}
@@ -8909,8 +8978,8 @@ function drawEntities(){
       ctx.shadowColor=en.color;
       ctx.beginPath();ctx.arc(0,0,74*flick,0,Math.PI*2);ctx.fill();
       ctx.restore();
-      /* rajada da folha: cabeca na frente, cauda atras, esticada na arena */
-      if(en.from&&en.from.kind==="rei"){
+      /* rajada da folha (fallback): so quando o video nao esta rodando */
+      if(en.from&&en.from.kind==="rei"&&!reiBeamVideoReady()){
         var bw=Math.min(980,len+240),bh=300*(0.9+0.1*Math.sin(F.clock*1.7));
         drawReiFx("blast",en.x+en.dir*bw/2,en.y+bh/2,bw,bh,.96,en.dir>0?-1:1);
       }
@@ -8928,6 +8997,25 @@ function drawEntities(){
           en.dir<0);ctx.stroke();ctx.restore();
         drawReiFx("symbol1",shX,shY+86,240*pulse,170*pulse,.92);
         drawReiFx("ring"+(Math.floor(F.clock/4)%4),shX,shY+120,300*pulse,164*pulse,.85);
+      }
+    }else if(en.type==="beamVideo"){
+      if(reiBeamVideoReady()){
+        var vid=reiBeamVideo;
+        if(F.paused||F.cutscene||document.hidden){
+          if(!vid.paused)try{vid.pause()}catch(e){}
+        }else if(vid.paused&&vid.currentTime<6.55){
+          var pr2=vid.play();if(pr2&&pr2.catch)pr2.catch(function(){});
+        }
+        var reveal=en.beam?Math.max(0,(en.beam.head-en.x)*en.dir):90;
+        var alpha=Math.min(1,en.t/7)*(en.fadeT?Math.max(0,1-en.fadeT/30):1);
+        ctx.save();ctx.globalCompositeOperation="lighter";
+        ctx.globalAlpha=.96*alpha;
+        ctx.translate(en.x,en.y);ctx.scale(en.dir,1);
+        ctx.beginPath();ctx.rect(-190,-235,reveal+225,470);ctx.clip();
+        /* portal do video ancorado na origem; recorte revela ate a
+           cabeca da rajada (para no escudo/clash junto da mecanica) */
+        ctx.drawImage(vid,0,55,720,250,-211,-205,1180,410);
+        ctx.restore();
       }
     }else if(en.type==="clash"){
       var cq2=en.t/en.life,cpulse=1+Math.sin(F.clock*2.4)*.14;
