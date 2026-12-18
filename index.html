@@ -1062,6 +1062,48 @@ body.landFallback #landInvertBtn{display:block}
   .fightControls .fightBtns{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px);grid-auto-rows:62px}
   .fightControls .fightBtns button{width:62px;height:62px;min-height:62px}
 }
+
+/* ===== correcoes prints 18/12 + escolha vertical/horizontal ===== */
+.orientPick{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px auto 4px}
+.orientPick .orientLabel{color:#cbb8c8;font-size:18px}
+.orientPick button{min-height:48px;padding:8px 18px;font-size:19px;border-radius:999px;
+  background:rgba(24,18,54,.9);color:#cfc4ee;border:2px solid rgba(220,210,255,.35);cursor:pointer}
+.orientPick button.on{background:linear-gradient(180deg,#8a6a14,#5e4a14);color:#ffe9a8;border-color:var(--gold)}
+.orientPick .orientNote{flex-basis:100%;text-align:center;color:#a99ac0;font-size:15px}
+/* horizontal: luta ocupa a tela toda, menu some, controles nos cantos */
+@media(orientation:landscape) and (max-height:620px){
+  body.fighting.fightHorizontal #hud{display:none}
+  body.fighting.fightHorizontal #scr-batalha>section{padding:0!important;min-height:100dvh}
+  body.fighting.fightHorizontal #scr-batalha .wrap{padding:0;max-width:none}
+  body.fighting.fightHorizontal #arenaWrap{width:min(100dvw,calc(100dvh*16/9));margin:0 auto;border-width:0}
+  body.fighting.fightHorizontal #qualityBadge{display:none}
+  body.fighting.fightHorizontal .fightControls{bottom:max(4px,env(safe-area-inset-bottom,0px));padding:0 8px}
+  body.fighting.fightHorizontal #joyBase{width:104px;height:104px;opacity:.88}
+  body.fighting.fightHorizontal #joyKnob{width:44px;height:44px}
+  body.fighting.fightHorizontal .fightControls .fightBtns{grid-template-columns:repeat(3,52px);
+    grid-template-rows:repeat(3,52px);grid-auto-rows:52px;gap:3px}
+  body.fighting.fightHorizontal .fightControls .fightBtns button{width:52px;height:52px;min-height:52px;opacity:.88}
+  body.fighting.fightHorizontal .fightControls .fightBtns button .ico{font-size:18px}
+  body.fighting.fightHorizontal .fightControls .fightBtns button small{font-size:8px}
+}
+/* vertical: arena inteira em cima, controles embaixo sem cobrir */
+body.fightVertical .fightControls{position:static;pointer-events:auto;padding:0 6px;margin-top:10px}
+body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin-inline:auto}
+@media(orientation:portrait){
+  body.fightVertical #arena{width:100%;max-width:100%;margin-left:0}
+  body.fightVertical #arenaWrap{width:100%}
+  body.fightVertical #joyBase{width:126px;height:126px}
+  body.fightVertical .fightControls .fightBtns{grid-template-columns:repeat(3,62px);
+    grid-template-rows:repeat(3,62px);grid-auto-rows:62px}
+  body.fightVertical .fightControls .fightBtns button{width:62px;height:62px;min-height:62px}
+}
+/* vitoria: caixa cabe na tela horizontal, botoes sempre alcancaveis */
+.modal .box{max-height:calc(100dvh - 24px);overflow-y:auto}
+@media(orientation:landscape) and (max-height:620px){
+  .modal{padding:8px}.modal .box{padding:12px 18px;max-width:640px}
+  .modal img{max-height:110px}.modalQuote{font-size:21px}
+  #modalBody{font-size:19px;line-height:1.35}
+}
 </style>
 </head>
 <body>
@@ -1309,6 +1351,12 @@ body.landFallback #landInvertBtn{display:block}
 
     <div class="rosterGrid" id="rosterGrid"></div>
 
+    <div class="orientPick" role="group" aria-label="Orientação da luta">
+      <span class="orientLabel">Lutar na:</span>
+      <button type="button" data-orient="vertical">📱 Vertical</button>
+      <button type="button" data-orient="horizontal">↔️ Horizontal</button>
+      <span class="orientNote">Sua escolha fica salva pra próxima luta.</span>
+    </div>
     <div class="arenaActions">
       <button id="fightStartBtn">⚔ LUTAR</button>
       <button id="onlineBtn">🌐 ONLINE</button>
@@ -1347,6 +1395,11 @@ body.landFallback #landInvertBtn{display:block}
     <div class="fightOverlay" id="fightIntro" role="dialog" aria-label="Como lutar"><div class="box">
       <h3 id="fightIntroTitle">ANTES DE LUTAR</h3>
       <p id="fightIntroText"></p>
+      <div class="orientPick" role="group" aria-label="Orientação da luta">
+        <span class="orientLabel">Lutar na:</span>
+        <button type="button" data-orient="vertical">📱 Vertical</button>
+        <button type="button" data-orient="horizontal">↔️ Horizontal</button>
+      </div>
       <div class="row"><button class="btn gold" id="fightIntroBtn" type="button">LUTAR!</button></div></div></div>
     <canvas id="arena" width="640" height="360" aria-label="Arena da Sombra: luta em tempo real estilo jogo de luta, melhor de 3 rounds"></canvas><button id="qualityBadge" type="button" title="Toque pra trocar a qualidade">640×360</button></div>
     <div class="fightControls" aria-label="Controles da luta">
@@ -3885,17 +3938,19 @@ function applyQuality(tier,announceIt){
     toast("Qualidade ajustada pra "+t.label+" pra luta rodar lisa neste aparelho.");
 }
 function resetQualityForFight(){
-  frameEma=16.7;qualitySlowFrames=0;qualityCooldown=180; /* 3s de graca na entrada */
+  frameEma=16.7;qualitySlowFrames=0;qualityCooldown=600; /* 10s de graca: entrada/cutscene nao derruba */
   applyQuality(startQualityTier(),false);
 }
 function qualityTick(dtMs){
   if(qualityMode!=="auto")return;
-  if(dtMs>0&&dtMs<250)frameEma=frameEma*.92+dtMs*.08;
+  if(dtMs>0&&dtMs<250)frameEma=frameEma*.95+Math.min(dtMs,50)*.05;
   if(qualityCooldown>0){qualityCooldown--;return}
-  if(frameEma>21)qualitySlowFrames++;else qualitySlowFrames=Math.max(0,qualitySlowFrames-2);
-  if(qualitySlowFrames>50&&qualityTier<2){
+  /* so desce com travamento sustentado de verdade (~abaixo de 38fps por 4s);
+     pico de efeito/cutscene nao joga a luta pra 480 */
+  if(frameEma>26)qualitySlowFrames++;else qualitySlowFrames=Math.max(0,qualitySlowFrames-3);
+  if(qualitySlowFrames>240&&qualityTier<2){
     applyQuality(qualityTier+1,true);
-    qualitySlowFrames=0;qualityCooldown=240;frameEma=16.7;
+    qualitySlowFrames=0;qualityCooldown=900;frameEma=16.7;
   }
 }
 var vignetteGrad=null,stageGradCache={};
@@ -4272,7 +4327,7 @@ function startArenaFight(playerId,enemyId){
 }
 function newFight(player,enemy,opts){
   resetQualityForFight();
-  document.body.classList.add("fighting");
+  document.body.classList.add("fighting");applyFightOrient();
   if(player.charId)preloadFor(player.charId);
   if(enemy.charId)preloadFor(enemy.charId);
   requestWakeLock();
@@ -4313,7 +4368,7 @@ function newFight(player,enemy,opts){
   var cmdDef=commandsOf(player);
   $("#fightMatchInfo").innerHTML=arenaMode?
     "<b style='color:var(--gold)'>"+esc(player.name)+"</b> × <b style='color:#ff8a7a'>"+esc(enemy.name)+
-    "</b> · "+esc(arenaTheme().name)+" (arena do oponente) · melhor de 3 — vença 2 rounds."+
+    "</b> · "+esc(arenaTheme().name)+" · melhor de 3 — vença 2 rounds."+
     (player.charId==="amaterasu"?" Seu dash é o <b>Teleporte de Sombra</b>: some e aparece do outro lado."+
       " O especial é a <b>Expansão de Domínio — Prisão das Sombras</b> e o Modo Berserk dele é o <b>Demônio das Sombras</b>, com cutscene de transformação. Passiva <b style='color:#ff7a9a'>Veneno Sombrio</b>: "+
       "acertar habilidade de chama envenena o oponente por 4s, com dano contínuo.":"")+
@@ -4852,6 +4907,35 @@ $("#fsBtn").addEventListener("click",function(){
    deixa. Se nao deixa (iPhone/Safari, iframe), overlay "gire o celular"
    pausa a luta offline e oferece girar pela tela (CSS) com inverter. */
 var wakeLockObj=null,rotateDismissed=false,rotatePaused=false,landRot=90;
+var fightOrient="horizontal";
+try{var _fo=localStorage.getItem("isekai-vr-orientacao");
+  if(_fo==="vertical"||_fo==="horizontal")fightOrient=_fo}catch(e){}
+function syncOrientUI(){
+  document.querySelectorAll("[data-orient]").forEach(function(b){
+    var on=b.dataset.orient===fightOrient;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+}
+function applyFightOrient(){
+  document.body.classList.toggle("fightVertical",fightOrient==="vertical");
+  document.body.classList.toggle("fightHorizontal",fightOrient==="horizontal");
+  if(fightOrient==="vertical"){
+    rotateDismissed=true;
+    document.body.classList.remove("landFallback");
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  }else rotateDismissed=false;
+  syncOrientUI();checkRotateOverlay();
+}
+function setFightOrient(o,announceIt){
+  fightOrient=(o==="vertical")?"vertical":"horizontal";
+  try{localStorage.setItem("isekai-vr-orientacao",fightOrient)}catch(e){}
+  applyFightOrient();
+  if(announceIt&&typeof toast==="function")
+    toast(fightOrient==="vertical"?"Luta na vertical — escolha salva.":"Luta na horizontal — escolha salva.");
+}
+document.querySelectorAll("[data-orient]").forEach(function(b){
+  b.addEventListener("click",function(){audio();setFightOrient(b.dataset.orient,true)});
+});
+applyFightOrient();
 function requestWakeLock(){
   try{if(navigator.wakeLock&&navigator.wakeLock.request)
     navigator.wakeLock.request("screen").then(function(w){wakeLockObj=w}).catch(function(){});
@@ -4866,7 +4950,8 @@ function haptic(ms){
 }
 function isPortrait(){return window.innerHeight>window.innerWidth}
 function isTouchDevice(){return !!(window.matchMedia&&matchMedia("(pointer:coarse)").matches)}
-function enterLandscape(){
+function enterLandscape(force){
+  if(fightOrient==="vertical"&&!force){applyFightOrient();return}
   var el=document.documentElement;
   var lock=function(){
     try{if(screen.orientation&&screen.orientation.lock)
@@ -4885,7 +4970,7 @@ function enterLandscape(){
 function checkRotateOverlay(){
   var ov=document.getElementById("rotateOverlay");if(!ov)return;
   var fighting=document.getElementById("scr-batalha").classList.contains("on");
-  var show=fighting&&isTouchDevice()&&isPortrait()&&!rotateDismissed&&
+  var show=fighting&&fightOrient==="horizontal"&&isTouchDevice()&&isPortrait()&&!rotateDismissed&&
     !document.body.classList.contains("landFallback");
   ov.classList.toggle("on",!!show);
   if(show&&typeof F!=="undefined"&&F&&!F.over&&!F.online&&!F.paused){
@@ -4902,15 +4987,15 @@ document.addEventListener("fullscreenchange",function(){setTimeout(checkRotateOv
       css=document.getElementById("rotateCssBtn"),
       skip=document.getElementById("rotateSkipBtn"),
       inv=document.getElementById("landInvertBtn");
-  if(fs)fs.addEventListener("click",function(){audio();enterLandscape()});
+  if(fs)fs.addEventListener("click",function(){audio();setFightOrient("horizontal",false);enterLandscape(true)});
   if(css)css.addEventListener("click",function(){
-    audio();document.body.classList.add("landFallback");
+    audio();setFightOrient("horizontal",false);document.body.classList.add("landFallback");
     document.documentElement.style.setProperty("--land-rot",landRot+"deg");
     checkRotateOverlay();
     toast("Girado pela tela. Se ficar do lado errado, toque em Inverter lado.");
   });
   if(skip)skip.addEventListener("click",function(){
-    audio();rotateDismissed=true;checkRotateOverlay();
+    audio();setFightOrient("vertical",true);checkRotateOverlay();
     if(rotatePaused&&typeof F!=="undefined"&&F&&!F.online){rotatePaused=false;setPaused(false)}
   });
   if(inv)inv.addEventListener("click",function(){
@@ -4930,7 +5015,7 @@ document.querySelectorAll(".fightBtns button").forEach(function(b){
 });
 /* bateria fraca: ja comeca no tier economico */
 if(navigator.getBattery)navigator.getBattery().then(function(b){
-  if(b.level<.2&&!b.charging&&qualityMode==="auto")applyQuality(2,false);
+  if(b.level<.12&&!b.charging&&qualityMode==="auto"&&qualityTier<1)applyQuality(1,false); /* bateria nao joga pra 480 */
 }).catch(function(){});
 /* qualidade manual na pausa: automatica (so desce) ou fixa */
 function setQualityMode(mode){
@@ -7458,13 +7543,13 @@ function resolveFight(winner){
       G.records.arenaWins=(G.records.arenaWins||0)+1;
       if(o.enemyId==="mahoraga"||o.enemyId==="mahoraga2"){
         G.records.mahoragaWins=(G.records.mahoragaWins||0)+1;
-        addFeat("Derrotou o Mahoraga na Arena da Sombra ("+F.wins[0]+" × "+F.wins[1]+").");
-        addNews("MAHORAGA CAI NA ARENA DA SOMBRA",
+        addFeat("Derrotou o Mahoraga em "+arenaTheme().name+" ("+F.wins[0]+" × "+F.wins[1]+").");
+        addNews("MAHORAGA CAI NA ARENA",
           F.player.name+" venceu a sombra que se adapta por "+F.wins[0]+" × "+F.wins[1]+
           ", variando os golpes pra roda não acompanhar. Combo máximo: "+F.maxCombo+" hits. Os anciãos estão sem palavras.");
       }else{
         addNews(F.player.name+" VENCE "+eDef.name+" NA ARENA",
-          "Placar de "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra, combo máximo de "+
+          "Placar de "+F.wins[0]+" × "+F.wins[1]+" em "+arenaTheme().name+", combo máximo de "+
           F.maxCombo+" hits. Elo e reputação em jogo — ouro, só no mundo. O Arauto registra o feito neste aparelho.");
       }
       if(G.records.arenaWins===1)addFeat("Primeira vitória na Arena da Sombra.");
@@ -7482,7 +7567,7 @@ function resolveFight(winner){
     showModal({img:won?pDef.img:eDef.img,cls:won?"win":"lose",
       quote:won?pDef.quote:eDef.quote,
       title:won?F.player.name+" VENCE!":F.enemy.name+" VENCE",
-      body:"Placar final: "+F.wins[0]+" × "+F.wins[1]+" na Arena da Sombra."+
+      body:"Placar final: "+F.wins[0]+" × "+F.wins[1]+" em "+arenaTheme().name+"."+
         (F.maxCombo>=4?" Combo máximo da luta: "+F.maxCombo+" hits.":"")+special,
       extra:rewardHtml(xp,gold,extraBits.join(" · ")),
       buttons:[{label:"Revanche",cls:"gold",fn:function(){startArenaFight(o.playerId,o.enemyId)}},
@@ -8366,9 +8451,14 @@ var ARENA_THEMES={
    line:"rgba(255,122,48,.85)",accent:"#ff7a30",prop:"magma"}
 };
 function arenaTheme(){
-  /* com dominio aberto, o cenario e o do dono — mesmo na arena do outro */
+  /* dominio aberto: cenario do dono. Sem dominio, se o Rei esta na luta
+     (jogando ou oponente) a arena e a medieval dele; senao, a do oponente. */
   var owner=domainOwner();
-  var e=owner||(F&&F.enemy),key=e?(e.charId||e.kind):"mahoraga";
+  if(owner)return ARENA_THEMES[owner.charId||owner.kind]||ARENA_THEMES.mahoraga;
+  if(F&&((F.player&&(F.player.charId==="rei"||F.player.kind==="rei"))||
+         (F.enemy&&(F.enemy.charId==="rei"||F.enemy.kind==="rei"))))
+    return ARENA_THEMES.rei;
+  var e=F&&F.enemy,key=e?(e.charId||e.kind):"mahoraga";
   return ARENA_THEMES[key]||ARENA_THEMES.mahoraga;
 }
 function drawArenaProp(th,cam,now){
@@ -9430,9 +9520,9 @@ function render(){
   F.floaters.forEach(function(fl){
     var pop=fl.t<8?0.6+(fl.t/8)*.55:1.15-Math.min(.15,(fl.t-8)*.01);
     ctx.save();ctx.globalAlpha=Math.min(1,fl.life/28);
-    ctx.font="700 "+Math.round((fl.big?52:38)*pop)+"px Rajdhani, sans-serif";ctx.textAlign="center";
-    ctx.lineWidth=8;ctx.strokeStyle="#050312";ctx.strokeText(fl.text,fl.x,Math.max(158,fl.y));
-    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,Math.max(158,fl.y));ctx.restore();
+    ctx.font="700 "+Math.round((fl.big?40:34)*pop)+"px Rajdhani, sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=8;ctx.strokeStyle="#050312";ctx.strokeText(fl.text,fl.x,Math.max(196,fl.y));
+    ctx.fillStyle=fl.color;ctx.fillText(fl.text,fl.x,Math.max(196,fl.y));ctx.restore();
   });
   drawForeground();
   ctx.restore();
