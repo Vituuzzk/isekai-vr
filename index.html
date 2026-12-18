@@ -1023,6 +1023,15 @@ body.landFallback #landInvertBtn{display:block}
     padding-right:max(8px,env(safe-area-inset-right,0px))}
   #arenaWrap{width:min(100%,calc((100dvh - 96px)*16/9))}
 }
+@media(orientation:landscape) and (max-height:620px){
+  .fightControls .fightBtns{grid-auto-rows:46px;gap:6px}
+  .fightBtns button[data-k="sig"]{grid-column:span 1;font-size:13px}
+  .fightControls .fightBtns button{min-height:46px;font-size:16px;opacity:.88;padding:2px 0}
+  .fightControls .fightBtns button small{font-size:12px;line-height:1.1}
+  #joyZone{flex-basis:112px}
+  #joyBase{width:108px;height:108px}
+  #joyKnob{width:48px;height:48px}
+}
 @media(max-width:640px){#arena{width:100%;max-width:100%;margin-left:0}}
 </style>
 </head>
@@ -1791,7 +1800,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    o cache e entra direto, com as cutscenes tocando do arquivo local.
    No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
-  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v3";
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v4";
   var FILES=[
     ["assets/rei-berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/amaterasu-transformacao.mp4",837383,"Cutscene do Amaterasu"],
@@ -2183,7 +2192,7 @@ var mahoTick=-1;
 function mahoDomLoop(now){
   requestAnimationFrame(mahoDomLoop);
   if(document.hidden||document.body.classList.contains("fighting"))return;
-  var tick=reduced?0:Math.floor(now/460);
+  var tick=reduced?0:Math.floor(now/230);
   if(tick===mahoTick)return;mahoTick=tick;
   var idleIdx=tick%4;
   if($("#scr-home").classList.contains("on")){
@@ -3833,8 +3842,7 @@ function startQualityTier(){
   if(qualityMode==="media")return 1;
   if(qualityMode==="baixa")return 2;
   var d=deviceWeak();
-  if(d.veryWeak&&d.touch)return 2;
-  if(d.weak)return 1; /* celular: 640x360 e o padrao */
+  if(d.weak)return 1; /* celular comeca 640x360; cai pra 480 so se frame apertar */
   return 0; /* desktop folgado comeca em 854 e so desce se apertar */
 }
 function applyQuality(tier,announceIt){
@@ -3916,7 +3924,7 @@ var mahoSheetImg=lazyImg("assets/asset-e5003802f7ac.webp"); /* Mahoraga forma in
 var maho2SheetImg=lazyImg("assets/asset-fca5572880b8.webp"); /* Mahoraga forma desperta + transformacao */
 var amaSheetImg=lazyImg("assets/asset-1cd363324773.webp"); /* Amaterasu modo normal, folhas novas */
 var amaBerserkSheetImg=lazyImg("assets/asset-792f90260a9a.webp"); /* Modo Berserk Demonio das Sombras */
-if(DL.allowed){preloadFor("rei");preloadFor("mahoraga")} /* so a dupla padrao */
+preloadFor("rei");preloadFor("mahoraga");preloadFor("amaterasu"); /* animacoes sao nucleo: sempre carregam */
 function flashVersion(img){
   if(img._flash)return img._flash;
   var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
@@ -4351,7 +4359,6 @@ var amaCutState={active:false,fighter:null,kind:null,timer:null,cap:null,watch:n
   startedAt:0,lastTime:-1,lastAdvanceAt:0,preloaded:false,reiPreloaded:false,waitingPeer:false,
   started:false,retried:false};
 function preloadAmaCut(){
-  if(!DL.allowed)return; /* sem download permitido, nada pre-carrega */
   var vid=$("#amaCutVideo");if(!vid)return;
   if(amaCutState.preloaded&&!vid.error)return;
   amaCutState.preloaded=true;
