@@ -2374,7 +2374,7 @@ var ROSTER=[
   history:"Num mundo medieval onde os humanos não têm mana — logo, não têm habilidades —, Victor é a exceção que ninguém explica: quanto mais impossível a batalha, mais forte ele fica. Todas as bênçãos, todos os status no 99. Foi ele quem fez alguma coisa lá e conseguiu invocar outros humanos, os reencarnados, pra dividir o peso. E o detalhe que o povo sussurra nas tavernas: de vez em quando, o rei tira a coroa, veste roupa de aventureiro comum e sai pelo mundo como qualquer herói — sem ninguém saber que é ele.",
   abilities:["<b>Corte Real</b> — a sequência de três cortes da folha oficial, encadeando no cancel.",
     "<b>Lançar</b> — corte de baixo pra cima que joga o oponente pro alto, pronto pro juggle.",
-    "<b>Corte Divino</b> (especial) — selo dourado, pilares de luz e um feixe que atravessa a arena inteira. Pule por cima ou defenda.",
+    "<b>Corte Divino</b> (especial) — rajada de luz rápida que atravessa a arena. Defender para ela no escudo (empurra e raspa); soltar um poder contra ela gera impacto de poderes. Pule por cima ou defenda.",
     "<b>Modo Berserk — Reino Que Não Cai</b> — com cutscene em vídeo: a armadura racha em chamas, a coroa de fogo acende sobre o elmo e ele avisa: “Você vai perder... Agora”. Mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar.",
     "<b>Todas as bênçãos</b> — todos os atributos no 99."],
   feats:["Fechou <b>47 masmorras sozinho</b> — e saiu andando, sem um arranhão, pedindo pão na padaria da vila.",
@@ -5830,7 +5830,7 @@ function startSpecial(att,def){
     return false;
   }
   addMeter(att,-SUPER_COST);
-  att.atk=null;att.dashT=0;att.chargeT=46;
+  att.atk=null;att.dashT=0;att.chargeDur=(att.kind==="rei"&&!inOwnDomain(att))?24:46;att.chargeT=att.chargeDur;
   att.face=def.x>=att.x?1:-1;att.vx=0;
   if(att.kind==="mahoraga"){att.adaptFlash=70;att.wheelSpeed=.55}
   if(att.kind==="amaterasu"){ /* EXPANSAO DE DOMINIO: o olho se abre, correntes e o painel do dominio atras */
@@ -5844,9 +5844,9 @@ function startSpecial(att,def){
       t:0,life:46,scale:1.6,ground:true,berserk:amaSup});
   }
   if(att.kind==="rei"){ /* circulo + simbolo da folha enquanto carrega */
-    F.entities.push({type:"reifx",name:"circle",x:att.x,y:GROUND+18,w:520,h:188,t:0,life:52});
-    F.entities.push({type:"reifx",name:"symbol0",x:att.x,y:att.y-att.h*.18,w:330,h:232,t:0,life:52});
-    F.entities.push({type:"reifx",name:"ring0",x:att.x,y:GROUND+16,w:360,h:196,t:0,life:52});
+    F.entities.push({type:"reifx",name:"circle",x:att.x,y:GROUND+18,w:520,h:188,t:0,life:(att.chargeDur||46)+8});
+    F.entities.push({type:"reifx",name:"symbol0",x:att.x,y:att.y-att.h*.18,w:330,h:232,t:0,life:(att.chargeDur||46)+8});
+    F.entities.push({type:"reifx",name:"ring0",x:att.x,y:GROUND+16,w:360,h:196,t:0,life:(att.chargeDur||46)+8});
   }
   F.phase="super";F.superBy=att;F.superT=0;
   var spName=specialName(att);announce(spName,att.aura||"#ffd970",spName.length>18?34:42,72);
@@ -5866,11 +5866,12 @@ function releaseSpecial(att,def){
     sCharge();schedule(24,function(){sBeam()});
   }else if(att.kind==="rei"){
     /* feixe de luz gigante: pule por cima ou defenda */
-    F.entities.push({type:"beam",from:att,x:att.x+att.face*70,dir:att.face,
-      y:att.y-att.h*.62,t:0,dur:36,tickT:0,color:color});
+    F.entities.push({type:"beam",from:att,x:att.x+att.face*70,head:att.x+att.face*70,
+      dir:att.face,y:att.y-att.h*.62,t:0,dur:34,tickT:0,color:color,state:"travel",hits:0,
+      power:att.baseDmg*4.4});
     /* a lua crescente dourada da folha viaja junto com o feixe */
     F.entities.push({type:"fx",frame:0,x:att.x+att.face*150,y:att.y-att.h*.55,
-      vx:att.face*24,vy:0,dir:att.face,t:0,life:34,scale:2.9});
+      vx:att.face*46,vy:0,dir:att.face,t:0,life:22,scale:2.9});
     F.entities.push({type:"fx",frame:1,x:att.x,y:GROUND+6,vx:0,vy:0,dir:att.face,
       t:0,life:30,scale:2.9,ground:true});
     sBeam();
@@ -6765,6 +6766,7 @@ function updateFighter(f,foe){
   if(f.hurtT>0)f.hurtT--;
   if(f.blockStunT>0)f.blockStunT--;
   if(f.blockPose>0)f.blockPose--;
+  if(f._beamHoldT>0)f._beamHoldT--;
   if(f.flashT>0)f.flashT--;
   if(f.poisonFlash>0)f.poisonFlash--;
   if(f.armorFlash>0)f.armorFlash--;
@@ -6913,11 +6915,86 @@ function updateFighter(f,foe){
       vx:0,vy:-1.7-Math.random(),life:44,color:"#8a7ab0",r:5+Math.random()*5});
   }
 }
+
+/* ---------- RAJADA x DEFESA / PODER x PODER ----------
+   A rajada do Rei viaja rapido, PARA no escudo de quem defende
+   (segurando, empurrando, faiscando) e, se o outro soltar um poder
+   contra ela, os dois travam num clash: o ponto de impacto anda
+   pro lado do poder mais fraco ate um vencer. */
+function beamBlocking(en,target){
+  return target.blockHeld&&grounded(target)&&!target.atk&&target.hurtT<=0&&
+    target.dashT<=0&&target.jumpStartT<=0&&!target.dead&&
+    target.face===(en.from.x>target.x?1:-1);
+}
+function startClash(a,b,x,y){
+  /* a = beam ou proj da esquerda/direcao dir; b = poder contrario */
+  a.clashHold=true;b.clashHold=true;
+  var dir=a.type==="beam"?a.dir:(a.vx>0?1:-1);
+  var pa=a.type==="beam"?a.power:(a.dmg||a.from.baseDmg*2);
+  var pb=b.type==="beam"?b.power:(b.dmg||b.from.baseDmg*2);
+  F.entities.push({type:"clash",from:a.from,a:a,b:b,x:x,y:y,t:0,life:40,dir:dir,
+    pa:pa,pb:pb,color:a.color||"#ffd970",colorB:b.color||"#ff8a7a",state:"clash"});
+  floater(x,y-150,"IMPACTO DE PODERES!","#ffffff",true);
+  spark(x,y,"#ffffff",true);spark(x,y,a.color||"#ffd970",true);
+  ring(x,y,"#ffffff",true);burst(x,y,"#ffffff",26,7);
+  burst(x,y,b.color||"#ff8a7a",18,6);
+  F.shake=Math.max(F.shake,11);F.flash=Math.max(F.flash,reduced?.1:.28);
+  F.hitstop=Math.max(F.hitstop,reduced?1:4);sImpact(true);sBoom();
+}
+function detectClashes(){
+  var list=F.entities;
+  for(var i=0;i<list.length;i++){
+    var a=list[i];
+    if(a.clashHold||a.dead)continue;
+    if(a.type!=="beam"&&a.type!=="proj"&&a.type!=="wave")continue;
+    for(var j=0;j<list.length;j++){
+      if(i===j)continue;
+      var b=list[j];
+      if(b.clashHold||b.dead||b.from===a.from)continue;
+      if(b.type!=="beam"&&b.type!=="proj"&&b.type!=="wave")continue;
+      if(a.type==="beam"&&b.type==="beam")continue;
+      if(a.type==="beam"){
+        var toward=(b.vx||0)*a.dir<0;
+        var reached=(a.head-b.x)*a.dir>=-46;
+        var inPath=(b.x-a.x)*a.dir>-60;
+        if(toward&&reached&&inPath&&Math.abs(b.y-a.y)<140){
+          a.head=b.x;startClash(a,b,b.x,a.y);return;
+        }
+      }else if(b.type!=="beam"){
+        var avx=a.vx||0,bvx=b.vx||0;
+        if(avx*bvx<0&&Math.abs(a.x-b.x)<96&&Math.abs(a.y-b.y)<120){
+          startClash(a,b,(a.x+b.x)/2,(a.y+b.y)/2);return;
+        }
+      }
+    }
+  }
+}
+function resolveClash(en){
+  var a=en.a,b=en.b;
+  var aWins=en.pa>en.pb*1.08,bWins=en.pb>en.pa*1.08;
+  burst(en.x,en.y,"#ffffff",34,8.5);ring(en.x,en.y,"#ffffff",true);
+  F.shake=Math.max(F.shake,13);F.flash=Math.max(F.flash,reduced?.12:.34);sBoom();
+  function killPower(e){e.dead=true;e.clashHold=false}
+  function freePower(e,keep){
+    e.clashHold=false;
+    if(e.type==="beam"){e.state="travel";e.dur=e.t+26;e.head=en.x}
+    else{e.x=en.x;if(e.dmg)e.dmg*=keep;if(e.vx)e.vx*=1.06}
+  }
+  if(aWins){killPower(b);freePower(a,1);
+    floater(en.x,en.y-150,"O PODER VENCEU!","#ffd970",true)}
+  else if(bWins){killPower(a);freePower(b,.62);
+    floater(en.x,en.y-150,"O PODER VENCEU!",en.colorB,true)}
+  else{killPower(a);killPower(b);
+    floater(en.x,en.y-150,"SE ANULARAM!","#ffffff",true)}
+}
 function updateEntities(){
+  detectClashes();
   var p=F.player,e=F.enemy;
   F.entities=F.entities.filter(function(en){
     var target=en.from===p?e:p;
     if(en.type==="proj"){
+      if(en.dead)return false;
+      if(en.clashHold)return true;
       en.x+=en.vx;
       if(en.vy||en.grav){en.y+=en.vy||0;en.vy=(en.vy||0)+(en.grav||0);
         if(en.y>=GROUND-16){ /* bomba do goblin explode no chao */
@@ -6938,20 +7015,78 @@ function updateEntities(){
       return en.x>STAGE_L-160&&en.x<STAGE_R+160;
     }
     if(en.type==="beam"){
+      if(en.dead)return false;
       en.t++;en.tickT--;
-      if(F.frame%2===0)F.parts.push({x:en.x+en.dir*Math.random()*900,
-        y:en.y+(Math.random()-.5)*130,vx:en.dir*6,vy:0,life:14,color:en.color,r:4});
-      var inBeam=(target.x-en.x)*en.dir>0&&
-        Math.abs((target.y-target.h/2)-en.y)<118;
-      if(inBeam&&en.tickT<=0){
-        en.tickT=12;en.hits=(en.hits||0)+1;
+      if(en.clashHold){en.dur=Math.max(en.dur,en.t+8);return true}
+      var shieldX=target.x-en.dir*62;
+      var headBefore=en.head;
+      if(en.state!=="blocked")en.head+=en.dir*54; /* rajada rapida: cruza a arena em ~14 frames */
+      var beamLen=Math.max(0,(en.head-en.x)*en.dir);
+      if(F.frame%2===0)F.parts.push({x:en.x+en.dir*Math.random()*Math.max(60,beamLen),
+        y:en.y+(Math.random()-.5)*130,vx:en.dir*9,vy:0,life:12,color:en.color,r:4});
+      var inLine=Math.abs((target.y-target.h/2)-en.y)<118&&!target.dead;
+      var reached=inLine&&(en.head-shieldX)*en.dir>=0&&(target.x-en.x)*en.dir>0;
+      if(reached&&beamBlocking(en,target)){
+        /* DEFESA PARA A RAJADA NO CAMINHO: ela fica segurando no escudo,
+           empurrando quem defende, faiscando, raspando pouco a pouco */
+        if(en.state!=="blocked"){
+          en.state="blocked";en.dur=Math.max(en.dur,en.t+30);
+          floater(target.x,target.y-target.h-40,"SEGUROU A RAJADA!","#9fd8ff",true);
+          spark(shieldX,en.y,"#ffffff",true);ring(shieldX,en.y,"#9fd8ff",true);sBlock(true);
+        }
+        en.head=shieldX;target._beamHoldT=10;target.blockPose=Math.max(target.blockPose,8);
+        target.vx=en.dir*(target.barrierHeld&&target.mana>0?2.1:4.6); /* empurrao continuo */
+        if(F.frame%2===0){ /* faiscas voando pra tras do escudo */
+          F.parts.push({x:shieldX,y:en.y+(Math.random()-.5)*150,
+            vx:-en.dir*(3+Math.random()*7),vy:(Math.random()-.5)*7,
+            life:16,color:Math.random()<.5?"#ffffff":"#ffd970",r:3+Math.random()*3});
+          dustCloud(target.x-en.dir*30,GROUND+6,1,50); /* pes deslizando */
+        }
+        if(F.frame%5===0)spark(shieldX,en.y+(Math.random()-.5)*90,"#ffd970",false);
+        F.shake=Math.max(F.shake,reduced?1:2.6);F.shakeX=en.dir;
+        if(en.tickT<=0){
+          en.tickT=9;en.hits=(en.hits||0)+1;
+          var barrier=!!(target.barrierHeld&&target.mana>0);
+          if(barrier)target.mana=Math.max(0,target.mana-5);
+          var chip=barrier?0:Math.max(1,Math.round(en.from.baseDmg*.34));
+          target.hp-=chip;target.blockStunT=Math.max(target.blockStunT,10);
+          if(chip)floater(target.x,target.y-target.h-18,"DEFENDEU "+chip,"#ffd970");
+          sBlock(false);addMeter(en.from,2);addMeter(target,5);
+          if(target.hp<=0){target.hp=0;killFighter(en.from,target)}
+        }
+        return en.t<en.dur&&!target.dead;
+      }
+      if(en.state==="blocked"){ /* soltou a defesa / saiu da linha: a rajada atravessa */
+        en.state="travel";en.dur=Math.max(en.dur,en.t+18);en.head=shieldX;
+      }
+      if(reached&&en.tickT<=0&&(en.hits||0)<3){
+        en.tickT=8;en.hits=(en.hits||0)+1;
         hurt(en.from,target,MOVES.special,
-          {dmg:en.from.baseDmg*1.85,countAdapt:en.hits===1});
+          {dmg:en.from.baseDmg*1.55,countAdapt:en.hits===1});
         F.entities.push({type:"fx",frame:2,x:target.x,y:target.y-target.h*.45,
-          vx:0,vy:0,dir:en.dir,t:0,life:20,scale:2.4});
+          vx:0,vy:0,dir:en.dir,t:0,life:18,scale:2.4});
         dustCloud(target.x,GROUND+6,8,140);
       }
       return en.t<en.dur;
+    }
+    if(en.type==="clash"){
+      en.t++;
+      var push=Math.max(-3.4,Math.min(3.4,(en.pa-en.pb)*.055));
+      en.x+=en.dir*push; /* o ponto de impacto anda pro lado mais fraco */
+      if(en.a&&en.a.type==="beam")en.a.head=en.x;
+      if(en.b&&en.b.type==="beam")en.b.head=en.x;
+      if(en.a&&en.a.type!=="beam")en.a.x=en.x-en.dir*34;
+      if(en.b&&en.b.type!=="beam")en.b.x=en.x+en.dir*34;
+      if(F.frame%2===0){
+        spark(en.x,en.y+(Math.random()-.5)*110,Math.random()<.5?"#ffffff":en.color,false);
+        F.parts.push({x:en.x,y:en.y+(Math.random()-.5)*160,
+          vx:(Math.random()-.5)*13,vy:(Math.random()-.5)*11,life:18,
+          color:Math.random()<.5?en.color:en.colorB,r:3+Math.random()*4});
+      }
+      if(F.frame%7===0){ring(en.x,en.y,"#ffffff",false);sImpact(false)}
+      F.shake=Math.max(F.shake,reduced?1:4.5);
+      if(en.t>=en.life){resolveClash(en);return false}
+      return true;
     }
     if(en.type==="spike"){
       en.t++;
@@ -6973,6 +7108,8 @@ function updateEntities(){
       return en.t<44;
     }
     if(en.type==="wave"){ /* onda de energia (Mahoraga: forma desperta e comando) */
+      if(en.dead)return false;
+      if(en.clashHold)return true;
       en.t++;en.x+=en.vx;
       if(F.frame%2===0)F.parts.push({x:en.x,y:en.y+(Math.random()-.5)*90,
         vx:-en.vx*.12,vy:(Math.random()-.5)*2,life:18,color:en.color||"#c460ff",r:5});
@@ -7170,7 +7307,7 @@ function stepFight(){
     playerControl(p,e); /* segurar defesa durante o cut-in */
     if(F.online&&NET.role==="host"&&NET.remoteInput)
       playerControl(e,p,NET.remoteInput,NET.remoteBuf);
-    if(F.superT===46){
+    if(F.superT===(att.chargeDur||46)){
       releaseSpecial(att,def);
       att.superRecT=MOVES.special.recovery;
       F.phase="fight";F.phaseT=0;F.superBy=null;
@@ -7475,8 +7612,10 @@ function poseOf(f){
   if(f.dashT>0){p.sx*=1.22;p.sy*=.87;p.rot+=f.dashDir*.17;p.dy-=2}
   if(f.blockHeld||f.blockPose>0){p.sx*=.93;p.sy*=.95;p.rot-=f.face*.08;p.dx-=f.face*5}
   if(f.blockStunT>0)p.dx-=f.face*Math.min(14,f.blockStunT*1.2);
+  if(f._beamHoldT>0){p.rot-=f.face*.17;p.dx-=f.face*11;p.sx*=.9;p.sy*=.94;
+    if(!reduced){p.dx+=(Math.random()-.5)*4;p.dy+=(Math.random()-.5)*3}}
   if(f.landT>0){var lq=f.landT/10;p.sy*=1-.14*lq;p.sx*=1+.16*lq}
-  if(f.chargeT>0){var cq=1-f.chargeT/46;
+  if(f.chargeT>0){var cq=1-f.chargeT/(f.chargeDur||46);
     p.dx-=f.face*12*Math.sin(cq*Math.PI);p.rot-=f.face*.13*Math.sin(cq*Math.PI);
     p.sy*=1-.08*Math.sin(cq*Math.PI);p.sx*=1+.07*Math.sin(cq*Math.PI);
     if(!reduced){p.dx+=(Math.random()-.5)*3.4*cq;p.dy+=(Math.random()-.5)*2.4*cq}}
@@ -7631,7 +7770,7 @@ function reiFrameOf(f){
   }
   if(F.phase==="ko")return ["especial",Math.floor(clock/24)%2?3:4]; /* comemorando */
   if(f.chargeT>0){ /* carregando o Corte Divino */
-    var cq=1-f.chargeT/46;
+    var cq=1-f.chargeT/(f.chargeDur||46);
     return ["especial",cq<.55?0:1];
   }
   if(f.superRecT>0){ /* soltou: arco gigante, levanta a espada, pilares de luz */
@@ -7723,7 +7862,7 @@ function mahoFrameOf(f){
   }
   if(F.phase==="ko")return aw?(Math.floor(clock/26)%2?["especial",3]:["portrait",0]):["especial",Math.floor(clock/24)%2?3:4];
   if(f.chargeT>0){ /* carregando a Expansao de Dominio */
-    var cq=1-f.chargeT/46;
+    var cq=1-f.chargeT/(f.chargeDur||46);
     return aw?["especial",cq<.6?0:1]:["especial",cq<.55?0:1];
   }
   if(f.superRecT>0){ /* soltou: cristais explodindo */
@@ -7844,7 +7983,7 @@ function amaFrameOf(f){
   if(f.transformT>0){var tf=AMA_B_FRAMES.transform,prog=1-f.transformT/78;
     return ["transform",Math.min(tf.length-1,Math.floor(prog*tf.length))]}
   if(F.phase==="ko")return ["suprema",Math.floor(clock/26)%2]; /* comemorando, asas abertas */
-  if(f.chargeT>0){var cq=1-f.chargeT/46;
+  if(f.chargeT>0){var cq=1-f.chargeT/(f.chargeDur||46);
     return bers?["chama",0]:["chama",1] /* chama2 e so fogo no chao, sem corpo */}
   if(f.superRecT>0){var se=MOVES.special.recovery-f.superRecT;
     return bers?["suprema",se<16?0:1]:["chama",1]}
@@ -7942,7 +8081,7 @@ function drawFighter(f){
   else if(f.berserkT>0&&!f.dead)auraPower=1.55;
   else if(F.phase==="transform"&&F.transformBy===f)auraPower=1.45;
   else if(F.phase==="final"&&F.finalBy===f)auraPower=1.9;
-  else if(f.chargeT>0)auraPower=.75+(1-f.chargeT/46)*.95;
+  else if(f.chargeT>0)auraPower=.75+(1-f.chargeT/(f.chargeDur||46))*.95;
   else if(f.flowOn)auraPower=1.05;
   else if(f.enraged)auraPower=1.15;
   else if(f.regenT>0)auraPower=.9;
@@ -8658,7 +8797,8 @@ function drawEntities(){
       ctx.restore();
       if(en.ama)drawAmaEntity(0,en.x,en.y+en.r*1.15,1.15,en.vx>0?1:-1,.95,en.berserk);
     }else if(en.type==="beam"){
-      var len=1500,flick=reduced?1:1+Math.sin(F.clock*2.2)*.12;
+      var len=Math.max(90,Math.min(1500,((en.head!=null?en.head:en.x+en.dir*1500)-en.x)*en.dir)),
+        flick=reduced?1:1+Math.sin(F.clock*2.2)*.12;
       ctx.save();ctx.globalCompositeOperation="lighter";
       ctx.translate(en.x,en.y);ctx.scale(en.dir,1);
       var bg=ctx.createLinearGradient(0,-86*flick,0,86*flick);
@@ -8675,9 +8815,35 @@ function drawEntities(){
       ctx.restore();
       /* rajada da folha: cabeca na frente, cauda atras, esticada na arena */
       if(en.from&&en.from.kind==="rei"){
-        var bw=980,bh=300*(0.9+0.1*Math.sin(F.clock*1.7));
+        var bw=Math.min(980,len+240),bh=300*(0.9+0.1*Math.sin(F.clock*1.7));
         drawReiFx("blast",en.x+en.dir*bw/2,en.y+bh/2,bw,bh,.96,en.dir>0?-1:1);
       }
+      if(en.state==="blocked"){
+        /* escudo segurando: arco, simbolo e aneis da folha no ponto de contato */
+        var shX=en.head,shY=en.y,pulse=1+Math.sin(F.clock*1.9)*.08;
+        ctx.save();ctx.globalCompositeOperation="lighter";
+        ctx.strokeStyle="rgba(159,216,255,.95)";ctx.lineWidth=9;ctx.lineCap="round";
+        ctx.beginPath();ctx.arc(shX+en.dir*16,shY,118*pulse,
+          en.dir>0?Math.PI*.62:-Math.PI*.38,en.dir>0?Math.PI*1.38:Math.PI*.38,
+          en.dir<0);ctx.stroke();
+        ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=3.5;
+        ctx.beginPath();ctx.arc(shX+en.dir*16,shY,96*pulse,
+          en.dir>0?Math.PI*.66:-Math.PI*.34,en.dir>0?Math.PI*1.34:Math.PI*.34,
+          en.dir<0);ctx.stroke();ctx.restore();
+        drawReiFx("symbol1",shX,shY+86,240*pulse,170*pulse,.92);
+        drawReiFx("ring"+(Math.floor(F.clock/4)%4),shX,shY+120,300*pulse,164*pulse,.85);
+      }
+    }else if(en.type==="clash"){
+      var cq2=en.t/en.life,cpulse=1+Math.sin(F.clock*2.4)*.14;
+      ctx.save();ctx.globalCompositeOperation="lighter";
+      var cg=ctx.createRadialGradient(en.x,en.y,4,en.x,en.y,190*cpulse);
+      cg.addColorStop(0,"#ffffff");cg.addColorStop(.35,en.color);
+      cg.addColorStop(.7,en.colorB);cg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=cg;ctx.beginPath();ctx.arc(en.x,en.y,190*cpulse,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+      drawReiFx("boom"+Math.min(6,Math.floor(cq2*7)),en.x,GROUND+16,460,320,.95);
+      drawReiFx("symbol"+(Math.floor(F.clock/5)%2),en.x,en.y+110,330*cpulse,232*cpulse,.95);
+      drawReiFx("ring"+(Math.floor(F.clock/3)%4),en.x,en.y+130,430*cpulse,234*cpulse,.9);
     }else if(en.type==="skySword"){
       ctx.save();ctx.globalCompositeOperation="lighter";
       if(en.t<30){ /* telegrafia + espada descendo */
@@ -9883,7 +10049,7 @@ function snapFighter(f){
     hp:r2(f.hp),max:f.max,ghostHp:r2(f.ghostHp),mana:r2(f.mana),manaMax:f.manaMax,
     atkKind:f.atk?f.atk.kind:null,atkFrame:f.atk?r2(f.atk.frame):0,
     hurtT:f.hurtT,hurtMax:f.hurtMax,blockStunT:f.blockStunT,blockHeld:!!f.blockHeld,
-    blockPose:f.blockPose,flashT:f.flashT,dashT:f.dashT,dashDir:f.dashDir,dashCd:f.dashCd,
+    blockPose:f.blockPose,beamHoldT:f._beamHoldT||0,flashT:f.flashT,dashT:f.dashT,dashDir:f.dashDir,dashCd:f.dashCd,
     invulnT:f.invulnT,jumpStartT:f.jumpStartT,landT:f.landT,chargeT:f.chargeT,
     superRecT:f.superRecT,combo:f.combo,comboT:f.comboT,comboDmg:r2(f.comboDmg),
     comboPopT:f.comboPopT,dead:!!f.dead,deadT:f.deadT,deadGroundT:f.deadGroundT,
@@ -9904,7 +10070,7 @@ function snapEntity(en){
     t:en.t,life:en.life||0,dir:en.dir||1,frame:en.frame||0,scale:en.scale||1,
     ground:!!en.ground,berserk:!!en.berserk,ama:!!en.ama,crystal:!!en.crystal,
     awakened:!!en.awakened,state:en.state||null,color:en.color||null,r:en.r||0,
-    supreme:!!en.supreme,off:en.off||0,dur:en.dur||0,sig:en.sig||null,
+    supreme:!!en.supreme,off:en.off||0,dur:en.dur||0,sig:en.sig||null,head:r2(en.head||0),colorB:en.colorB||null,
     fromIdx:en.from===F.player?0:1};
 }
 function netSendSnapshot(force){
@@ -9950,7 +10116,7 @@ function applySnapFighter(f,s){
     "squash","aura","baseDmg","speed","weight","turnT","getupT","tauntT","tiredT",
     "sigCd","flow","flowOn","barrierHeld","markT","shieldT","shieldHp","sigBuffT"];
   fields.forEach(function(k){if(s[k]!=null)f[k]=s[k]});
-  if(s.adapt)f.adapt=s.adapt;
+  if(s.adapt)f.adapt=s.adapt;f._beamHoldT=s.beamHoldT||0;f.chargeDur=s.chargeT>24?46:24;
   f.atk=s.atkKind?{kind:s.atkKind,frame:s.atkFrame,connected:true,hitDone:true,id:1}:null;
   f.ghosts=s.ghosts||[];
   f._snapX=s.x;f._snapY=s.y;
