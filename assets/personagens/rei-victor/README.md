@@ -9,6 +9,7 @@
 - assinatura: MARCA DO REINO (↓+SOCO, cura 6%) / FEIXES DO REINO no domínio
 - dominio_extra: CHUVA DE ESPADAS (↓↓+SOCO no domínio, 30 de mana)
 - berserk: REINO QUE NÃO CAI (SOCO+CHUTE)
+- supremo_berserk: SENTENÇA DO REINO (DEFESA+SOCO+CHUTE no Berserk, 100 de mana, 1× por round — chuva de espadas maior + feixes de luz + espada gigante do céu; telegrafado, defender/escapar)
 - sentenca: DECRETO DO REINO QUE NÃO CAI — “Você vai perder... Agora.”
 - comando: qcfL=LUA CRESCENTE, qcfH=LUA CRESCENTE MAIOR, dp=CORTE ASCENDENTE, qcb=CORTE DIVINO, charge=AVANÇO REAL, airDive=MERGULHO REAL
 

@@ -1462,6 +1462,7 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
       Cheio, você bate mais forte e a mana volta mais rápido. Recuar e apanhar esfria.<br>
       <b style="color:#ff5c8a">Sentença Final</b>: com a <b style="color:var(--ink)">mana cheia</b>, no <b style="color:var(--ink)">round decisivo</b>
       e o oponente abaixo de <b style="color:var(--ink)">35% de vida</b>, aperte <b style="color:var(--ink)">DEFESA + SOCO + CHUTE</b> juntos: cut-in dentro da arena, frase dele e a luta acaba ali.<br>
+      <b style="color:#ffd970">Sentença do Reino (supremo do Rei):</b> com o Rei no <b style="color:var(--ink)">Modo Berserk</b>, o mesmo <b style="color:var(--ink)">DEFESA + SOCO + CHUTE</b> (100 de mana, 1 vez por round) solta o golpe enorme: chuva de espadas, feixes de luz e a espada gigante do céu. Defenda ou escape da área.<br>
       <b style="color:#e08ae0">A roda negra:</b> o Mahoraga se adapta por tipo de golpe — o tempo para, a roda gira e ele fica maior a cada adaptação. Acertou o mesmo tipo 2 vezes,
       a roda gira e aquele golpe passa a causar só 35% — e ele aprende a defender. Varie: corte, lançar, aéreo, especial.
       A adaptação enfraquece se você parar de repetir.<br>
@@ -1483,6 +1484,7 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
         <tr><td>Assinatura (I)</td><td>10f</td><td>6f</td><td>20f</td><td>15 de mana · entra no cancel dos cortes</td></tr>
         <tr><td>Quebra de Ritmo (M)</td><td colspan="3">na recuperação: cancela e dash pra frente</td><td>25 de mana</td></tr>
         <tr><td>Muralha de Mana</td><td colspan="3">segurar DEFESA + ESPECIAL: sem raspão, empurra mais</td><td>drena mana</td></tr>
+        <tr><td>Sentença do Reino (supremo)</td><td colspan="3">no Berserk: DEFESA+SOCO+CHUTE · 100 de mana · 1× por round</td><td>chuva + feixes + espada gigante</td></tr>
         <tr><td>Sentença Final (O)</td><td colspan="3">mana cheia + round decisivo + oponente ≤35%</td><td>encerra a luta</td></tr>
       </table>
       <p style="margin:4px 0">Hitstop: corte 4f · Corte III 7f · Lançar 8f · counter +3f · defesa 3f.
@@ -2453,6 +2455,7 @@ var ROSTER=[
     "<b>Lançar</b> — corte de baixo pra cima que joga o oponente pro alto, pronto pro juggle.",
     "<b>Corte Divino</b> (especial) — rajada de luz rápida que atravessa a arena. Defender para ela no escudo (empurra e raspa); soltar um poder contra ela gera impacto de poderes. Pule por cima ou defenda.",
     "<b>Modo Berserk — Reino Que Não Cai</b> — com cutscene em vídeo: a armadura racha em chamas, a coroa de fogo gira sobre o elmo, a espada flameja e ele luta na folha Berserk nova e ele avisa: “Você vai perder... Agora”. Mais dano, mais velocidade e dano recebido bem menor, enquanto a mana durar.",
+    "<b>Sentença do Reino</b> (supremo do Berserk) — no Modo Berserk, <b>DEFESA+SOCO+CHUTE</b> (100 de mana, 1 vez por round): cut-in, chuva de espadas maior, feixes de luz de todos os lugares e a espada gigante do céu cravando na presa. É o golpe enorme dele — defenda, saia da área ou dash pra escapar.",
     "<b>Todas as bênçãos</b> — todos os atributos no 99."],
   feats:["Fechou <b>47 masmorras sozinho</b> — e saiu andando, sem um arranhão, pedindo pão na padaria da vila.",
     "Ficou de pé entre o mundo e o fim quando os reinos caíam.",
@@ -3625,7 +3628,9 @@ function movesHtml(d){
   return "<b>"+esc(d.moves.light)+"</b> · <b>"+esc(d.moves.heavy)+"</b><br>Especial: <b>"+
     esc(d.moves.special)+"</b> (40 de mana)<br>Assinatura: <b style='color:#8ff5d2'>"+
     esc(sig.name)+"</b> (15 de mana)<br>Sentença Final: <b style='color:#ff8ab0'>"+
-    esc(fin.name)+"</b><br>Mana: <b>"+d.manaMax+"</b> · "+
+    esc(fin.name)+"</b><br>"+
+    (d.id==="rei"?"Supremo do Berserk: <b style='color:#ffd970'>SENTENÇA DO REINO</b> (DEFESA+SOCO+CHUTE no Berserk, 100 de mana)<br>":"")+
+    "Mana: <b>"+d.manaMax+"</b> · "+
     "Berserk: <b>"+esc(d.berserk.name)+"</b>"+
     ((d.berserksList&&d.berserksList.length>1)||d.id==="mahoraga"||d.id==="mahoraga2"?" (+ outro por revelar)":"");
 }
@@ -3818,6 +3823,10 @@ function commandsHtml(id){
     "o cenário vira o dele mesmo lutando na arena do outro, o poder intensifica (+dano, +velocidade, mana segurando) "+
     "e libera habilidade de domínio: no Rei, o especial vira a <b>Espada do Reino</b> (espada de luz gigante caindo do céu) "+
     "e a Assinatura vira <b>Feixes do Reino</b> (luz de todos os lugares). No Rei, <b>\u2193\u2193 + SOCO</b> dentro do domínio chama a <b>Chuva de Espadas</b>: círculo dourado no céu e dezenas de espadas cravando ao redor (30 de mana; defenda, saia da área ou pule alto). Cada lutador tem o domínio dele.</p>"+
+    (id==="rei"?"<p><b style='color:#ffd970'>Sentença do Reino — supremo do Berserk</b> (no Modo Berserk, <b>DEFESA+SOCO+CHUTE</b> juntos, <b>100 de mana</b>, 1 vez por round): "+
+    "cut-in dentro da arena e o golpe enorme — <b>chuva de espadas</b> maior que a do domínio, <b>feixes de luz</b> de todos os lugares e a "+
+    "<b>espada gigante do céu</b> cravando onde a presa estiver. Dano altíssimo se pegar tudo, mas é telegrafado: defender raspa pouco, "+
+    "sair da área, pular alto ou dash com invencibilidade escapam. Depois ele fica um tempo exposto se recuperando.</p>":"")+
     "<p><b style='color:#ff8ab0'>Sentença Final — "+esc(finalOf(id).name)+"</b> (DEFESA+SOCO+CHUTE juntos; Berserk = SOCO+CHUTE): "+
     "com a mana cheia, no round decisivo e o oponente abaixo de 35% de vida, o cut-in dele entra dentro da arena "+
     "com a frase — e a luta acaba ali.</p></div>";
@@ -3875,6 +3884,9 @@ function fichaHtml(id){
     '<div class="fichaSec"><h4>ASSINATURA E SENTENÇA FINAL</h4>'+
       "<p><b style='color:#8ff5d2'>Assinatura — "+esc(signatureOf(id).name)+"</b> (15 de mana): "+
       signatureOf(id).desc+"</p>"+
+      (id==="rei"?"<p><b style='color:#ffd970'>Sentença do Reino — supremo do Berserk</b>: no Modo Berserk, "+
+      "<b>DEFESA+SOCO+CHUTE</b> (100 de mana, 1 vez por round) — chuva de espadas, feixes de luz e a espada gigante do céu. "+
+      "O golpe enorme do Rei; telegrafado, dá pra defender ou escapar.</p>":"")+
       "<p><b style='color:#ff8ab0'>Sentença Final — "+esc(finalOf(id).name)+"</b>: mana cheia, round decisivo "+
       "e oponente abaixo de 35% de vida. "+esc(finalOf(id).phrase)+"</p></div>"+
     '<div class="fichaSec"><h4>MANA E BERSERK</h4>'+
@@ -4468,7 +4480,7 @@ function mkFighter(o){
     ghosts:[],adapt:{corte:0,forte:0,aereo:0,especial:0},adaptDecay:{},adaptFlash:0,adaptCount:0,growFrom:0,growTo:0,
     poisonT:0,poisonTickT:0,poisonDmg:0,poisonBy:null,poisonFlash:0,transformT:0,rootT:0,
     manaMax:o.manaMax||100,mana:0,manaRegen:o.manaRegen||5,
-    berserk:o.berserk||berserkFor(o.kind,o.charId),berserkT:0,berserkUsed:false,
+    berserk:o.berserk||berserkFor(o.kind,o.charId),berserkT:0,berserkUsed:false,supremeUsed:false,_supremeCharge:false,
     wheelAngle:0,wheelSpeed:0,regenT:0,regenUsed:false,enraged:false,armorFlash:0,
     awakened:!!o.startAwakened,startAwakened:!!o.startAwakened,
     baseH:o.h,baseDmg0:o.baseDmg||10,speed0:o.speed||4.2,
@@ -4599,6 +4611,8 @@ function newFight(player,enemy,opts){
     "sem dano de raspão e empurrando bem mais, drenando mana."+
     "<br><b style='color:#ffb03c'>Fluxo Vivo</b>: jogar pra frente enche o fluxo embaixo da mana; cheio, +12% de dano e mana rápida."+
       "<br><b style='color:#ffd970'>★ Maestria:</b> esta luta conta pro seu lutador — vitória vale mais, derrota também ensina."+
+    (player.charId==="rei"?"<br><b style='color:#ffd970'>Sentença do Reino — supremo do Berserk:</b> no Modo Berserk, "+
+    "<b style='color:var(--ink)'>DEFESA + SOCO + CHUTE</b> (100 de mana, 1 vez por round) solta chuva de espadas, feixes de luz e a espada gigante do céu.":"")+
     "<br><b style='color:#ff8ab0'>Sentença Final — "+esc(finalOf(player).name)+"</b>: mana cheia + round decisivo + oponente abaixo de 35% — "+
     "aperte DEFESA + SOCO + CHUTE juntos e a luta acaba no cut-in dele, dentro da arena.";
   if(player.charId==="amaterasu")
@@ -4666,7 +4680,8 @@ function newFight(player,enemy,opts){
       "sai no comando <b style='color:var(--gold)'>"+cmdDef.special+"</b>.<br>"+
       "Joystick esquerda; direita só SOCO, CHUTE, DEFESA e PULO. "+
       "Assinatura <b>"+cmdDef.sig+"</b> · <b>BERSERK</b> SOCO+CHUTE (mana cheia ou vida ≤30%)"+
-      (cmdDef.rain?" · no domínio, <b>"+cmdDef.rain+"</b> = Chuva de Espadas":"")+". "+
+      (cmdDef.rain?" · no domínio, <b>"+cmdDef.rain+"</b> = Chuva de Espadas":"")+
+      (cmdDef.supreme?" · no Berserk, <b>"+cmdDef.supreme+"</b> = <b>SENTENÇA DO REINO</b>, o golpe enorme":"")+". "+
       "Vença 2 rounds — a luta só começa quando você tocar em LUTAR.";
     intro.classList.add("on");
   } else if(intro)intro.classList.remove("on");
@@ -4962,7 +4977,7 @@ function resetRound(){
     f.adapt={corte:0,forte:0,aereo:0,especial:0};f.adaptDecay={};f.adaptFlash=0;f.adaptCount=0;f.growFrom=0;f.growTo=0;
     f.poisonT=0;f.poisonTickT=0;f.poisonDmg=0;f.poisonBy=null;f.poisonFlash=0;
     f.regenT=0;f.regenUsed=false;f.enraged=false;f.ghosts=[];f.ai.queue=[];f.ai.t=64;
-    f.berserkT=0;f.berserkUsed=false;f.transformT=0;f.rootT=0;f.mana=Math.min(f.manaMax,f.mana+20);
+    f.berserkT=0;f.berserkUsed=false;f.supremeUsed=false;f._supremeCharge=false;f.transformT=0;f.rootT=0;f.mana=Math.min(f.manaMax,f.mana+20);
     f.sigCd=0;f.flow=0;f.flowOn=false;f.barrierHeld=false;f.markT=0;f.shieldT=0;f.shieldHp=0;f.sigBuffT=0;
     f.awakened=!!f.startAwakened;f.h=f.baseH;f.baseDmg=f.baseDmg0;f.speed=f.speed0;
     f.atkSpeed=f.atkSpeed0;f.waveCd=0;f.dashCd=0;f.aura=f.aura0;f.weight=f.weight0;
@@ -6089,9 +6104,91 @@ function startSwordRain(f,foe){
   gainFlow(f,5);
   return true;
 }
+
+/* ---------- SENTENCA DO REINO: o supremo do Rei no Berserk ----------
+   Pedido do Victor: "um puta golpe no modo Berserk". No Modo Berserk,
+   DEFESA+SOCO+CHUTE (o mesmo acorde da Sentenca Final, que fora do
+   Berserk continua sendo o encerramento) solta o golpe enorme:
+   cut-in dentro da arena, chuva de espadas maior, feixes de luz de
+   todos os lugares e a espada gigante do ceu cravando na presa.
+   100 de mana, 1 vez por round, recuperacao longa depois. Tudo
+   telegrafado: defender raspa pouco (hurt normal), sair da area,
+   pular alto ou dash com i-frames escapam. Dano total se pegar tudo:
+   ~1/4 a 1/3 da barra (chuva ate 5 ticks + feixes + espada), com o
+   scaling de combo segurando o teto — enorme, nao apaga a luta. */
+var SUPREME_COST=100;
+function startReiSupreme(f,foe){
+  if(f.kind!=="rei"||f.dead||F.phase!=="fight"||F.over)return false;
+  function msg(t,col){if(isHumanFighter(f)&&F.frame-(f._supMsgT||-99)>80){
+    f._supMsgT=F.frame;floater(f.x,f.y-f.h-30,t,col||"#ffd970",true)}}
+  if(f.berserkT<=0){msg("SENTENÇA DO REINO: SÓ NO MODO BERSERK");return false}
+  if(f.supremeUsed){msg("SENTENÇA DO REINO: JÁ USADA NESTE ROUND","#b9aede");return false}
+  if(f.mana<SUPREME_COST){msg("SENTENÇA DO REINO: SEM MANA ("+SUPREME_COST+")","#5db9f5");return false}
+  if(f.hurtT>0||f.blockStunT>0||f.chargeT>0||f.transformT>0||f.rootT>0)return false;
+  if(f.atk&&!inCancelWindow(f,"special"))return false;
+  f.mana-=SUPREME_COST;f.supremeUsed=true;
+  f.atk=null;f.dashT=0;f.vx=0;f.face=foe.x>=f.x?1:-1;
+  f.chargeDur=78;f.chargeT=78;f._supremeCharge=true;
+  f.invulnT=Math.max(f.invulnT,84); /* cut-in: ninguem interrompe a sentenca */
+  F.phase="super";F.superBy=f;F.superT=0;F.phaseT=0;
+  F.camPulse=reduced?0:.1;F.camFocusX=f.x;
+  announce("SENTENÇA DO REINO","#ffd970",46,104);
+  floater(f.x,f.y-f.h-72,"“Você vai perder... Agora.”","#f4ecd8",true);
+  F.entities.push({type:"reifx",name:"pillar",x:f.x,y:GROUND+18,w:640,h:560,t:0,life:82});
+  F.entities.push({type:"reifx",name:"circle",x:f.x,y:GROUND+20,w:720,h:260,t:0,life:82});
+  F.entities.push({type:"reifx",name:"symbol0",x:f.x,y:f.y-f.h*.1,w:420,h:296,t:0,life:82});
+  F.entities.push({type:"reifx",seq:"boom",x:f.x,y:GROUND+16,w:520,h:364,t:0,life:34});
+  ring(f.x,f.y-f.h*.55,"#ffd970",true);ring(f.x,GROUND-30,"#ffd970",true);
+  burst(f.x,f.y-f.h*.55,"#ffd970",52,8.5);dustCloud(f.x,GROUND+6,20,420);addDecal(f.x,true);
+  F.shake=15;F.shakeX=f.face;F.flash=reduced?.22:.55;
+  sCharge(f.kind);sBoom(f.kind);sVoice(f.kind,"berserk",true);
+  gainFlow(f,8);
+  return true;
+}
+function releaseReiSupreme(att,def){
+  att._supremeCharge=false;
+  att.superRecT=76; /* exposto depois do golpe enorme */
+  att.face=def.x>=att.x?1:-1;
+  floater(att.x,att.y-att.h-84,"SENTENÇA DO REINO!","#ffd970",true);
+  /* chuva de espadas maior que a do dominio: 34 espadas, ate 5 ticks */
+  var cx=Math.max(STAGE_L+140,Math.min(STAGE_R-140,def.x+def.vx*10));
+  var swords=[];
+  for(var i=0;i<34;i++){
+    var off=(i/33-.5)*1120+(Math.random()-.5)*100;
+    swords.push({x:Math.max(STAGE_L+24,Math.min(STAGE_R-24,cx+off)),
+      delay:20+Math.floor(i*2.2+Math.random()*14),
+      len:210+Math.random()*170,tilt:(Math.random()-.5)*.16,landed:false});
+  }
+  F.entities.push({type:"swordRain",from:att,x:cx,t:0,life:196,swords:swords,
+    hits:0,lastHitT:-99,color:"#ffd970",maxHits:5,tickDmg:1.0,supreme:true});
+  /* feixes de luz de todos os lugares ao redor da presa */
+  [-495,-330,-165,0,165,330,495].forEach(function(off,j){
+    F.entities.push({type:"lightBeam",from:att,x:def.x,off:off,idx:j,t:-j*6,
+      color:"#ffd970",dmgMul:.75});});
+  /* a espada gigante do ceu crava onde a presa estiver (telegrafada) */
+  var myF=F,att2=att,def2=def;
+  schedule(48,function(){
+    if(F!==myF||att2.dead||def2.dead)return;
+    F.entities.push({type:"skySword",from:att2,x:def2.x+def2.vx*8,t:0,
+      color:"#ffd970",dmgMul:5.2,radius:172,big:true});
+    sCharge();schedule(24,function(){if(F===myF)sBeam()});
+  });
+  F.entities.push({type:"reifx",name:"pillar",x:att.x,y:GROUND+18,w:560,h:488,t:0,life:56});
+  F.entities.push({type:"reifx",seq:"boom",x:att.x,y:GROUND+16,w:480,h:336,t:0,life:30});
+  ring(att.x,GROUND-30,"#ffd970",true);
+  burst(att.x,att.y-att.h*.7,"#ffd970",40,7.5);
+  dustCloud(att.x,GROUND+6,18,400);addDecal(att.x,true);
+  F.shake=Math.max(F.shake,14);F.shakeX=att.face;F.flash=reduced?.2:.5;
+  sBeam();sBoom(att.kind);
+}
 function tryAction(f,foe,action,dir){
   if(action==="berserk")return startBerserk(f,foe);
-  if(action==="final")return startFinalizer(f,foe);
+  if(action==="supreme")return startReiSupreme(f,foe);
+  if(action==="final"){
+    /* Rei no Berserk: o acorde vira o supremo Sentenca do Reino */
+    if(f.kind==="rei"&&f.berserkT>0)return startReiSupreme(f,foe);
+    return startFinalizer(f,foe);
+  }
   if(action==="cancel")return rapidCancel(f,foe);
   if(action==="dash"&&f.atk){
     var dm=MOVES[f.atk.kind];
@@ -6203,6 +6300,7 @@ function startSpecial(att,def){
   return true;
 }
 function releaseSpecial(att,def){
+  if(att._supremeCharge){releaseReiSupreme(att,def);return}
   var color=att.aura||"#ffd970";
   var fx=heroFxActive(att)?att.heroAbility.fx:null;
   if(att.kind==="rei"&&inOwnDomain(att)){
@@ -6722,6 +6820,7 @@ function detectMotion(p,action,downHeld){
 var COMMANDS={
  rei:{special:"\u2199 + SOCO",sig:"\u2193 + SOCO",berserk:"SOCO + CHUTE",
       rain:"\u2193\u2193 + SOCO (no dom\u00ednio)",
+      supreme:"DEFESA+SOCO+CHUTE (no Berserk, 100 de mana)",
       specialName:"CORTE DIVINO — rajada de luz"},
  mahoraga:{special:"\u2193\u2193 + CHUTE",sig:"\u2193 + SOCO",berserk:"SOCO + CHUTE",
       specialName:"EXPANS\u00c3O DE DOM\u00cdNIO"},
@@ -7001,6 +7100,9 @@ function aiControl(me,foe){
   }
   /* padrao de chefe: golem avanca com pesado blindado; rei espera e contra-ataca */
   if(me.kind==="golem"&&adx<430&&r2<.3){tryAction(me,foe,"heavy");ai.t=64*slow;return}
+  if(me.kind==="rei"&&me.berserkT>0&&!me.supremeUsed&&me.mana>=SUPREME_COST&&
+     (foe.hp<foe.max*.72||me.mana<SUPREME_COST+70)&&r2<.55){
+    if(tryAction(me,foe,"supreme")){ai.t=90*slow;return}}
   if(me.kind==="rei"&&inOwnDomain(me)&&!(me.rainCd>0)&&me.mana>=RAIN_COST&&adx>280&&r2<.4){
     if(tryAction(me,foe,"swordRain")){ai.t=70*slow;return}}
   if(me.kind==="rei"&&foe.atk&&adx<380&&r2<.5){ai.blockT=18;me.blockHeld=true;
@@ -7485,8 +7587,8 @@ function updateEntities(){
         burst(en.x,GROUND-120,"#ffd970",42,8);
         F.entities.push({type:"reifx",seq:"boom",x:en.x,y:GROUND+16,w:520,h:360,t:0,life:30});
         F.entities.push({type:"reifx",name:"pillar",x:en.x,y:GROUND+18,w:480,h:418,t:0,life:42});
-        if(Math.abs(target.x-en.x)<138&&target.y>GROUND-260)
-          hurt(en.from,target,MOVES.special,{dmg:en.from.baseDmg*4.6});
+        if(Math.abs(target.x-en.x)<(en.radius||138)&&target.y>GROUND-260)
+          hurt(en.from,target,MOVES.special,{dmg:en.from.baseDmg*(en.dmgMul||4.6)});
       }
       return en.t<58;
     }
@@ -7498,11 +7600,11 @@ function updateEntities(){
           dustCloud(sw.x,GROUND+6,6,110);addDecal(sw.x,false);
           if(Math.random()<.5)burst(sw.x,GROUND-40,"#ffd970",6,3.6);
           /* dano em ticks com teto: defender raspa, sair da area escapa */
-          if(en.hits<4&&en.t-en.lastHitT>=10&&!target.dead&&
+          if(en.hits<(en.maxHits||4)&&en.t-en.lastHitT>=10&&!target.dead&&
              Math.abs(target.x-sw.x)<112&&target.y>GROUND-250){
             en.hits++;en.lastHitT=en.t;
             hurt(en.from,target,MOVES.special,
-              {dmg:en.from.baseDmg*1.1,countAdapt:en.hits===1});
+              {dmg:en.from.baseDmg*(en.tickDmg||1.1),countAdapt:en.hits===1});
             F.shake=Math.max(F.shake,6);sImpact(false);
           }
         }
@@ -7518,7 +7620,7 @@ function updateEntities(){
         burst(en.x,GROUND-90,"#ffd970",18,6);sImpact(false);
         F.entities.push({type:"reifx",seq:"boom",x:en.x,y:GROUND+16,w:300,h:210,t:0,life:24});
         if(Math.abs(target.x-en.x)<82&&target.y>GROUND-240)
-          hurt(en.from,target,MOVES.sig,{dmg:en.from.baseDmg*1.15,countAdapt:false});
+          hurt(en.from,target,MOVES.sig,{dmg:en.from.baseDmg*(en.dmgMul||1.15),countAdapt:false});
       }
       return en.t<34;
     }
@@ -7692,7 +7794,7 @@ function stepFight(){
       playerControl(e,p,NET.remoteInput,NET.remoteBuf);
     if(F.superT===(att.chargeDur||46)){
       releaseSpecial(att,def);
-      att.superRecT=MOVES.special.recovery;
+      att.superRecT=Math.max(att.superRecT||0,MOVES.special.recovery);
       F.phase="fight";F.phaseT=0;F.superBy=null;
     }
     updateFighter(att,def);
@@ -9270,7 +9372,8 @@ function drawEntities(){
       if(en.t<30)drawReiFx("circle",en.x,GROUND+20,180+420*(en.t/30),64+152*(en.t/30),.45+.55*(en.t/30));
       /* espada gigante da folha descendo ate cravar no circulo */
       var swordBottom=-180+fall*(GROUND+198);
-      drawReiFx("sword",en.x,swordBottom,360,612,fade);
+      if(en.big)drawReiFx("sword",en.x,swordBottom+40,470,800,fade);
+      else drawReiFx("sword",en.x,swordBottom,360,612,fade);
       if(en.t>=30){
         var iq=Math.min(1,(en.t-30)/16);
         drawReiFx("ring"+Math.min(3,Math.floor(iq*4)),en.x,GROUND+18,240+iq*560,130+iq*300,(1-iq)*.95);
@@ -9280,7 +9383,7 @@ function drawEntities(){
       var rq=Math.min(1,en.t/22),rfade=en.t>en.life-34?Math.max(0,(en.life-en.t)/34):1;
       ctx.save();ctx.globalCompositeOperation="lighter";
       /* circulo magico dourado no ceu, girando devagar */
-      var cy=104,crx=560*rq,cry=92*rq;
+      var cy=104,crx=(en.supreme?720:560)*rq,cry=(en.supreme?112:92)*rq;
       ctx.globalAlpha=.9*rfade;
       ctx.strokeStyle="rgba(255,217,112,.95)";ctx.lineWidth=5;
       ctx.beginPath();ctx.ellipse(en.x,cy,crx,cry,0,0,Math.PI*2);ctx.stroke();
@@ -9505,12 +9608,19 @@ function drawMeter(x,y,w,f,flip){
   ctx.fillStyle="#0a0820";
   var tickX=flip?x+w-w*SUPER_COST/f.manaMax:x+w*SUPER_COST/f.manaMax;
   ctx.fillRect(tickX-2,y,4,18);
+  if(f.kind==="rei"&&!f.supremeUsed){ /* marca dos 100 do supremo */
+    ctx.fillStyle="#ffd970";
+    var supX=flip?x+w-w*SUPREME_COST/f.manaMax:x+w*SUPREME_COST/f.manaMax;
+    ctx.fillRect(supX-2,y,4,18);
+  }
   ctx.font="20px Rajdhani, sans-serif";
   ctx.textAlign=flip?"right":"left";
   var blink=reduced||Math.floor(F.clock/16)%2===0;
   f.mana=Math.max(0,Math.min(f.manaMax,f.mana));
   var label="MANA "+Math.floor(f.mana)+"/"+f.manaMax;
-  if(active)label+=" · "+f.berserk.type.toUpperCase()+" ATIVO";
+  if(active&&f.kind==="rei"&&!f.supremeUsed&&f.mana>=SUPREME_COST&&blink)
+    label+=" · ★ SENTENÇA DO REINO: DEF+SOCO+CHUTE ★";
+  else if(active)label+=" · "+f.berserk.type.toUpperCase()+" ATIVO";
   else if(full&&blink)label+=" ★ MODO PRONTO ★";
   else if(f.mana>=SUPER_COST&&blink)label+=" · ESPECIAL PRONTO";
   ctx.fillStyle=active?"#ffd970":(full?"#ffe27a":"#bfe0ff");
@@ -9830,7 +9940,10 @@ function drawCutInPanel(att,q,title,sub,phrase,color,alpha){
 }
 function drawCutIn(){
   if(F.phase==="super"&&F.superBy){
-    drawCutInPanel(F.superBy,F.superT/12,specialName(F.superBy),"ESPECIAL",
+    if(F.superBy._supremeCharge)
+      drawCutInPanel(F.superBy,F.superT/12,"SENTENÇA DO REINO","SUPREMO DO BERSERK",
+        "“Você vai perder... Agora.”","#ffd970",1);
+    else drawCutInPanel(F.superBy,F.superT/12,specialName(F.superBy),"ESPECIAL",
       quoteOf(F.superBy),F.superBy.aura,1);
     return;
   }
@@ -10523,7 +10636,7 @@ function snapFighter(f){
     comboPopT:f.comboPopT,dead:!!f.dead,deadT:f.deadT,deadGroundT:f.deadGroundT,
     launched:!!f.launched,tumble:r2(f.tumble),poisonT:f.poisonT,poisonDmg:f.poisonDmg,
     poisonFlash:f.poisonFlash,transformT:f.transformT,rootT:f.rootT,
-    berserkT:f.berserkT,berserkUsed:!!f.berserkUsed,awakened:!!f.awakened,
+    berserkT:f.berserkT,berserkUsed:!!f.berserkUsed,supremeUsed:!!f.supremeUsed,supremeCharge:!!f._supremeCharge,awakened:!!f.awakened,
     regenT:f.regenT,enraged:!!f.enraged,adapt:f.adapt,adaptFlash:f.adaptFlash,adaptCount:f.adaptCount||0,
     wheelAngle:r2(f.wheelAngle),wheelSpeed:r2(f.wheelSpeed),rise:r2(f.rise),
     moveAmt:r2(f.moveAmt),walkPhase:r2(f.walkPhase),squash:r2(f.squash),
@@ -10539,6 +10652,8 @@ function snapEntity(en){
     ground:!!en.ground,berserk:!!en.berserk,ama:!!en.ama,crystal:!!en.crystal,
     awakened:!!en.awakened,state:en.state||null,color:en.color||null,r:en.r||0,
     supreme:!!en.supreme,off:en.off||0,dur:en.dur||0,sig:en.sig||null,head:r2(en.head||0),colorB:en.colorB||null,
+    idx:en.idx||0,dmgMul:en.dmgMul||0,maxHits:en.maxHits||0,tickDmg:en.tickDmg||0,
+    radius:en.radius||0,big:!!en.big,
     swords:en.swords?en.swords.map(function(sw){return{x:r2(sw.x),delay:sw.delay,
       len:r2(sw.len),tilt:r2(sw.tilt),landed:!!sw.landed}}):null,
     fromIdx:en.from===F.player?0:1};
@@ -10581,12 +10696,13 @@ function applySnapFighter(f,s){
     "hurtMax","blockStunT","blockHeld","blockPose","flashT","dashT","dashDir","dashCd",
     "invulnT","jumpStartT","landT","chargeT","superRecT","combo","comboT","comboDmg",
     "comboPopT","dead","deadT","deadGroundT","launched","tumble","poisonT","poisonDmg",
-    "poisonFlash","transformT","rootT","berserkT","berserkUsed","awakened","regenT",
+    "poisonFlash","transformT","rootT","berserkT","berserkUsed","supremeUsed","awakened","regenT",
     "enraged","adaptFlash","adaptCount","wheelAngle","wheelSpeed","rise","moveAmt","walkPhase",
     "squash","aura","baseDmg","speed","weight","turnT","getupT","tauntT","tiredT",
     "sigCd","flow","flowOn","barrierHeld","markT","shieldT","shieldHp","sigBuffT"];
   fields.forEach(function(k){if(s[k]!=null)f[k]=s[k]});
-  if(s.adapt)f.adapt=s.adapt;f._beamHoldT=s.beamHoldT||0;f.chargeDur=s.chargeT>24?46:24;
+  if(s.adapt)f.adapt=s.adapt;f._beamHoldT=s.beamHoldT||0;f._supremeCharge=!!s.supremeCharge;
+  f.chargeDur=s.supremeCharge?78:(s.chargeT>24?46:24);
   f.atk=s.atkKind?{kind:s.atkKind,frame:s.atkFrame,connected:true,hitDone:true,id:1}:null;
   f.ghosts=s.ghosts||[];
   f._snapX=s.x;f._snapY=s.y;
