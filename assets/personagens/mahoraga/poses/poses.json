@@ -315,15 +315,15 @@
     {
       "pose": "desperto-morte",
       "arquivo": "assets/personagens/mahoraga/poses/desperto-morte.webp",
-      "frames_na_folha": 2,
-      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "frames_na_folha": 27,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
       "recorte_primeiro_frame": [
         4,
-        1505,
-        67,
-        29
+        324,
+        130,
+        70
       ],
-      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
+      "fonte": "folha de morte 18/12/2026: cambalear(6) cair(6) corpo(5) queimando(5) dissolvendo(5); recorte = primeiro frame do corpo"
     },
     {
       "pose": "desperto-efeito",
@@ -372,6 +372,71 @@
       "frames_na_folha": 1,
       "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
       "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
+    },
+    {
+      "pose": "desperto-morte-cambalear",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte-cambalear.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        4,
+        104,
+        157
+      ],
+      "fonte": "folha de morte 18/12/2026, etapa do K.O. desperto"
+    },
+    {
+      "pose": "desperto-morte-cair",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte-cair.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        165,
+        140,
+        155
+      ],
+      "fonte": "folha de morte 18/12/2026, etapa do K.O. desperto"
+    },
+    {
+      "pose": "desperto-morte-corpo",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte-corpo.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        324,
+        130,
+        70
+      ],
+      "fonte": "folha de morte 18/12/2026, etapa do K.O. desperto"
+    },
+    {
+      "pose": "desperto-morte-queimando",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte-queimando.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        399,
+        131,
+        108
+      ],
+      "fonte": "folha de morte 18/12/2026, etapa do K.O. desperto"
+    },
+    {
+      "pose": "desperto-morte-dissolvendo",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte-dissolvendo.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        519,
+        140,
+        81
+      ],
+      "fonte": "folha de morte 18/12/2026, etapa do K.O. desperto"
     }
   ],
   "poses_na_folha": {
@@ -405,6 +470,13 @@
       "hit": 3,
       "morte": 2,
       "efeito": 5
+    },
+    "folha_morte_desperta": {
+      "cambalear": 6,
+      "cair": 6,
+      "corpo": 5,
+      "queimando": 5,
+      "dissolvendo": 5
     }
   },
   "nota": "Arquivo <pose>.webp = primeiro frame da folha, pra referência/edição. O jogo anima pela folha em sprites/. Sem folha própria: poses padrão listadas em poses_na_folha."

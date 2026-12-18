@@ -13,7 +13,8 @@
 
 ## Poses / animações
 - folha: portrait (1 frames), idle (4 frames), vista (4 frames), andar (5 frames), correr (5 frames), pular (5 frames), leve (4 frames), pesado (2 frames), defesa (3 frames), esquiva (3 frames), hit (3 frames), morte (4 frames), especial (5 frames), efeito (5 frames)
-- folha_desperta: transform (5 frames), portrait (1 frames), idle (4 frames), andar (4 frames), pular (3 frames), leve (3 frames), pesado (3 frames), especial (4 frames), defesa (3 frames), esquiva (3 frames), hit (3 frames), morte (2 frames), efeito (5 frames)
+- folha_desperta: transform (5 frames), portrait (1 frames), idle (4 frames), andar (4 frames), pular (3 frames), leve (3 frames), pesado (3 frames), especial (4 frames), defesa (3 frames), esquiva (3 frames), hit (3 frames), morte (2 frames, fallback), efeito (5 frames)
+- folha_morte_desperta: cambalear (6 frames), cair (6 frames), corpo (5 frames), queimando (5 frames), dissolvendo (5 frames) — K.O. da forma desperta
 
 ## Voz
 - atual: sintetizada no código — f0=57Hz, formantes 420/760, rough=0.75, vol=1.15 · growl
@@ -35,7 +36,7 @@
 - `assets/personagens/mahoraga/poses/desperto-esquiva.webp` — 5354 bytes
 - `assets/personagens/mahoraga/poses/desperto-idle.webp` — 7494 bytes
 - `assets/personagens/mahoraga/poses/desperto-leve.webp` — 7004 bytes
-- `assets/personagens/mahoraga/poses/desperto-morte.webp` — 3256 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte.webp` — 6704 bytes
 - `assets/personagens/mahoraga/poses/desperto-pesado.webp` — 7196 bytes
 - `assets/personagens/mahoraga/poses/desperto-pular.webp` — 5816 bytes
 - `assets/personagens/mahoraga/poses/desperto-retrato-folha.webp` — 27648 bytes
@@ -73,3 +74,10 @@ Duas formas na mesma pasta: inicial e desperta (mahoraga2). Nome do Berserk fina
 - Repacotada em `sprites/folha-desperta.webp` (793×1653, mesmos slots/coordenadas da folha anterior — o fallback antigo continua válido até o upload binário; escala por frame compensada no `MAHO2_FRAMES`).
 - Folha anterior guardada em `sprites/folha-desperta-anterior.webp`. Poses `poses/desperto-*.webp` recortadas da folha nova (+ extras: desperto-correr, desperto-chama, desperto-espinhos).
 - Forma inicial (`sprites/folha.webp`) não mudou.
+- `assets/personagens/mahoraga/poses/desperto-morte-cair.webp` — 11794 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte-cambalear.webp` — 10272 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte-corpo.webp` — 6704 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte-dissolvendo.webp` — 8258 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte-queimando.webp` — 9994 bytes
+- `assets/personagens/mahoraga/sprites/folha-morte-desperta-original.webp` — 344020 bytes
+- `assets/personagens/mahoraga/sprites/folha-morte-desperta.webp` — 197668 bytes

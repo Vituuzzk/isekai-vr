@@ -1879,7 +1879,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    o cache e entra direto, com as cutscenes tocando do arquivo local.
    No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
-  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v8";
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v9";
   var FILES=[
     ["assets/personagens/rei-victor/cutscenes/berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/personagens/rei-victor/cutscenes/dominio-loop.mp4",908715,"Cenário animado do Domínio do Rei"],
@@ -1890,6 +1890,7 @@ var DL=(function(){
     ["assets/personagens/amaterasu/sprites/folha-berserk.webp",847904,"Folha do Demônio das Sombras"],
     ["assets/personagens/mahoraga/sprites/folha.webp",298260,"Folha de animação do Mahoraga"],
     ["assets/personagens/mahoraga/sprites/folha-desperta.webp",351708,"Folha do Mahoraga desperto"],
+    ["assets/personagens/mahoraga/sprites/folha-morte-desperta.webp",197668,"Morte do Mahoraga desperto"],
     ["assets/mundo/cenarios/vila.webp",406330,"Cenário da vila"],
     ["assets/mundo/abertura/masmorras.webp",282766,"Abertura: as masmorras"],
     ["assets/mundo/abertura/acordar-na-vila.webp",335424,"Abertura: acordar na vila"],
@@ -2258,6 +2259,15 @@ var MAHO_ANIM_SCALE={portrait:.50,idle:.96,vista:.96,andar:1.28,correr:1.28,pula
   leve:1.28,pesado:1.28,defesa:1.38,esquiva:1.38,hit:1.38,morte:1.38,especial:1.02,efeito:1.15};
 var MAHO2_ANIM_SCALE={transform:.92,portrait:.71,idle:1.44,andar:1.82,pular:1.68,
   leve:1.66,pesado:1.66,especial:1.50,defesa:1.72,esquiva:1.58,hit:1.66,morte:1.66,efeito:1.50};
+/* folha de morte da forma desperta: cambalear(6) cair(6) corpo(5) queimando(5) dissolvendo(5) */
+var MAHO_DEATH_FRAMES=[[4,4,104,157,52.0,1],[112,4,104,157,52.0,1],[220,6,98,155,49.0,1],[322,17,103,144,51.5,1],[429,14,103,147,51.5,1],[536,31,128,130,64.0,1],[4,165,140,155,70.0,1],[148,198,103,122,51.5,1],[255,199,100,121,50.0,1],[359,209,106,111,53.0,1],[469,225,109,95,54.5,1],[582,261,120,59,60.0,1],[4,324,130,70,65.0,1],[138,327,123,67,61.5,1],[265,332,132,62,66.0,1],[401,329,136,65,68.0,1],[541,335,166,59,83.0,1],[4,399,131,108,65.5,1],[139,398,136,109,68.0,1],[279,414,137,93,68.5,1],[420,412,146,95,73.0,1],[570,414,144,93,72.0,1],[4,519,140,81,70.0,1],[148,511,137,89,68.5,1],[289,519,132,81,66.0,1],[425,551,143,49,71.5,1],[572,570,140,30,70.0,1]];
+var MAHO_DEATH_SCALE=1.12;
+function mahoDeathIdx(t){t=t||0;
+  if(t<30)return Math.min(5,Math.floor(t/5));
+  if(t<48)return 6+Math.min(5,Math.floor((t-30)/3));
+  if(t<63)return 12+Math.min(4,Math.floor((t-48)/3));
+  if(t<88)return 17+Math.min(4,Math.floor((t-63)/5));
+  return 22+Math.min(4,Math.floor((t-88)/6))}
 function mahoSheet(awakened){return awakened?
   {frames:MAHO2_FRAMES,atlas:MAHO2_ATLAS,scale:MAHO2_ANIM_SCALE}:
   {frames:MAHO_FRAMES,atlas:MAHO_ATLAS,scale:MAHO_ANIM_SCALE}}
@@ -4163,14 +4173,15 @@ function loadImg(src){
 }
 function sheetReady(img){return !!(img&&img.complete&&img.naturalWidth)}
 var SHEET_PATHS=["assets/personagens/rei-victor/sprites/folha.webp","assets/personagens/mahoraga/sprites/folha.webp",
-  "assets/personagens/mahoraga/sprites/folha-desperta.webp","assets/personagens/amaterasu/sprites/folha.webp",
+  "assets/personagens/mahoraga/sprites/folha-desperta.webp","assets/personagens/mahoraga/sprites/folha-morte-desperta.webp","assets/personagens/amaterasu/sprites/folha.webp",
   "assets/personagens/amaterasu/sprites/folha-berserk.webp"];
 function preloadFor(id){
   var d=rosterById(id);if(!d)return;
   loadImg(d.img);if(d.battleImg)loadImg(d.battleImg);
   if(d.kind==="rei"){loadImg("assets/personagens/rei-victor/sprites/folha.webp")} /* Rei: folha normal sempre; Berserk = aura */
   else if(d.kind==="mahoraga"){loadImg("assets/personagens/mahoraga/sprites/folha.webp");
-    loadImg("assets/personagens/mahoraga/sprites/folha-desperta.webp")}
+    loadImg("assets/personagens/mahoraga/sprites/folha-desperta.webp");
+    loadImg("assets/personagens/mahoraga/sprites/folha-morte-desperta.webp")}
   else if(d.kind==="amaterasu"){loadImg("assets/personagens/amaterasu/sprites/folha.webp");
     loadImg("assets/personagens/amaterasu/sprites/folha-berserk.webp")}
 }
@@ -4186,6 +4197,7 @@ function preloadSheets(){
 var reiSheetImg=lazyImg("assets/personagens/rei-victor/sprites/folha.webp"); /* folha oficial do Rei, frame a frame */
 var mahoSheetImg=lazyImg("assets/personagens/mahoraga/sprites/folha.webp"); /* Mahoraga forma inicial */
 var maho2SheetImg=lazyImg("assets/personagens/mahoraga/sprites/folha-desperta.webp"); /* Mahoraga forma desperta + transformacao */
+var mahoDeathSheetImg=lazyImg("assets/personagens/mahoraga/sprites/folha-morte-desperta.webp"); /* morte da forma desperta: cambaleia, cai, queima, dissolve */
 var amaSheetImg=lazyImg("assets/personagens/amaterasu/sprites/folha.webp"); /* Amaterasu modo normal, folhas novas */
 var amaBerserkSheetImg=lazyImg("assets/personagens/amaterasu/sprites/folha-berserk.webp"); /* Modo Berserk Demonio das Sombras */
 preloadFor("rei");preloadFor("mahoraga");preloadFor("amaterasu"); /* animacoes sao nucleo: sempre carregam */
@@ -4468,7 +4480,7 @@ function mkFighter(o){
 }
 function fighterImgPlayer(){return G.forma==="espada"?"assets/personagens/heroi/poses/batalha.webp":FORMAS[G.forma].img}
 
-function startFight(o){loadImg(fighterImgPlayer());var _m=MONSTERS[o.kind];if(_m)loadImg(_m.battleImg||_m.img);if(o.kind==="mahoraga"){loadImg("assets/personagens/mahoraga/sprites/folha.webp");loadImg("assets/personagens/mahoraga/sprites/folha-desperta.webp")}
+function startFight(o){loadImg(fighterImgPlayer());var _m=MONSTERS[o.kind];if(_m)loadImg(_m.battleImg||_m.img);if(o.kind==="mahoraga"){loadImg("assets/personagens/mahoraga/sprites/folha.webp");loadImg("assets/personagens/mahoraga/sprites/folha-desperta.webp");loadImg("assets/personagens/mahoraga/sprites/folha-morte-desperta.webp")}
   if(!G.created){go("criar");return}
   audio();G.phoenixUsed=false;
   var m=MONSTERS[o.kind];
@@ -8230,7 +8242,8 @@ function mahoFrameOf(f){
   }
   if(f.dead){
     if(!grounded(f))return ["hit",2];
-    if(aw)return f.deadGroundT<20?["hit",2]:(f.deadGroundT<52?["morte",0]:["morte",1]);
+    if(aw){if(sheetReady(mahoDeathSheetImg))return ["morte-desperta",mahoDeathIdx(f.deadGroundT)];
+      return f.deadGroundT<20?["hit",2]:(f.deadGroundT<52?["morte",0]:["morte",1])}
     return ["morte",Math.min(3,Math.floor(f.deadGroundT/16))];
   }
   if(F.phase==="ko")return aw?(Math.floor(clock/26)%2?["especial",3]:["portrait",0]):["especial",Math.floor(clock/24)%2?3:4];
@@ -8301,11 +8314,13 @@ function mahoFrameOf(f){
 function drawMahoFrame(f,pose,tintColor,alpha,extraScale){
   var sel=mahoFrameOf(f),anim=sel[0];
   var drawSel=function(s2,face,alpha2,pose2,sheetTag){
-    var aw2=sheetTag==="m2",sh=mahoSheet(aw2),fr=sh.frames[s2[0]][s2[1]];
+    var aw2=sheetTag==="m2",sh=mahoSheet(aw2),fr,img,sc;
+    if(s2[0]==="morte-desperta"){fr=MAHO_DEATH_FRAMES[s2[1]];img=mahoDeathSheetImg;
+      sc=(f.h/172)*MAHO_DEATH_SCALE*(extraScale||1)}
+    else{fr=sh.frames[s2[0]][s2[1]];img=aw2?maho2SheetImg:mahoSheetImg;
+      sc=(f.h/172)*(sh.scale[s2[0]]||1)*((fr&&fr[5])||1)*(extraScale||1)}
     if(!fr)return null;
-    var img=aw2?maho2SheetImg:mahoSheetImg;
     if(tintColor)img=tintVersion(img,tintColor);
-    var sc=(f.h/172)*(sh.scale[s2[0]]||1)*(fr[5]||1)*(extraScale||1);
     ctx.save();
     if(alpha2!=null)ctx.globalAlpha=alpha2;
     if(f.rise<1){
