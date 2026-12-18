@@ -35,7 +35,13 @@ Entrada de cada personagem na Arena e ativação do Berserk, em vídeo leve
 
 ## Organização (18/12/2026)
 Cada personagem tem pasta em `assets/personagens/<pasta>/` com
-`poses/ sprites/ voz/ cutscenes/` + `README.md` (poses, nomes, voz,
-arquivos). O mapa completo é `assets/personagens/manifest.json`.
-Arquivo vivo NÃO muda de nome/caminho (link não quebra); arquivo novo
-nasce na pasta do personagem e é registrado no manifest.
+`poses/ sprites/ voz/ cutscenes/` + `README.md` e `poses/poses.json`,
+`voz/voz.json`. O jogo carrega DESSES caminhos, com nomes claros
+(`sprites/folha.webp`, `poses/idle.webp`, `cutscenes/berserk.mp4`).
+Cenários e abertura ficam em `assets/mundo/`. O mapa completo
+antigo→novo é `assets/personagens/manifest.json`.
+Os arquivos antigos (`asset-…`, `img-…`) na raiz de `assets/` são só
+compatibilidade (fallback `ASSET_FALLBACK` no index.html): não usar em
+código novo e só apagar depois de conferir os novos no ar (200).
+Arquivo novo nasce na pasta do personagem, com nome claro, registrado
+no manifest.

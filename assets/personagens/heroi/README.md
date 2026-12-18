@@ -19,8 +19,19 @@
 - humores: atk, hurt, block, ko, win, berserk
 - pacote gravado (pendente): `voz/entrada.mp3`, `voz/berserk.mp3`, `voz/vitoria.mp3`, `voz/dano.mp3`
 
-## Arquivos vivos (links não mudam)
-- `assets/img-04-a607b6348d52.webp` — 60732 bytes — https://isekai-vr.vercel.app/assets/img-04-a607b6348d52.webp
+## Arquivos (caminhos novos — o jogo usa estes)
+- `assets/personagens/heroi/cutscenes/.gitkeep` — 0 bytes
+- `assets/personagens/heroi/poses/batalha.webp` — 84454 bytes  ← antes: `assets/img-11-c79d7680718f.webp`
+- `assets/personagens/heroi/poses/poses.json` — 520 bytes
+- `assets/personagens/heroi/poses/retrato.webp` — 60732 bytes  ← antes: `assets/img-04-a607b6348d52.webp`
+- `assets/personagens/heroi/sprites/.gitkeep` — 0 bytes
+- `assets/personagens/heroi/voz/voz.json` — 520 bytes
+
+## Como trocar/melhorar
+- Pose: `poses/<pose>.webp` (idle, andar, leve…) é o 1º frame da folha, pra referência.
+- Animação do jogo: folha em `sprites/folha.webp` (trocar mantendo o layout de frames).
+- Voz: parâmetros em `voz/voz.json`; voz gravada entra como `voz/entrada.mp3`, `voz/berserk.mp3`, `voz/vitoria.mp3`, `voz/dano.mp3`.
+- Cutscene: vídeo em `cutscenes/`.
 
 ## Notas
 Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.

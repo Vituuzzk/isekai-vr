@@ -1,0 +1,428 @@
+{
+  "personagem": "AMATERASU",
+  "poses_recortadas": [
+    {
+      "pose": "idle",
+      "arquivo": "assets/personagens/amaterasu/poses/idle.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        0,
+        164,
+        220
+      ]
+    },
+    {
+      "pose": "andar",
+      "arquivo": "assets/personagens/amaterasu/poses/andar.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        250,
+        170,
+        194
+      ]
+    },
+    {
+      "pose": "correr",
+      "arquivo": "assets/personagens/amaterasu/poses/correr.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        448,
+        250,
+        220
+      ]
+    },
+    {
+      "pose": "pular",
+      "arquivo": "assets/personagens/amaterasu/poses/pular.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        706,
+        156,
+        166
+      ]
+    },
+    {
+      "pose": "esquiva",
+      "arquivo": "assets/personagens/amaterasu/poses/esquiva.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        902,
+        206,
+        146
+      ]
+    },
+    {
+      "pose": "defesa",
+      "arquivo": "assets/personagens/amaterasu/poses/defesa.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1082,
+        178,
+        170
+      ]
+    },
+    {
+      "pose": "leve",
+      "arquivo": "assets/personagens/amaterasu/poses/leve.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1284,
+        218,
+        194
+      ]
+    },
+    {
+      "pose": "pesado",
+      "arquivo": "assets/personagens/amaterasu/poses/pesado.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1482,
+        354,
+        222
+      ]
+    },
+    {
+      "pose": "dano",
+      "arquivo": "assets/personagens/amaterasu/poses/dano.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1708,
+        148,
+        222
+      ]
+    },
+    {
+      "pose": "morte",
+      "arquivo": "assets/personagens/amaterasu/poses/morte.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1934,
+        164,
+        198
+      ]
+    },
+    {
+      "pose": "chama",
+      "arquivo": "assets/personagens/amaterasu/poses/chama.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2136,
+        290,
+        246
+      ]
+    },
+    {
+      "pose": "teleporte",
+      "arquivo": "assets/personagens/amaterasu/poses/teleporte.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2408,
+        252,
+        222
+      ]
+    },
+    {
+      "pose": "transformacao",
+      "arquivo": "assets/personagens/amaterasu/poses/transformacao.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2644,
+        240,
+        318
+      ]
+    },
+    {
+      "pose": "suprema",
+      "arquivo": "assets/personagens/amaterasu/poses/suprema.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2966,
+        432,
+        246
+      ]
+    },
+    {
+      "pose": "dominio",
+      "arquivo": "assets/personagens/amaterasu/poses/dominio.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        3216,
+        1012,
+        460
+      ]
+    },
+    {
+      "pose": "efeito",
+      "arquivo": "assets/personagens/amaterasu/poses/efeito.webp",
+      "frames_na_folha": 12,
+      "folha": "assets/personagens/amaterasu/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        0,
+        4242,
+        240,
+        126
+      ]
+    },
+    {
+      "pose": "berserk-idle",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-idle.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        0,
+        210,
+        260
+      ]
+    },
+    {
+      "pose": "berserk-andar",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-andar.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        264,
+        202,
+        260
+      ]
+    },
+    {
+      "pose": "berserk-correr",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-correr.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        528,
+        214,
+        246
+      ]
+    },
+    {
+      "pose": "berserk-pular",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-pular.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        778,
+        188,
+        252
+      ]
+    },
+    {
+      "pose": "berserk-esquiva",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-esquiva.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1046,
+        212,
+        178
+      ]
+    },
+    {
+      "pose": "berserk-leve",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-leve.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1228,
+        220,
+        226
+      ]
+    },
+    {
+      "pose": "berserk-pesado",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-pesado.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1472,
+        312,
+        244
+      ]
+    },
+    {
+      "pose": "berserk-defesa",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-defesa.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1726,
+        342,
+        252
+      ]
+    },
+    {
+      "pose": "berserk-dano",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-dano.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        1982,
+        210,
+        260
+      ]
+    },
+    {
+      "pose": "berserk-morte",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-morte.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2246,
+        216,
+        358
+      ]
+    },
+    {
+      "pose": "berserk-chama",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-chama.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        2608,
+        780,
+        468
+      ]
+    },
+    {
+      "pose": "berserk-teleporte",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-teleporte.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        3092,
+        212,
+        178
+      ]
+    },
+    {
+      "pose": "berserk-transformacao",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-transformacao.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        3274,
+        260,
+        378
+      ]
+    },
+    {
+      "pose": "berserk-suprema",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-suprema.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        3732,
+        642,
+        392
+      ]
+    },
+    {
+      "pose": "berserk-dominio",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-dominio.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        4128,
+        1032,
+        502
+      ]
+    },
+    {
+      "pose": "berserk-efeito",
+      "arquivo": "assets/personagens/amaterasu/poses/berserk-efeito.webp",
+      "frames_na_folha": 12,
+      "folha": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "recorte_primeiro_frame": [
+        0,
+        5312,
+        414,
+        132
+      ]
+    }
+  ],
+  "poses_na_folha": {
+    "folha": {
+      "parado": 6,
+      "andar": 5,
+      "correr": 5,
+      "pulo": 6,
+      "esquiva": 2,
+      "defesa": 2,
+      "ataque": 4,
+      "pesado": 2,
+      "hit": 3,
+      "morte": 3,
+      "chama": 3,
+      "teleporte": 3,
+      "transform": 4,
+      "suprema": 2,
+      "dominio": 3,
+      "efeito": 12
+    },
+    "folha_berserk": {
+      "parado": 4,
+      "andar": 5,
+      "correr": 4,
+      "pulo": 5,
+      "esquiva": 3,
+      "ataque": 4,
+      "pesado": 3,
+      "defesa": 2,
+      "hit": 4,
+      "morte": 4,
+      "chama": 1,
+      "teleporte": 3,
+      "transform": 6,
+      "suprema": 2,
+      "dominio": 2,
+      "efeito": 12
+    }
+  },
+  "nota": "Arquivo <pose>.webp = primeiro frame da folha, pra referência/edição. O jogo anima pela folha em sprites/. Sem folha própria: poses padrão listadas em poses_na_folha."
+}

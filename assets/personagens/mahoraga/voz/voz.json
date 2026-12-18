@@ -1,0 +1,27 @@
+{
+  "personagem": "MAHORAGA / MAHORAGA DESPERTO",
+  "voz_atual": "sintetizada no index.html (VOICES + sVoice)",
+  "parametros": {
+    "f0": 57,
+    "f1": 420,
+    "f2": 760,
+    "rough": 0.75,
+    "vol": 1.15,
+    "growl": true
+  },
+  "humores": [
+    "atk",
+    "hurt",
+    "block",
+    "ko",
+    "win",
+    "berserk"
+  ],
+  "arquivos_planejados": [
+    "voz/entrada.mp3",
+    "voz/berserk.mp3",
+    "voz/vitoria.mp3",
+    "voz/dano.mp3"
+  ],
+  "nota": "Pra trocar por voz gravada: colocar entrada.mp3, berserk.mp3, vitoria.mp3, dano.mp3 nesta pasta."
+}

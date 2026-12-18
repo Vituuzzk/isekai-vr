@@ -1,0 +1,23 @@
+{
+  "personagem": "A CAÇADORA",
+  "poses_recortadas": [],
+  "poses_na_folha": {
+    "padrao_sem_folha": [
+      "idle",
+      "andar",
+      "correr",
+      "pular",
+      "dash",
+      "leve",
+      "pesado",
+      "defesa",
+      "dano",
+      "morte",
+      "vitoria",
+      "especial",
+      "berserk",
+      "entrada"
+    ]
+  },
+  "nota": "Arquivo <pose>.webp = primeiro frame da folha, pra referência/edição. O jogo anima pela folha em sprites/. Sem folha própria: poses padrão listadas em poses_na_folha."
+}

@@ -19,8 +19,18 @@
 - humores: atk, hurt, block, ko, win, berserk
 - pacote gravado (pendente): `voz/entrada.mp3`, `voz/berserk.mp3`, `voz/vitoria.mp3`, `voz/dano.mp3`
 
-## Arquivos vivos (links não mudam)
-- `assets/img-05-4c1a5e3b1b91.webp` — 99164 bytes — https://isekai-vr.vercel.app/assets/img-05-4c1a5e3b1b91.webp
+## Arquivos (caminhos novos — o jogo usa estes)
+- `assets/personagens/cacadora/cutscenes/.gitkeep` — 0 bytes
+- `assets/personagens/cacadora/poses/poses.json` — 521 bytes
+- `assets/personagens/cacadora/poses/retrato.webp` — 99164 bytes  ← antes: `assets/img-05-4c1a5e3b1b91.webp`
+- `assets/personagens/cacadora/sprites/.gitkeep` — 0 bytes
+- `assets/personagens/cacadora/voz/voz.json` — 520 bytes
+
+## Como trocar/melhorar
+- Pose: `poses/<pose>.webp` (idle, andar, leve…) é o 1º frame da folha, pra referência.
+- Animação do jogo: folha em `sprites/folha.webp` (trocar mantendo o layout de frames).
+- Voz: parâmetros em `voz/voz.json`; voz gravada entra como `voz/entrada.mp3`, `voz/berserk.mp3`, `voz/vitoria.mp3`, `voz/dano.mp3`.
+- Cutscene: vídeo em `cutscenes/`.
 
 ## Notas
 Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.

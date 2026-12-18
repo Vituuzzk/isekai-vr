@@ -1,8 +1,8 @@
 {
   "jogo": "Isekai VR",
   "atualizado": "2026-12-18",
-  "regra": "Nenhum arquivo vivo foi movido/renomeado: links assets/... continuam os mesmos. Esta pasta organiza por personagem via manifest + README; arquivo novo nasce na pasta do personagem e só entra no jogo com caminho registrado aqui.",
-  "estrutura": "assets/personagens/<pasta>/{README.md,poses/,sprites/,voz/,cutscenes/}",
+  "regra": "Reorganização de verdade (18/12/2026): o jogo usa os caminhos novos assets/personagens/<nome>/{poses,sprites,voz,cutscenes}/ e assets/mundo/. Os arquivos antigos na raiz de assets/ continuam no repo como compatibilidade (fallback ASSET_FALLBACK no index.html) e só saem depois que os novos estiverem no ar e conferidos. Arquivo novo nasce na pasta do personagem, com nome claro, e entra neste manifest.",
+  "estrutura": "assets/personagens/<pasta>/{README.md,poses/,sprites/,voz/,cutscenes/} + assets/mundo/{abertura,cenarios}/",
   "poses_padrao": [
     "idle",
     "andar",
@@ -88,83 +88,205 @@
       "notes": "Folha vermelha Berserk (rei-berserk-sheet.webp) fora de uso desde 18/12/2026 — arquivo mantido, jogo usa folha normal + aura. arena/dominio/efeitos embutidos no index.html; cópias locais de referência.",
       "arquivos": [
         {
-          "path": "assets/img-14-3322e3a1f54d.webp",
-          "exists": true,
-          "bytes": 106428,
-          "sha256": "15febbcec680f242d0502f1644acaf745a806edac53a4479df944fe53ebf9226",
-          "url": "https://isekai-vr.vercel.app/assets/img-14-3322e3a1f54d.webp"
+          "path": "assets/personagens/rei-victor/arena/arena.webp",
+          "bytes": 57880,
+          "sha256": "ea373d6b27f4d62b726359ca4da4bf6d0a076a121a4c171f6a656fe5e580ef2c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/arena/arena.webp",
+          "antes": "assets/arena-rei.webp"
         },
         {
-          "path": "assets/asset-276b795144ec.webp",
-          "exists": true,
-          "bytes": 1162402,
-          "sha256": "f31031e06f3f0100dbcb5ac4fd09bc6ef8e267c217a346428e56f825328d83d1",
-          "url": "https://isekai-vr.vercel.app/assets/asset-276b795144ec.webp"
+          "path": "assets/personagens/rei-victor/arena/dominio.webp",
+          "bytes": 79834,
+          "sha256": "ad7d443bb3072b7d15d28652135127c93d5d1fef6af8ae1a2905b927aeb75a76",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/arena/dominio.webp",
+          "antes": "assets/dominio-rei.webp"
         },
         {
-          "path": "assets/rei-berserk.mp4",
-          "exists": true,
+          "path": "assets/personagens/rei-victor/arena/efeitos-dominio.png",
+          "bytes": 1979721,
+          "sha256": "4be73968c54be0e2e7e23ef156d970e814fca9511a5ee2476c5bbab276593928",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/arena/efeitos-dominio.png",
+          "antes": "assets/efeitos-dominio-rei.png"
+        },
+        {
+          "path": "assets/personagens/rei-victor/arena/efeitos-dominio.webp",
+          "bytes": 185496,
+          "sha256": "c7e6f985446f91fb1431aa5b14025f9305da2cd601e7e9b2a439ff6ad01f5bf1",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/arena/efeitos-dominio.webp",
+          "antes": "assets/efeitos-dominio-rei.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/cutscenes/berserk.mp4",
           "bytes": 762288,
           "sha256": "6eeb52ad40f558755ebe2d1289bb29f330adf5096244ec51ae49236b1b188f2e",
-          "url": "https://isekai-vr.vercel.app/assets/rei-berserk.mp4"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/cutscenes/berserk.mp4",
+          "antes": "assets/rei-berserk.mp4"
         },
         {
-          "path": "assets/rajada-rei.mp4",
-          "exists": true,
-          "bytes": 471104,
-          "sha256": "19a1b7aac3b45d23f9bb362220a68c2dd3be8ef2dfe0b77fe4fcebe15b5eb3e9",
-          "url": "https://isekai-vr.vercel.app/assets/rajada-rei.mp4"
-        },
-        {
-          "path": "assets/dominio-rei-loop.mp4",
-          "exists": true,
+          "path": "assets/personagens/rei-victor/cutscenes/dominio-loop.mp4",
           "bytes": 908715,
           "sha256": "87aebb72a7d59f88c6b6d1e09c28499f5c12e3144cdc7e0484d9f5f2c23a5b8c",
-          "url": "https://isekai-vr.vercel.app/assets/dominio-rei-loop.mp4"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/cutscenes/dominio-loop.mp4",
+          "antes": "assets/dominio-rei-loop.mp4"
         },
         {
-          "path": "assets/rei-berserk-sheet.webp",
-          "exists": true,
-          "bytes": 388620,
-          "sha256": "f5eccae7cb0e90b0ee22bca80259d84c41a0cac43a29326b6a52b1d7e8e42f76",
-          "url": "https://isekai-vr.vercel.app/assets/rei-berserk-sheet.webp"
-        }
-      ],
-      "somente_local": [
-        {
           "path": "assets/personagens/rei-victor/folha-berserk-original.png",
-          "exists": true,
           "bytes": 461562,
           "sha256": "66173689b846a65149d2b8d0af8a7edc863ac02013d67399927baca46cc438ad",
           "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/folha-berserk-original.png"
         },
         {
-          "path": "assets/arena-rei.webp",
-          "exists": true,
-          "bytes": 57880,
-          "sha256": "ea373d6b27f4d62b726359ca4da4bf6d0a076a121a4c171f6a656fe5e580ef2c",
-          "url": "https://isekai-vr.vercel.app/assets/arena-rei.webp"
+          "path": "assets/personagens/rei-victor/poses/andar.webp",
+          "bytes": 8752,
+          "sha256": "d37ded23ec93bdfc526a77fea9175d724732b41d76ac1fe956191390c2335a75",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/andar.webp"
         },
         {
-          "path": "assets/dominio-rei.webp",
-          "exists": true,
-          "bytes": 79834,
-          "sha256": "ad7d443bb3072b7d15d28652135127c93d5d1fef6af8ae1a2905b927aeb75a76",
-          "url": "https://isekai-vr.vercel.app/assets/dominio-rei.webp"
+          "path": "assets/personagens/rei-victor/poses/arte.webp",
+          "bytes": 171738,
+          "sha256": "6735cda2a597753ef6c246eb3cbe637995cd3b2515aecfebf0547c0430e8eb8f",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/arte.webp",
+          "antes": "assets/img-02-723a004df58a.webp"
         },
         {
-          "path": "assets/efeitos-dominio-rei.webp",
-          "exists": true,
-          "bytes": 185496,
-          "sha256": "c7e6f985446f91fb1431aa5b14025f9305da2cd601e7e9b2a439ff6ad01f5bf1",
-          "url": "https://isekai-vr.vercel.app/assets/efeitos-dominio-rei.webp"
+          "path": "assets/personagens/rei-victor/poses/batalha.webp",
+          "bytes": 125024,
+          "sha256": "67483d361c0bbf895722f8f13257393844dd7a6b8cb46801c383a78f93e3a053",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/batalha.webp",
+          "antes": "assets/img-12-e73c0485a01d.webp"
         },
         {
-          "path": "assets/efeitos-dominio-rei.png",
-          "exists": true,
-          "bytes": 1979721,
-          "sha256": "4be73968c54be0e2e7e23ef156d970e814fca9511a5ee2476c5bbab276593928",
-          "url": "https://isekai-vr.vercel.app/assets/efeitos-dominio-rei.png"
+          "path": "assets/personagens/rei-victor/poses/correr.webp",
+          "bytes": 6278,
+          "sha256": "d9521d79cff9d5d88186afe02f91fb9c80899767c4407d7ccffe5a0db5e7e175",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/correr.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/dano.webp",
+          "bytes": 7170,
+          "sha256": "522c6395d572c3269976b22729c0233031a3ad8075387a6a0f307556a1527239",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/dano.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/dash.webp",
+          "bytes": 5748,
+          "sha256": "3642c1290d5cbf85a1260b9a0ae08cc7b9eaf16bcff6313870118b4153c94025",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/dash.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/defesa.webp",
+          "bytes": 7838,
+          "sha256": "a5c96a6477188e8c32ffcfbb5e8c626047fc6b26db048f177f4583072f823436",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/defesa.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/efeito.webp",
+          "bytes": 6672,
+          "sha256": "d8aea6d1547e64ab45791babc5e5abe72cd9c29c7471b520a3fec17431796a00",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/efeito.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/especial.webp",
+          "bytes": 9366,
+          "sha256": "8443899928e2889040fe47d924be16adfc7ce8b086d079f805feadb6c57ce857",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/especial.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/idle.webp",
+          "bytes": 10752,
+          "sha256": "5ad7841dbfe05e72974723b8ed10428a52442507bb3e24406f4397cfcfa605cc",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/idle.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/leve.webp",
+          "bytes": 9068,
+          "sha256": "9430a22a719b7517d828a3983a2d2ef5b057bbe35bb85bc7ca0cde5d424f30a5",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/leve.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/morte.webp",
+          "bytes": 8004,
+          "sha256": "5546a1dbd333661d0c0d76a00ad44633f97ca2bacbabc97e58117b07ad0e42c2",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/morte.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/pesado.webp",
+          "bytes": 7652,
+          "sha256": "04752187a53fa4c238bd00103f1f54ba30351a67de250e356b24db91b0b4ab34",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/pesado.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/poses.json",
+          "bytes": 4316,
+          "sha256": "f645195d7717bdd8a2ec670fd4d91cc5393d0faef4a49234128b98c8bdeeddec",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/pular.webp",
+          "bytes": 5922,
+          "sha256": "4f27f1f62da53d24f0ca2c2d7b4b447ceb7304ab5db06b8962868488d530071b",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/pular.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/retrato-folha.webp",
+          "bytes": 43444,
+          "sha256": "7c57b0a3390cac0bdf5ea305736c16ab7d2bbfcf935dfe3f9222f91ede2fb303",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/retrato-folha.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/poses/retrato.webp",
+          "bytes": 106428,
+          "sha256": "15febbcec680f242d0502f1644acaf745a806edac53a4479df944fe53ebf9226",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/poses/retrato.webp",
+          "antes": "assets/img-14-3322e3a1f54d.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/berserk-vermelha-fora-de-uso.webp",
+          "bytes": 388620,
+          "sha256": "f5eccae7cb0e90b0ee22bca80259d84c41a0cac43a29326b6a52b1d7e8e42f76",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/berserk-vermelha-fora-de-uso.webp",
+          "antes": "assets/rei-berserk-sheet.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/berserk-vermelha-original.png",
+          "bytes": 461562,
+          "sha256": "66173689b846a65149d2b8d0af8a7edc863ac02013d67399927baca46cc438ad",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/berserk-vermelha-original.png",
+          "antes": "assets/personagens/rei-victor/folha-berserk-original.png"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/folha-copia-antiga.webp",
+          "bytes": 1162406,
+          "sha256": "34629a54c73381ed103507c431a999767a069f16d8f0282996ec29ad238c6b12",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/folha-copia-antiga.webp",
+          "antes": "assets/img-13-f89be083ee78.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/folha.webp",
+          "bytes": 1162402,
+          "sha256": "f31031e06f3f0100dbcb5ac4fd09bc6ef8e267c217a346428e56f825328d83d1",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/folha.webp",
+          "antes": "assets/asset-276b795144ec.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/idle-54-frames-removido.webp",
+          "bytes": 400422,
+          "sha256": "14b24ab3029716dfacf8e99b96484295facf8b97c0c3db841f0b9c515e2cf674",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/idle-54-frames-removido.webp",
+          "antes": "assets/asset-07644d2104a3.webp"
+        },
+        {
+          "path": "assets/personagens/rei-victor/sprites/rajada-corte-divino.mp4",
+          "bytes": 471104,
+          "sha256": "19a1b7aac3b45d23f9bb362220a68c2dd3be8ef2dfe0b77fe4fcebe15b5eb3e9",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/sprites/rajada-corte-divino.mp4",
+          "antes": "assets/rajada-rei.mp4"
+        },
+        {
+          "path": "assets/personagens/rei-victor/voz/voz.json",
+          "bytes": 516,
+          "sha256": "31b2ad28263842cafde31832d1d188d9c739c957c669f07f8339cfdab10b961d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -248,32 +370,233 @@
       "notes": "Duas formas na mesma pasta: inicial e desperta (mahoraga2). Nome do Berserk final ainda não revelado — não inventar.",
       "arquivos": [
         {
-          "path": "assets/img-17-1862e78afc1b.webp",
-          "exists": true,
-          "bytes": 21838,
-          "sha256": "3de7963cb1f137d6d1201c56cac3e8b9963ce744bbacac709e291edf0fc0d738",
-          "url": "https://isekai-vr.vercel.app/assets/img-17-1862e78afc1b.webp"
+          "path": "assets/personagens/mahoraga/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/cutscenes/.gitkeep"
         },
         {
-          "path": "assets/img-18-11854a7bbb8f.webp",
-          "exists": true,
+          "path": "assets/personagens/mahoraga/poses/andar.webp",
+          "bytes": 4634,
+          "sha256": "dada61ddd08dbd556e9f81a97fe6b8dcc31fffa197457c8430f3812cecf00b5c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/andar.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/arte.webp",
+          "bytes": 169778,
+          "sha256": "68dbc6987f42ecbea5c4bfdcc1ed52f02e14c3b63ce37abba58b535659d20927",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/arte.webp",
+          "antes": "assets/img-03-99edc88bbfa5.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/correr.webp",
+          "bytes": 4710,
+          "sha256": "9d9d04d7f83a3978369fc3fc70ff20d54a76ec4ad149cbab3b6fdafa86bb4843",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/correr.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/dano.webp",
+          "bytes": 5004,
+          "sha256": "44da2e81e3d566a0e64783cdaf6919abb040dec871ba216d064b05c862de3bc4",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/dano.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/defesa.webp",
+          "bytes": 5056,
+          "sha256": "82a9e7460d22fee38c33817ca70b9bba218413a8b8e923ce2c80a835c72e1871",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/defesa.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-andar.webp",
+          "bytes": 2856,
+          "sha256": "f0369a857af87d50988a65af28443019c151fea7493cda4fb2748e4dc1b8db1d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-andar.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-dano.webp",
+          "bytes": 3694,
+          "sha256": "9984cfc883aa303a3cdbb542a29d471e993085501f64e7ec718d4dcdc8678407",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-dano.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-defesa.webp",
+          "bytes": 3482,
+          "sha256": "eb96260305eae6fea860816b02b4f098eb8c11f4d6674feb9420cb8e8885f6f3",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-defesa.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-efeito.webp",
+          "bytes": 6916,
+          "sha256": "d5fdc92d9f61765d676518312c6514f43b48e44abaf18973e099c8e245030a7b",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-efeito.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-especial.webp",
+          "bytes": 6152,
+          "sha256": "3f332e41239fa23053e6d58678254c50be9de0b74909f1ab700faaec4beb5c58",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-especial.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-esquiva.webp",
+          "bytes": 4182,
+          "sha256": "53c4f10a9d8729fb835a2183bd962b01dcc30bbc0ee104f49bb49ae6d4bf3b7a",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-esquiva.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-idle.webp",
+          "bytes": 5052,
+          "sha256": "1b71284c34f57ba28c37f8bb108677125113280213dfbf306aab68fefa4d1832",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-idle.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-leve.webp",
+          "bytes": 3418,
+          "sha256": "fbc5ffc1b59db764eb6869bda37dc5659a35d89109e9879b6aa235122d311d05",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-leve.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-morte.webp",
+          "bytes": 1232,
+          "sha256": "00d84c37397998a471e61587c52ceb5e6cee9c4f6ffbf501be22c493ef5b537e",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-morte.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-pesado.webp",
+          "bytes": 3858,
+          "sha256": "a780702e76425ed327839355253237f3065490a30578d0e3d0ccfa7b8ee09651",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-pesado.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-pular.webp",
+          "bytes": 2864,
+          "sha256": "768b97a60db7cf42868025dd74455ccc46880fdbd0e9bc6a8dcb630a50802f89",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-pular.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-retrato-folha.webp",
+          "bytes": 19426,
+          "sha256": "406d801d23eb40c79c0477917d83f8f4457d3eab37ad40ff035fd4da5d35ba9d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-retrato-folha.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/desperto-transformacao.webp",
+          "bytes": 8196,
+          "sha256": "75094e3ca1d413558abac3e887ae8a348e0b10282cc21553c2ab2315a97e4ddb",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-transformacao.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/efeito.webp",
+          "bytes": 5254,
+          "sha256": "4eba26cd30a29469bed03fa337a3a6d55fffa7b7c0d7111b5d45ec25320d7d63",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/efeito.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/especial.webp",
+          "bytes": 6974,
+          "sha256": "14e842f3d88cf0cd0434935fe6ed4a9ee3ed05588e59d540f730775663c1d58c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/especial.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/esquiva.webp",
+          "bytes": 4054,
+          "sha256": "f40076a074a6348557376b8c860bf2b8aac4b2b0914d20e19345f3ebc41fca08",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/esquiva.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/idle.webp",
+          "bytes": 8568,
+          "sha256": "6a0846f5e6519cf9ffcb825420afb930423e943d80f891e9026035074b2d1416",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/idle.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/leve.webp",
+          "bytes": 6258,
+          "sha256": "d6d1ad1d9db7f4bd4deb1dc60697e873fd97c6bb6d1aa445a05aa0f49a3c365f",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/leve.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/morte.webp",
+          "bytes": 4542,
+          "sha256": "7d4390d266aaa26ab999b988f31c3a0a43462e7cb67336cc1c5d0151d540f1d9",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/morte.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/pesado.webp",
+          "bytes": 6818,
+          "sha256": "e4b7ebeb8e4c2546d722cb35d59872f552e0327e890fb4663c56dd7bc02599db",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/pesado.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/poses.json",
+          "bytes": 8953,
+          "sha256": "375c1d5e20484d0a5172b0f7ef090ae2642f683a90c5a2a336fd39241fd89b0c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/pular.webp",
+          "bytes": 4880,
+          "sha256": "01a671668609e034d1d5b4e28f7e8c73e83a119760cd18ae099d6b70bd63073b",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/pular.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/retrato-desperto.webp",
           "bytes": 20056,
           "sha256": "70d65bcd9f69c167322a276eac8b3d990dcb37ccb608bef7488e53bdfefa12d4",
-          "url": "https://isekai-vr.vercel.app/assets/img-18-11854a7bbb8f.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/retrato-desperto.webp",
+          "antes": "assets/img-18-11854a7bbb8f.webp"
         },
         {
-          "path": "assets/asset-e5003802f7ac.webp",
-          "exists": true,
-          "bytes": 298260,
-          "sha256": "69ffbfa399d2843e70495713523d4410d2256b55678faa29f99c6f4fd0c9e758",
-          "url": "https://isekai-vr.vercel.app/assets/asset-e5003802f7ac.webp"
+          "path": "assets/personagens/mahoraga/poses/retrato-folha.webp",
+          "bytes": 20618,
+          "sha256": "5f21a257e52dfa04e8ca85b4fd80529a013504de13af562dfbf92cf20f4ce0d7",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/retrato-folha.webp"
         },
         {
-          "path": "assets/asset-fca5572880b8.webp",
-          "exists": true,
+          "path": "assets/personagens/mahoraga/poses/retrato.webp",
+          "bytes": 21838,
+          "sha256": "3de7963cb1f137d6d1201c56cac3e8b9963ce744bbacac709e291edf0fc0d738",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/retrato.webp",
+          "antes": "assets/img-17-1862e78afc1b.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/poses/vista.webp",
+          "bytes": 7716,
+          "sha256": "3438bb752f314371cdaa0017a896defa295fb56d6321a66a4d7be3d8af82c04e",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/vista.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/sprites/folha-copia-antiga.webp",
+          "bytes": 315750,
+          "sha256": "3519b04f45dc63c55319540716fbe50a672b0f2060fea775ac17d6c49609fb70",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/sprites/folha-copia-antiga.webp",
+          "antes": "assets/img-15-d0e5d2825a5f.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/sprites/folha-desperta-copia-antiga.webp",
+          "bytes": 235774,
+          "sha256": "702f4dd1a51654264fc295c9d581baca0061bf7cb895ce07624b98bc18307259",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/sprites/folha-desperta-copia-antiga.webp",
+          "antes": "assets/img-16-b9630fcfb088.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
           "bytes": 226262,
           "sha256": "1db0ea6f343c5cf9f92cecbe38dc45c7be4f5792154f841db15cb156a8c4691b",
-          "url": "https://isekai-vr.vercel.app/assets/asset-fca5572880b8.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/sprites/folha-desperta.webp",
+          "antes": "assets/asset-fca5572880b8.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/sprites/folha.webp",
+          "bytes": 298260,
+          "sha256": "69ffbfa399d2843e70495713523d4410d2256b55678faa29f99c6f4fd0c9e758",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/sprites/folha.webp",
+          "antes": "assets/asset-e5003802f7ac.webp"
+        },
+        {
+          "path": "assets/personagens/mahoraga/voz/voz.json",
+          "bytes": 555,
+          "sha256": "34bbe812e5c2b5facdfa50b4391e8a410b594073c06f0f49685738ece34a2c9b",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -363,32 +686,285 @@
       "notes": "Folha normal + folha Demônio das Sombras.",
       "arquivos": [
         {
-          "path": "assets/img-23-6b75e799bfef.webp",
-          "exists": true,
-          "bytes": 64108,
-          "sha256": "52347e6b75563232ed82a0b028256ed571f7dde277957f85be43b40b9c4958b8",
-          "url": "https://isekai-vr.vercel.app/assets/img-23-6b75e799bfef.webp"
-        },
-        {
-          "path": "assets/asset-1cd363324773.webp",
-          "exists": true,
-          "bytes": 700960,
-          "sha256": "0e287accda2dd7f1c547d4a19838fa629b22bdd59c3d9f65364c8e82eab9cc8e",
-          "url": "https://isekai-vr.vercel.app/assets/asset-1cd363324773.webp"
-        },
-        {
-          "path": "assets/asset-792f90260a9a.webp",
-          "exists": true,
-          "bytes": 847904,
-          "sha256": "5402f0d9908c6c34837014ef5dbe12642aa2d277f3522ae4ba6607486ac63bcd",
-          "url": "https://isekai-vr.vercel.app/assets/asset-792f90260a9a.webp"
-        },
-        {
-          "path": "assets/amaterasu-transformacao.mp4",
-          "exists": true,
+          "path": "assets/personagens/amaterasu/cutscenes/transformacao.mp4",
           "bytes": 837383,
           "sha256": "1b2a6c4a5cd5a2ef88c0789957132ba1ed04d6cab0356b7ab5f992b5310bb221",
-          "url": "https://isekai-vr.vercel.app/assets/amaterasu-transformacao.mp4"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/cutscenes/transformacao.mp4",
+          "antes": "assets/amaterasu-transformacao.mp4"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/andar.webp",
+          "bytes": 5282,
+          "sha256": "c494ed9be140bb3c4e28c771f166bc2e422bd9db016b9d3c80b1430952cfe78a",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/andar.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/arte.webp",
+          "bytes": 64108,
+          "sha256": "52347e6b75563232ed82a0b028256ed571f7dde277957f85be43b40b9c4958b8",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/arte.webp",
+          "antes": "assets/img-23-6b75e799bfef.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-andar.webp",
+          "bytes": 7900,
+          "sha256": "10391d088ff3f3d89f7f07761a867ae6e77aabf5a794b32cecf5fea9d4f4deda",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-andar.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-chama.webp",
+          "bytes": 64928,
+          "sha256": "adf8bde5686ab49e0f6d0948c3ce42db828ba8e3555d02d94a9b5d05f24c953d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-chama.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-corpo.webp",
+          "bytes": 73732,
+          "sha256": "915fe8a9cdfb275725828658756cc108fd50c2e158777a13b18677643a236307",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-corpo.webp",
+          "antes": "assets/img-19-27fcba78b119.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-correr.webp",
+          "bytes": 8538,
+          "sha256": "6def751bcab234b4961386e39cee66cce0b9d4cfd64e252c71eea5035e6c65b7",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-correr.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-dano.webp",
+          "bytes": 9640,
+          "sha256": "7cf7216fecbe2638a112969b7bebd204095fb4d9d9a8a19dbe76a47b2899939f",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-dano.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-defesa.webp",
+          "bytes": 10502,
+          "sha256": "4ea0836d47c8c8441f9afa246f215717ea8b39b07cb8852f3bf18c7f57065094",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-defesa.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-dominio.webp",
+          "bytes": 93562,
+          "sha256": "93a6035c1274c4022c485c23350e47efd6956049fed5c0773247f31844c81d27",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-dominio.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-efeito.webp",
+          "bytes": 8268,
+          "sha256": "7d4685ab176761aa39f9bd3f5dd604ff2f4baf1031fc81dac9f9ffb0645868fc",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-efeito.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-esquiva.webp",
+          "bytes": 6436,
+          "sha256": "3df58d225034a93c371e6c32b343f26771b0ba2b5de5801668cb74b2dfb1e1d3",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-esquiva.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-idle.webp",
+          "bytes": 8714,
+          "sha256": "e2b9a07d6fef3dafc8520ccf05640c3f3973c1593d5b31753bbbbaad35d0ed02",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-idle.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-leve.webp",
+          "bytes": 7592,
+          "sha256": "1ec87e159495970b5cec5add5f0ce0d2ecef0266439ae827325e15812586872f",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-leve.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-morte.webp",
+          "bytes": 10616,
+          "sha256": "887e97e10586114c7cfda27f3eae0e7980254ac1c34773ea814cd76963dda4a0",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-morte.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-pesado.webp",
+          "bytes": 11170,
+          "sha256": "293cf59791b1a2afa6d1eec366a141fb7aacde95c3df21115b06b313ac8537cf",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-pesado.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-pular.webp",
+          "bytes": 6776,
+          "sha256": "5a5ef259f5fed64bc48f5ec6249de3f6a0c956b970b0bfdd2a3404bfe9c8490a",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-pular.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-rosto.webp",
+          "bytes": 107792,
+          "sha256": "e91f8f73e28f373e05dcb9abfe60cc5513067856b0002d6272d7ffd3e2a00281",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-rosto.webp",
+          "antes": "assets/img-20-7c3174e2af64.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-suprema.webp",
+          "bytes": 47210,
+          "sha256": "b88e1b55e5adee69abb83eb4313095e76000bd93ee83c37348420cb017a2d562",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-suprema.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-teleporte.webp",
+          "bytes": 6142,
+          "sha256": "ff335078f4241bcf90360a8731ba2df99f64c8ab6064a13495c7b54a1e29496c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-teleporte.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk-transformacao.webp",
+          "bytes": 14516,
+          "sha256": "d4e0c1f8b03b455792cdd30ffcc7235d47a5edc124e004be634bea48564f30b8",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk-transformacao.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/berserk.webp",
+          "bytes": 61318,
+          "sha256": "40880f3d8c861dce86d21ef54fe33ece99c9d86c345a4f36763fb61728088ff4",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/berserk.webp",
+          "antes": "assets/img-22-d95d22930d79.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/chama.webp",
+          "bytes": 11664,
+          "sha256": "61ba49c8628f5c4463f95b92c2edbc363fe46061f7a04b4520e3aa7491b722be",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/chama.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/correr.webp",
+          "bytes": 7254,
+          "sha256": "f5eb84f69898900b76855238b04bfa61fbc99bd48725f98adb8253ded3ef3983",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/correr.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/dano.webp",
+          "bytes": 6550,
+          "sha256": "8b87eb9a585198d673a785c9b61798eed3f489bc57871bf987001f4bd95f3f59",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/dano.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/defesa.webp",
+          "bytes": 5752,
+          "sha256": "4a1cacacbf7704e63d6b5b77b9fdd6f17d7086b32ab1b7d47fa6d140b60bb895",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/defesa.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/dominio.webp",
+          "bytes": 86236,
+          "sha256": "1fe2e7311764ca9f005e0ab35cca56f7c860f876513ef595d950e216b4e14aa5",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/dominio.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/efeito.webp",
+          "bytes": 4922,
+          "sha256": "cc9355233fa274a9b7722a25e402edb64724819c957722c98594b9b08e3997e2",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/efeito.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/esquiva.webp",
+          "bytes": 5840,
+          "sha256": "5e690cce8f7b0de78ee1f07c3954efaa36446108c3af413fe0fab2f38daabdc5",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/esquiva.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/idle.webp",
+          "bytes": 6702,
+          "sha256": "bb48be737f20987707221f07f4418fcebcfc3486f7d1d27a8c200d7f4cf94d4c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/idle.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/leve.webp",
+          "bytes": 6754,
+          "sha256": "45916eb3fc487d1a0e0cfc305dd17c9b4978aab6d78ba81c8fc2a36e4cc1c3b1",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/leve.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/morte.webp",
+          "bytes": 6172,
+          "sha256": "ced6e563fef4906ead68b8209aca36049d610e90639b81bd7cf220f6af172bbe",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/morte.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/pesado.webp",
+          "bytes": 10290,
+          "sha256": "3fae22935ace0cb73ac347eee1bd7315b7490157baf6a4ba41b2156d486dd5ef",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/pesado.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/poses.json",
+          "bytes": 10600,
+          "sha256": "b44ad824d4c7875d94ede06426d4989fbcb7f585199f68a94ee63568e70f2cf7",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/pular.webp",
+          "bytes": 5322,
+          "sha256": "3a6643946c52f89de3c6891ad341804205554ebc1ed8970300cdcdeb35cec2c3",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/pular.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/retrato.webp",
+          "bytes": 31380,
+          "sha256": "de7d0d433470ceac516f87ebf995d7394e560978e4634aed6bc28fdd965d3bf2",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/retrato.webp",
+          "antes": "assets/img-24-494c11a5f99b.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/suprema.webp",
+          "bytes": 18050,
+          "sha256": "d7aba9f2a6d9a9bc62d4581e79138b714cf44644a17d5ba9d6dafb9873fe95b0",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/suprema.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/teleporte.webp",
+          "bytes": 9092,
+          "sha256": "6f2d01d93a571def7c8a77165686fc16fa3d322d3be88ebda786b5cea5ea794d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/teleporte.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/poses/transformacao.webp",
+          "bytes": 8518,
+          "sha256": "c3b0350dafcfb5f636f40f4f2e3ab5cac015b013a122bee35ce392fd2f546575",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/poses/transformacao.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/sprites/efeitos.webp",
+          "bytes": 1196252,
+          "sha256": "971be853c832ce8c3611eea261f77996a3b7c4bab0b905046fda0104d6a96c58",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/sprites/efeitos.webp",
+          "antes": "assets/img-21-d69decc2171d.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/sprites/folha-berserk-copia-antiga.webp",
+          "bytes": 818316,
+          "sha256": "b8193966d29dcad3e56c261d608f269f2d794bbd9a639aeddaa08a8156bb615c",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/sprites/folha-berserk-copia-antiga.webp",
+          "antes": "assets/img-26-1cd2f5aaaff2.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+          "bytes": 847904,
+          "sha256": "5402f0d9908c6c34837014ef5dbe12642aa2d277f3522ae4ba6607486ac63bcd",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/sprites/folha-berserk.webp",
+          "antes": "assets/asset-792f90260a9a.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/sprites/folha-copia-antiga.webp",
+          "bytes": 668074,
+          "sha256": "be7b1f8b6e271bb03e5526bc8524b7fdfc4fad0c2be6f6688667813751b14cc0",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/sprites/folha-copia-antiga.webp",
+          "antes": "assets/img-25-dadf4d0ec257.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/sprites/folha.webp",
+          "bytes": 700960,
+          "sha256": "0e287accda2dd7f1c547d4a19838fa629b22bdd59c3d9f65364c8e82eab9cc8e",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/sprites/folha.webp",
+          "antes": "assets/asset-1cd363324773.webp"
+        },
+        {
+          "path": "assets/personagens/amaterasu/voz/voz.json",
+          "bytes": 515,
+          "sha256": "dc0fd66e6d0b92d4738df372d97be75f6376794f768e5aef1e405c3750214128",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/amaterasu/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -456,11 +1032,42 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-04-a607b6348d52.webp",
-          "exists": true,
+          "path": "assets/personagens/heroi/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/heroi/poses/batalha.webp",
+          "bytes": 84454,
+          "sha256": "dd27a77c99720add49eaff051b01f164ffa629383cd4823ac1de7e3c7687d8e9",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/poses/batalha.webp",
+          "antes": "assets/img-11-c79d7680718f.webp"
+        },
+        {
+          "path": "assets/personagens/heroi/poses/poses.json",
+          "bytes": 520,
+          "sha256": "e23449687cdfbed7111c3a7041a952db6a27ac72b14248e5408290dce4f2117d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/heroi/poses/retrato.webp",
           "bytes": 60732,
           "sha256": "9af19cd4dedfe7c537077a985ad2710363dddfb45100581861191ff98a24a0f9",
-          "url": "https://isekai-vr.vercel.app/assets/img-04-a607b6348d52.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/poses/retrato.webp",
+          "antes": "assets/img-04-a607b6348d52.webp"
+        },
+        {
+          "path": "assets/personagens/heroi/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/heroi/voz/voz.json",
+          "bytes": 520,
+          "sha256": "ecda3d81c75657190ea66bba34430937dd390db545839bfebebdd6edf72a94a4",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/heroi/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -528,11 +1135,35 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-05-4c1a5e3b1b91.webp",
-          "exists": true,
+          "path": "assets/personagens/cacadora/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/cacadora/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/cacadora/poses/poses.json",
+          "bytes": 521,
+          "sha256": "4cca58ea581c71038da43131fc1248760edbee3ecbe89e52f7d7f7469c928bea",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/cacadora/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/cacadora/poses/retrato.webp",
           "bytes": 99164,
           "sha256": "64ad25dc92dd51ee5597e8b7561fd11a77c20952aa4a598affe580ac4c8f3cfe",
-          "url": "https://isekai-vr.vercel.app/assets/img-05-4c1a5e3b1b91.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/cacadora/poses/retrato.webp",
+          "antes": "assets/img-05-4c1a5e3b1b91.webp"
+        },
+        {
+          "path": "assets/personagens/cacadora/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/cacadora/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/cacadora/voz/voz.json",
+          "bytes": 520,
+          "sha256": "1695daa0956dcebf85288b44497ee43fba5e06dee5457870d7a144359ee22d24",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/cacadora/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -601,11 +1232,35 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-06-d7e10d652a12.webp",
-          "exists": true,
+          "path": "assets/personagens/sombra/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/sombra/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/sombra/poses/poses.json",
+          "bytes": 518,
+          "sha256": "1c1f7647714914c0eea185401f77fd0c10755e1cfda8c281af33e615568be7d9",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/sombra/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/sombra/poses/retrato.webp",
           "bytes": 67582,
           "sha256": "40cfe29bf3f5f66016510219d22d8b1139f499849f62bb7bca6af2d4b089726f",
-          "url": "https://isekai-vr.vercel.app/assets/img-06-d7e10d652a12.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/sombra/poses/retrato.webp",
+          "antes": "assets/img-06-d7e10d652a12.webp"
+        },
+        {
+          "path": "assets/personagens/sombra/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/sombra/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/sombra/voz/voz.json",
+          "bytes": 536,
+          "sha256": "b034bee25e24260cbd0bb8b18f78034094835084d87ccb34d26ac8612af4e499",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/sombra/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -673,11 +1328,35 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-07-dd12cb9b5620.webp",
-          "exists": true,
+          "path": "assets/personagens/goblin/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/goblin/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/goblin/poses/poses.json",
+          "bytes": 516,
+          "sha256": "20e21d0e5f2128c00fa2b44f32ecf88d53d9bad60f696b7ff8fd47d2038e23ef",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/goblin/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/goblin/poses/retrato.webp",
           "bytes": 67146,
           "sha256": "eb1d4bf72519f0b9b95c7873e7d2d9a1ed56e8bfc1124ca0b04df8e63372c16d",
-          "url": "https://isekai-vr.vercel.app/assets/img-07-dd12cb9b5620.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/goblin/poses/retrato.webp",
+          "antes": "assets/img-07-dd12cb9b5620.webp"
+        },
+        {
+          "path": "assets/personagens/goblin/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/goblin/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/goblin/voz/voz.json",
+          "bytes": 516,
+          "sha256": "adaf3f9618158b1daf6883498a37d412d86ea27745be3ec11a79e751d6e9db6f",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/goblin/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -746,11 +1425,35 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-08-45548528159b.webp",
-          "exists": true,
+          "path": "assets/personagens/lobo/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/lobo/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/lobo/poses/poses.json",
+          "bytes": 514,
+          "sha256": "09fd87c326e39451f8b9d141d3a5208129bd82789287c59ceec4d444a6fdaca5",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/lobo/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/lobo/poses/retrato.webp",
           "bytes": 57640,
           "sha256": "ab89ea7019f867e06091152211d7d9b8eeeb904386e8a522e0fda9cf4a1fa979",
-          "url": "https://isekai-vr.vercel.app/assets/img-08-45548528159b.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/lobo/poses/retrato.webp",
+          "antes": "assets/img-08-45548528159b.webp"
+        },
+        {
+          "path": "assets/personagens/lobo/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/lobo/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/lobo/voz/voz.json",
+          "bytes": 528,
+          "sha256": "1b8f388b2e73ac1d35612dbd0201ab27d800e56b3b685e973304cd63f4a3f29d",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/lobo/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -819,11 +1522,42 @@
       "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
       "arquivos": [
         {
-          "path": "assets/img-10-5395251ecc34.webp",
-          "exists": true,
+          "path": "assets/personagens/golem/cutscenes/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/cutscenes/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/golem/poses/batalha.webp",
           "bytes": 134226,
           "sha256": "3741d5cb291300eecf60cc43cfd1e63b5bd98aa300cee5f13f35bc419a514159",
-          "url": "https://isekai-vr.vercel.app/assets/img-10-5395251ecc34.webp"
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/poses/batalha.webp",
+          "antes": "assets/img-10-5395251ecc34.webp"
+        },
+        {
+          "path": "assets/personagens/golem/poses/poses.json",
+          "bytes": 515,
+          "sha256": "5a77f32c9bc0266dd5b4a991049c6e00296ea15f99b8ad236f3bde14c9f3efcd",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/poses/poses.json"
+        },
+        {
+          "path": "assets/personagens/golem/poses/retrato.webp",
+          "bytes": 104680,
+          "sha256": "c47e94502c437efc482b3c9361a08754bbd56b686bb14e36f4f2cbf0810f7fa6",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/poses/retrato.webp",
+          "antes": "assets/img-09-f7ad3b15ad0f.webp"
+        },
+        {
+          "path": "assets/personagens/golem/sprites/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/sprites/.gitkeep"
+        },
+        {
+          "path": "assets/personagens/golem/voz/voz.json",
+          "bytes": 531,
+          "sha256": "447988ca9f5679d2c649dbe171b29ccfe16175dc81ff0a4fe8b2d25922103a54",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/golem/voz/voz.json"
         }
       ],
       "voz_humores": [
@@ -841,5 +1575,264 @@
         "voz/dano.mp3"
       ]
     }
-  ]
+  ],
+  "mapa_antigo_para_novo": [
+    {
+      "antes": "assets/amaterasu-transformacao.mp4",
+      "agora": "assets/personagens/amaterasu/cutscenes/transformacao.mp4",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-1cd363324773.webp",
+      "agora": "assets/personagens/amaterasu/sprites/folha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-276b795144ec.webp",
+      "agora": "assets/personagens/rei-victor/sprites/folha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-4dfd21b8bf7b.webp",
+      "agora": "assets/mundo/abertura/acordar-na-vila.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-52c7a90246ea.webp",
+      "agora": "assets/mundo/abertura/masmorras.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-792f90260a9a.webp",
+      "agora": "assets/personagens/amaterasu/sprites/folha-berserk.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-e11ea6cf5a12.webp",
+      "agora": "assets/mundo/abertura/rei-no-castelo.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-e5003802f7ac.webp",
+      "agora": "assets/personagens/mahoraga/sprites/folha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/asset-fca5572880b8.webp",
+      "agora": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/dominio-rei-loop.mp4",
+      "agora": "assets/personagens/rei-victor/cutscenes/dominio-loop.mp4",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-01-1c2ac62ab9f5.webp",
+      "agora": "assets/mundo/cenarios/vila.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-02-723a004df58a.webp",
+      "agora": "assets/personagens/rei-victor/poses/arte.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-03-99edc88bbfa5.webp",
+      "agora": "assets/personagens/mahoraga/poses/arte.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-04-a607b6348d52.webp",
+      "agora": "assets/personagens/heroi/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-05-4c1a5e3b1b91.webp",
+      "agora": "assets/personagens/cacadora/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-06-d7e10d652a12.webp",
+      "agora": "assets/personagens/sombra/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-07-dd12cb9b5620.webp",
+      "agora": "assets/personagens/goblin/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-08-45548528159b.webp",
+      "agora": "assets/personagens/lobo/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-09-f7ad3b15ad0f.webp",
+      "agora": "assets/personagens/golem/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-10-5395251ecc34.webp",
+      "agora": "assets/personagens/golem/poses/batalha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-11-c79d7680718f.webp",
+      "agora": "assets/personagens/heroi/poses/batalha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-12-e73c0485a01d.webp",
+      "agora": "assets/personagens/rei-victor/poses/batalha.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-14-3322e3a1f54d.webp",
+      "agora": "assets/personagens/rei-victor/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-17-1862e78afc1b.webp",
+      "agora": "assets/personagens/mahoraga/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-18-11854a7bbb8f.webp",
+      "agora": "assets/personagens/mahoraga/poses/retrato-desperto.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-22-d95d22930d79.webp",
+      "agora": "assets/personagens/amaterasu/poses/berserk.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-23-6b75e799bfef.webp",
+      "agora": "assets/personagens/amaterasu/poses/arte.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/img-24-494c11a5f99b.webp",
+      "agora": "assets/personagens/amaterasu/poses/retrato.webp",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/rajada-rei.mp4",
+      "agora": "assets/personagens/rei-victor/sprites/rajada-corte-divino.mp4",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/rei-berserk.mp4",
+      "agora": "assets/personagens/rei-victor/cutscenes/berserk.mp4",
+      "usado_no_jogo": true
+    },
+    {
+      "antes": "assets/arena-rei.webp",
+      "agora": "assets/personagens/rei-victor/arena/arena.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/dominio-rei.webp",
+      "agora": "assets/personagens/rei-victor/arena/dominio.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/efeitos-dominio-rei.webp",
+      "agora": "assets/personagens/rei-victor/arena/efeitos-dominio.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/efeitos-dominio-rei.png",
+      "agora": "assets/personagens/rei-victor/arena/efeitos-dominio.png",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/rei-berserk-sheet.webp",
+      "agora": "assets/personagens/rei-victor/sprites/berserk-vermelha-fora-de-uso.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/asset-07644d2104a3.webp",
+      "agora": "assets/personagens/rei-victor/sprites/idle-54-frames-removido.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-13-f89be083ee78.webp",
+      "agora": "assets/personagens/rei-victor/sprites/folha-copia-antiga.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-15-d0e5d2825a5f.webp",
+      "agora": "assets/personagens/mahoraga/sprites/folha-copia-antiga.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-16-b9630fcfb088.webp",
+      "agora": "assets/personagens/mahoraga/sprites/folha-desperta-copia-antiga.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-19-27fcba78b119.webp",
+      "agora": "assets/personagens/amaterasu/poses/berserk-corpo.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-20-7c3174e2af64.webp",
+      "agora": "assets/personagens/amaterasu/poses/berserk-rosto.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-21-d69decc2171d.webp",
+      "agora": "assets/personagens/amaterasu/sprites/efeitos.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-25-dadf4d0ec257.webp",
+      "agora": "assets/personagens/amaterasu/sprites/folha-copia-antiga.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/img-26-1cd2f5aaaff2.webp",
+      "agora": "assets/personagens/amaterasu/sprites/folha-berserk-copia-antiga.webp",
+      "usado_no_jogo": false
+    },
+    {
+      "antes": "assets/personagens/rei-victor/folha-berserk-original.png",
+      "agora": "assets/personagens/rei-victor/sprites/berserk-vermelha-original.png",
+      "usado_no_jogo": false
+    }
+  ],
+  "mundo": {
+    "arquivos": [
+      {
+        "path": "assets/mundo/abertura/acordar-na-vila.webp",
+        "bytes": 335424,
+        "sha256": "791374293686da79e4c7285f4389bc9ebe5b679368bd61366cf60aa376308921",
+        "url": "https://isekai-vr.vercel.app/assets/mundo/abertura/acordar-na-vila.webp"
+      },
+      {
+        "path": "assets/mundo/abertura/masmorras.webp",
+        "bytes": 282766,
+        "sha256": "1f894e5f5a431d9d1372d9d74704b6095a721f7397ee6820ed86157bf2a14e05",
+        "url": "https://isekai-vr.vercel.app/assets/mundo/abertura/masmorras.webp"
+      },
+      {
+        "path": "assets/mundo/abertura/rei-no-castelo.webp",
+        "bytes": 271008,
+        "sha256": "516afce04fe3fc879c5ff416cf146eac2aba337acaaf954dcb00397ec11c1a36",
+        "url": "https://isekai-vr.vercel.app/assets/mundo/abertura/rei-no-castelo.webp"
+      },
+      {
+        "path": "assets/mundo/cenarios/vila.webp",
+        "bytes": 406330,
+        "sha256": "28ecc846364c37e3ac0f232b612ea44a2b45f2dc82b8a95667e5ea2cfc2d2385",
+        "url": "https://isekai-vr.vercel.app/assets/mundo/cenarios/vila.webp"
+      }
+    ]
+  },
+  "compatibilidade": {
+    "fallback": "window.ASSET_FALLBACK no <head> do index.html (novo -> antigo) para img/video, loadImg, CSS em camadas e pacote de download",
+    "arquivos_antigos": "mantidos na raiz de assets/; apagar só após upload dos novos + verificação 200"
+  }
 }

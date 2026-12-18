@@ -1,11 +1,14 @@
 # Personagens do Isekai VR
 
-Organização por personagem, sem quebrar link nenhum: os arquivos vivos
-continuam em `assets/...` com o mesmo nome; aqui fica o mapa de cada um
-(poses, nomes, voz, arquivos) em `manifest.json` + README de cada pasta.
+Organização de verdade (18/12/2026): cada personagem mora na sua pasta e o jogo
+carrega os arquivos de lá, com nomes claros. Os arquivos antigos de nome estranho
+(`asset-…`, `img-…`) continuam na raiz de `assets/` só como compatibilidade
+(fallback no `index.html`) até os novos serem conferidos no ar.
 
-Estrutura de cada pasta: `poses/` `sprites/` `voz/` `cutscenes/` + `README.md`.
-Arquivo novo nasce na pasta do personagem e é registrado no manifest.
+Estrutura de cada pasta: `poses/` (idle, andar, leve… + retrato/arte),
+`sprites/` (folha de animação), `voz/` (`voz.json` + mp3 futuros),
+`cutscenes/` (vídeos) + `README.md`. Cenários/abertura: `assets/mundo/`.
+Mapa completo antigo→novo: `manifest.json`.
 
 - [REI VICTOR](rei-victor/README.md) — O Escudo do Mundo (mana 300)
 - [MAHORAGA / MAHORAGA DESPERTO](mahoraga/README.md) — A Sombra que se Adapta (mana 300)

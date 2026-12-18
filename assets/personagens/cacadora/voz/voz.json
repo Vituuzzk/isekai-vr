@@ -1,0 +1,26 @@
+{
+  "personagem": "A CAÇADORA",
+  "voz_atual": "sintetizada no index.html (VOICES + sVoice)",
+  "parametros": {
+    "f0": 205,
+    "f1": 820,
+    "f2": 1320,
+    "rough": 0.08,
+    "vol": 0.9
+  },
+  "humores": [
+    "atk",
+    "hurt",
+    "block",
+    "ko",
+    "win",
+    "berserk"
+  ],
+  "arquivos_planejados": [
+    "voz/entrada.mp3",
+    "voz/berserk.mp3",
+    "voz/vitoria.mp3",
+    "voz/dano.mp3"
+  ],
+  "nota": "Pra trocar por voz gravada: colocar entrada.mp3, berserk.mp3, vitoria.mp3, dano.mp3 nesta pasta."
+}

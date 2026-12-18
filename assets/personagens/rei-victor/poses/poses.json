@@ -1,0 +1,179 @@
+{
+  "personagem": "REI VICTOR",
+  "poses_recortadas": [
+    {
+      "pose": "retrato-folha",
+      "arquivo": "assets/personagens/rei-victor/poses/retrato-folha.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        2,
+        278,
+        368
+      ]
+    },
+    {
+      "pose": "idle",
+      "arquivo": "assets/personagens/rei-victor/poses/idle.webp",
+      "frames_na_folha": 8,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        374,
+        96,
+        164
+      ]
+    },
+    {
+      "pose": "andar",
+      "arquivo": "assets/personagens/rei-victor/poses/andar.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        542,
+        120,
+        160
+      ]
+    },
+    {
+      "pose": "correr",
+      "arquivo": "assets/personagens/rei-victor/poses/correr.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        706,
+        98,
+        118
+      ]
+    },
+    {
+      "pose": "pular",
+      "arquivo": "assets/personagens/rei-victor/poses/pular.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        848,
+        102,
+        120
+      ]
+    },
+    {
+      "pose": "dash",
+      "arquivo": "assets/personagens/rei-victor/poses/dash.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        984,
+        102,
+        104
+      ]
+    },
+    {
+      "pose": "leve",
+      "arquivo": "assets/personagens/rei-victor/poses/leve.webp",
+      "frames_na_folha": 6,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1116,
+        134,
+        126
+      ]
+    },
+    {
+      "pose": "pesado",
+      "arquivo": "assets/personagens/rei-victor/poses/pesado.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1302,
+        136,
+        116
+      ]
+    },
+    {
+      "pose": "defesa",
+      "arquivo": "assets/personagens/rei-victor/poses/defesa.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1422,
+        116,
+        136
+      ]
+    },
+    {
+      "pose": "dano",
+      "arquivo": "assets/personagens/rei-victor/poses/dano.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1562,
+        110,
+        130
+      ]
+    },
+    {
+      "pose": "morte",
+      "arquivo": "assets/personagens/rei-victor/poses/morte.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1696,
+        114,
+        134
+      ]
+    },
+    {
+      "pose": "especial",
+      "arquivo": "assets/personagens/rei-victor/poses/especial.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        1870,
+        134,
+        162
+      ]
+    },
+    {
+      "pose": "efeito",
+      "arquivo": "assets/personagens/rei-victor/poses/efeito.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/rei-victor/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        2,
+        2036,
+        152,
+        150
+      ]
+    }
+  ],
+  "poses_na_folha": {
+    "folha": {
+      "portrait": 1,
+      "parado": 8,
+      "andar": 4,
+      "correr": 4,
+      "pular": 4,
+      "dash": 4,
+      "leve": 6,
+      "pesado": 5,
+      "defesa": 4,
+      "hit": 4,
+      "morte": 5,
+      "especial": 5,
+      "efeito": 4
+    }
+  },
+  "nota": "Arquivo <pose>.webp = primeiro frame da folha, pra referência/edição. O jogo anima pela folha em sprites/. Sem folha própria: poses padrão listadas em poses_na_folha."
+}

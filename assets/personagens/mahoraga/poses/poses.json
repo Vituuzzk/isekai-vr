@@ -1,0 +1,363 @@
+{
+  "personagem": "MAHORAGA / MAHORAGA DESPERTO",
+  "poses_recortadas": [
+    {
+      "pose": "retrato-folha",
+      "arquivo": "assets/personagens/mahoraga/poses/retrato-folha.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        4,
+        196,
+        349
+      ]
+    },
+    {
+      "pose": "idle",
+      "arquivo": "assets/personagens/mahoraga/poses/idle.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        358,
+        113,
+        179
+      ]
+    },
+    {
+      "pose": "vista",
+      "arquivo": "assets/personagens/mahoraga/poses/vista.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        541,
+        114,
+        180
+      ]
+    },
+    {
+      "pose": "andar",
+      "arquivo": "assets/personagens/mahoraga/poses/andar.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        731,
+        88,
+        129
+      ]
+    },
+    {
+      "pose": "correr",
+      "arquivo": "assets/personagens/mahoraga/poses/correr.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        865,
+        105,
+        133
+      ]
+    },
+    {
+      "pose": "pular",
+      "arquivo": "assets/personagens/mahoraga/poses/pular.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1024,
+        88,
+        122
+      ]
+    },
+    {
+      "pose": "leve",
+      "arquivo": "assets/personagens/mahoraga/poses/leve.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1159,
+        129,
+        128
+      ]
+    },
+    {
+      "pose": "pesado",
+      "arquivo": "assets/personagens/mahoraga/poses/pesado.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1296,
+        134,
+        135
+      ]
+    },
+    {
+      "pose": "defesa",
+      "arquivo": "assets/personagens/mahoraga/poses/defesa.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1435,
+        89,
+        127
+      ]
+    },
+    {
+      "pose": "esquiva",
+      "arquivo": "assets/personagens/mahoraga/poses/esquiva.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1566,
+        90,
+        122
+      ]
+    },
+    {
+      "pose": "dano",
+      "arquivo": "assets/personagens/mahoraga/poses/dano.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1692,
+        92,
+        125
+      ]
+    },
+    {
+      "pose": "morte",
+      "arquivo": "assets/personagens/mahoraga/poses/morte.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1821,
+        82,
+        127
+      ]
+    },
+    {
+      "pose": "especial",
+      "arquivo": "assets/personagens/mahoraga/poses/especial.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1959,
+        100,
+        165
+      ]
+    },
+    {
+      "pose": "efeito",
+      "arquivo": "assets/personagens/mahoraga/poses/efeito.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha.webp",
+      "recorte_primeiro_frame": [
+        4,
+        2142,
+        123,
+        129
+      ]
+    },
+    {
+      "pose": "desperto-transformacao",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-transformacao.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        100,
+        124,
+        172
+      ]
+    },
+    {
+      "pose": "desperto-retrato-folha",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-retrato-folha.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        276,
+        222,
+        243
+      ]
+    },
+    {
+      "pose": "desperto-idle",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-idle.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        526,
+        95,
+        119
+      ]
+    },
+    {
+      "pose": "desperto-andar",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-andar.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        651,
+        84,
+        87
+      ]
+    },
+    {
+      "pose": "desperto-pular",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-pular.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        746,
+        68,
+        94
+      ]
+    },
+    {
+      "pose": "desperto-leve",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-leve.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        852,
+        98,
+        94
+      ]
+    },
+    {
+      "pose": "desperto-pesado",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-pesado.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        962,
+        123,
+        94
+      ]
+    },
+    {
+      "pose": "desperto-especial",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-especial.webp",
+      "frames_na_folha": 4,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1082,
+        171,
+        94
+      ]
+    },
+    {
+      "pose": "desperto-defesa",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-defesa.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1182,
+        66,
+        98
+      ]
+    },
+    {
+      "pose": "desperto-esquiva",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-esquiva.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1295,
+        95,
+        95
+      ]
+    },
+    {
+      "pose": "desperto-dano",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-dano.webp",
+      "frames_na_folha": 3,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1394,
+        77,
+        106
+      ]
+    },
+    {
+      "pose": "desperto-morte",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-morte.webp",
+      "frames_na_folha": 2,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1505,
+        67,
+        29
+      ]
+    },
+    {
+      "pose": "desperto-efeito",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-efeito.webp",
+      "frames_na_folha": 5,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
+      "recorte_primeiro_frame": [
+        4,
+        1542,
+        123,
+        107
+      ]
+    }
+  ],
+  "poses_na_folha": {
+    "folha": {
+      "portrait": 1,
+      "idle": 4,
+      "vista": 4,
+      "andar": 5,
+      "correr": 5,
+      "pular": 5,
+      "leve": 4,
+      "pesado": 2,
+      "defesa": 3,
+      "esquiva": 3,
+      "hit": 3,
+      "morte": 4,
+      "especial": 5,
+      "efeito": 5
+    },
+    "folha_desperta": {
+      "transform": 5,
+      "portrait": 1,
+      "idle": 4,
+      "andar": 4,
+      "pular": 3,
+      "leve": 3,
+      "pesado": 3,
+      "especial": 4,
+      "defesa": 3,
+      "esquiva": 3,
+      "hit": 3,
+      "morte": 2,
+      "efeito": 5
+    }
+  },
+  "nota": "Arquivo <pose>.webp = primeiro frame da folha, pra referência/edição. O jogo anima pela folha em sprites/. Sem folha própria: poses padrão listadas em poses_na_folha."
+}
