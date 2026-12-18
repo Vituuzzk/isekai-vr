@@ -487,14 +487,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd9
 #amaCut .amaCutTitle{position:absolute;left:0;right:0;top:max(18px,env(safe-area-inset-top,0px));text-align:center;pointer-events:none;padding:0 16px}
 #amaCut .amaCutTitle b{display:block;font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(13px,3.4vw,24px);line-height:1.7;color:#ff5c6c;text-shadow:0 3px 0 #2a0d16,0 0 26px rgba(255,42,60,.8)}
 #amaCut .amaCutTitle span{display:block;font-size:clamp(19px,4vw,27px);font-style:italic;color:#f4d8dc;text-shadow:0 2px 8px #000}
-#amaCutSkip{position:absolute;z-index:20;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:13px;color:#fff;background:rgba(42,13,22,.92);
-  border:3px solid #ff2a3c;padding:16px 22px;cursor:pointer;min-height:56px;touch-action:none;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#amaCutSkip:active{background:#6a1420}
 #amaCut.rei .amaCutTitle b{color:#ffd970;text-shadow:0 3px 0 #2a1a05,0 0 26px rgba(255,190,60,.9)}
 #amaCut.rei .amaCutTitle span{color:#fff3d6}
-#amaCut.rei #amaCutSkip{border-color:#ffd970}
 #amaCut video[hidden]{display:none}
 
 /* tela animada de ativacao do Modo Berserk (cada personagem, sua cor) */
@@ -588,11 +582,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd9
 .supNote{font-family:"Silkscreen","Rajdhani",sans-serif;font-size:clamp(10px,1.8vw,13px);line-height:1.9;
   color:var(--sup);margin-top:12px;opacity:0;animation:supFadeUp .5s ease 1.3s both}
 @keyframes supFadeUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
-#supCutSkip{position:absolute;z-index:5;right:16px;
-  bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  font-family:"Silkscreen","Rajdhani",sans-serif;font-size:12px;color:#fff;background:rgba(10,6,18,.88);
-  border:3px solid var(--sup);padding:14px 18px;cursor:pointer;min-height:48px}
-#supCutSkip:active{background:rgba(60,44,10,.95)}
 @media(max-width:640px){
  .supPortrait{flex-basis:48%}
  .supPortrait img{max-height:76vh}
@@ -687,7 +676,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd9
 @media(max-width:640px){#cutText .txt{min-height:calc(2.05em*4)}}
 #cutText .row{max-width:900px;margin:12px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #cutText .row .btn{flex:1 1 150px;white-space:nowrap}
-#cutSkip.ghost{visibility:hidden}
+#cutNext[disabled]{visibility:hidden} /* abertura nao pulavel: botao so no titulo */
 #cutDots{display:flex;gap:7px}
 @media(max-width:640px){#cutDots{order:-1;width:100%;justify-content:center}
   #cutText .row .btn{flex:1 1 130px;padding:10px 8px;font-size:21px}}
@@ -1699,9 +1688,8 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
     <div id="cutCap"></div>
     <div class="txt" id="cutTxt"></div>
     <div class="row">
-      <button class="btn" id="cutSkip">Pular abertura</button>
       <div id="cutDots" aria-hidden="true"></div>
-      <button class="btn gold" id="cutNext">Continuar ▼</button>
+      <button class="btn gold" id="cutNext" disabled>▶ Acordar no mundo</button>
     </div>
   </div>
 </div>
@@ -1739,7 +1727,6 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
   <video id="reiCutVideo" src="assets/personagens/rei-victor/cutscenes/berserk.mp4" poster="assets/personagens/rei-victor/poses/batalha.webp" preload="none" playsinline webkit-playsinline muted disablepictureinpicture hidden></video>
   <div class="amaCutShade"></div>
   <div class="amaCutTitle"><b id="amaCutTitleB">MODO BERSERK<br>DEMÔNIO DAS SOMBRAS</b><span id="amaCutTitleSpan">“Agora... eu sou o demônio.”</span></div>
-  <button id="amaCutSkip" type="button">PULAR ▸▸</button>
 </div>
 
 <!-- tela animada de ativacao do Modo Berserk -->
@@ -1796,7 +1783,6 @@ body.fightVertical #arenaWrap{width:min(100%,calc((100dvh - 230px)*16/9));margin
   </div>
   <div class="supParts" id="supCutParts" aria-hidden="true"></div>
   <div class="supFlash"></div>
-  <button id="supCutSkip" type="button">PULAR ▸▸</button>
 </div>
 <!-- arena online: sala P2P com codigo -->
 <div class="modal" id="onlineModal" role="dialog" aria-modal="true" aria-label="Arena online">
@@ -3322,9 +3308,11 @@ function gainXp(x){
    Tres artes em tela cheia (masmorras surgindo, acordar na vila,
    o Rei olhando o reino) com zoom lento, crossfade entre cenas,
    texto pixelado palavra por palavra com sonzinho e tela de titulo.
-   Avanca sozinha depois do tempo de leitura; toque/clique avanca
-   (o primeiro completa a frase), Pular sai na hora. */
-var cutIdx=0,cutDone=null,cutTimers=[],cutLayer=0;
+   NAO PULAVEL (pedido do Victor): sem botao de pular, toque/clique/
+   tecla/controle nao avancam nem saem. Avanca sozinha depois do
+   tempo de leitura; o botao so aparece na tela de titulo (fim da
+   abertura). Saida antecipada so por erro/trava: teto anti-trava. */
+var cutIdx=0,cutDone=null,cutTimers=[],cutLayer=0,cutCapTimer=null;
 var CUT_IMG={masmorra:"assets/mundo/abertura/masmorras.webp",
              vila:"assets/mundo/abertura/acordar-na-vila.webp",
              titulo:"assets/mundo/abertura/rei-no-castelo.webp"};
@@ -3354,12 +3342,15 @@ var cutScenes=[
  {title:true,img:"titulo",pos:"62% 50%",kb:"kbOut"}];
 function playCutscene(done){
   cutDone=done||null;cutIdx=0;cutLayer=0;cutClearTimers();
+  clearTimeout(cutCapTimer);
+  /* teto anti-trava: se algum timer da abertura congelar, sai sozinha */
+  cutCapTimer=setTimeout(function(){
+    if($("#cutOverlay").classList.contains("on"))endCut()},90000);
   Object.keys(CUT_IMG).forEach(function(k){var im=new Image();im.src=CUT_IMG[k]});
   $("#cutBgA").classList.remove("on");$("#cutBgB").classList.remove("on");
   $("#cutOverlay").classList.add("on");audio();
   $("#cutDots").innerHTML=cutScenes.map(function(){return "<i></i>"}).join("");
   showCut();
-  try{$("#cutNext").focus()}catch(e){}
 }
 function showCut(){
   cutClearTimers();
@@ -3379,8 +3370,10 @@ function showCut(){
   $("#cutTitle").setAttribute("aria-hidden",isTitle?"false":"true");
   $("#cutCap").style.visibility=isTitle?"hidden":"visible";
   $("#cutTxt").style.visibility=isTitle?"hidden":"visible";
-  $("#cutSkip").classList.toggle("ghost",isTitle);
-  $("#cutNext").textContent=isTitle?"▶ Acordar no mundo":"Continuar ▼";
+  var cutBtn=$("#cutNext");
+  cutBtn.disabled=!isTitle; /* durante as cenas nao ha botao: nao pula */
+  cutBtn.textContent="▶ Acordar no mundo";
+  if(isTitle)try{cutBtn.focus()}catch(e){}
   if(s.snd)s.snd();
   if(isTitle){clearInterval(typeTimer);typeState.typing=false;
     $("#cutTxt").textContent="";sLevel();return}
@@ -3393,24 +3386,15 @@ function showCut(){
       if(cutIdx===sceneIdx&&cutIdx<cutScenes.length-1){cutIdx++;showCut()}},wait);
   });
 }
-function endCut(){cutClearTimers();clearInterval(typeTimer);typeState.typing=false;
+function endCut(){cutClearTimers();clearTimeout(cutCapTimer);
+  clearInterval(typeTimer);typeState.typing=false;
   $("#cutTitle").classList.remove("show");
   $("#cutOverlay").classList.remove("on");
   if(cutDone){var d=cutDone;cutDone=null;d()}}
-var cutLastAdvance=0;
-function cutAdvance(){
-  var now=Date.now();
-  if(now-cutLastAdvance<400)return; /* toque duplo nao pula capitulo */
-  cutLastAdvance=now;
-  cutClearTimers(); /* clique cancela o avanco automatico desta cena */
-  if(typeState.typing&&typeState.finish){typeState.finish();return} /* 1o clique completa a frase */
-  blip(760,.05);
-  if(cutIdx>=cutScenes.length-1)endCut();else{cutIdx++;showCut()}
-}
-$("#cutNext").addEventListener("click",cutAdvance);
-$("#cutSkip").addEventListener("click",endCut);
-$("#cutOverlay").addEventListener("click",function(e){
-  if(e.target.closest("button"))return;cutAdvance()});
+/* clique/toque na abertura NAO avanca nem pula: so o tempo dela.
+   O unico botao e o do titulo, quando a abertura ja terminou. */
+$("#cutNext").addEventListener("click",function(){
+  if(cutIdx>=cutScenes.length-1)endCut()});
 $("#ctaAbertura").addEventListener("click",function(){playCutscene(null)});
 
 /* ================= modal ================= */
@@ -4690,7 +4674,9 @@ function newFight(player,enemy,opts){
 /* ---------- CUTSCENE EM VIDEO: Modo Berserk do Amaterasu e do Rei Victor ----------
    Padrao dos dois, sempre: o video (leve, ~800KB) e pre-carregado na
    selecao e no inicio da luta, toma a tela inteira e a luta pausa; ao
-   terminar ou pular (PULAR), volta ja transformado. Nenhum gate de
+   terminar, volta ja transformado. NAO PULAVEL (pedido do Victor):
+   sem botao PULAR, toque/clique/tecla/controle nao cortam. Saida
+   antecipada so por erro/trava (watchdog/fallback abaixo). Nenhum gate de
    aparelho/rede/buffer decide antes: tenta tocar de verdade e so cai
    pra tela animada de sprites se o video realmente falhar (erro, play
    recusado apos nova tentativa, ou watchdog sem comecar). Uma falha
@@ -4723,8 +4709,8 @@ function playAmaCutscene(f){
   var rei=f.kind==="rei";
   if(rei)preloadReiCut();else preloadAmaCut();
   /* tenta sempre, mesmo com o buffer ainda enchendo: a tela cheia abre
-     com o poster, o PULAR fica disponivel e o watchdog abaixo so chama
-     a tela animada se o video de fato nao comecar */
+     com o poster e o watchdog abaixo so chama a tela animada se o
+     video de fato nao comecar (erro/trava, nunca por pulo) */
   amaCutState.active=true;amaCutState.fighter=f;amaCutState.kind=rei?"rei":"ama";
   var other=$(rei?"#amaCutVideo":"#reiCutVideo");
   vid.hidden=false;if(other){other.hidden=true;try{other.pause()}catch(err){}}
@@ -4842,14 +4828,9 @@ function endAmaCutscene(success){
     f.berserkT>0&&!f.dead&&playSupCutscene(f);
   if(!fallback&&F&&F.online)netCutEnded(success);
 }
-(function(){
-  var skip=document.getElementById("amaCutSkip"),box=document.getElementById("amaCut");
-  var doSkip=function(e){if(e){e.preventDefault();e.stopPropagation()}endAmaCutscene(true)};
-  if(skip){skip.addEventListener("pointerdown",doSkip);skip.addEventListener("click",doSkip);
-    skip.addEventListener("touchstart",doSkip,{passive:false});
-    skip.addEventListener("contextmenu",function(e){e.preventDefault()})}
-  /* toque na tela NAO pula: so o botao PULAR (toque acidental cortava a cutscene) */
-})();
+/* cutscene em video NAO PULAVEL: sem botao, sem toque/clique pra
+   cortar. So termina no fim do video, ou sai por erro/trava
+   (onerror/retry, watchdog de nao-comecou/sem-avancar e teto). */
 
 /* ---------- TELA ANIMADA: ativacao do Modo Berserk ----------
    Todo personagem tem a sua: a luta pausa brevemente, a tela escurece,
@@ -4859,8 +4840,9 @@ function endAmaCutscene(success){
    Rei Victor e Amaterasu tem cutscene em video como padrao; esta tela
    so assume se o video realmente falhar (coroa/castelo dourados,
    Demônio das Sombras) ou pros demais personagens.
-   Botao pra pular,
-   teto de tempo e watchdog: nunca congela a luta. No online os dois
+   NAO PULAVEL (sem botao, toque/clique/tecla/controle nao cortam);
+   teto de tempo e watchdog anti-trava: nunca congela a luta.
+   No online os dois
    assistem juntos e a luta so volta pros dois ao mesmo tempo. */
 var supCutState={active:false,fighter:null,timer:null,cap:null,startedAt:0,ending:false};
 function supDefOf(f){
@@ -4953,13 +4935,8 @@ function endSupCutscene(success,instant){
   if(box)box.classList.add("out");
   supCutState.timer=setTimeout(finish,290);
 }
-(function(){
-  var skip=document.getElementById("supCutSkip"),box=document.getElementById("supCut");
-  var doSkip2=function(e){if(e){e.preventDefault();e.stopPropagation()}endSupCutscene(true)};
-  if(skip){skip.addEventListener("pointerdown",doSkip2);skip.addEventListener("click",doSkip2);
-    skip.addEventListener("touchstart",doSkip2,{passive:false})}
-  if(box){box.addEventListener("pointerdown",doSkip2);box.addEventListener("click",doSkip2)}
-})();
+/* tela animada NAO PULAVEL: sem botao e sem clique/toque pra cortar.
+   So sai no fim do tempo dela, ou pelo teto/watchdog anti-trava. */
 function announce(text,color,size,dur){
   if(!F)return;
   F.announce={text:text,color:color||"#ffd970",size:size||54,t:0,dur:dur||66};
@@ -5007,8 +4984,9 @@ document.addEventListener("keydown",function(e){
     return;
   }
   if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0)e.preventDefault();
-  if(k==="escape"&&supCutState.active)endSupCutscene(true);
-  else if(k==="escape"&&amaCutState.active)endAmaCutscene(true);
+  if(k==="escape"&&(supCutState.active||amaCutState.active)){
+    /* cutscene nao pulavel: Escape nao corta nem pausa por cima dela */
+  }
   else if(k==="escape"&&F)togglePause();
   keys[k]=true;
   if(!e.repeat)latchAction({j:"light",k:"heavy",w:"jump",
@@ -5477,7 +5455,7 @@ $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
     if(ov){
       if(ov.id==="fichaModal"){closeFicha();return}
       if(ov.id==="vsOverlay"){if(NET.state!=="vs"){hideVs();go("luta")}return}
-      if(ov.id==="cutOverlay"){clickEl($("#cutSkip"));return}
+      if(ov.id==="cutOverlay")return; /* abertura nao pulavel */
       if(ov.id==="dlGate"){if(!clickEl($("#dlNoBtn")))clickEl($("#dlCancelBtn"));return}
       if(ov.id==="onlineModal"){
         if(clickEl(ov.querySelector('[data-on="close"]')))return;
@@ -5506,17 +5484,13 @@ $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
   }
   function startBtn(){
     var ov=overlayEl(),scr=screenName();
-    if(ov&&(ov.id==="supCut"||ov.id==="amaCut")){skipCut();return}
+    if(ov&&(ov.id==="supCut"||ov.id==="amaCut"))return; /* nao pulavel */
     if(ov&&ov.id==="vsOverlay"){if(NET.state!=="vs")startArenaFromVs();return}
-    if(ov&&ov.id==="cutOverlay"){clickEl($("#cutSkip"));return}
+    if(ov&&ov.id==="cutOverlay")return; /* abertura nao pulavel */
     if(!ov&&scr==="luta"){audio();showVs();return}
     if(!ov&&scr==="mundo"){clickEl($("#padA"));return}
     if(!ov&&scr==="batalha"){if(F&&F.paused)togglePause();return}
     gpConfirm();
-  }
-  function skipCut(){
-    if(typeof supCutState!=="undefined"&&supCutState.active)endSupCutscene(true);
-    else if(typeof amaCutState!=="undefined"&&amaCutState.active)endAmaCutscene(true);
   }
   function shoulder(dir){
     var scr=screenName();
@@ -5575,8 +5549,7 @@ $("#pauseBtn").addEventListener("click",function(){audio();togglePause()});
     var inFight=!ov&&scr==="batalha"&&!(F&&F.paused);
     var inWorld=!ov&&scr==="mundo";
     if(inCut){
-      clearFight();
-      if(edge("confirm")||edge("back")||edge("start")||edge("light")||edge("heavy"))skipCut();
+      clearFight(); /* cutscene nao pulavel: controle nao corta */
     }else if(inFight){
       applyFight(s,edge);
     }else{
@@ -10784,8 +10757,8 @@ function netCutEnded(success){
   NET.cutMeReady=true;
   if(NET.cutPeerReady)hostCutResume();
   else{
-    if(F)F.cutscene=true; /* espera o oponente pular/terminar o video */
-    toast("Modo Berserk pronto — aguardando o oponente pular a tela…");
+    if(F)F.cutscene=true; /* espera o oponente terminar a cutscene */
+    toast("Modo Berserk pronto — aguardando o oponente terminar a cutscene…");
     netSendSnapshot(true);
   }
 }

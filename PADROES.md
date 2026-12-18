@@ -30,8 +30,17 @@ gritos de dano/esforço. Arquivos curtos em `voz/`, tocados nos momentos
 certos, com opção de desligar nas configurações.
 
 ## Cutscenes
-Entrada de cada personagem na Arena e ativação do Berserk, em vídeo leve
-(~800 KB, tela cheia, botão PULAR, saída garantida se travar).
+Entrada de cada personagem na Arena, ativação do Berserk e abertura do
+mundo. Vídeo leve (~800 KB) em tela cheia quando houver vídeo; sem vídeo,
+a tela animada do personagem assume.
+**Não puláveis (pedido do Victor, 18/12/2026):** sem botão PULAR e sem
+atalho — toque, clique, tecla (incl. Escape) e controle não cortam nem
+avançam cutscene nenhuma. Ela só sai no fim natural dela; saída
+antecipada só por erro/trava (vídeo que falha cai pra tela animada;
+watchdog de não-começou/sem-avançar, teto de tempo e garantia
+anti-congelamento no loop sempre devolvem a luta). Na abertura, o único
+botão é o da tela de título, quando ela já terminou. No online, os dois
+assistem até o fim e a luta volta pros dois juntos.
 
 ## Organização (18/12/2026)
 Cada personagem tem pasta em `assets/personagens/<pasta>/` com
