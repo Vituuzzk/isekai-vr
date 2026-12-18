@@ -408,80 +408,80 @@
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-andar.webp",
-          "bytes": 2856,
-          "sha256": "f0369a857af87d50988a65af28443019c151fea7493cda4fb2748e4dc1b8db1d",
+          "bytes": 5642,
+          "sha256": "242f22858eebcfacfc0464bedb09b738449602aa3852e385f41887331353a7eb",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-andar.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-dano.webp",
-          "bytes": 3694,
-          "sha256": "9984cfc883aa303a3cdbb542a29d471e993085501f64e7ec718d4dcdc8678407",
+          "bytes": 6036,
+          "sha256": "7f56bdd5d07ea9ebdc30df5e9f103200b95c86a6065c3523c87dc455de7869ca",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-dano.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-defesa.webp",
-          "bytes": 3482,
-          "sha256": "eb96260305eae6fea860816b02b4f098eb8c11f4d6674feb9420cb8e8885f6f3",
+          "bytes": 6168,
+          "sha256": "09bd42fed8cdaa4470ac21e3df9f70855162b151939806e09aa5f75229069607",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-defesa.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-efeito.webp",
-          "bytes": 6916,
-          "sha256": "d5fdc92d9f61765d676518312c6514f43b48e44abaf18973e099c8e245030a7b",
+          "bytes": 12636,
+          "sha256": "00a78ff90e873137a77c68d035f788cb97b8e2b4764f47ec483deed454b05de8",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-efeito.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-especial.webp",
-          "bytes": 6152,
-          "sha256": "3f332e41239fa23053e6d58678254c50be9de0b74909f1ab700faaec4beb5c58",
+          "bytes": 10846,
+          "sha256": "ce8cbeac9ebfbfd5a864806d65b9000d1751ef20e99c0affd46161afe5ce6824",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-especial.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-esquiva.webp",
-          "bytes": 4182,
-          "sha256": "53c4f10a9d8729fb835a2183bd962b01dcc30bbc0ee104f49bb49ae6d4bf3b7a",
+          "bytes": 5354,
+          "sha256": "de6a7c2d732e2fa66dc531dc5c7e242de611f0cce6d965ba1b890a6e84a2f097",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-esquiva.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-idle.webp",
-          "bytes": 5052,
-          "sha256": "1b71284c34f57ba28c37f8bb108677125113280213dfbf306aab68fefa4d1832",
+          "bytes": 7494,
+          "sha256": "d8062c3ab4f62be00ef8800f3c0a6fb44600f31d6ffde18808d2d3bce7bfc1b3",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-idle.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-leve.webp",
-          "bytes": 3418,
-          "sha256": "fbc5ffc1b59db764eb6869bda37dc5659a35d89109e9879b6aa235122d311d05",
+          "bytes": 7004,
+          "sha256": "517f129b5ef19a69ac8fd4f30db7536818875e1ad82965be44c20a52c1ef82a8",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-leve.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-morte.webp",
-          "bytes": 1232,
-          "sha256": "00d84c37397998a471e61587c52ceb5e6cee9c4f6ffbf501be22c493ef5b537e",
+          "bytes": 3256,
+          "sha256": "b1cec540b30bc537f1634b005aef29989b4a436db1c9eb0ac93002ed0107058a",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-morte.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-pesado.webp",
-          "bytes": 3858,
-          "sha256": "a780702e76425ed327839355253237f3065490a30578d0e3d0ccfa7b8ee09651",
+          "bytes": 7196,
+          "sha256": "c1f3b5e37258dfbc9e7f0f4111869633d928d9a64c9c2675943e73fcbae4c3ca",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-pesado.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-pular.webp",
-          "bytes": 2864,
-          "sha256": "768b97a60db7cf42868025dd74455ccc46880fdbd0e9bc6a8dcb630a50802f89",
+          "bytes": 5816,
+          "sha256": "20e17d9b3b121bac3281b866ee7aa2e359430072338ab6761c1ce295b6a39266",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-pular.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-retrato-folha.webp",
-          "bytes": 19426,
-          "sha256": "406d801d23eb40c79c0477917d83f8f4457d3eab37ad40ff035fd4da5d35ba9d",
+          "bytes": 27648,
+          "sha256": "7320cc2192c870d81c94b2bee2f7bf4ca186246ecddddf0eeae8ba9a11fa5967",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-retrato-folha.webp"
         },
         {
           "path": "assets/personagens/mahoraga/poses/desperto-transformacao.webp",
-          "bytes": 8196,
-          "sha256": "75094e3ca1d413558abac3e887ae8a348e0b10282cc21553c2ab2315a97e4ddb",
+          "bytes": 12814,
+          "sha256": "89e9f5a412d7322189b5e01779a26d31db3f38f4d2c6498fc87514c299e849e2",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/desperto-transformacao.webp"
         },
         {
@@ -528,8 +528,8 @@
         },
         {
           "path": "assets/personagens/mahoraga/poses/poses.json",
-          "bytes": 8953,
-          "sha256": "375c1d5e20484d0a5172b0f7ef090ae2642f683a90c5a2a336fd39241fd89b0c",
+          "bytes": 11697,
+          "sha256": "af30ab2229df0c814e0cf3f065d4657d86e99664ddcb2059f4cfa4a96f7d9998",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/poses.json"
         },
         {
@@ -540,8 +540,8 @@
         },
         {
           "path": "assets/personagens/mahoraga/poses/retrato-desperto.webp",
-          "bytes": 20056,
-          "sha256": "70d65bcd9f69c167322a276eac8b3d990dcb37ccb608bef7488e53bdfefa12d4",
+          "bytes": 28436,
+          "sha256": "3c71e9e925647d5bcdd8d2b92a11811fe4becbadbd1b0e8cbbc8b2b2e4a780ba",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/poses/retrato-desperto.webp",
           "antes": "assets/img-18-11854a7bbb8f.webp"
         },
@@ -580,8 +580,8 @@
         },
         {
           "path": "assets/personagens/mahoraga/sprites/folha-desperta.webp",
-          "bytes": 226262,
-          "sha256": "1db0ea6f343c5cf9f92cecbe38dc45c7be4f5792154f841db15cb156a8c4691b",
+          "bytes": 351708,
+          "sha256": "937aa15068340880da8a68060ed46c9945c14b7a7e728ede409315611539c421",
           "url": "https://isekai-vr.vercel.app/assets/personagens/mahoraga/sprites/folha-desperta.webp",
           "antes": "assets/asset-fca5572880b8.webp"
         },

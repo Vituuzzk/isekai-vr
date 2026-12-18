@@ -1879,7 +1879,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    o cache e entra direto, com as cutscenes tocando do arquivo local.
    No rodape (Arquivos do jogo) da pra baixar de novo ou limpar. */
 var DL=(function(){
-  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v7";
+  var FLAG="isekai-vr-download-v1",CACHE="isekai-vr-assets-v8";
   var FILES=[
     ["assets/personagens/rei-victor/cutscenes/berserk.mp4",762288,"Cutscene do Rei Victor"],
     ["assets/personagens/rei-victor/cutscenes/dominio-loop.mp4",908715,"Cenário animado do Domínio do Rei"],
@@ -1889,7 +1889,7 @@ var DL=(function(){
     ["assets/personagens/amaterasu/sprites/folha.webp",700960,"Folha de animação do Amaterasu"],
     ["assets/personagens/amaterasu/sprites/folha-berserk.webp",847904,"Folha do Demônio das Sombras"],
     ["assets/personagens/mahoraga/sprites/folha.webp",298260,"Folha de animação do Mahoraga"],
-    ["assets/personagens/mahoraga/sprites/folha-desperta.webp",226262,"Folha do Mahoraga desperto"],
+    ["assets/personagens/mahoraga/sprites/folha-desperta.webp",351708,"Folha do Mahoraga desperto"],
     ["assets/mundo/cenarios/vila.webp",406330,"Cenário da vila"],
     ["assets/mundo/abertura/masmorras.webp",282766,"Abertura: as masmorras"],
     ["assets/mundo/abertura/acordar-na-vila.webp",335424,"Abertura: acordar na vila"],
@@ -1899,7 +1899,7 @@ var DL=(function(){
     ["assets/personagens/rei-victor/poses/batalha.webp",125024,"Rei Victor em batalha"],
     ["assets/personagens/mahoraga/poses/arte.webp",169778,"Arte do Mahoraga"],
     ["assets/personagens/mahoraga/poses/retrato.webp",21838,"Mahoraga forma inicial"],
-    ["assets/personagens/mahoraga/poses/retrato-desperto.webp",20056,"Mahoraga forma desperta"],
+    ["assets/personagens/mahoraga/poses/retrato-desperto.webp",28436,"Mahoraga forma desperta"],
     ["assets/personagens/amaterasu/poses/arte.webp",64108,"Arte do Amaterasu"],
     ["assets/personagens/amaterasu/poses/retrato.webp",31380,"Retrato do Amaterasu"],
     ["assets/personagens/amaterasu/poses/berserk.webp",61318,"Amaterasu Modo Berserk"],
@@ -2253,7 +2253,7 @@ requestAnimationFrame(reiDomLoop);
 var MAHO_ATLAS={w:898,h:2275};
 var MAHO_FRAMES={"portrait":[[4,4,196,349,101.9,1]],"idle":[[4,358,113,179,56.5,1],[121,357,106,180,52.0,1],[231,359,101,178,50.5,1],[336,359,91,178,46.5,1]],"vista":[[4,541,114,180,57.0,1],[122,548,108,173,54.0,1],[234,541,102,180,51.0,1],[340,543,114,178,57.0,1]],"andar":[[4,731,88,129,45.0,1],[96,727,85,133,42.5,1],[185,730,86,130,43.0,1],[275,725,84,135,42.0,1],[363,725,95,135,47.5,1]],"correr":[[4,865,105,133,52.5,1],[113,866,108,132,54.0,1],[225,868,117,130,58.5,1],[346,867,101,131,50.5,1],[451,864,127,134,63.5,1]],"pular":[[4,1024,88,122,44.0,1],[96,1002,102,144,51.0,1],[202,1019,107,127,53.5,1],[313,1015,99,131,49.5,1],[416,1028,87,118,43.5,1]],"leve":[[4,1159,129,128,51.6,1],[137,1152,123,135,49.2,1],[264,1150,152,137,60.8,1],[420,1154,111,133,44.4,1]],"pesado":[[4,1296,134,135,50.9,1],[142,1291,192,140,73.0,1]],"defesa":[[4,1435,89,127,44.5,1],[97,1445,87,117,43.5,1],[188,1451,91,111,45.5,1]],"esquiva":[[4,1566,90,122,45.0,1],[98,1566,115,122,58.5,1],[217,1591,92,97,46.0,1]],"hit":[[4,1692,92,125,46.0,1],[100,1701,98,116,49.0,1],[202,1697,96,120,48.0,1]],"morte":[[4,1821,82,127,41.0,1],[90,1846,83,102,41.5,1],[177,1875,87,73,43.5,1],[268,1900,104,48,52.0,1]],"especial":[[4,1959,100,165,50.0,1],[108,1964,126,160,63.0,1],[238,1952,178,172,89.0,0.92],[420,1956,226,168,113.0,0.9],[650,1953,244,171,122.0,0.88]],"efeito":[[4,2142,123,129,61.5,1],[131,2139,150,132,75.0,1],[285,2128,108,143,54.0,1],[397,2172,62,99,31.0,1],[463,2132,107,139,53.5,1]]};
 var MAHO2_ATLAS={w:793,h:1653};
-var MAHO2_FRAMES={"transform":[[4,100,124,172,62.0,1.08],[132,71,152,201,76.0,0.95],[288,40,143,232,71.5,0.86],[435,33,156,239,78.0,0.86],[595,4,194,268,97.0,0.8]],"portrait":[[4,276,222,243,111.0,1]],"idle":[[4,526,95,119,47.5,1],[103,525,91,120,45.5,1],[198,523,96,122,53.0,1],[314,526,87,119,38.5,1]],"andar":[[4,651,84,87,42.0,1],[92,652,90,86,45.0,1],[186,649,109,89,55.5,1],[299,649,120,89,60.0,1]],"pular":[[4,746,68,94,35.0,1],[76,755,63,85,31.5,1],[143,742,68,98,33.0,1]],"leve":[[4,852,98,94,43.1,1],[106,844,69,102,30.4,1],[179,846,82,100,36.1,1]],"pesado":[[4,962,123,94,51.7,1],[131,957,85,99,35.7,1],[220,950,120,106,50.4,1]],"especial":[[4,1082,171,94,85.5,1],[179,1060,174,116,87.0,1],[357,1067,174,109,87.0,0.95],[535,1066,152,110,76.0,0.95]],"defesa":[[4,1182,66,98,33.0,1],[74,1180,69,100,34.5,1],[147,1192,74,88,37.0,1]],"esquiva":[[4,1295,95,95,47.5,1],[103,1284,109,106,54.5,1],[216,1285,105,105,52.5,1]],"hit":[[4,1394,77,106,38.5,1],[85,1399,75,101,37.5,1],[164,1416,81,84,40.5,1]],"morte":[[4,1505,67,29,33.5,1],[75,1504,60,30,30.0,1]],"efeito":[[4,1542,123,107,61.5,1],[131,1545,50,104,25.0,1],[185,1549,60,100,30.0,1],[249,1547,92,102,46.0,1],[345,1538,132,111,66.0,1]]};
+var MAHO2_FRAMES={"transform":[[4,100,124,172,62.0,1.08],[132,71,152,201,76.0,0.95],[288,40,143,232,71.5,0.86],[435,33,156,239,78.0,0.86],[595,4,194,268,97.0,0.8]],"portrait":[[4,276,222,243,111.0,1]],"idle":[[4,526,95,119,47.5,1],[103,525,91,120,45.5,1],[198,523,96,122,53.0,1],[314,526,87,119,38.5,1.08]],"andar":[[4,651,84,87,42.0,1],[92,652,90,86,45.0,1.08],[186,649,109,89,55.5,1.08],[299,649,120,89,60.0,1.13]],"pular":[[4,746,68,94,35.0,1.43],[76,755,63,85,31.5,1.31],[143,742,68,98,33.0,1.45]],"leve":[[4,852,98,94,43.1,1],[106,844,69,102,30.4,1.45],[179,846,82,100,36.1,1]],"pesado":[[4,962,123,94,51.7,1],[131,957,85,99,35.7,1.05],[220,950,120,106,50.4,1]],"especial":[[4,1082,171,94,85.5,1],[179,1060,174,116,87.0,1],[357,1067,174,109,87.0,1],[535,1066,152,110,76.0,1]],"defesa":[[4,1182,66,98,33.0,1.38],[74,1180,69,100,34.5,1.28],[147,1192,74,88,37.0,1.04]],"esquiva":[[4,1295,95,95,47.5,1.2],[103,1284,109,106,54.5,1.26],[216,1285,105,105,52.5,1.4]],"hit":[[4,1394,77,106,38.5,1.2],[85,1399,75,101,37.5,1.25],[164,1416,81,84,40.5,1]],"morte":[[4,1505,67,29,33.5,1],[75,1504,60,30,30.0,1.21]],"efeito":[[4,1542,123,107,61.5,1],[131,1545,50,104,25.0,1.45],[185,1549,60,100,30.0,1.41],[249,1547,92,102,46.0,1.45],[345,1538,132,111,66.0,1.1]]};
 var MAHO_ANIM_SCALE={portrait:.50,idle:.96,vista:.96,andar:1.28,correr:1.28,pular:1.22,
   leve:1.28,pesado:1.28,defesa:1.38,esquiva:1.38,hit:1.38,morte:1.38,especial:1.02,efeito:1.15};
 var MAHO2_ANIM_SCALE={transform:.92,portrait:.71,idle:1.44,andar:1.82,pular:1.68,

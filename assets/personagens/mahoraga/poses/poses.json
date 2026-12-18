@@ -179,7 +179,8 @@
         100,
         124,
         172
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-retrato-folha",
@@ -191,7 +192,8 @@
         276,
         222,
         243
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-idle",
@@ -203,7 +205,8 @@
         526,
         95,
         119
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-andar",
@@ -215,7 +218,8 @@
         651,
         84,
         87
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-pular",
@@ -227,7 +231,8 @@
         746,
         68,
         94
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-leve",
@@ -239,7 +244,8 @@
         852,
         98,
         94
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-pesado",
@@ -251,7 +257,8 @@
         962,
         123,
         94
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-especial",
@@ -263,7 +270,8 @@
         1082,
         171,
         94
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-defesa",
@@ -275,7 +283,8 @@
         1182,
         66,
         98
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-esquiva",
@@ -287,7 +296,8 @@
         1295,
         95,
         95
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-dano",
@@ -299,7 +309,8 @@
         1394,
         77,
         106
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-morte",
@@ -311,7 +322,8 @@
         1505,
         67,
         29
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
     },
     {
       "pose": "desperto-efeito",
@@ -323,7 +335,43 @@
         1542,
         123,
         107
-      ]
+      ],
+      "fonte": "folha nova 18/12/2026 (aura roxa), repacotada nos slots da folha anterior"
+    },
+    {
+      "pose": "desperto-correr",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-correr.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
+      "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
+    },
+    {
+      "pose": "desperto-idle-5",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-idle-5.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
+      "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
+    },
+    {
+      "pose": "desperto-pular-4",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-pular-4.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
+      "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
+    },
+    {
+      "pose": "desperto-chama",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-chama.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
+      "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
+    },
+    {
+      "pose": "desperto-espinhos",
+      "arquivo": "assets/personagens/mahoraga/poses/desperto-espinhos.webp",
+      "frames_na_folha": 1,
+      "folha": "assets/personagens/mahoraga/sprites/folha-desperta-original.webp",
+      "fonte": "frame extra da folha nova 18/12/2026, fora dos slots do jogo"
     }
   ],
   "poses_na_folha": {

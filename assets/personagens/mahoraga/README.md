@@ -27,19 +27,19 @@
 - `assets/personagens/mahoraga/poses/correr.webp` — 4710 bytes
 - `assets/personagens/mahoraga/poses/dano.webp` — 5004 bytes
 - `assets/personagens/mahoraga/poses/defesa.webp` — 5056 bytes
-- `assets/personagens/mahoraga/poses/desperto-andar.webp` — 2856 bytes
-- `assets/personagens/mahoraga/poses/desperto-dano.webp` — 3694 bytes
-- `assets/personagens/mahoraga/poses/desperto-defesa.webp` — 3482 bytes
-- `assets/personagens/mahoraga/poses/desperto-efeito.webp` — 6916 bytes
-- `assets/personagens/mahoraga/poses/desperto-especial.webp` — 6152 bytes
-- `assets/personagens/mahoraga/poses/desperto-esquiva.webp` — 4182 bytes
-- `assets/personagens/mahoraga/poses/desperto-idle.webp` — 5052 bytes
-- `assets/personagens/mahoraga/poses/desperto-leve.webp` — 3418 bytes
-- `assets/personagens/mahoraga/poses/desperto-morte.webp` — 1232 bytes
-- `assets/personagens/mahoraga/poses/desperto-pesado.webp` — 3858 bytes
-- `assets/personagens/mahoraga/poses/desperto-pular.webp` — 2864 bytes
-- `assets/personagens/mahoraga/poses/desperto-retrato-folha.webp` — 19426 bytes
-- `assets/personagens/mahoraga/poses/desperto-transformacao.webp` — 8196 bytes
+- `assets/personagens/mahoraga/poses/desperto-andar.webp` — 5642 bytes
+- `assets/personagens/mahoraga/poses/desperto-dano.webp` — 6036 bytes
+- `assets/personagens/mahoraga/poses/desperto-defesa.webp` — 6168 bytes
+- `assets/personagens/mahoraga/poses/desperto-efeito.webp` — 12636 bytes
+- `assets/personagens/mahoraga/poses/desperto-especial.webp` — 10846 bytes
+- `assets/personagens/mahoraga/poses/desperto-esquiva.webp` — 5354 bytes
+- `assets/personagens/mahoraga/poses/desperto-idle.webp` — 7494 bytes
+- `assets/personagens/mahoraga/poses/desperto-leve.webp` — 7004 bytes
+- `assets/personagens/mahoraga/poses/desperto-morte.webp` — 3256 bytes
+- `assets/personagens/mahoraga/poses/desperto-pesado.webp` — 7196 bytes
+- `assets/personagens/mahoraga/poses/desperto-pular.webp` — 5816 bytes
+- `assets/personagens/mahoraga/poses/desperto-retrato-folha.webp` — 27648 bytes
+- `assets/personagens/mahoraga/poses/desperto-transformacao.webp` — 12814 bytes
 - `assets/personagens/mahoraga/poses/efeito.webp` — 5254 bytes
 - `assets/personagens/mahoraga/poses/especial.webp` — 6974 bytes
 - `assets/personagens/mahoraga/poses/esquiva.webp` — 4054 bytes
@@ -47,15 +47,15 @@
 - `assets/personagens/mahoraga/poses/leve.webp` — 6258 bytes
 - `assets/personagens/mahoraga/poses/morte.webp` — 4542 bytes
 - `assets/personagens/mahoraga/poses/pesado.webp` — 6818 bytes
-- `assets/personagens/mahoraga/poses/poses.json` — 8953 bytes
+- `assets/personagens/mahoraga/poses/poses.json` — 11697 bytes
 - `assets/personagens/mahoraga/poses/pular.webp` — 4880 bytes
-- `assets/personagens/mahoraga/poses/retrato-desperto.webp` — 20056 bytes  ← antes: `assets/img-18-11854a7bbb8f.webp`
+- `assets/personagens/mahoraga/poses/retrato-desperto.webp` — 28436 bytes  ← antes: `assets/img-18-11854a7bbb8f.webp`
 - `assets/personagens/mahoraga/poses/retrato-folha.webp` — 20618 bytes
 - `assets/personagens/mahoraga/poses/retrato.webp` — 21838 bytes  ← antes: `assets/img-17-1862e78afc1b.webp`
 - `assets/personagens/mahoraga/poses/vista.webp` — 7716 bytes
 - `assets/personagens/mahoraga/sprites/folha-copia-antiga.webp` — 315750 bytes  ← antes: `assets/img-15-d0e5d2825a5f.webp`
 - `assets/personagens/mahoraga/sprites/folha-desperta-copia-antiga.webp` — 235774 bytes  ← antes: `assets/img-16-b9630fcfb088.webp`
-- `assets/personagens/mahoraga/sprites/folha-desperta.webp` — 226262 bytes  ← antes: `assets/asset-fca5572880b8.webp`
+- `assets/personagens/mahoraga/sprites/folha-desperta.webp` — 351708 bytes  ← antes: `assets/asset-fca5572880b8.webp`
 - `assets/personagens/mahoraga/sprites/folha.webp` — 298260 bytes  ← antes: `assets/asset-e5003802f7ac.webp`
 - `assets/personagens/mahoraga/voz/voz.json` — 555 bytes
 
@@ -67,3 +67,9 @@
 
 ## Notas
 Duas formas na mesma pasta: inicial e desperta (mahoraga2). Nome do Berserk final ainda não revelado — não inventar.
+
+## Folha desperta nova (18/12/2026)
+- Folha nova do Mahoraga desperto (aura roxa, roda, poses claras) enviada pelo Victor: original transparente em `sprites/folha-desperta-original.webp`.
+- Repacotada em `sprites/folha-desperta.webp` (793×1653, mesmos slots/coordenadas da folha anterior — o fallback antigo continua válido até o upload binário; escala por frame compensada no `MAHO2_FRAMES`).
+- Folha anterior guardada em `sprites/folha-desperta-anterior.webp`. Poses `poses/desperto-*.webp` recortadas da folha nova (+ extras: desperto-correr, desperto-chama, desperto-espinhos).
+- Forma inicial (`sprites/folha.webp`) não mudou.
