@@ -1,0 +1,845 @@
+{
+  "jogo": "Isekai VR",
+  "atualizado": "2026-12-18",
+  "regra": "Nenhum arquivo vivo foi movido/renomeado: links assets/... continuam os mesmos. Esta pasta organiza por personagem via manifest + README; arquivo novo nasce na pasta do personagem e só entra no jogo com caminho registrado aqui.",
+  "estrutura": "assets/personagens/<pasta>/{README.md,poses/,sprites/,voz/,cutscenes/}",
+  "poses_padrao": [
+    "idle",
+    "andar",
+    "correr",
+    "pular",
+    "dash",
+    "leve",
+    "pesado",
+    "defesa",
+    "dano",
+    "morte",
+    "vitoria",
+    "especial",
+    "berserk",
+    "entrada"
+  ],
+  "voz": {
+    "atual": "formantes sintetizados no index.html (VOICES + sVoice)",
+    "humores": [
+      "atk",
+      "hurt",
+      "block",
+      "ko",
+      "win",
+      "berserk"
+    ],
+    "arquivos_planejados": [
+      "voz/entrada.mp3",
+      "voz/berserk.mp3",
+      "voz/vitoria.mp3",
+      "voz/dano.mp3"
+    ],
+    "status": "pacote de voz gravado pendente"
+  },
+  "personagens": [
+    {
+      "id": "rei",
+      "folder": "rei-victor",
+      "name": "REI VICTOR",
+      "title": "O Escudo do Mundo",
+      "mana": 300,
+      "moves": {
+        "leve": "CORTE REAL",
+        "pesado": "LANÇAR",
+        "especial": "CORTE DIVINO (↙+SOCO) / ESPADA DO REINO no domínio",
+        "assinatura": "MARCA DO REINO (↓+SOCO, cura 6%) / FEIXES DO REINO no domínio",
+        "dominio_extra": "CHUVA DE ESPADAS (↓↓+SOCO no domínio, 30 de mana)",
+        "berserk": "REINO QUE NÃO CAI (SOCO+CHUTE)",
+        "sentenca": "DECRETO DO REINO QUE NÃO CAI — “Você vai perder... Agora.”",
+        "comando": {
+          "qcfL": "LUA CRESCENTE",
+          "qcfH": "LUA CRESCENTE MAIOR",
+          "dp": "CORTE ASCENDENTE",
+          "qcb": "CORTE DIVINO",
+          "charge": "AVANÇO REAL",
+          "airDive": "MERGULHO REAL"
+        }
+      },
+      "poses": {
+        "folha": {
+          "portrait": 1,
+          "parado": 8,
+          "andar": 4,
+          "correr": 4,
+          "pular": 4,
+          "dash": 4,
+          "leve": 6,
+          "pesado": 5,
+          "defesa": 4,
+          "hit": 4,
+          "morte": 5,
+          "especial": 5,
+          "efeito": 4
+        }
+      },
+      "voice": {
+        "f0": 92,
+        "f1": 650,
+        "f2": 1080,
+        "rough": 0.18,
+        "vol": 1
+      },
+      "notes": "Folha vermelha Berserk (rei-berserk-sheet.webp) fora de uso desde 18/12/2026 — arquivo mantido, jogo usa folha normal + aura. arena/dominio/efeitos embutidos no index.html; cópias locais de referência.",
+      "arquivos": [
+        {
+          "path": "assets/img-14-3322e3a1f54d.webp",
+          "exists": true,
+          "bytes": 106428,
+          "sha256": "15febbcec680f242d0502f1644acaf745a806edac53a4479df944fe53ebf9226",
+          "url": "https://isekai-vr.vercel.app/assets/img-14-3322e3a1f54d.webp"
+        },
+        {
+          "path": "assets/asset-276b795144ec.webp",
+          "exists": true,
+          "bytes": 1162402,
+          "sha256": "f31031e06f3f0100dbcb5ac4fd09bc6ef8e267c217a346428e56f825328d83d1",
+          "url": "https://isekai-vr.vercel.app/assets/asset-276b795144ec.webp"
+        },
+        {
+          "path": "assets/rei-berserk.mp4",
+          "exists": true,
+          "bytes": 762288,
+          "sha256": "6eeb52ad40f558755ebe2d1289bb29f330adf5096244ec51ae49236b1b188f2e",
+          "url": "https://isekai-vr.vercel.app/assets/rei-berserk.mp4"
+        },
+        {
+          "path": "assets/rajada-rei.mp4",
+          "exists": true,
+          "bytes": 471104,
+          "sha256": "19a1b7aac3b45d23f9bb362220a68c2dd3be8ef2dfe0b77fe4fcebe15b5eb3e9",
+          "url": "https://isekai-vr.vercel.app/assets/rajada-rei.mp4"
+        },
+        {
+          "path": "assets/dominio-rei-loop.mp4",
+          "exists": true,
+          "bytes": 908715,
+          "sha256": "87aebb72a7d59f88c6b6d1e09c28499f5c12e3144cdc7e0484d9f5f2c23a5b8c",
+          "url": "https://isekai-vr.vercel.app/assets/dominio-rei-loop.mp4"
+        },
+        {
+          "path": "assets/rei-berserk-sheet.webp",
+          "exists": true,
+          "bytes": 388620,
+          "sha256": "f5eccae7cb0e90b0ee22bca80259d84c41a0cac43a29326b6a52b1d7e8e42f76",
+          "url": "https://isekai-vr.vercel.app/assets/rei-berserk-sheet.webp"
+        }
+      ],
+      "somente_local": [
+        {
+          "path": "assets/personagens/rei-victor/folha-berserk-original.png",
+          "exists": true,
+          "bytes": 461562,
+          "sha256": "66173689b846a65149d2b8d0af8a7edc863ac02013d67399927baca46cc438ad",
+          "url": "https://isekai-vr.vercel.app/assets/personagens/rei-victor/folha-berserk-original.png"
+        },
+        {
+          "path": "assets/arena-rei.webp",
+          "exists": true,
+          "bytes": 57880,
+          "sha256": "ea373d6b27f4d62b726359ca4da4bf6d0a076a121a4c171f6a656fe5e580ef2c",
+          "url": "https://isekai-vr.vercel.app/assets/arena-rei.webp"
+        },
+        {
+          "path": "assets/dominio-rei.webp",
+          "exists": true,
+          "bytes": 79834,
+          "sha256": "ad7d443bb3072b7d15d28652135127c93d5d1fef6af8ae1a2905b927aeb75a76",
+          "url": "https://isekai-vr.vercel.app/assets/dominio-rei.webp"
+        },
+        {
+          "path": "assets/efeitos-dominio-rei.webp",
+          "exists": true,
+          "bytes": 185496,
+          "sha256": "c7e6f985446f91fb1431aa5b14025f9305da2cd601e7e9b2a439ff6ad01f5bf1",
+          "url": "https://isekai-vr.vercel.app/assets/efeitos-dominio-rei.webp"
+        },
+        {
+          "path": "assets/efeitos-dominio-rei.png",
+          "exists": true,
+          "bytes": 1979721,
+          "sha256": "4be73968c54be0e2e7e23ef156d970e814fca9511a5ee2476c5bbab276593928",
+          "url": "https://isekai-vr.vercel.app/assets/efeitos-dominio-rei.png"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "mahoraga",
+      "folder": "mahoraga",
+      "name": "MAHORAGA / MAHORAGA DESPERTO",
+      "title": "A Sombra que se Adapta",
+      "mana": 300,
+      "moves": {
+        "leve": "LÂMINA / LÂMINA DESPERTA",
+        "pesado": "LANÇAR",
+        "especial": "EXPANSÃO DE DOMÍNIO / EXPANSÃO DESPERTA (↓↓+CHUTE)",
+        "assinatura": "GIRAR A RODA (↓+SOCO)",
+        "berserk": "FORMA DESPERTA aos 50% + ??? (reservado, não revelado)",
+        "sentenca": "A RODA DECIDE / JUÍZO DA FORMA DESPERTA",
+        "comando": {
+          "qcfL": "ONDA DA RODA",
+          "qcfH": "ONDA DA RODA MAIOR",
+          "dp": "LÂMINA ASCENDENTE",
+          "qcb": "RECUO DA SOMBRA",
+          "charge": "INVESTIDA DA RODA",
+          "airDive": "QUEDA DA RODA"
+        }
+      },
+      "poses": {
+        "folha": {
+          "portrait": 1,
+          "idle": 4,
+          "vista": 4,
+          "andar": 5,
+          "correr": 5,
+          "pular": 5,
+          "leve": 4,
+          "pesado": 2,
+          "defesa": 3,
+          "esquiva": 3,
+          "hit": 3,
+          "morte": 4,
+          "especial": 5,
+          "efeito": 5
+        },
+        "folha_desperta": {
+          "transform": 5,
+          "portrait": 1,
+          "idle": 4,
+          "andar": 4,
+          "pular": 3,
+          "leve": 3,
+          "pesado": 3,
+          "especial": 4,
+          "defesa": 3,
+          "esquiva": 3,
+          "hit": 3,
+          "morte": 2,
+          "efeito": 5
+        }
+      },
+      "voice": {
+        "f0": 57,
+        "f1": 420,
+        "f2": 760,
+        "rough": 0.75,
+        "vol": 1.15,
+        "growl": true
+      },
+      "notes": "Duas formas na mesma pasta: inicial e desperta (mahoraga2). Nome do Berserk final ainda não revelado — não inventar.",
+      "arquivos": [
+        {
+          "path": "assets/img-17-1862e78afc1b.webp",
+          "exists": true,
+          "bytes": 21838,
+          "sha256": "3de7963cb1f137d6d1201c56cac3e8b9963ce744bbacac709e291edf0fc0d738",
+          "url": "https://isekai-vr.vercel.app/assets/img-17-1862e78afc1b.webp"
+        },
+        {
+          "path": "assets/img-18-11854a7bbb8f.webp",
+          "exists": true,
+          "bytes": 20056,
+          "sha256": "70d65bcd9f69c167322a276eac8b3d990dcb37ccb608bef7488e53bdfefa12d4",
+          "url": "https://isekai-vr.vercel.app/assets/img-18-11854a7bbb8f.webp"
+        },
+        {
+          "path": "assets/asset-e5003802f7ac.webp",
+          "exists": true,
+          "bytes": 298260,
+          "sha256": "69ffbfa399d2843e70495713523d4410d2256b55678faa29f99c6f4fd0c9e758",
+          "url": "https://isekai-vr.vercel.app/assets/asset-e5003802f7ac.webp"
+        },
+        {
+          "path": "assets/asset-fca5572880b8.webp",
+          "exists": true,
+          "bytes": 226262,
+          "sha256": "1db0ea6f343c5cf9f92cecbe38dc45c7be4f5792154f841db15cb156a8c4691b",
+          "url": "https://isekai-vr.vercel.app/assets/asset-fca5572880b8.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "amaterasu",
+      "folder": "amaterasu",
+      "name": "AMATERASU",
+      "title": "O Ninja da Chama Negra",
+      "mana": 140,
+      "moves": {
+        "leve": "KATANA NEGRA",
+        "pesado": "CHAMA NEGRA",
+        "especial": "PRISÃO DAS SOMBRAS (↙+CHUTE) / DOMÍNIO SUPREMO no Berserk",
+        "assinatura": "PASSO DE SOMBRA (↓+SOCO)",
+        "passiva": "VENENO SOMBRIO",
+        "dash": "TELEPORTE DE SOMBRA",
+        "berserk": "DEMÔNIO DAS SOMBRAS (SOCO+CHUTE)",
+        "sentenca": "CINZAS DO DEMÔNIO — “Queimarei tudo para recomeçar.”",
+        "comando": {
+          "qcfL": "ESFERA DE CHAMA NEGRA",
+          "qcfH": "ESFERA DE CHAMA NEGRA MAIOR",
+          "dp": "GARRA ASCENDENTE",
+          "qcb": "PASSO DE CINZAS",
+          "charge": "INVESTIDA SOMBRIA",
+          "airDive": "MERGULHO DE CINZAS"
+        }
+      },
+      "poses": {
+        "folha": {
+          "parado": 6,
+          "andar": 5,
+          "correr": 5,
+          "pulo": 6,
+          "esquiva": 2,
+          "defesa": 2,
+          "ataque": 4,
+          "pesado": 2,
+          "hit": 3,
+          "morte": 3,
+          "chama": 3,
+          "teleporte": 3,
+          "transform": 4,
+          "suprema": 2,
+          "dominio": 3,
+          "efeito": 12
+        },
+        "folha_berserk": {
+          "parado": 4,
+          "andar": 5,
+          "correr": 4,
+          "pulo": 5,
+          "esquiva": 3,
+          "ataque": 4,
+          "pesado": 3,
+          "defesa": 2,
+          "hit": 4,
+          "morte": 4,
+          "chama": 1,
+          "teleporte": 3,
+          "transform": 6,
+          "suprema": 2,
+          "dominio": 2,
+          "efeito": 12
+        }
+      },
+      "voice": {
+        "f0": 138,
+        "f1": 720,
+        "f2": 1180,
+        "rough": 0.3,
+        "vol": 1
+      },
+      "notes": "Folha normal + folha Demônio das Sombras.",
+      "arquivos": [
+        {
+          "path": "assets/img-23-6b75e799bfef.webp",
+          "exists": true,
+          "bytes": 64108,
+          "sha256": "52347e6b75563232ed82a0b028256ed571f7dde277957f85be43b40b9c4958b8",
+          "url": "https://isekai-vr.vercel.app/assets/img-23-6b75e799bfef.webp"
+        },
+        {
+          "path": "assets/asset-1cd363324773.webp",
+          "exists": true,
+          "bytes": 700960,
+          "sha256": "0e287accda2dd7f1c547d4a19838fa629b22bdd59c3d9f65364c8e82eab9cc8e",
+          "url": "https://isekai-vr.vercel.app/assets/asset-1cd363324773.webp"
+        },
+        {
+          "path": "assets/asset-792f90260a9a.webp",
+          "exists": true,
+          "bytes": 847904,
+          "sha256": "5402f0d9908c6c34837014ef5dbe12642aa2d277f3522ae4ba6607486ac63bcd",
+          "url": "https://isekai-vr.vercel.app/assets/asset-792f90260a9a.webp"
+        },
+        {
+          "path": "assets/amaterasu-transformacao.mp4",
+          "exists": true,
+          "bytes": 837383,
+          "sha256": "1b2a6c4a5cd5a2ef88c0789957132ba1ed04d6cab0356b7ab5f992b5310bb221",
+          "url": "https://isekai-vr.vercel.app/assets/amaterasu-transformacao.mp4"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "heroi",
+      "folder": "heroi",
+      "name": "SEU HERÓI",
+      "title": "O Reencarnado",
+      "mana": 110,
+      "moves": {
+        "leve": "CORTE",
+        "pesado": "LANÇAR",
+        "especial": "HABILIDADE ÚNICA (↙+CHUTE)",
+        "assinatura": "ECO DO REENCARNADO (↓+SOCO)",
+        "berserk": "DESPERTAR DO REENCARNADO (SOCO+CHUTE)",
+        "sentenca": "ÚLTIMO STATUS",
+        "comando": {
+          "qcfL": "ONDA DE AURA",
+          "qcfH": "ONDA DE AURA MAIOR",
+          "dp": "CORTE ASCENDENTE",
+          "qcb": "PASSO RECUADO",
+          "charge": "INVESTIDA",
+          "airDive": "MERGULHO"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 118,
+        "f1": 680,
+        "f2": 1120,
+        "rough": 0.12,
+        "vol": 0.95
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-04-a607b6348d52.webp",
+          "exists": true,
+          "bytes": 60732,
+          "sha256": "9af19cd4dedfe7c537077a985ad2710363dddfb45100581861191ff98a24a0f9",
+          "url": "https://isekai-vr.vercel.app/assets/img-04-a607b6348d52.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "cacadora",
+      "folder": "cacadora",
+      "name": "A CAÇADORA",
+      "title": "O olho que não erra a presa",
+      "mana": 115,
+      "moves": {
+        "leve": "ARCO",
+        "pesado": "TIRO LANÇANTE",
+        "especial": "FLECHA DO DESTINO (↙+CHUTE)",
+        "assinatura": "FLECHA QUE MARCA (↓+SOCO)",
+        "berserk": "OLHO DA PRESA FINAL (SOCO+CHUTE)",
+        "sentenca": "FLECHA QUE ENCERRA A CAÇA",
+        "comando": {
+          "qcfL": "FLECHA DE AURA",
+          "qcfH": "FLECHA DE AURA MAIOR",
+          "dp": "FLECHA ASCENDENTE",
+          "qcb": "SALTO RECUADO",
+          "charge": "DISPARO EM INVESTIDA",
+          "airDive": "FLECHA DESCENDENTE"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 205,
+        "f1": 820,
+        "f2": 1320,
+        "rough": 0.08,
+        "vol": 0.9
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-05-4c1a5e3b1b91.webp",
+          "exists": true,
+          "bytes": 99164,
+          "sha256": "64ad25dc92dd51ee5597e8b7561fd11a77c20952aa4a598affe580ac4c8f3cfe",
+          "url": "https://isekai-vr.vercel.app/assets/img-05-4c1a5e3b1b91.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "sombra",
+      "folder": "sombra",
+      "name": "A SOMBRA",
+      "title": "Um passado que ninguém conhece",
+      "mana": 125,
+      "moves": {
+        "leve": "ADAGAS",
+        "pesado": "LANÇAR",
+        "especial": "DANÇA DAS ADAGAS (↙+CHUTE)",
+        "assinatura": "SUMIÇO VELADO (↓+SOCO)",
+        "berserk": "DOMÍNIO SEM LUZ (SOCO+CHUTE)",
+        "sentenca": "NOITE SEM VOLTA",
+        "comando": {
+          "qcfL": "LÂMINA DE ENERGIA",
+          "qcfH": "LÂMINA DE ENERGIA MAIOR",
+          "dp": "ADAGA ASCENDENTE",
+          "qcb": "PASSO SEM LUZ",
+          "charge": "INVESTIDA VELADA",
+          "airDive": "QUEDA SILENCIOSA"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 104,
+        "f1": 560,
+        "f2": 940,
+        "rough": 0.1,
+        "vol": 0.8,
+        "breathy": true
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-06-d7e10d652a12.webp",
+          "exists": true,
+          "bytes": 67582,
+          "sha256": "40cfe29bf3f5f66016510219d22d8b1139f499849f62bb7bca6af2d4b089726f",
+          "url": "https://isekai-vr.vercel.app/assets/img-06-d7e10d652a12.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "goblin",
+      "folder": "goblin",
+      "name": "GOBLIN",
+      "title": "Pequeno, barulhento e covarde",
+      "mana": 85,
+      "moves": {
+        "leve": "CLAVA",
+        "pesado": "CLAVADA",
+        "especial": "BOMBA DE COVARDIA (↙+CHUTE)",
+        "assinatura": "BOMBINHA DE FUGA (↓+SOCO)",
+        "berserk": "FÚRIA DO BANDO (SOCO+CHUTE)",
+        "sentenca": "A BOMBA QUE ELE GUARDOU",
+        "comando": {
+          "qcfL": "BOMBINHA",
+          "qcfH": "BOMBINHA MAIOR",
+          "dp": "CLAVADA ASCENDENTE",
+          "qcb": "FUGA ARMADA",
+          "charge": "CABEÇADA COVARDE",
+          "airDive": "BOMBA HUMANA"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 252,
+        "f1": 920,
+        "f2": 1620,
+        "rough": 0.35,
+        "vol": 0.85
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-07-dd12cb9b5620.webp",
+          "exists": true,
+          "bytes": 67146,
+          "sha256": "eb1d4bf72519f0b9b95c7873e7d2d9a1ed56e8bfc1124ca0b04df8e63372c16d",
+          "url": "https://isekai-vr.vercel.app/assets/img-07-dd12cb9b5620.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "lobo",
+      "folder": "lobo",
+      "name": "LOBO",
+      "title": "Ele caça quem foge",
+      "mana": 95,
+      "moves": {
+        "leve": "MORDIDA",
+        "pesado": "INVESTIDA",
+        "especial": "UIVO DA FENDA (↙+CHUTE)",
+        "assinatura": "FAREJAR A PRESA (↓+SOCO)",
+        "berserk": "FOME DA FENDA (SOCO+CHUTE)",
+        "sentenca": "DEVORAR A FENDA",
+        "comando": {
+          "qcfL": "ONDA DO UIVO",
+          "qcfH": "ONDA DO UIVO MAIOR",
+          "dp": "MORDIDA ASCENDENTE",
+          "qcb": "RECUO DA FOME",
+          "charge": "INVESTIDA DA FENDA",
+          "airDive": "MERGULHO DA PRESA"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 74,
+        "f1": 460,
+        "f2": 820,
+        "rough": 0.65,
+        "vol": 1,
+        "growl": true
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-08-45548528159b.webp",
+          "exists": true,
+          "bytes": 57640,
+          "sha256": "ab89ea7019f867e06091152211d7d9b8eeeb904386e8a522e0fda9cf4a1fa979",
+          "url": "https://isekai-vr.vercel.app/assets/img-08-45548528159b.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    },
+    {
+      "id": "golem",
+      "folder": "golem",
+      "name": "GOLEM",
+      "title": "O Guardião de Magma",
+      "mana": 120,
+      "moves": {
+        "leve": "PUNHO DE PEDRA",
+        "pesado": "PUNHO SÍSMICO",
+        "especial": "CORAÇÃO DE MAGMA (↙+CHUTE)",
+        "assinatura": "PELE DE MAGMA (↓+SOCO)",
+        "berserk": "MASMORRA VIVA (SOCO+CHUTE)",
+        "sentenca": "A MASMORRA DESABA",
+        "comando": {
+          "qcfL": "ESFERA DE MAGMA",
+          "qcfH": "ESFERA DE MAGMA MAIOR",
+          "dp": "PUNHO ASCENDENTE",
+          "qcb": "PASSO SÍSMICO",
+          "charge": "MONTANHA EM MOVIMENTO",
+          "airDive": "QUEDA DA MASMORRA"
+        }
+      },
+      "poses": {
+        "padrao_sem_folha": [
+          "idle",
+          "andar",
+          "correr",
+          "pular",
+          "dash",
+          "leve",
+          "pesado",
+          "defesa",
+          "dano",
+          "morte",
+          "vitoria",
+          "especial",
+          "berserk",
+          "entrada"
+        ]
+      },
+      "voice": {
+        "f0": 46,
+        "f1": 300,
+        "f2": 520,
+        "rough": 0.55,
+        "vol": 1.1,
+        "growl": true
+      },
+      "notes": "Sem folha própria ainda: luta com o retrato animado por código. Folha futura entra em sprites/ seguindo as poses padrão.",
+      "arquivos": [
+        {
+          "path": "assets/img-10-5395251ecc34.webp",
+          "exists": true,
+          "bytes": 134226,
+          "sha256": "3741d5cb291300eecf60cc43cfd1e63b5bd98aa300cee5f13f35bc419a514159",
+          "url": "https://isekai-vr.vercel.app/assets/img-10-5395251ecc34.webp"
+        }
+      ],
+      "voz_humores": [
+        "atk",
+        "hurt",
+        "block",
+        "ko",
+        "win",
+        "berserk"
+      ],
+      "voz_arquivos_planejados": [
+        "voz/entrada.mp3",
+        "voz/berserk.mp3",
+        "voz/vitoria.mp3",
+        "voz/dano.mp3"
+      ]
+    }
+  ]
+}

@@ -32,3 +32,10 @@ certos, com opção de desligar nas configurações.
 ## Cutscenes
 Entrada de cada personagem na Arena e ativação do Berserk, em vídeo leve
 (~800 KB, tela cheia, botão PULAR, saída garantida se travar).
+
+## Organização (18/12/2026)
+Cada personagem tem pasta em `assets/personagens/<pasta>/` com
+`poses/ sprites/ voz/ cutscenes/` + `README.md` (poses, nomes, voz,
+arquivos). O mapa completo é `assets/personagens/manifest.json`.
+Arquivo vivo NÃO muda de nome/caminho (link não quebra); arquivo novo
+nasce na pasta do personagem e é registrado no manifest.

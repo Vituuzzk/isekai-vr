@@ -3736,7 +3736,7 @@ function commandsHtml(id){
     "<p><b style='color:#ffd970'>Expansão de Domínio</b> (abre junto do Modo Berserk, SOCO+CHUTE): dura <b>10 segundos</b>, "+
     "o cenário vira o dele mesmo lutando na arena do outro, o poder intensifica (+dano, +velocidade, mana segurando) "+
     "e libera habilidade de domínio: no Rei, o especial vira a <b>Espada do Reino</b> (espada de luz gigante caindo do céu) "+
-    "e a Assinatura vira <b>Feixes do Reino</b> (luz de todos os lugares). Cada lutador tem o domínio dele.</p>"+
+    "e a Assinatura vira <b>Feixes do Reino</b> (luz de todos os lugares). No Rei, <b>\u2193\u2193 + SOCO</b> dentro do domínio chama a <b>Chuva de Espadas</b>: círculo dourado no céu e dezenas de espadas cravando ao redor (30 de mana; defenda, saia da área ou pule alto). Cada lutador tem o domínio dele.</p>"+
     "<p><b style='color:#ff8ab0'>Sentença Final — "+esc(finalOf(id).name)+"</b> (DEFESA+SOCO+CHUTE juntos; Berserk = SOCO+CHUTE): "+
     "com a mana cheia, no round decisivo e o oponente abaixo de 35% de vida, o cut-in dele entra dentro da arena "+
     "com a frase — e a luta acaba ali.</p></div>";
@@ -4439,7 +4439,7 @@ function newFight(player,enemy,opts){
     "<br><b style='color:#ff8a7a'>Modo Berserk:</b> todo mundo tem o seu, cada um com seu subtítulo e sua tela animada de ativação. "+
     "Ativa com a <b style='color:var(--ink)'>mana cheia</b> ou com a <b style='color:var(--ink)'>vida em 30% ou menos</b> "+
     "(comando <b style='color:var(--ink)'>SOCO+CHUTE</b> juntos), uma vez por round: aura própria, mais dano e velocidade "+
-    "enquanto a mana drenar. Junto abre a <b style='color:var(--ink)'>Expansão de Domínio</b> por <b style='color:var(--ink)'>10 segundos</b>: o cenário vira o seu, o poder intensifica e o especial/assinatura ganham forma de domínio (no Rei: espada de luz gigante do céu e feixes de todos os lugares)."+
+    "enquanto a mana drenar. Junto abre a <b style='color:var(--ink)'>Expansão de Domínio</b> por <b style='color:var(--ink)'>10 segundos</b>: o cenário vira o seu, o poder intensifica e o especial/assinatura ganham forma de domínio (no Rei: espada de luz gigante do céu, feixes de todos os lugares e, com \u2193\u2193+SOCO no domínio, a Chuva de Espadas)."+
     "<br><b style='color:#8ff5d2'>Assinatura — "+esc(signatureOf(player).name)+"</b> (comando <b style='color:var(--ink)'>"+cmdDef.sig+"</b>, 15 de mana): "+
     "a coisa única do seu lutador, com recarga própria — a do oponente é <b style='color:#8ff5d2'>"+esc(signatureOf(enemy).name)+"</b>."+
     "<br><b style='color:#c9a8ff'>Quebra de Ritmo</b> (DEFESA+SOCO ou dash na recuperação, 25 de mana): "+
@@ -4513,7 +4513,8 @@ function newFight(player,enemy,opts){
       "<b>"+esc(mv.special)+"</b> é o <b>especial</b> (40 de mana) — sem botão pronto: "+
       "sai no comando <b style='color:var(--gold)'>"+cmdDef.special+"</b>.<br>"+
       "Joystick esquerda; direita só SOCO, CHUTE, DEFESA e PULO. "+
-      "Assinatura <b>"+cmdDef.sig+"</b> · <b>BERSERK</b> SOCO+CHUTE (mana cheia ou vida ≤30%). "+
+      "Assinatura <b>"+cmdDef.sig+"</b> · <b>BERSERK</b> SOCO+CHUTE (mana cheia ou vida ≤30%)"+
+      (cmdDef.rain?" · no domínio, <b>"+cmdDef.rain+"</b> = Chuva de Espadas":"")+". "+
       "Vença 2 rounds — a luta só começa quando você tocar em LUTAR.";
     intro.classList.add("on");
   } else if(intro)intro.classList.remove("on");
@@ -5890,6 +5891,52 @@ function startDash(f,dir){
   ghost(f);sDash();dustCloud(f.x,GROUND+4,6,70);
   return true;
 }
+/* ---------- CHUVA DE ESPADAS: poder de dominio do Rei ----------
+   Comando novo \u2193\u2193+SOCO, so dentro do dominio dele (a Assinatura
+   continua Feixes do Reino e o especial a Espada do Reino gigante).
+   Circulo dourado abre no ceu e dezenas de espadas caem cravando no
+   chao ao redor da presa. Dano em ticks com teto (max 4), defesa
+   segura com raspa via hurt() normal; sair da area, pular alto ou
+   dash com i-frames escapam. 30 de mana, recarga de 6s. */
+var RAIN_COST=30,RAIN_CD=360;
+function startSwordRain(f,foe){
+  if(f.kind!=="rei")return false;
+  if(!inOwnDomain(f)){
+    if(isHumanFighter(f)&&F.frame-(f._rainMsgT||-99)>90){f._rainMsgT=F.frame;
+      floater(f.x,f.y-f.h-24,"CHUVA DE ESPADAS: S\u00d3 NO DOM\u00cdNIO DO REI","#ffd970")}
+    return false;
+  }
+  if((f.rainCd||0)>0){
+    if(isHumanFighter(f)&&F.frame-(f._rainMsgT||-99)>70){f._rainMsgT=F.frame;
+      floater(f.x,f.y-f.h-24,"CHUVA DE ESPADAS: "+Math.ceil(f.rainCd/60)+"s","#ffd970")}
+    return false;
+  }
+  if(f.mana<RAIN_COST){
+    if(isHumanFighter(f)&&F.frame-(f._manaMsgT||-99)>70){f._manaMsgT=F.frame;
+      floater(f.x,f.y-f.h-24,"CHUVA DE ESPADAS: SEM MANA ("+RAIN_COST+")","#5db9f5")}
+    return false;
+  }
+  f.mana-=RAIN_COST;f.rainCd=RAIN_CD;
+  f.atk=null;f.vx=0;f.face=foe.x>=f.x?1:-1;
+  f.superRecT=Math.max(f.superRecT||0,30); /* vulneravel invocando */
+  var cx=Math.max(STAGE_L+120,Math.min(STAGE_R-120,foe.x+foe.vx*10));
+  var swords=[];
+  for(var i=0;i<26;i++){
+    var off=(i/25-.5)*920+(Math.random()-.5)*90;
+    swords.push({x:Math.max(STAGE_L+24,Math.min(STAGE_R-24,cx+off)),
+      delay:22+Math.floor(i*2.6+Math.random()*14),
+      len:190+Math.random()*150,tilt:(Math.random()-.5)*.16,landed:false});
+  }
+  F.entities.push({type:"swordRain",from:f,x:cx,t:0,life:168,swords:swords,
+    hits:0,lastHitT:-99,color:"#ffd970"});
+  floater(f.x,f.y-f.h-84,"CHUVA DE ESPADAS!","#ffd970",true);
+  ring(f.x,GROUND-30,"#ffd970",true);
+  burst(f.x,f.y-f.h*.7,"#ffd970",30,6);
+  F.entities.push({type:"reifx",name:"circle",x:f.x,y:GROUND+18,w:460,h:168,t:0,life:40});
+  sCharge();schedule(24,function(){sBeam()});
+  gainFlow(f,5);
+  return true;
+}
 function tryAction(f,foe,action,dir){
   if(action==="berserk")return startBerserk(f,foe);
   if(action==="final")return startFinalizer(f,foe);
@@ -5902,6 +5949,7 @@ function tryAction(f,foe,action,dir){
   }
   if(!canAct(f,action))return false;
   if(action==="sig")return startSignature(f,foe);
+  if(action==="swordRain")return startSwordRain(f,foe);
   var air=!grounded(f);
   if(action==="dash"){
     var d=dir||f.face;
@@ -6521,6 +6569,7 @@ function detectMotion(p,action,downHeld){
    oponente: \u2199 = baixo+tras (baixo-esquerda olhando pra direita). */
 var COMMANDS={
  rei:{special:"\u2199 + SOCO",sig:"\u2193 + SOCO",berserk:"SOCO + CHUTE",
+      rain:"\u2193\u2193 + SOCO (no dom\u00ednio)",
       specialName:"CORTE DIVINO — rajada de luz"},
  mahoraga:{special:"\u2193\u2193 + CHUTE",sig:"\u2193 + SOCO",berserk:"SOCO + CHUTE",
       specialName:"EXPANS\u00c3O DE DOM\u00cdNIO"},
@@ -6570,6 +6619,7 @@ function detectCharCommand(p,action){
     }
     return false;
   }
+  if(id==="rei"&&action==="light"&&doubleDown())return "swordRain"; /* \u2193\u2193+soco: Chuva de Espadas (dominio) */
   if(id==="rei"&&action==="light"&&heldDiagBack())return "special"; /* \u2199+soco: rajada de luz */
   if((id==="mahoraga"||id==="mahoraga2")&&action==="heavy"&&doubleDown())return "special";
   if(id!=="rei"&&id!=="mahoraga"&&id!=="mahoraga2"&&action==="heavy"&&heldDiagBack())return "special";
@@ -6635,7 +6685,7 @@ function playerControl(p,e,k,buf){
     if(tryAction(p,e,act,dashDir)){
       if(act!==b.action&&p._motion)p._motion.hist=[]; /* consome a sequencia */
       buffer.splice(i,1);break}
-    else if(act==="special"||act==="sig"){
+    else if(act==="special"||act==="sig"||act==="swordRain"){
       /* comando reconhecido mas sem mana/recarga: consome, nao vira soco */
       if(p._motion)p._motion.hist=[];
       buffer.splice(i,1);break;
@@ -6799,6 +6849,8 @@ function aiControl(me,foe){
   }
   /* padrao de chefe: golem avanca com pesado blindado; rei espera e contra-ataca */
   if(me.kind==="golem"&&adx<430&&r2<.3){tryAction(me,foe,"heavy");ai.t=64*slow;return}
+  if(me.kind==="rei"&&inOwnDomain(me)&&!(me.rainCd>0)&&me.mana>=RAIN_COST&&adx>280&&r2<.4){
+    if(tryAction(me,foe,"swordRain")){ai.t=70*slow;return}}
   if(me.kind==="rei"&&foe.atk&&adx<380&&r2<.5){ai.blockT=18;me.blockHeld=true;
     ai.queue=[{a:"light"},{a:"light"},{a:"heavy"}];ai.t=46*slow;return}
   if(me.kind==="mahoraga"&&me.awakened&&adx>430&&adx<760&&r2<.34){
@@ -6940,6 +6992,7 @@ function updateFighter(f,foe){
   if(f.comboPopT>0)f.comboPopT--;
   if(f.adaptFlash>0)f.adaptFlash--;
   if(f.sigCd>0)f.sigCd--;
+  if(f.rainCd>0)f.rainCd--;
   if(f.markT>0)f.markT--;
   if(f.sigBuffT>0)f.sigBuffT--;
   if(f.shieldT>0){f.shieldT--;if(f.shieldT===0)f.shieldHp=0;
@@ -7284,6 +7337,26 @@ function updateEntities(){
           hurt(en.from,target,MOVES.special,{dmg:en.from.baseDmg*4.6});
       }
       return en.t<58;
+    }
+    if(en.type==="swordRain"){
+      en.t++;
+      en.swords.forEach(function(sw){
+        if(!sw.landed&&en.t>=sw.delay+15){
+          sw.landed=true;
+          dustCloud(sw.x,GROUND+6,6,110);addDecal(sw.x,false);
+          if(Math.random()<.5)burst(sw.x,GROUND-40,"#ffd970",6,3.6);
+          /* dano em ticks com teto: defender raspa, sair da area escapa */
+          if(en.hits<4&&en.t-en.lastHitT>=10&&!target.dead&&
+             Math.abs(target.x-sw.x)<112&&target.y>GROUND-250){
+            en.hits++;en.lastHitT=en.t;
+            hurt(en.from,target,MOVES.special,
+              {dmg:en.from.baseDmg*1.1,countAdapt:en.hits===1});
+            F.shake=Math.max(F.shake,6);sImpact(false);
+          }
+        }
+      });
+      if(en.t===24)F.shake=Math.max(F.shake,7);
+      return en.t<en.life;
     }
     if(en.type==="lightBeam"){
       en.t++;
@@ -9048,6 +9121,61 @@ function drawEntities(){
         drawReiFx("ring"+Math.min(3,Math.floor(iq*4)),en.x,GROUND+18,240+iq*560,130+iq*300,(1-iq)*.95);
       }
       ctx.restore();
+    }else if(en.type==="swordRain"){
+      var rq=Math.min(1,en.t/22),rfade=en.t>en.life-34?Math.max(0,(en.life-en.t)/34):1;
+      ctx.save();ctx.globalCompositeOperation="lighter";
+      /* circulo magico dourado no ceu, girando devagar */
+      var cy=104,crx=560*rq,cry=92*rq;
+      ctx.globalAlpha=.9*rfade;
+      ctx.strokeStyle="rgba(255,217,112,.95)";ctx.lineWidth=5;
+      ctx.beginPath();ctx.ellipse(en.x,cy,crx,cry,0,0,Math.PI*2);ctx.stroke();
+      ctx.lineWidth=2.5;ctx.strokeStyle="rgba(255,240,190,.8)";
+      ctx.beginPath();ctx.ellipse(en.x,cy,crx*.78,cry*.78,0,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.ellipse(en.x,cy,crx*.42,cry*.42,0,0,Math.PI*2);ctx.stroke();
+      for(var ri=0;ri<24;ri++){
+        var ra=ri/24*Math.PI*2+en.t*.012;
+        var rx1=en.x+Math.cos(ra)*crx*.86,ry1=cy+Math.sin(ra)*cry*.86;
+        var rx2=en.x+Math.cos(ra)*crx*.98,ry2=cy+Math.sin(ra)*cry*.98;
+        ctx.beginPath();ctx.moveTo(rx1,ry1);ctx.lineTo(rx2,ry2);ctx.stroke();
+      }
+      /* espadas: sombra no chao (telegrafia), queda com rastro, cravada */
+      en.swords.forEach(function(sw){
+        var lt=en.t-sw.delay;
+        if(lt<-14)return;
+        if(!sw.landed){
+          var sq=Math.max(0,Math.min(1,(lt+14)/14));
+          ctx.globalAlpha=.35*sq*rfade;ctx.fillStyle="#ffd970";
+          ctx.beginPath();ctx.ellipse(sw.x,GROUND+12,34*sq+8,7,0,0,Math.PI*2);ctx.fill();
+        }
+        if(lt<0)return;
+        var fall=Math.min(1,lt/15),fe=fall*fall;
+        var tipY=cy+40+fe*(GROUND+16-(cy+40));
+        var topY=tipY-sw.len;
+        ctx.save();ctx.translate(sw.x,GROUND+16);ctx.rotate(sw.tilt*fall);
+        ctx.translate(-sw.x,-(GROUND+16));
+        ctx.globalAlpha=(sw.landed?rfade:Math.min(1,lt/4))*rfade;
+        if(!sw.landed){ /* rastro de luz da queda */
+          var tg=ctx.createLinearGradient(0,topY-150,0,tipY);
+          tg.addColorStop(0,"rgba(255,217,112,0)");tg.addColorStop(1,"rgba(255,217,112,.55)");
+          ctx.fillStyle=tg;ctx.fillRect(sw.x-7,topY-150,14,tipY-topY+150);
+        }
+        /* lamina dourada com ponta pra baixo */
+        var bg2=ctx.createLinearGradient(sw.x-13,0,sw.x+13,0);
+        bg2.addColorStop(0,"#b8860b");bg2.addColorStop(.5,"#fff3c4");bg2.addColorStop(1,"#d4a017");
+        ctx.fillStyle=bg2;
+        ctx.beginPath();
+        ctx.moveTo(sw.x-12,topY+34);ctx.lineTo(sw.x+12,topY+34);
+        ctx.lineTo(sw.x+7,tipY-44);ctx.lineTo(sw.x,tipY);ctx.lineTo(sw.x-7,tipY-44);
+        ctx.closePath();ctx.fill();
+        ctx.strokeStyle="rgba(120,80,10,.85)";ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(sw.x,topY+40);ctx.lineTo(sw.x,tipY-40);ctx.stroke();
+        /* guarda + cabo + pomo */
+        ctx.fillStyle="#8a5a12";ctx.fillRect(sw.x-30,topY+22,60,12);
+        ctx.fillStyle="#5a3a0a";ctx.fillRect(sw.x-6,topY-16,12,40);
+        ctx.fillStyle="#ffd970";ctx.beginPath();ctx.arc(sw.x,topY-24,10,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
     }else if(en.type==="lightBeam"){
       if(en.t<0)return;
       if(en.t<16){
@@ -10255,6 +10383,8 @@ function snapEntity(en){
     ground:!!en.ground,berserk:!!en.berserk,ama:!!en.ama,crystal:!!en.crystal,
     awakened:!!en.awakened,state:en.state||null,color:en.color||null,r:en.r||0,
     supreme:!!en.supreme,off:en.off||0,dur:en.dur||0,sig:en.sig||null,head:r2(en.head||0),colorB:en.colorB||null,
+    swords:en.swords?en.swords.map(function(sw){return{x:r2(sw.x),delay:sw.delay,
+      len:r2(sw.len),tilt:r2(sw.tilt),landed:!!sw.landed}}):null,
     fromIdx:en.from===F.player?0:1};
 }
 function netSendSnapshot(force){
